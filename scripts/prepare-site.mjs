@@ -11,6 +11,7 @@ export function prepareSite(destination=path.join(repositoryRoot,'dist')){
  rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});
  const written=new Set();
  function copy(source,target){
+  if(['assets/js/admin.js','assets/js/admin-copy.js','assets/js/admin-model.js','assets/css/admin.css','config/admin.js'].includes(target))return;
   const stat=lstatSync(source);
   if(stat.isSymbolicLink())throw Error('Symlinks are not publishable: '+source);
   if(stat.isDirectory()){
