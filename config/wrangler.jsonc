@@ -11,10 +11,6 @@
     ]
   },
   "main": "../worker/index.mjs",
-  "routes": [
-    {
-      "pattern": "playavalonnow.com/api/region",
-      "zone_name": "playavalonnow.com"
-    }
-  ]
+  "workers_dev": true,
+  "preview_urls": true
 }

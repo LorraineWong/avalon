@@ -1,2 +1,2 @@
-/* Same-origin endpoint: publish/route the existing Worker before enabling country reporting. */
-window.AvalonRegionConfig = Object.freeze({endpoint:'/api/region'});
+/* Existing Cloudflare Worker; only country metadata, no credentials or referrer. */
+window.AvalonRegionConfig = Object.freeze({endpoint:'https://avalon.yiting-wong0630.workers.dev/api/region'});

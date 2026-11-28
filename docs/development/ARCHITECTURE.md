@@ -139,7 +139,7 @@ The optional `worker/index.mjs` endpoint `/api/region` reads only Cloudflare's
 `request.cf.country`, normalizes it to ISO alpha-2 (or `ZZ`), and returns no-store
 JSON. Static assets stay asset-first; only that exact API route is worker-first.
 GitHub Pages alone cannot execute this endpoint. Deployment must route the API
-on the confirmed same origin before country data can be identified there. The
+at the confirmed existing Worker origin before country data can be identified. The
 client never guesses geography from interface language or requests GPS/IP lookup.
 
 Private country reporting has separate paths: `monitor/audience/<code>/<scope>/

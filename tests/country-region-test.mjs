@@ -13,6 +13,7 @@ assert.equal((await endpoint(undefined)).status,200);assert.equal((await (await 
 for(const code of ['XX','T1','AA','my'])assert.equal((await (await endpoint(code)).json()).country,'ZZ');
 assert.equal((await endpoint('MY',{method:'POST'})).status,405);
 assert.equal((await endpoint('MY',{origin:'https://attacker.test'})).status,403);
+const cors=await endpoint('MY',{origin:'https://playavalonnow.com'});assert.equal(cors.status,200);assert.equal(cors.headers.get('access-control-allow-origin'),'https://playavalonnow.com');assert.equal(cors.headers.get('vary'),'Origin');
 assert.equal(await (await endpoint('MY',{method:'HEAD'})).text(),'');
 assert.equal(await (await endpoint('MY',{path:'/'})).text(),'static');
 function client({hostname='playavalonnow.com',endpoint='/api/region',country='MY',source='cloudflare',privacy=false,timeout=false}={}){
@@ -30,3 +31,6 @@ for(const config of [{privacy:true},{hostname:'localhost'},{endpoint:''},{endpoi
 for(const config of [{country:'AA'},{source:'browser-language'}])assert.equal(await client(config).get(),'ZZ');
 const timed=client({timeout:true}),pending=timed.get();timed.timers[0]();assert.equal(await pending,'ZZ');
 console.log('Country metadata: trusted edge field only, country-only response, no cache, same-origin/timeout/privacy guards, no language guessing and static fallback.');
+
+assert.equal(await client({endpoint:'https://avalon.yiting-wong0630.workers.dev/api/region'}).get(),'MY');
+for(const endpoint of ['https://avalon.yiting-wong0630.workers.dev/wrong','https://avalon.yiting-wong0630.workers.dev/api/region?leak=1','http://avalon.yiting-wong0630.workers.dev/api/region']){const c=client({endpoint});assert.equal(await c.get(),'ZZ');assert.equal(c.calls(),0);}

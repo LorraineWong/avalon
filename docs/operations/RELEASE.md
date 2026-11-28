@@ -114,7 +114,7 @@ from a preview origin. Do not widen origins to make previews multiplayer.
 
 The confirmed support URL is <https://ko-fi.com/lorrainewong>. The new domain,
 certificate, client attestation and backend enforcement are reported separately
-in [launch readiness](LAUNCH_READINESS.md). Runtime/PWA version is v50. The [27 November audit](AUDIT_2026-11-27.md) records the focused room entry, guide ordering, write acknowledgement/atomic role updates and private Lancelot deck. For earlier releases see the [desktop banner update](BANNER_V38.md), [localized sharing update](SHARING_V37.md), [growth audit](GROWTH_AUDIT_2026-11-16.md) and [public-site monitoring](PUBLIC_SITE_MONITOR.md). Named localized content routes, legacy-link
+in [launch readiness](LAUNCH_READINESS.md). Runtime/PWA version is v51. The [27 November audit](AUDIT_2026-11-27.md) records the focused room entry, guide ordering, write acknowledgement/atomic role updates and private Lancelot deck. For earlier releases see the [desktop banner update](BANNER_V38.md), [localized sharing update](SHARING_V37.md), [growth audit](GROWTH_AUDIT_2026-11-16.md) and [public-site monitoring](PUBLIC_SITE_MONITOR.md). Named localized content routes, legacy-link
 compatibility and the owner-reviewed public-page changes are described in
 [the v27 review record](PUBLIC_PAGE_REVIEW.md).
 
@@ -155,8 +155,8 @@ repository build secret and is absent from public navigation and precaching.
 Never include it or the owner identity in a public release record.
 
 Pages remains the primary static host. The existing Cloudflare Worker serves
-only the exact `/api/region` route on the confirmed game domain; this does not
-migrate hosting or expand Firebase origins. Google sign-in is enabled in the
+`/api/region` on its confirmed workers.dev origin, allowing CORS only from the
+primary game domain; this does not migrate hosting or expand Firebase origins. Google sign-in is enabled in the
 existing project; the owner identity must be linked after its first real sign-in.
 Normal database rules are published separately from Pages. Keep Spark and
 existing App Check enforcement unchanged.
@@ -169,3 +169,11 @@ during rollout; local checks are not evidence of production activation.
 
 See [monitoring operations](MONITORING.md) for definitions, partial-coverage
 indicators, custom date ranges, country limitations and access revocation.
+
+### v51 country endpoint activation correction
+
+Production inspection confirmed Pages serves the primary domain directly, so
+the initial same-origin Worker route could not run. Country lookup now uses
+the existing verified Worker hostname with exact-origin CORS. No DNS proxy,
+App Check policy or Firebase origin change is required. Preserve workers.dev
+and preview availability explicitly when deploying this configuration.

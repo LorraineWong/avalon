@@ -11,8 +11,8 @@ function local(route,url){let file=path.join(process.cwd(),'dist',url.pathname);
   page.on('pageerror',e=>errors.push(e.message));
   const mock=`window.__trafficDocs={};window.__serviceOrder=[];window.firebase={initializeApp(){window.__serviceOrder.push('app')},auth(){window.__serviceOrder.push('auth');return {currentUser:{uid:'test-anon'}}},database:function(){return {ref:key=>({transaction:async fn=>{const value=fn(window.__trafficDocs[key]);if(value!==undefined)window.__trafficDocs[key]=value;}})}}};firebase.database.ServerValue={TIMESTAMP:Date.now()};firebase.appCheck=function(){return {activate(){window.__serviceOrder.push('app-check')}}};firebase.appCheck.ReCaptchaEnterpriseProvider=class{};`;
   await context.route('**/*',async route=>{
-   const url=new URL(route.request().url());if(url.hostname!=='playavalonnow.com')return route.abort();
-   if(url.pathname==='/api/region'){const req=new Request(url.href);Object.defineProperty(req,'cf',{value:{country:'MY'}});const result=await regionWorker.fetch(req,{});assert.equal(route.request().headers().referer,undefined);return route.fulfill({status:result.status,headers:Object.fromEntries(result.headers),body:await result.text()});}
+   const url=new URL(route.request().url());if(!['playavalonnow.com','avalon.yiting-wong0630.workers.dev'].includes(url.hostname))return route.abort();
+   if(url.pathname==='/api/region'){const req=new Request(url.href,{headers:{origin:'https://playavalonnow.com'}});Object.defineProperty(req,'cf',{value:{country:'MY'}});const result=await regionWorker.fetch(req,{});assert.equal(route.request().headers().referer,undefined);return route.fulfill({status:result.status,headers:Object.fromEntries(result.headers),body:await result.text()});}
    if(url.pathname==='/vendor/firebase-app-compat.js')return route.fulfill({contentType:'application/javascript',body:mock});
    if(/^\/vendor\/firebase-/.test(url.pathname))return route.fulfill({contentType:'application/javascript',body:''});
    await local(route,url);

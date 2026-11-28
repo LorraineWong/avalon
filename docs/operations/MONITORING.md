@@ -213,25 +213,22 @@ from **trusted `request.cf.country`**, never a client-supplied header, query,
 interface language, raw IP, city or coordinates. Responses are `private, no-store`.
 The Worker does not log or persist requests or add a database/service binding.
 
-The client requests only the confirmed same-origin path in `site/config/region.js`,
-with credentials omitted, no referrer, no caching and a 1.5-second timeout. Results
-are shared in memory for five minutes. DNT/GPC, development/preview hosts, missing
-metadata and failures return `ZZ`; game/network operations never await geography.
+The client requests the confirmed existing Worker endpoint at
+`https://avalon.yiting-wong0630.workers.dev/api/region`, with credentials omitted,
+no referrer, no caching and a 1.5-second timeout. Only that exact HTTPS origin
+and endpoint are accepted in configuration. Results are cached in memory for
+five minutes; opt-outs, preview hosts and failures return `ZZ`.
 
-**GitHub Pages cannot execute this API.** Before publishing country collection
-on the current Pages-hosted domain, the owner must deploy the existing Cloudflare
-Worker and route `/api/region` on that same confirmed origin to it, or deliberately
-move hosting through the separately approved release process. Merely deploying
-static files or a separate workers.dev preview does not activate country lookup
-on the game domain. Do not infer a Worker hostname or add Firebase authorized
-origins to work around this. No DNS, route, billing or production deployment is
-performed by the source changes. Until activation succeeds, country displays
-unknown and the rest of monitoring keeps working.
+GitHub Pages serves the primary domain directly without Cloudflare's proxy, so
+a Worker route on the primary domain does not execute. The separate endpoint
+keeps existing DNS and static hosting intact. The Worker permits cross-origin
+responses only for `https://playavalonnow.com`; it never enables credentialed
+CORS. This does not add an authorized Firebase origin. Worker and preview URLs
+retain their existing enabled settings explicitly in Wrangler.
 
-Verify a real same-origin request yields country-only JSON with no-store headers,
-then test the authorized/unauthorized Firebase reads and temporary players from
-different connections. The documented local checks and Worker dry-run are not
-proof of production route activation or geolocation accuracy.
+Verify a real request from the primary origin returns country-only JSON with
+no-store and exact-origin CORS headers. Local checks and dry-runs do not prove
+production activation or location accuracy.
 
 ### Separate attribution and coverage
 

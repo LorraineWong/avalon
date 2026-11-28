@@ -8,7 +8,7 @@ window.AvalonRegion = (() => {
     if(pending)return pending;
     const endpoint=window.AvalonRegionConfig?.endpoint;
     if(!endpoint)return Promise.resolve('ZZ');
-    let url;try{url=new URL(endpoint,location.origin);if(url.origin!==location.origin||url.protocol!=='https:')return Promise.resolve('ZZ');}catch{return Promise.resolve('ZZ');}
+    let url;try{url=new URL(endpoint,location.origin);if(![location.origin,'https://avalon.yiting-wong0630.workers.dev'].includes(url.origin)||url.protocol!=='https:'||url.pathname!=='/api/region'||url.search||url.hash)return Promise.resolve('ZZ');}catch{return Promise.resolve('ZZ');}
     pending=(async()=>{
       let controller,timer;
       try{
