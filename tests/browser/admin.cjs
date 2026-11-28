@@ -66,12 +66,33 @@ const base='http://localhost:4173/'+privatePath+'/';
   const requested=new URL(route.request().url());const response=await route.fetch({url:'http://localhost:4173'+requested.pathname+requested.search});let code=await response.text();
   const fixture=`
   window.__adminUser=null;window.__listeners=new Map();window.__stopCount=0;
-  window.__auth={setPersistence:async()=>{},onAuthStateChanged(fn){window.__signed=fn;fn(null);},signInWithPopup:async()=>window.__signed(window.__adminUser),signOut:async()=>window.__signed(null)};
+  window.__auth={setPersistence:async()=>{},onAuthStateChanged(fn){window.__signed=fn;fn(null);},signInWithPopup:async()=>{if(window.__holdPopup)await new Promise(resolve=>window.__popupDone=resolve);return window.__signed(window.__adminUser);},signOut:async()=>window.__signed(null)};
   const mockRef=path=>({order:'started',minimum:0,maximum:Infinity,lastKey:null,limit:500,orderByChild(value){this.order=value;return this},startAt(value){this.minimum=value;return this},endAt(value,key){this.maximum=value;this.lastKey=key;return this},limitToLast(value){this.limit=value;return this},async once(){if(window.__failRead){throw Object.assign(Error('temporary'),{code:window.__failRead});}const source=window.__seed?.[path]||{};const entries=Object.entries(source).filter(([key,value])=>value[this.order]>=this.minimum&&(value[this.order]<this.maximum||value[this.order]===this.maximum&&(!this.lastKey||key<=this.lastKey))).sort(([a,x],[b,y])=>x[this.order]-y[this.order]||a.localeCompare(b)).slice(-this.limit);return {val:()=>Object.fromEntries(entries)}},on(type,handler,cancel){window.__listeners.set(path,{handler,cancel});if(path==='.info/connected')handler({val:()=>true});else handler({val:()=>null});},off(){window.__stopCount++;window.__listeners.delete(path)}});
   firebase.initializeApp=()=>({auth:()=>window.__auth,database:()=>({ref:mockRef})});
   `;
   await route.fulfill({response,body:fixture+code});
  });
+ // Login/loading states share the same component system in both themes and sizes.
+ for(const theme of ['dark','light'])for(const width of [320,1440]){
+  await page.setViewportSize({width,height:900});await page.goto(base+'?lang=zh');
+  await page.waitForFunction(()=>document.querySelector('#login').disabled===false);
+  if(await page.evaluate(()=>document.documentElement.dataset.theme)!==theme)await page.locator('#theme').click();
+  await page.locator('#login').hover();
+  await page.locator('#login').evaluate(async el=>{getComputedStyle(el).backgroundColor;await Promise.allSettled(el.getAnimations().map(animation=>animation.finished));});
+  const primary=await page.locator('#login').evaluate(el=>({ink:getComputedStyle(el).color,fill:getComputedStyle(el).backgroundColor}));
+  const luminance=color=>{const [r,g,b]=color.match(/[\d.]+/g).slice(0,3).map(Number).map(x=>{const v=x/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});return .2126*r+.7152*g+.0722*b;};
+  const a=luminance(primary.ink),b=luminance(primary.fill);
+  assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5,'primary hover text retains readable contrast in both themes');
+  await page.evaluate(()=>{window.__holdPopup=true;});await page.locator('#login').click();
+  assert.equal(await page.locator('#gate #message').count(),1,'login progress stays inside its card');
+  assert.equal(await page.locator('#message').getAttribute('data-tone'),'loading');
+  assert.equal(await page.locator('#login').getAttribute('aria-busy'),'true');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'loading state fits narrow screens');
+  await page.screenshot({path:`/tmp/avalon-login-${theme}-${width}.png`,animations:'disabled',fullPage:true});
+  if(theme==='dark'&&width===1440)await page.locator('#gate').screenshot({path:'/tmp/avalon-login-card-v55.png',animations:'disabled'});
+  await page.evaluate(()=>{window.__popupDone();window.__holdPopup=false;});
+  await page.waitForFunction(()=>!document.querySelector('#login').disabled);
+ }
  await page.clock.install();
  await page.goto(base+'?lang=en');
  await page.locator('#login').click(); // null user stays at login

@@ -39,7 +39,12 @@
   const empty=()=>'<p class="empty">'+esc(t('empty'))+'</p>';
   const rendered=new Map();
   function html(id,value){if(rendered.get(id)!==value){$(id).innerHTML=value;rendered.set(id,value);}}
-  function message(key){messageKey=key;$('message').textContent=key?t(key):'';}
+  function message(key){
+    messageKey=key;const node=$('message'),gate=$('gate');
+    if(gate.hidden){if(node.nextElementSibling!==$('dashboard'))$('dashboard').before(node);}else if(node.parentElement!==gate)gate.append(node);
+    node.hidden=!key;const text=key?t(key):'';if(node.textContent!==text)node.textContent=text;
+    node.dataset.tone=['loading','historyLoading','authLoading'].includes(key)?'loading':key==='refreshFailed'?'warning':'error';
+  }
   function table(heads,rows){return rows.length?'<div class="table-wrap"><table><thead><tr>'+heads.map(k=>'<th scope="col">'+esc(t(k))+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':empty();}
   function metric(label,value,note=''){const glyph=({pageViews:'eye',sessions:'users',clicks:'cursor',startedStage:'play',endedStage:'check',median:'clock',completion:'check',goodRate:'analysis',rematch:'refresh',engagement:'cursor',createConversion:'rooms',readErrors:'warn',writeErrors:'warn',reconnects:'refresh',sample:'users',reportingRooms:'rooms'})[label]||'analysis';return '<article class="metric"><div class="metric-heading"><span class="metric-icon">'+icon(glyph)+'</span><span>'+esc(t(label))+'</span></div><b>'+esc(value)+'</b><small>'+esc(note)+'</small></article>';}
   function ratioMetric(label,a,b,note=''){return metric(label,b?new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(a/b):'—',num(a)+' / '+num(b)+(note?' · '+note:''));}
@@ -90,7 +95,7 @@
     $('theme').setAttribute('aria-pressed',String(dark));$('theme').title=t('theme');
     document.querySelectorAll('[data-icon]').forEach(el=>{if(el.dataset.renderedIcon!==el.dataset.icon){el.innerHTML=icon(el.dataset.icon);el.dataset.renderedIcon=el.dataset.icon;}});
     $('page-description').textContent=t(pane+'Description');
-    $('page-title').textContent=t(pane);$('logout').setAttribute('aria-label',t('logout'));$('logout').title=t('logout');$('message').textContent=messageKey?t(messageKey):'';
+    $('page-title').textContent=t(pane);$('logout').setAttribute('aria-label',t('logout'));$('logout').title=t('logout');message(messageKey);
     $('range').setAttribute('aria-label',t('range'));$('room-state').setAttribute('aria-label',t('status'));$('game-players').setAttribute('aria-label',t('players'));$('theme').setAttribute('aria-label',t('theme'));$('navigation').setAttribute('aria-label',t('readOnly'));$('close-dialog').setAttribute('aria-label',t('close'));
     $('mark').src='../assets/brand-mark-'+(document.documentElement.dataset.theme==='dark'?'light':'dark')+'.svg';
     $('connection').textContent=demo?t('preview'):t(connected?'connected':'disconnected');$('connection').classList.toggle('offline',!connected&&!demo);
@@ -292,17 +297,17 @@
   });
   $('close-dialog').onclick=()=>$('room-dialog').close();$('room-dialog').addEventListener('close',closeDetail);
   $('logout').onclick=async()=>{stop();try{await auth.signOut();}catch{message('accessError');}};
-  $('login').onclick=async()=>{if(!auth)return;message('loading');$('login').disabled=true;try{const generation=epoch,result=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());if(generation===epoch&&result?.user)await signedIn(result.user);}catch{message('accessError');}finally{$('login').disabled=false;}};
+  $('login').onclick=async()=>{if(!auth)return;message('authLoading');$('login').disabled=true;$('login').setAttribute('aria-busy','true');try{const generation=epoch,result=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());if(generation===epoch&&result?.user)await signedIn(result.user);}catch{message('accessError');}finally{$('login').disabled=false;$('login').removeAttribute('aria-busy');}};
   render();
   if(demo){
     $('gate').hidden=true;$('dashboard').hidden=false;$('navigation').hidden=false;
     const now=Date.now();
-    rooms={DEMO:{code:'DEMO',gid:'DEMO1234',status:'play',phase:'vote',players:7,created:now-3600000,started:now-1800000,updatedAt:now,progressedAt:now-1800000,expires:now+3600000,version:'54'},TEST:{code:'TEST',gid:'',status:'lobby',phase:'lobby',players:3,created:now-600000,updatedAt:now,progressedAt:now,expires:now+3600000,version:'49'}};
+    rooms={DEMO:{code:'DEMO',gid:'DEMO1234',status:'play',phase:'vote',players:7,created:now-3600000,started:now-1800000,updatedAt:now,progressedAt:now-1800000,expires:now+3600000,version:'55'},TEST:{code:'TEST',gid:'',status:'lobby',phase:'lobby',players:3,created:now-600000,updatedAt:now,progressedAt:now,expires:now+3600000,version:'49'}};
     for(let i=0;i<42;i++){
       const started=period.start+(i%7)*86400000+3600000*(10+i%12),ended=started+1800000+(i%4)*600000;
       if(started>now)continue;
       const code=i%2?'DEMO':'TEST',gid='DEMO'+String(i).padStart(4,'0'),finished=i%6!==0;
-      history.games.items[code+'_'+gid]={code,gid,status:finished?'end':'play',phase:finished?'end':'quest',players:5+i%6,started,ended:finished?ended:0,winner:finished?(i%3?'good':'evil'):'',modules:i%2?'merlin,percival,morgana,lady':'merlin,percival,morgana,excalibur',version:'54'};
+      history.games.items[code+'_'+gid]={code,gid,status:finished?'end':'play',phase:finished?'end':'quest',players:5+i%6,started,ended:finished?ended:0,winner:finished?(i%3?'good':'evil'):'',modules:i%2?'merlin,percival,morgana,lady':'merlin,percival,morgana,excalibur',version:'55'};
       for(let seat=0;seat<5;seat++)history.participants.items[code+'_'+gid+'_'+seat]={code,gid,uid:'sample'+seat,started,country:['MY','CN','SG','GB','ZZ'][(i+seat)%5],updatedAt:started};
       history.lobbies.items['sample'+i]={code,created:started-600000,readyAt:started-300000,started,ended:finished?ended:0,previousGid:i>1?'DEMO'+String(i-2).padStart(4,'0'):''};
     }
@@ -313,7 +318,7 @@
     }
     history.lobbies.items.waiting={code:'TEST',created:now-600000,readyAt:0,started:0,ended:0};
     presence.set('DEMO',{uids:new Set(['a','b','c','d','e','f']),host:'absent',ready:true,hostReady:true,audience:{a:{country:'MY'},b:{country:'MY'},c:{country:'CN'},d:{country:'SG'},e:{country:'SG'}}});presence.set('TEST',{uids:new Set(['g','h','i']),host:'g',ready:true,hostReady:true,audience:{g:{country:'MY'},h:{country:'JP'}}});
-    health={DEMO:{code:'DEMO',version:'54',read:1,write:0,reconnect:3,updatedAt:now}};loaded=true;updated=now;render();
+    health={DEMO:{code:'DEMO',version:'55',read:1,write:0,reconnect:3,updatedAt:now}};loaded=true;updated=now;render();
   }else{
     try{const app=firebase.initializeApp(window.AvalonAdminFirebase,'avalon-monitor'),config=window.AvalonAppCheckConfig;
       if(config?.allowedHosts.includes(location.hostname))app.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(config.siteKey),true);
