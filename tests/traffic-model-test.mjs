@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const c={window:{},Intl,Date,Object,Array,Number,Math,Set,Map};vm.runInNewContext(readFileSync(new URL('../site/assets/js/admin-model.js',import.meta.url),'utf8'),c);
+const M=c.window.AvalonAdminModel,p=M.range(7,Date.parse('2026-11-29T12:00:00+08:00'));
+const base={uid:'anon',sid:'tab',source:'search',screen:'small',language:'zh',firstAt:p.start+1};
+const rows={a:{...base,day:'2026-11-28',views:{home:2},clicks:{create_submit:2},events:{room_created:1}},b:{...base,day:'2026-11-29',firstAt:p.start+2,views:{guide:1},clicks:{guide_open:1},events:{}},c:{...base,sid:'tab2',day:'2026-11-29',views:{home:1},clicks:{},events:{}},old:{...base,day:'2026-01-01',views:{home:999}}};
+const result=M.traffic(rows,p);
+assert.equal(result.views,4);assert.equal(result.sessions,2,'cross-day session deduplicated');assert.equal(result.clicks,3);
+assert.equal(result.engaged,1);assert.equal(result.createdSessions,1);assert.equal(result.homeSessions,2);
+assert.equal(result.sources.search,2);assert.equal(result.buttons[0].sessions,1);assert.equal(result.buttons[0].count,2);
+assert.equal(result.days.reduce((n,d)=>n+d.views,0),4);assert.equal(M.traffic({},p).sessions,0);
+console.log('Traffic reporting: views vs sessions, cross-day deduplication, unique-click denominators, creation cohort and source/period aggregation.');

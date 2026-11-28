@@ -1,0 +1,99 @@
+// Synthetic preview and mocked authentication/data flows; blocks all remote traffic.
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const assert=require('node:assert/strict');
+const privatePath=process.env.AVALON_MONITOR_PATH||JSON.parse(require('node:fs').readFileSync('.local/monitor-path.json','utf8')).path;
+const base='http://localhost:4173/'+privatePath+'/';
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',headless:true});let checks=0;
+ try{
+ const context=await browser.newContext({serviceWorkers:'block'});
+ await context.route('https://**',r=>r.abort());
+ const page=await context.newPage(),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ for(const lang of ['zh','zh-TW','en','ru','es','pt','vi','ja','ko'])for(const theme of ['light','dark'])for(const width of [320,1440]){
+  await page.setViewportSize({width,height:900});
+  await page.goto(base+'?demo=1&lang='+lang);
+  await page.waitForFunction(()=>document.querySelectorAll('#metrics .metric').length===4);
+  await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,`${lang} ${theme} ${width} overflow`);
+  const bounds=await page.evaluate(()=>Object.fromEntries(['range','date-start','date-end','apply-dates','refresh'].map(id=>{const r=document.getElementById(id).getBoundingClientRect();return [id,{top:r.top,bottom:r.bottom,height:r.height}];})));
+  for(const box of Object.values(bounds))assert.ok(Math.abs(box.height-44)<1,'filter controls share 44px height');
+  assert.ok(Math.abs(bounds['date-start'].top-bounds['date-end'].top)<1,'date fields align');
+  assert.ok(Math.abs(bounds['apply-dates'].top-bounds.refresh.top)<1,'action buttons align');
+  if(width===1440)for(const box of Object.values(bounds))assert.ok(Math.abs(box.top-bounds.range.top)<1,'desktop filter baseline aligns');
+  assert.equal(await page.evaluate(()=>firebase.apps.length),0,'demo never initializes Firebase');
+  assert.ok(await page.locator('#language option').first().textContent().then(text=>text.startsWith('🇨🇳')));
+  await page.locator('[data-pane=origins]').click();assert.ok(await page.locator('#visit-origins tbody tr').count()>0);
+  assert.equal(await page.locator('#versions').count(),0);
+  await page.locator('[data-pane=traffic]').click();
+  assert.equal(await page.locator('#traffic-metrics .metric').count(),4);
+  assert.ok(await page.locator('#click-ranking tbody tr').count()>0);
+  const point=page.locator('#traffic-trend [data-tip]').first();await point.focus();await page.keyboard.press('ArrowRight');
+  assert.equal(await page.locator('#chart-tooltip').isVisible(),true);
+  const focused=await page.evaluate(()=>document.activeElement.dataset.tip);
+  await page.evaluate(()=>document.getElementById('filter').dispatchEvent(new Event('input',{bubbles:true})));
+  assert.equal(await page.evaluate(()=>document.activeElement.dataset.tip),focused,'unchanged render preserves chart keyboard focus');
+  await page.keyboard.press('Escape');assert.equal(await page.locator('#chart-tooltip').isVisible(),false);
+  await page.locator('[data-pane=health]').click();assert.equal(await page.locator('.technical').getAttribute('open'),null);
+  await page.locator('[data-pane=rooms]').click();
+  assert.equal(await page.locator('#rooms tbody tr').count(),2);
+  await page.locator('#filter').fill('DEMO');assert.equal(await page.locator('#rooms tbody tr').count(),1);
+  await page.locator('#filter').fill('ZZZZ');assert.equal(await page.locator('#rooms tbody tr').count(),0);
+  await page.locator('#filter').fill('');
+  await page.locator('[data-room=DEMO]:visible').first().click();
+  assert.equal(await page.locator('#room-dialog').isVisible(),true);
+  assert.ok(await page.locator('#timeline li').count()>0);
+  await page.keyboard.press('Escape');assert.equal(await page.locator('#room-dialog').isVisible(),false);
+  await page.locator('[data-pane=analysis]').click();
+  assert.ok(await page.locator('#games tbody tr').count()>0);
+  await page.locator('#game-players').selectOption('5');
+  assert.equal(await page.locator('#games tbody tr td:nth-child(2)').evaluateAll(els=>els.every(e=>e.textContent==='5')),true);
+  await page.locator('[data-pane=overview]').click();
+  const selected=await page.evaluate(()=>{const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'});return {start:day.format(Date.now()-86400000),end:day.format(Date.now())};});
+  await page.locator('#date-start').fill(selected.start);await page.locator('#date-end').fill(selected.end);assert.equal(await page.locator('#range').inputValue(),'custom');
+  await page.locator('#apply-dates').click();assert.equal(await page.locator('#date-pending').isVisible(),false);
+  await page.locator('#range').selectOption('7');
+  if(lang==='zh'&&theme==='dark'&&width===1440){await page.screenshot({path:'/tmp/avalon-monitor-desktop.png',fullPage:true});}
+  if(lang==='zh'&&theme==='light'&&width===320){await page.screenshot({path:'/tmp/avalon-monitor-mobile.png',fullPage:true});}
+  checks++;
+ }
+ // Replace only Firebase at the SDK boundary to exercise real UI code without production.
+ await page.route('**/_/console.js*',async route=>{
+  const requested=new URL(route.request().url());const response=await route.fetch({url:'http://localhost:4173'+requested.pathname+requested.search});let code=await response.text();
+  const fixture=`
+  window.__adminUser=null;window.__listeners=new Map();window.__stopCount=0;
+  window.__auth={setPersistence:async()=>{},onAuthStateChanged(fn){window.__signed=fn;fn(null);},signInWithPopup:async()=>window.__signed(window.__adminUser),signOut:async()=>window.__signed(null)};
+  const mockRef=path=>({order:'started',minimum:0,maximum:Infinity,lastKey:null,limit:500,orderByChild(value){this.order=value;return this},startAt(value){this.minimum=value;return this},endAt(value,key){this.maximum=value;this.lastKey=key;return this},limitToLast(value){this.limit=value;return this},async once(){const source=window.__seed?.[path]||{};const entries=Object.entries(source).filter(([key,value])=>value[this.order]>=this.minimum&&(value[this.order]<this.maximum||value[this.order]===this.maximum&&(!this.lastKey||key<=this.lastKey))).sort(([a,x],[b,y])=>x[this.order]-y[this.order]||a.localeCompare(b)).slice(-this.limit);return {val:()=>Object.fromEntries(entries)}},on(type,handler,cancel){window.__listeners.set(path,{handler,cancel});if(path==='.info/connected')handler({val:()=>true});else handler({val:()=>null});},off(){window.__stopCount++;window.__listeners.delete(path)}});
+  firebase.initializeApp=()=>({auth:()=>window.__auth,database:()=>({ref:mockRef})});
+  `;
+  await route.fulfill({response,body:fixture+code});
+ });
+ await page.goto(base+'?lang=en');
+ await page.locator('#login').click(); // null user stays at login
+ await page.evaluate(()=>{window.__adminUser={getIdTokenResult:async()=>({claims:{}})};});
+ await page.locator('#login').click();await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('no administrator'));
+ assert.equal(await page.locator('#dashboard').isVisible(),false);
+ await page.evaluate(()=>{window.__adminUser={getIdTokenResult:async()=>({claims:{admin:true}})};});
+ await page.locator('#login').click();await page.waitForFunction(()=>document.querySelectorAll('#metrics .metric').length===4);
+ assert.equal(await page.locator('#dashboard').isVisible(),true);
+ await page.evaluate(()=>{const games={};for(let i=0;i<501;i++){const gid='GAM'+String(i).padStart(5,'0');games['DEMO_'+gid]={code:'DEMO',gid,started:Date.now()-10000,status:'end',ended:Date.now()-1000,winner:'good',players:5};}window.__seed={'monitor/games':games};});
+ await page.locator('#refresh').click();await page.waitForFunction(()=>document.querySelector('#coverage').classList.contains('partial'));
+ await page.locator('[data-pane=analysis]').click();assert.equal(await page.locator('#games tbody tr').count(),500);
+ await page.locator('#more').click();await page.waitForFunction(()=>!document.querySelector('#coverage').classList.contains('partial'));
+ assert.equal(await page.locator('#games tbody tr').count(),501,'pagination preserves shared timestamp boundary without duplicates');
+ await page.evaluate(()=>window.__listeners.get('monitor/rooms').handler({val:()=>({EVIL:{code:'<img src=x onerror=alert(1)>',status:'play',phase:'<script>bad</script>',expires:Date.now()+100000,started:Date.now(),players:7,updatedAt:Date.now(),progressedAt:Date.now()}})}));
+ assert.equal(await page.locator('#rooms img, #rooms script').count(),0,'remote content escaped');
+ await page.evaluate(()=>window.__listeners.get('monitor/health').cancel(Error('permission denied')));
+ assert.equal(await page.locator('#dashboard').isVisible(),false);
+ assert.equal(await page.locator('#rooms').textContent(),'','permission failure clears sensitive content');
+ assert.ok(await page.evaluate(()=>window.__stopCount>0));
+ // Demo query strings on a public origin must still require sign-in.
+ await context.route('http://private.example/**',async route=>{const url=new URL(route.request().url());await route.fulfill({response:await route.fetch({url:'http://localhost:4173'+url.pathname+url.search})});});
+ await page.goto('http://private.example/'+privatePath+'/?demo=1&lang=en');
+ await page.waitForFunction(()=>document.querySelector('#login').disabled===false);
+ assert.equal(await page.locator('#gate').isVisible(),true,'production cannot bypass login with demo=1');
+ assert.equal(await page.locator('#dashboard').isVisible(),false);
+ assert.deepEqual(errors,[]);
+ console.log(`PASS admin: ${checks} language/theme/viewport cases, filtering, demo isolation, login/claims, empty data, escaping and permission cleanup.`);
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

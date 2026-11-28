@@ -26,6 +26,437 @@
           }
         }
       }
+    },
+    "monitor": {
+      "rooms": {
+        ".read": "auth != null && (auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid) && query.orderByChild === 'updatedAt' && query.limitToLast > 0 && query.limitToLast <= 100",
+        ".indexOn": [
+          "updatedAt"
+        ],
+        "$code": {
+          ".write": "auth != null && root.child('rooms/' + $code + '/game/host').val() === auth.uid && newData.child('code').val() === $code",
+          ".validate": "newData.hasChildren([\"code\", \"status\", \"phase\", \"gid\", \"players\", \"created\", \"started\", \"ended\", \"expires\", \"updatedAt\", \"progressedAt\", \"step\", \"winner\"])",
+          "code": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Z0-9]{4,8}$/)"
+          },
+          "status": {
+            ".validate": "newData.val() === 'lobby' || newData.val() === 'play' || newData.val() === 'end'"
+          },
+          "phase": {
+            ".validate": "newData.isString() && newData.val().length <= 32"
+          },
+          "gid": {
+            ".validate": "newData.isString() && newData.val().length <= 8"
+          },
+          "players": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10"
+          },
+          "created": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "started": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "ended": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "expires": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+          },
+          "progressedAt": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now"
+          },
+          "step": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          },
+          "winner": {
+            ".validate": "newData.val() === '' || newData.val() === 'good' || newData.val() === 'evil'"
+          },
+          "$other": {
+            ".validate": false
+          },
+          ".read": "auth != null && ((auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid) || root.child('rooms/' + $code + '/game/host').val() === auth.uid)",
+          "lobbyStarted": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "previousGid": {
+            ".validate": "newData.isString() && newData.val().length <= 8"
+          },
+          "modules": {
+            ".validate": "newData.isString() && newData.val().length <= 200"
+          },
+          "version": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{1,6}$/)"
+          },
+          "quest": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4"
+          },
+          "attempt": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5"
+          }
+        }
+      },
+      "games": {
+        ".read": "auth != null && (auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid) && query.orderByChild === 'started' && query.limitToLast > 0 && query.limitToLast <= 500",
+        ".indexOn": [
+          "started"
+        ],
+        "$id": {
+          ".write": "auth != null && root.child('rooms/' + newData.child('code').val() + '/game/host').val() === auth.uid && $id === newData.child('code').val() + '_' + newData.child('gid').val() && (!data.exists() || (data.child('status').val() !== 'end' && data.child('code').val() === newData.child('code').val() && data.child('started').val() === newData.child('started').val()))",
+          ".validate": "newData.hasChildren([\"code\", \"status\", \"phase\", \"gid\", \"players\", \"created\", \"started\", \"ended\", \"expires\", \"updatedAt\", \"progressedAt\", \"step\", \"winner\"])",
+          "code": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Z0-9]{4,8}$/)"
+          },
+          "status": {
+            ".validate": "newData.val() === 'lobby' || newData.val() === 'play' || newData.val() === 'end'"
+          },
+          "phase": {
+            ".validate": "newData.isString() && newData.val().length <= 32"
+          },
+          "gid": {
+            ".validate": "newData.isString() && newData.val().length <= 8"
+          },
+          "players": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10"
+          },
+          "created": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "started": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "ended": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "expires": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+          },
+          "progressedAt": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now"
+          },
+          "step": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          },
+          "winner": {
+            ".validate": "newData.val() === '' || newData.val() === 'good' || newData.val() === 'evil'"
+          },
+          "$other": {
+            ".validate": false
+          },
+          ".read": "auth != null && (!data.exists() || (auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid) || root.child('rooms/' + data.child('code').val() + '/game/host').val() === auth.uid)",
+          "lobbyStarted": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "previousGid": {
+            ".validate": "newData.isString() && newData.val().length <= 8"
+          },
+          "modules": {
+            ".validate": "newData.isString() && newData.val().length <= 200"
+          },
+          "version": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{1,6}$/)"
+          },
+          "quest": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4"
+          },
+          "attempt": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5"
+          }
+        }
+      },
+      "lobbies": {
+        ".read": "auth != null && (auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid) && query.orderByChild === 'created' && query.limitToLast > 0 && query.limitToLast <= 500",
+        ".indexOn": [
+          "created"
+        ],
+        "$id": {
+          ".read": "auth != null && (!data.exists() || (auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid) || root.child('rooms/' + data.child('code').val() + '/game/host').val() === auth.uid)",
+          ".write": "auth != null && root.child('rooms/' + newData.child('code').val() + '/game/host').val() === auth.uid && $id === newData.child('code').val() + '_' + newData.child('created').val() && (!data.exists() || (newData.child('created').val() === data.child('created').val() && newData.child('code').val() === data.child('code').val() && newData.child('started').val() >= data.child('started').val() && newData.child('ended').val() >= data.child('ended').val() && newData.child('peak').val() >= data.child('peak').val()))",
+          ".validate": "newData.hasChildren([\"code\", \"created\", \"updatedAt\", \"readyAt\", \"started\", \"ended\", \"gid\", \"previousGid\", \"peak\"])",
+          "code": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Z0-9]{4,8}$/)"
+          },
+          "created": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+          },
+          "readyAt": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "started": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "ended": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "gid": {
+            ".validate": "newData.isString() && newData.val().length <= 8"
+          },
+          "previousGid": {
+            ".validate": "newData.isString() && newData.val().length <= 8"
+          },
+          "peak": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "timeline": {
+        "$code": {
+          "$gid": {
+            ".read": "auth != null && (auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid) || (auth != null && root.child('rooms/' + $code + '/game/host').val() === auth.uid)",
+            ".indexOn": [
+              "at"
+            ],
+            "$step": {
+              ".write": "auth != null && root.child('rooms/' + $code + '/game/host').val() === auth.uid && $gid.matches(/^[A-Z0-9]{8}$/) && $step.matches(/^[A-Za-z0-9_-]{1,128}$/) && !data.exists()",
+              ".validate": "newData.hasChildren(['phase','at','quest','attempt'])",
+              "phase": {
+                ".validate": "newData.isString() && newData.val().matches(/^(lobby|loyalty|propose|vote|quest|excalibur|lady|recruit|assassin|end)$/)"
+              },
+              "at": {
+                ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+              },
+              "quest": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4"
+              },
+              "attempt": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          }
+        }
+      },
+      "health": {
+        ".read": "auth != null && (auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid) && query.orderByChild === 'updatedAt' && query.limitToLast > 0 && query.limitToLast <= 100",
+        ".indexOn": [
+          "updatedAt"
+        ],
+        "$code": {
+          ".read": "auth != null && (auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid) || (auth != null && root.child('rooms/' + $code + '/game/host').val() === auth.uid)",
+          ".write": "auth != null && root.child('rooms/' + $code + '/game/host').val() === auth.uid",
+          ".validate": "newData.hasChildren(['code','version','updatedAt','read','write','reconnect']) && newData.child('code').val() === $code",
+          "code": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Z0-9]{4,8}$/)"
+          },
+          "version": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{1,6}$/)"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+          },
+          "read": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000"
+          },
+          "write": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000"
+          },
+          "reconnect": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "traffic": {
+        ".read": "auth != null && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid && query.orderByChild === 'day' && query.limitToLast > 0 && query.limitToLast <= 500",
+        ".indexOn": [
+          "day"
+        ],
+        "$id": {
+          ".read": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || (auth != null && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid))",
+          ".write": "auth != null && newData.child('uid').val() === auth.uid && $id === auth.uid + '_' + newData.child('day').val() + '_' + newData.child('sid').val() && (!data.exists() || (data.child('uid').val() === auth.uid && data.child('firstAt').val() === newData.child('firstAt').val() && data.child('source').val() === newData.child('source').val() && data.child('screen').val() === newData.child('screen').val() && data.child('language').val() === newData.child('language').val()))",
+          ".validate": "newData.hasChildren([\"uid\", \"sid\", \"day\", \"firstAt\", \"updatedAt\", \"source\", \"screen\", \"language\", \"views\", \"clicks\", \"events\"])",
+          "uid": {
+            ".validate": "newData.isString() && newData.val() === auth.uid"
+          },
+          "sid": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{24}$/)"
+          },
+          "day": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+          },
+          "firstAt": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+          },
+          "source": {
+            ".validate": "newData.val() === 'direct' || newData.val() === 'internal' || newData.val() === 'search' || newData.val() === 'social' || newData.val() === 'other'"
+          },
+          "screen": {
+            ".validate": "newData.val() === 'small' || newData.val() === 'medium' || newData.val() === 'large'"
+          },
+          "language": {
+            ".validate": "newData.isString() && newData.val().matches(/^(en|zh|zh-TW|ru|es|pt|vi|ja|ko)$/)"
+          },
+          "$other": {
+            ".validate": false
+          },
+          "views": {
+            ".validate": "newData.hasChildren([\"home\", \"guide\", \"about\", \"privacy\", \"terms\"])",
+            "home": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "guide": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "about": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "privacy": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "terms": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "clicks": {
+            ".validate": "newData.hasChildren([\"create_tab\", \"join_tab\", \"create_submit\", \"join_submit\", \"guide_open\", \"about_open\", \"privacy_open\", \"terms_open\", \"home_open\", \"support_open\", \"theme_change\", \"language_change\"])",
+            "create_tab": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "join_tab": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "create_submit": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "join_submit": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "guide_open": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "about_open": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "privacy_open": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "terms_open": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "home_open": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "support_open": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "theme_change": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "language_change": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "events": {
+            ".validate": "newData.hasChildren([\"room_created\", \"room_joined\", \"game_started\", \"game_completed\", \"rematch\", \"invite_shared\"])",
+            "room_created": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "room_joined": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "game_started": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "game_completed": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "rematch": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "invite_shared": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "country": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{2}$/)"
+          }
+        }
+      },
+      "audience": {
+        "$code": {
+          "$scope": {
+            ".read": "auth != null && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid",
+            "$uid": {
+              ".read": "auth != null && auth.uid === $uid",
+              ".write": "auth != null && auth.uid === $uid && $scope.matches(/^([A-Z0-9]{8}|lobby-[0-9]{1,16})$/) && root.child('rooms/' + $code + '/game').exists() && root.child('rooms/' + $code + '/seats/' + $uid).exists() && newData.exists()",
+              ".validate": "newData.hasChildren(['country','updatedAt'])",
+              "country": {
+                ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{2}$/)"
+              },
+              "updatedAt": {
+                ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          }
+        }
+      },
+      "participants": {
+        ".read": "auth != null && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid && query.orderByChild === 'started' && query.limitToLast > 0 && query.limitToLast <= 500",
+        ".indexOn": [
+          "started"
+        ],
+        "$id": {
+          ".read": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || (auth != null && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid))",
+          ".write": "auth != null && newData.child('uid').val() === auth.uid && $id === newData.child('code').val() + '_' + newData.child('gid').val() + '_' + auth.uid && root.child('rooms/' + newData.child('code').val() + '/game').exists() && root.child('rooms/' + newData.child('code').val() + '/seats/' + auth.uid).exists() && (!data.exists() || (data.child('started').val() === newData.child('started').val() && (data.child('country').val() === 'ZZ' || data.child('country').val() === newData.child('country').val())))",
+          ".validate": "newData.hasChildren([\"code\", \"gid\", \"uid\", \"started\", \"country\", \"updatedAt\"])",
+          "code": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Z0-9]{4,8}$/)"
+          },
+          "gid": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Z0-9]{8}$/)"
+          },
+          "uid": {
+            ".validate": "newData.isString() && newData.val() === auth.uid"
+          },
+          "started": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "country": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{2}$/)"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "monitorAccess": {
+      ".read": false,
+      ".write": false
     }
   }
 }

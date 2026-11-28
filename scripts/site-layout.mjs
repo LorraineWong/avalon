@@ -1,6 +1,8 @@
 import {readdirSync,existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import {monitorPath} from './monitor-route.mjs';
+const privateMonitorPath=monitorPath();
 export const repositoryRoot=fileURLToPath(new URL('../',import.meta.url));
 export const languages=['en','zh-cn','zh-tw','ru','es','pt','vi','ja','ko'];
 export const entries=[
@@ -14,6 +16,12 @@ export const entries=[
  ...['development','game','operations','policies'].flatMap(group=>readdirSync(path.join(repositoryRoot,'docs',group)).filter(name=>name.endsWith('.md')).map(name=>['docs/'+group+'/'+name,'docs/'+name])),
  ...['README.md','README.zh-CN.md','CONTRIBUTING.md','AGENTS.md','CLAUDE.md','LICENSE','NOTICE'].map(name=>[name,name])
 ];
+if(privateMonitorPath)entries.push(['site/pages/admin',privateMonitorPath],
+ ['site/assets/js/admin.js',privateMonitorPath+'/_/console.js'],
+ ['site/assets/js/admin-copy.js',privateMonitorPath+'/_/copy.js'],
+ ['site/assets/js/admin-model.js',privateMonitorPath+'/_/model.js'],
+ ['site/assets/css/admin.css',privateMonitorPath+'/_/style.css'],
+ ['site/config/admin.js',privateMonitorPath+'/_/config.js']);
 if(existsSync(path.join(repositoryRoot,'site/meta/CNAME')))entries.push(['site/meta/CNAME','CNAME']);
 export function sourceForPublic(publicPath){
  const clean=publicPath.replace(/^\.\//,'').replace(/\/$/,'');

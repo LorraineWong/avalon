@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+import {validateMonitorPath} from '../scripts/monitor-route.mjs';
+const c={window:{},Intl,Date,Object,Array,Number,Math,Set};vm.runInNewContext(readFileSync(new URL('../site/assets/js/admin-model.js',import.meta.url),'utf8'),c);
+const {range,day,report}=c.window.AvalonAdminModel;
+const now=Date.parse('2026-11-28T17:00:00+08:00'),p=range(7,now);
+assert.equal(day(p.start),'2026-11-22');assert.equal(day(Date.parse('2026-11-27T16:00:00Z')),'2026-11-28');
+const games={a:{code:'ABCDE',gid:'GAME0001',started:p.start+1000,ended:p.start+601000,status:'end',winner:'good',players:5,modules:'lady',version:'46'},b:{code:'ABCDE',gid:'GAME0002',started:p.start+1000,ended:p.start+1801000,status:'end',winner:'evil',players:7,modules:'lady',version:'46'},c:{code:'FGHIJ',gid:'GAME0003',started:now-1000,status:'play',ended:0,players:7},old:{started:p.start-1,status:'end',winner:'good'}};
+const lobbies={a:{code:'ABCDE',created:p.start+1,readyAt:p.start+500,started:p.start+1000,ended:p.start+601000},b:{code:'ABCDE',created:p.start+2,readyAt:p.start+500,started:p.start+1000,ended:p.start+1801000,previousGid:'GAME0001'},waiting:{code:'FGHIJ',created:now-1000,readyAt:0,started:0,ended:0}};
+const r=report(games,lobbies,p);
+assert.ok(Math.abs(r.waitMedian-(999+998)/2/60000)<1e-12);
+assert.equal(r.started,3);assert.equal(r.done,2);assert.equal(r.median,20);assert.equal(r.rematches,1);
+assert.deepEqual(Array.from(r.funnel),[3,2,2,2]);assert.equal(r.modules.lady.good,1);assert.equal(r.modules.lady.done,2);
+assert.equal(r.days.reduce((n,d)=>n+d.starts,0),3);assert.equal(r.hours.reduce((n,v)=>n+v,0),3);
+assert.equal(report({}, {},p).median,null);assert.equal(report({}, {},p).completion,null);
+for(const bad of ['admin','../private','a/b','a'.repeat(65),'A'.repeat(24)])assert.throws(()=>validateMonitorPath(bad));
+assert.equal(validateMonitorPath('ops-'+'a'.repeat(32)),'ops-'+'a'.repeat(32));
+console.log('Reporting: Malaysia day boundaries, cohorts, missing durations, median, rematch linkage, sample denominators and safe private path.');
+
+const hostile=report({a:{...games.a,modules:'__proto__,constructor,lady,lady,unknown',version:'__proto__'}},{},p);
+assert.deepEqual(Object.keys(hostile.modules),['lady']);assert.equal(hostile.modules.lady.games,1);assert.equal(hostile.versions.__proto__,1);assert.equal(({}).games,undefined);

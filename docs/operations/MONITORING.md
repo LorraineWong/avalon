@@ -1,0 +1,268 @@
+# Private operations dashboard
+
+This dashboard is read-only. It shares Avalon's theme, typography and UI tokens,
+but its route and application assets are packaged under a private path. The
+public navigation, sitemap and service worker never contain that path.
+
+## Private path and deployment
+
+Run `node scripts/create-monitor-path.mjs` once locally. This creates a random
+128-bit path in `.local/monitor-path.json`, ignored by Git. The command preserves
+an existing path; it does not silently rotate it. Use `--show` to view it locally.
+After `node scripts/prepare-site.mjs`, open that path on the local preview server.
+Add `?demo=1&lang=zh` for synthetic data. **Demo mode only runs on loopback hosts**;
+on a public origin the same parameter still requires sign-in.
+
+For GitHub Pages, set the repository Actions secret `AVALON_MONITOR_PATH` to the
+same path. The packaging step reads it without embedding it in workflows, source,
+sitemaps or logs. For the separate Cloudflare build, supply the same environment
+variable in its existing build environment. If no local configuration or variable
+is supplied, packaging publishes **no operator page or operator-specific assets**.
+Set the variable to `off` to explicitly omit the operator UI, including locally.
+`/admin/` is no longer published, and does not redirect to the private path.
+
+A hidden URL reduces discovery; it is not an authentication secret or a promise
+of invisibility. Hosting artifacts, browser history or a shared link may expose
+it. Do not share the URL in public issues. No standalone private deployment,
+edge access product, new origin or billing change is configured by this feature.
+
+## Restrict access to the owner
+
+1. Review the monitoring disclosures in `site/language/policy-copy.js`.
+2. Enable Google sign-in in the existing Firebase project if needed, using only
+   confirmed existing origins. Keep App Check and Spark settings unchanged.
+3. Sign in once at the private path to create the separate operator identity.
+4. From a trusted environment using application-default credentials and the
+   Firebase Admin SDK, select the **exact owner's UID**, preserve other claims,
+   grant `admin: true`, and store that UID at `monitorAccess/owner`:
+
+   ```js
+   const user = await auth.getUser(ownerUid);
+   await auth.setCustomUserClaims(ownerUid, {...user.customClaims, admin: true});
+   await database.ref('monitorAccess/owner').set(ownerUid);
+   ```
+
+   Never identify the owner from a display name alone. The browser cannot read
+   or write this owner setting. An admin claim on a different account does not
+   grant dashboard access. An unset owner denies aggregate access to everyone.
+5. Follow the release procedure to publish normal database rules and the site;
+   do not deploy the emergency rules. Sign out/in to refresh claims, then test
+   both the designated account and another signed-in account. Test gameplay in
+   temporary rooms only and clean them up. Local previews and the emulator do
+   not prove production Google-provider, App Check or identity configuration.
+
+The named Firebase app uses session persistence, leaving the game's anonymous
+identity separate. No service-account key, owner email or owner UID is shipped
+in browser code. To revoke access, remove the owner setting and revoke the claim
+from trusted tooling. Revocation is enforced by database rules, not a hidden UI.
+No publishing, provider change, owner selection or claim grant happens merely
+by adding these files.
+
+## Collection and metric definitions
+
+- `monitor/rooms/<code>`: up to 100 recently updated compact room summaries for
+  the live view. The dashboard subscribes to those rooms' presence and host ID
+  in memory only. Active means unexpired with at least one online identity.
+  Anonymous browser identities are deduplicated, not interpreted as real people.
+- `monitor/games/<code>_<gid>`: start/end summaries. Completed records are immutable
+  to game clients. Public enabled rule/module flags and client version are saved;
+  no player identities, names, roles assigned to players, actions or keys are saved.
+- `monitor/lobbies/<code>_<lobbyStarted>`: one waiting lobby per initial creation
+  or rematch. Stores first observed readiness, start/end milestones, peak seats
+  and the previous game ID for an observed rematch. The existing room creation
+  time stays intact; rematches get a new lobby timestamp. A legacy client without
+  that timestamp falls back to room creation and may merge its old rematches.
+- `monitor/timeline/<code>/<gid>/<step>`: immutable observed public phase, server
+  timestamp, quest index and attempt. Read only on opening details, latest 200
+  events at most. Does not contain votes, quest cards, team members or private
+  identities. Observation time can lag the real event. Host refresh/offline time
+  and older clients can leave gaps.
+- `monitor/health/<code>`: cumulative host-client read/write failure and reconnect
+  counts, latest reporting version/time. No raw errors, stack traces, IPs,
+  fingerprints, URLs or player IDs. No health report means unknown coverage,
+  not proof that all clients are healthy. Counts cover up to 100 recent reporting
+  rooms, outside the history date filter. Host versions use listed live rooms.
+
+History is queried over today / 7 / 30 calendar days in `Asia/Kuala_Lumpur`,
+500 records per page. Use **Load more history** to fetch older pages of both games
+and lobbies. Shared timestamps use the record key as a cursor tie-breaker. Until
+all pages are loaded, every figure is explicitly a partial count. “All reported
+records loaded” means the query range is exhausted, not that client reporting
+was infallible. Use Refresh to include later starts and updated old records.
+
+Start/completion charts group games by **start day**; completed bars show the
+completed subset of that day's starts. Completion ratios include still-running
+games in their denominator. The funnel is a separate cohort of lobbies **created
+in the selected period**, including rematches. “Ready” is the first observation
+of at least five seats, not proof that a valid role configuration was available.
+Wait and game duration medians exclude missing timestamps. Good win rate uses
+known completed results and displays its denominator. Module rows overlap and
+are descriptive samples, not evidence that a module causes a particular win rate.
+
+Rematch ratio links completed games in the selected start cohort to an observed
+successor lobby by room and previous game ID. It is incomplete at history-window
+edges and while additional lobby pages remain unloaded; it is not user retention.
+
+“Possibly interrupted” means unended, no listed presence and no summary update
+for 30 minutes. Long phase duration (20 minutes), host absence and old summaries
+are attention signals, not confirmed faults or abandonment. Dashboard connection
+state is shown separately. There is no automatic game mutation or intervention.
+
+## Trust, retention and verification
+
+All telemetry is best-effort and host-reported. A host can falsify reports;
+network failures, closed tabs and legacy clients can omit them. No server event
+processor or historical backfill is introduced. Collection failure never blocks
+gameplay. Preserved milestones and deterministic event keys reduce duplicates.
+
+Room expiry does not delete monitoring history. Review Spark usage and remove
+old game/lobby/timeline/health records with trusted maintenance tooling according
+to an owner-selected retention policy. Remove obsolete room summaries separately;
+do not delete live player rooms. No scheduled cloud function or paid dependency
+is introduced. The service worker only handles known public navigation/assets;
+the private page and its assets bypass it. Monitoring data is not written to
+localStorage; only the existing theme preference is stored there.
+
+Run `node tests/run-all.mjs` for dependency-free offline tests. Optional browser
+checks use `tests/browser/admin.cjs` with the configured local path and Playwright;
+see the browser test README. Real database rules checks use
+`tests/emulator/monitor.cjs` against a local `demo-avalon-monitor` emulator on 9009,
+with `MONITOR_TEST_MODULES` pointing to optional Firebase test SDKs. They exercise
+actual shipped reporting, server timestamps, owner restrictions, pagination
+bounds, validation, host handoff and immutable results/timeline events. They do
+not access production.
+
+## Visits and clicks
+
+`site/assets/js/traffic.js` reports first-party traffic only on the two existing
+allowed production hosts, for the game home and canonical guide/about/privacy/
+terms pages. Localhost, development pages, private operator routes and legacy
+redirect pages are excluded. Do Not Track or Global Privacy Control disables
+this collector. No GA, ad SDK, new analytics account, billing upgrade or new
+authorized origin is introduced.
+
+On the game home it binds to the existing anonymous Firebase connection. Public
+content pages load the same vendored SDKs and App Check dynamically before using
+Firebase Authentication/Database. The default Auth instance preserves the
+browser's existing anonymous identity; it never uses the named operator app.
+Public content stays functional if authentication, App Check or collection fails.
+
+`monitor/traffic/<uid>_<day>_<sid>` stores daily counters per anonymous identity
+and tab session. It includes a UID to enforce write ownership, random 24-hex tab
+ID, page/category counters, entry language, coarse source category and broad
+viewport size. It excludes raw URLs, query strings, hashes, raw referrers, search
+terms, IPs, user agents, text input, private actions and assigned roles. Other
+visitors cannot read these records. Only the designated owner can list a bounded
+page of records; each writer can transact its own record. Counts are nondecreasing integers, capped at 10,000 per counter/session/day;
+unknown fields are rejected. These are client reports and can be falsified.
+
+The tab ID lives in sessionStorage and rotates after 30 minutes without a
+recorded page/click/action. Blocked storage falls back to an in-memory ID for
+that page. Firebase's own authentication persistence is separate. Records remain
+until maintenance deletion. Page views count public document loads, refreshes
+and BFCache restorations; SPA game phases are not page views. A session is a tab
+activity interval, **not a unique person**. Cross-day records for the same
+identity and tab ID are deduplicated in session totals.
+
+Predefined navigation/button clicks are separate from successful game events
+(room creation/join, start, completion, rematch and invite shared). Keyboard paths
+that do not activate a button can produce a successful event without a click.
+In-page guide anchors are not counted as opening another guide. Source groups
+are direct, internal, search, social and other; the original referring URL is
+never uploaded. Screen groups describe viewport size, not detected hardware.
+
+History refresh/pagination now includes visits, games and lobbies, up to 500
+records per collection per page. Coverage reflects **all three** collections.
+The traffic pane shows views, sessions, engaged-session share, and the subset of
+home-view sessions that reported room creation. Click rankings show total clicks
+and unique triggering sessions with a session denominator. This is descriptive
+within the loaded reporting window, not causal attribution or exact visitors.
+
+Reporting is best-effort, batched and never blocks navigation. Offline pages,
+script blockers, privacy settings and rapid exits can drop reports. There is no
+historical backfill or bounce/time-on-page claim. Collection starts after this
+site and the corresponding rules are deployed. Review the updated nine-language
+privacy disclosures before release. The private path and owner setup remain as
+described above.
+
+## Country/region reporting and date filters
+
+The language picker uses the same flag prefixes as the player UI. These flags
+indicate language choices only. The operator UI no longer shows website version
+distribution; its runtime version fields remain internal diagnostic metadata.
+Party-size reporting shows explicit 5–10-player game labels, game counts and
+shares. It does not present seat sizes as concurrent-player numbers.
+
+Quick presets and custom start/end dates share the Malaysia calendar. Custom
+ends include the full selected day, capped at now for today. Apply updates all
+history collections together; editing dates does not silently apply them.
+Refresh keeps the applied custom interval, or updates a still-active quick
+preset to the current calendar day. Reversed, invalid or future dates are
+rejected without discarding the existing report. Requests are bounded to 500
+records per collection per page, with a ten-year UI range guard; longer chart
+intervals aggregate into labeled multi-day buckets. Live presence is independent
+of historical date filters.
+
+### Endpoint and activation
+
+`config/wrangler.jsonc` now references `worker/index.mjs` with the existing assets
+bound as `ASSETS`. Only `/api/region` runs the Worker first; normal static URLs
+retain asset-first serving and the existing 404 behavior. The endpoint accepts
+GET/HEAD, rejects cross-origin Origin headers, and returns only `{country,source}`
+from **trusted `request.cf.country`**, never a client-supplied header, query,
+interface language, raw IP, city or coordinates. Responses are `private, no-store`.
+The Worker does not log or persist requests or add a database/service binding.
+
+The client requests only the confirmed same-origin path in `site/config/region.js`,
+with credentials omitted, no referrer, no caching and a 1.5-second timeout. Results
+are shared in memory for five minutes. DNT/GPC, development/preview hosts, missing
+metadata and failures return `ZZ`; game/network operations never await geography.
+
+**GitHub Pages cannot execute this API.** Before publishing country collection
+on the current Pages-hosted domain, the owner must deploy the existing Cloudflare
+Worker and route `/api/region` on that same confirmed origin to it, or deliberately
+move hosting through the separately approved release process. Merely deploying
+static files or a separate workers.dev preview does not activate country lookup
+on the game domain. Do not infer a Worker hostname or add Firebase authorized
+origins to work around this. No DNS, route, billing or production deployment is
+performed by the source changes. Until activation succeeds, country displays
+unknown and the rest of monitoring keeps working.
+
+Verify a real same-origin request yields country-only JSON with no-store headers,
+then test the authorized/unauthorized Firebase reads and temporary players from
+different connections. The documented local checks and Worker dry-run are not
+proof of production route activation or geolocation accuracy.
+
+### Separate attribution and coverage
+
+- Visit sessions carry their first identified `country`. Cross-day session totals
+  use the first known country among loaded records. The country view separately
+  lists sessions, page views and clicks; it does not infer nationality.
+- Each seated browser reports **its own** country under `monitor/audience` for
+  the current lobby/game. A host never assigns its country to all participants.
+  Live country counts use only currently connected IDs and deduplicate IDs
+  appearing transiently in multiple rooms. Departed lobby records are ignored.
+- Each actual game participant also reports under `monitor/participants`, indexed
+  by game `started` timestamp. A known first-game country cannot be changed by
+  the client; `ZZ` may be upgraded when lookup later succeeds. The game-country
+  report joins these records to the loaded games and counts **player-seats**.
+  The same player in two games counts twice. Missing/legacy/unreported seats stay
+  unknown. Opening a game detail also reads at most ten country-only audience
+  records; it never reads private roles or actions.
+- All four history collections (visits, games, lobbies, participant origins)
+  contribute to partial-coverage status and pagination. Record counts are not
+  counts of identified people. Known coverage and unknown rows stay visible.
+
+These remain client-reported analytics, not verified identity/location evidence.
+VPNs, proxies, connection changes, old clients, opt-outs and unavailable routes
+can change coverage or apparent country. No historical country backfill is
+possible from previously stored interface language. Region metadata is limited
+to a country code linked to the existing anonymous identity/session/game IDs;
+only the designated operator can read aggregate countries.
+
+Review the updated nine-language privacy notice before release. Country audience
+and participant records remain until trusted maintenance deletion, separately
+from room expiry; include them when pruning old traffic/game history.
+
+References: [Cloudflare request metadata](https://developers.cloudflare.com/workers/runtime-apis/request/)
+and [selective Worker-first asset routing](https://developers.cloudflare.com/workers/static-assets/binding/).
