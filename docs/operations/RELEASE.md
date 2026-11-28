@@ -10,8 +10,10 @@
 3. For networking, authentication or database-rule changes, run the authorized
    live security test locally and test real isolated browser clients. Never run
    production tests automatically for untrusted pull requests.
-4. Squash merge, then verify the Pages deployment succeeded for the merged SHA.
-   Check the public home page, guides, privacy page and required assets.
+4. Squash merge, then deploy that SHA to the existing Cloudflare Worker and verify
+   its production version. Check the public home page, guides, privacy page,
+   operator hostname and required assets. Pages is a separate legacy publication,
+   not the current production host; report its status separately.
 5. For gameplay changes, verify room creation, invite/join, role delivery,
    voting, quest resolution and reconnect using temporary test rooms only.
    Clean up those rooms and clients when finished.
@@ -172,12 +174,14 @@ indicators, custom date ranges, country limitations and access revocation.
 
 ## 29 November 2026 primary-host recovery
 
-GitHub initially published v50 successfully, including its public-site checks,
-then cancelled the follow-up PR's checkout with `owner marked spammy`. GitHub
-API authentication was subsequently rejected and the primary Pages domain
-returned 404. The owner explicitly authorized restoring the original domain
-through the existing Cloudflare Worker. This is an infrastructure recovery using
-the already merged v50 runtime, not a bypass of a failed application test.
+The Cloudflare deployment already existed before this incident. A separate v50
+Pages publication succeeded, while a follow-up checkout was cancelled with
+`owner marked spammy` and the main domain returned 404. These observations do
+not establish that the GitHub restriction caused the production outage. The v50
+Worker config declared only `/api/region`, omitting the main-site catch-all. The
+recovery reconciled that incomplete routing and the observed apex proxy settings
+on the existing Worker, using the already merged v50 runtime. Do not describe
+this as the site's first use of Cloudflare or a confirmed Pages-caused outage.
 
 The recovery configuration keeps workers.dev and previews enabled and maps
 `playavalonnow.com/*` to the existing `avalon` Worker. Apex A/AAAA records must
@@ -227,3 +231,25 @@ guesses end times, countries or overwritten games, and never edits game rooms.
 Local validation includes the Node 24 offline suite, 36 dashboard locale/theme/
 viewport cases, host-routing guards and failed-final-snapshot retry coverage.
 Live new-host sign-in, telemetry and rendered README checks follow publication.
+
+
+## v54 monitoring reliability and canonical-host follow-up
+
+Production remains the existing Cloudflare Worker. Preserve its catch-all route,
+operator custom domain, build private-path variable and runtime secret. The
+GitHub account restriction prevents Actions and Git-based automatic builds;
+manual publication must not falsely mark CI as passed or assume the PR #45
+one-time exception applies to later releases.
+
+The owner retired `avalon.lorrainewong.dev`: its CNAME was removed and its old
+redirect disabled. Both other TXT records in that zone were retained. The www
+alias has a dedicated exact-host 308 edge rule preserving path/query, and its
+existing CNAME is proxied; primary routing and mail records are unchanged.
+
+Dashboard history refreshes every minute while visible, and when returning to
+the tab. It refreshes the loaded page depth atomically, pauses for unapplied date
+inputs/open details and retains prior data with a warning on temporary read
+failure. Permission denial still clears sensitive data. Host reports preserve
+only public summary fields in a bounded tab-session outbox, revalidated against
+the live host before replay; traffic reports use bounded retry and online wakeup.
+Neither provides server-side exactly-once reporting or restores absent history.

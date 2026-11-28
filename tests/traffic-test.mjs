@@ -34,3 +34,14 @@ later.c.window.AvalonTraffic.track('room_joined');later.c.window.AvalonTraffic.b
 assert.ok(records.size>=3,'idle session creates a new daily/session record');
 const failed=boot();failed.c.window.AvalonTraffic.bind({ref:()=>({transaction:async()=>{throw Error('offline');}})},'offline');await assert.doesNotReject(failed.drain());
 console.log('Traffic: allowlisted public pages/actions, refresh/session handling, privacy signals, blocked storage, no dev/private traffic, failure isolation and no player input or raw URLs.');
+
+// Transient failures retry without another click and retain the exact pending counts.
+let rejected=0;
+const retry=boot({seed:11});retry.c.window.AvalonTraffic.bind({ref:key=>({transaction:async fn=>{if(rejected++<2)throw Error('temporary');return db.ref(key).transaction(fn);}})},'retry');
+retry.c.window.AvalonTraffic.track('room_created');await retry.drain();
+const retried=[...records.entries()].find(([key])=>key.startsWith('monitor/traffic/retry_'))[1];
+assert.equal(retried.views.home,1);assert.equal(retried.events.room_created,1);assert.equal(rejected,3);
+let attempts=0,online=false;
+const reconnect=boot({seed:12});reconnect.c.window.AvalonTraffic.bind({ref:key=>({transaction:async fn=>{attempts++;if(!online)throw Error('offline');return db.ref(key).transaction(fn);}})},'reconnect');
+await reconnect.drain();assert.equal(attempts,4,'retry budget is finite');online=true;reconnect.handlers.online();await reconnect.drain();
+assert.equal([...records.entries()].find(([key])=>key.startsWith('monitor/traffic/reconnect_'))[1].views.home,1,'online resumes deferred batch once');
