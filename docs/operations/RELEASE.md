@@ -253,3 +253,17 @@ failure. Permission denial still clears sensitive data. Host reports preserve
 only public summary fields in a bounded tab-session outbox, revalidated against
 the live host before replay; traffic reports use bounded retry and online wakeup.
 Neither provides server-side exactly-once reporting or restores absent history.
+
+## v55 operator loading and interaction polish
+
+Operator authentication progress now appears inside the sign-in card as a quiet
+status row with a small gold progress indicator. Loading, warning and error
+states have distinct semantic colors; only errors use the error treatment.
+History status remains aligned with dashboard content. Busy sign-in controls
+expose `aria-busy`, and reduced-motion preferences stop the indicator animation.
+
+Primary buttons retain a gold surface and dark text on hover/press in both
+themes. Secondary controls, navigation, icon buttons and text actions use the
+shared navy/slate surfaces and gold accent, with visible keyboard focus. The
+change is scoped to the operator UI; Google-hosted account-picker styling is
+outside this application. Runtime/cache version is v55.
