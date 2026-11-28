@@ -7,14 +7,24 @@
     "not_found_handling": "404-page",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/api/region"
+      "/api/region",
+      "/",
+      "/index.html",
+      "/_/*",
+      "/robots.txt"
     ]
   },
   "main": "../worker/index.mjs",
   "routes": [
     {
-      "pattern": "playavalonnow.com/api/region",
+      "pattern": "playavalonnow.com/*",
       "zone_name": "playavalonnow.com"
+    },
+    {
+      "pattern": "maskman.playavalonnow.com",
+      "custom_domain": true
     }
-  ]
+  ],
+  "workers_dev": true,
+  "preview_urls": true
 }
