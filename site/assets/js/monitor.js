@@ -1,6 +1,6 @@
 /* Bounded, best-effort host telemetry. No names, player IDs, private actions or keys. */
 window.AvalonMonitor = (() => {
-  const VERSION='50', phases=['lobby','loyalty','propose','vote','quest','excalibur','lady','recruit','assassin','end'];
+  const VERSION='52', phases=['lobby','loyalty','propose','vote','quest','excalibur','lady','recruit','assassin','end'];
   const modules=['merlin','percival','morgana','mordred','oberon','lancelot','lancelotSwitch','lunatic','brute','revealer','cleric','trickster','troublemaker','untrustworthy','lady','excalibur'];
   let pending=null,timer=null,busy=false,retryAt=0;
   const milestones=[],sent=new Map(),healthPending=new Map(),playersSent=new Map();
