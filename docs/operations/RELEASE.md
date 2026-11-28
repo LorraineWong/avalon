@@ -169,3 +169,26 @@ during rollout; local checks are not evidence of production activation.
 
 See [monitoring operations](MONITORING.md) for definitions, partial-coverage
 indicators, custom date ranges, country limitations and access revocation.
+
+## 29 November 2026 primary-host recovery
+
+GitHub initially published v50 successfully, including its public-site checks,
+then cancelled the follow-up PR's checkout with `owner marked spammy`. GitHub
+API authentication was subsequently rejected and the primary Pages domain
+returned 404. The owner explicitly authorized restoring the original domain
+through the existing Cloudflare Worker. This is an infrastructure recovery using
+the already merged v50 runtime, not a bypass of a failed application test.
+
+The recovery configuration keeps workers.dev and previews enabled and maps
+`playavalonnow.com/*` to the existing `avalon` Worker. Apex A/AAAA records must
+be proxied for this route to run. Their existing origin IPs can remain intact.
+The Worker serves packaged static assets; `/api/region` runs its country-only
+handler first. Firebase identities, normal rules, administrator binding, Spark
+and App Check remain unchanged.
+
+Before subsequent automated builds, reconcile this configuration through the
+protected PR process after GitHub restores access, and provide the private
+publication variable in the Cloudflare build environment. The old API-only
+route configuration would remove full-site routing on redeployment. The
+unmerged cross-origin country proposal is unnecessary once primary traffic
+runs through the Worker. Do not publish that proposal as a recovery step.

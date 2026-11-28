@@ -13,8 +13,10 @@
   "main": "../worker/index.mjs",
   "routes": [
     {
-      "pattern": "playavalonnow.com/api/region",
+      "pattern": "playavalonnow.com/*",
       "zone_name": "playavalonnow.com"
     }
-  ]
+  ],
+  "workers_dev": true,
+  "preview_urls": true
 }
