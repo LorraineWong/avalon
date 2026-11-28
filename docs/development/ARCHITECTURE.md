@@ -1,6 +1,6 @@
 # Architecture
 
-Avalon Online serves a static game UI: one player's browser (the host) runs the game engine, and Firebase Realtime Database relays state between browsers. An optional Cloudflare Worker provides country-only connection metadata; it never runs the game engine or stores game state.
+Avalon Online serves a static game UI: one player's browser (the host) runs the game engine, and Firebase Realtime Database relays state between browsers. The existing Cloudflare Worker serves the production static assets and a country-only connection metadata endpoint. It never runs the game engine or stores game state. The private operator hostname uses an internal asset rewrite on that same Worker.
 
 ```text
 Player browsers

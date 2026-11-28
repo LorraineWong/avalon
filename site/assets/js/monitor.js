@@ -1,10 +1,32 @@
-/* Bounded, best-effort host telemetry. No names, player IDs, private actions or keys. */
+/* Bounded host telemetry. Published summaries omit names, player IDs, private actions and keys. */
 window.AvalonMonitor = (() => {
-  const VERSION='53', phases=['lobby','loyalty','propose','vote','quest','excalibur','lady','recruit','assassin','end'];
+  const VERSION='54', phases=['lobby','loyalty','propose','vote','quest','excalibur','lady','recruit','assassin','end'];
   const modules=['merlin','percival','morgana','mordred','oberon','lancelot','lancelotSwitch','lunatic','brute','revealer','cleric','trickster','troublemaker','untrustworthy','lady','excalibur'];
   let pending=null,timer=null,busy=false,retryAt=0;
-  const milestones=[],sent=new Map(),healthPending=new Map(),playersSent=new Map(),ownership=new Map();
+  const milestones=[],sent=new Map(),healthPending=new Map(),playersSent=new Map(),ownership=new Map(),outbox=new Map();
   const valid=code=>/^[A-Z0-9]{4,8}$/.test(code||'');
+  const storageKey='lwav.monitor.outbox';
+  let restored=[];try{const saved=JSON.parse(sessionStorage.getItem(storageKey)||'[]');if(Array.isArray(saved))restored=saved.slice(-40);}catch{}
+  function persist(){try{sessionStorage.setItem(storageKey,JSON.stringify([...restored,...[...outbox.values()].map(({pid,value,at,id})=>({pid,value,at,id}))].slice(-40)));}catch{}}
+  function remember(work){outbox.set(work.id,work);while(outbox.size>40)outbox.delete(outbox.keys().next().value);persist();}
+  function restore(db,code,pid){
+    const remaining=[];
+    for(const item of restored){
+      if(!item||!item.value||!Number.isFinite(item.at)||Date.now()-item.at>86400000||item.at>Date.now())continue;
+      if(item.value.code!==code){remaining.push(item);continue;}
+      if(item.pid!==pid||ownership.get(code)!==pid||item.value.expires<=Date.now())continue;
+      const v=item.value;
+      if(!valid(code)||!['lobby','play','end'].includes(v.status)||!Number.isInteger(v.players)||v.players<0||v.players>10)continue;
+      // Rebuild through the public-field allowlist; never restore a raw room snapshot.
+      const settings=Object.fromEntries(String(v.modules||'').split(',').map(k=>[k,true]));
+      const seats=Object.fromEntries(Array.from({length:v.players},(_,i)=>[i,{}]));
+      const value=summary(code,{game:{j:JSON.stringify({...v,n:v.players,q:v.quest,att:v.attempt,settings})},seats});
+      if(!value)continue;
+      const work={db,code,pid,value,at:item.at,id:code+':'+JSON.stringify(value)};
+      if(!outbox.has(work.id)){outbox.set(work.id,work);milestones.push(work);}
+    }
+    restored=remaining;
+  }
   function summary(code,room){
     let g;try{g=JSON.parse(room.game.j);}catch{return null;}
     if(!valid(code)||!['lobby','play','end'].includes(g.status))return null;
@@ -29,8 +51,8 @@ window.AvalonMonitor = (() => {
     const work=milestones.shift()||pending;if(work===pending)pending=null;
     try{
       if(work){
-        const {db,code,room,pid}=work,v=summary(code,room);
-        if(v&&room.game.host===pid&&sent.get(code)!==JSON.stringify(v)){
+        const {db,code,pid,value:v}=work;
+        if(v&&ownership.get(code)===pid&&sent.get(code)!==JSON.stringify(v)){
           const stamp=firebase.database.ServerValue.TIMESTAMP;
           await db.ref('monitor/rooms/'+code).transaction(old=>({...v,updatedAt:stamp,progressedAt:old?.step===v.step?old.progressedAt:stamp}));
           await db.ref('monitor/lobbies/'+code+'_'+v.lobbyStarted).transaction(old=>({code,created:v.lobbyStarted,updatedAt:stamp,
@@ -47,6 +69,7 @@ window.AvalonMonitor = (() => {
           sent.set(code,JSON.stringify(v));if(sent.size>20)sent.delete(sent.keys().next().value);
         }
       }
+      if(work){outbox.delete(work.id);persist();}
       await writeHealth();retryAt=0;
     }catch{
       retryAt=Date.now()+60000;
@@ -72,13 +95,17 @@ window.AvalonMonitor = (() => {
   function observe(db,code,room,pid){
     ownership.set(code,room.game?.host);if(ownership.size>20)ownership.delete(ownership.keys().next().value);
     if(room.game?.host!==pid){
+      restored=restored.filter(item=>item?.value?.code!==code);
       for(let i=milestones.length-1;i>=0;i--)if(milestones[i].code===code)milestones.splice(i,1);
       if(pending?.code===code)pending=null;
+      for(const [id,item]of outbox)if(item.code===code)outbox.delete(id);persist();
     }
     player(db,code,room,pid).catch(()=>{});
     if(!pid||room.game?.host!==pid)return;
     const v=summary(code,room);if(!v)return;
-    const work={db,code,room,pid};
+    restore(db,code,pid);
+    const work={db,code,pid,value:v,at:Date.now(),id:code+':'+JSON.stringify(v)};
+    remember(work);
     // Preserve creation, readiness, game start/end even during rapid phase changes.
     const key=code+':'+v.lobbyStarted+':'+(v.status==='lobby'?(v.players>=5?'ready':'created'):v.status+':'+v.gid+':'+v.step);
     if(!sent.has(key)&&!milestones.some(x=>x.key===key)){
@@ -90,6 +117,14 @@ window.AvalonMonitor = (() => {
   function health(db,code,g,pid,kind){
     if(!db||!valid(code)||!g||g.host!==pid||!['read','write','reconnect'].includes(kind))return;
     const batch=healthPending.get(code)||{db,read:0,write:0,reconnect:0};batch[kind]++;healthPending.set(code,batch);schedule();
+  }
+  if(window.addEventListener){
+    window.addEventListener('online',()=>{
+      retryAt=0;
+      for(const work of outbox.values())if(ownership.get(work.code)===work.pid&&!milestones.some(x=>x.id===work.id))milestones.push({...work,failures:0});
+      schedule();
+    });
+    window.addEventListener('pagehide',persist);
   }
   return {observe,summary,health,player};
 })();

@@ -10,12 +10,12 @@ const origin='https://playavalonnow.com';
 const requests=[];
 function fixture(url,options){
   const parsed=new URL(url);requests.push(url);
-  assert.ok(['playavalonnow.com','www.playavalonnow.com','lorrainewong.github.io','avalon.lorrainewong.dev'].includes(parsed.hostname),'only known public hosts');
+  assert.ok(['playavalonnow.com','www.playavalonnow.com','lorrainewong.github.io'].includes(parsed.hostname),'only known public hosts');
   assert.equal(options.credentials,'omit');assert.equal(options.redirect,'manual');assert.equal(options.method,'GET');
   assert.ok(!/rooms|firebase|identitytoolkit/.test(url),'no room/auth/database requests');
   if(parsed.origin!==origin){
     const route=parsed.hostname==='lorrainewong.github.io'?parsed.pathname.replace(/^\/avalon/,''):parsed.pathname;
-    return new Response(null,{status:301,headers:{location:origin+route+parsed.search}});
+    return new Response(null,{status:parsed.hostname==='www.playavalonnow.com'?308:301,headers:{location:origin+route+parsed.search}});
   }
   let file=parsed.pathname;if(file.endsWith('/'))file+='index.html';
   let body;try{body=readFileSync(path.join(out,file));}catch{return new Response('Not found',{status:404});}
@@ -45,7 +45,7 @@ try{
     const result=await run(async(url,options)=>{const r=fixture(url,options);return new URL(url).origin===origin&&new URL(url).pathname===target?change(r):r;});
     assert.ok(!result.ok&&result.results.some(r=>!r.ok&&r.error.includes(message)),target+' detects '+message);
   }
-  const brokenRedirect=await run((url,options)=>url.startsWith('https://www.')?new Response(null,{status:301,headers:{location:origin+'/'}}):fixture(url,options));
+  const brokenRedirect=await run((url,options)=>url.startsWith('https://www.')?new Response(null,{status:308,headers:{location:origin+'/'}}):fixture(url,options));
   assert.ok(brokenRedirect.results.some(r=>!r.ok&&r.error.includes('redirect')),'lost path/query detected');
   let calls=0,waits=0;
   const retry=await checkPublicSite({attempts:3,retryMs:0,sleep:async()=>{waits++;},fetcher:(url,options)=>{

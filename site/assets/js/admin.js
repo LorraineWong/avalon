@@ -8,7 +8,7 @@
   let lang=Object.hasOwn(copy,params.get('lang'))?params.get('lang'):'zh',pane='overview',rooms={},health={},presence=new Map(),stops=[],roomStops=new Map();
   let auth=null,db=null,connected=false,loaded=false,epoch=0,historyEpoch=0,updated=0,busy=false,dialogStop=null,dialogEpoch=0,messageKey='';
   let period=M.range(7),history={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState()};
-  function pageState(){return {items:{},cursor:null,more:false};}
+  function pageState(){return {items:{},cursor:null,more:false,pages:0};}
   const paths={
     globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
     overview:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -101,7 +101,7 @@
     $('apply-dates').disabled=busy;
     $('refresh').disabled=busy;$('more').disabled=busy;$('range').disabled=busy;
     if(!loaded)return;
-    $('updated').textContent=t('lastUpdate')+' · '+date(updated);
+    $('updated').textContent=t('lastUpdate')+' · '+date(updated)+' · '+t('autoRefresh');
     const more=Object.values(history).some(p=>p.more),gs=history.games.items,ls=history.lobbies.items,tr=history.traffic.items;
     $('coverage').textContent=t(more?'partial':'complete')+' · '+t('totalGames')+' '+num(Object.keys(gs).length)+' · '+t('trafficRecords')+' '+num(Object.keys(tr).length)+' · '+t('countriesRecorded')+' '+num(Object.keys(history.participants.items).length);
     $('coverage').classList.toggle('partial',more);$('more').hidden=!more;
@@ -172,14 +172,14 @@
       roomStops.set(code,()=>{online.off('value',onOnline);host.off('value',onHost);audience.off('value',onAudience);});online.on('value',onOnline,onError);host.on('value',onHost,onError);audience.on('value',onAudience,()=>{if(epoch===generation){state.audience={};render();}});
     }
   }
-  async function loadPage(name,generation){
-    const state=history[name],order=name==='traffic'?'day':name==='lobbies'?'created':'started';
-    let query=db.ref('monitor/'+name).orderByChild(order).startAt(name==='traffic'?M.day(period.start):period.start);
-    query=state.cursor?query.endAt(state.cursor.value,state.cursor.key):query.endAt(name==='traffic'?M.day(period.end):period.end);
+  async function loadPage(name,generation,state=history[name],selected=period){
+    const order=name==='traffic'?'day':name==='lobbies'?'created':'started';
+    let query=db.ref('monitor/'+name).orderByChild(order).startAt(name==='traffic'?M.day(selected.start):selected.start);
+    query=state.cursor?query.endAt(state.cursor.value,state.cursor.key):query.endAt(name==='traffic'?M.day(selected.end):selected.end);
     const snap=await query.limitToLast(500).once('value');if(generation!==historyEpoch)return;
     const rows=Object.entries(snap.val()||{}).sort(([a,x],[b,y])=>(x[order]<y[order]?-1:x[order]>y[order]?1:0)||(a<b?-1:a>b?1:0));
     for(const [id,row] of rows)state.items[id]=row;
-    const first=rows[0];state.more=rows.length===500&&(!state.cursor||first?.[0]!==state.cursor.key);
+    state.pages++;const first=rows[0];state.more=rows.length===500&&(!state.cursor||first?.[0]!==state.cursor.key);
     state.cursor=first?{value:first[1][order],key:first[0]}:state.cursor;
   }
   async function loadHistory(reset=false,useInputs=true){
@@ -192,6 +192,30 @@
       if(session!==epoch||generation!==historyEpoch)return;
       loaded=true;updated=Date.now();message('');
     }catch{if(session===epoch)failed();}
+    finally{if(session===epoch){busy=false;render();}}
+  }
+  async function refreshHistory(){
+    // Refresh the same loaded depth atomically; leave date drafts and open details alone.
+    if(demo||!loaded||!connected||busy||document.visibilityState==='hidden'||$('room-dialog').open)return;
+    if($('date-start').value!==M.day(period.start)||$('date-end').value!==M.day(period.end))return;
+    if(document.activeElement?.closest('.filter-controls'))return;
+    busy=true;const session=epoch,generation=++historyEpoch;
+    const draftStart=$('date-start').value,draftEnd=$('date-end').value;
+    const selected=$('range').value==='custom'?period:M.range(Number($('range').value));
+    const next={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState()};
+    try{
+      await Promise.all(Object.keys(next).map(async name=>{
+        for(let i=0;i<Math.max(1,history[name].pages);i++){
+          await loadPage(name,generation,next[name],selected);
+          if(session!==epoch||generation!==historyEpoch||!next[name].more)break;
+        }
+      }));
+      if(session!==epoch||generation!==historyEpoch)return;
+      if($('date-start').value!==draftStart||$('date-end').value!==draftEnd)return;
+      history=next;period=selected;updated=Date.now();
+      if($('range').value!=='custom')presetDates();
+      message('');
+    }catch(error){if(session===epoch){if(/permission.denied/i.test(error?.code||''))failed();else message('refreshFailed');}}
     finally{if(session===epoch){busy=false;render();}}
   }
   async function signedIn(user){
@@ -273,12 +297,12 @@
   if(demo){
     $('gate').hidden=true;$('dashboard').hidden=false;$('navigation').hidden=false;
     const now=Date.now();
-    rooms={DEMO:{code:'DEMO',gid:'DEMO1234',status:'play',phase:'vote',players:7,created:now-3600000,started:now-1800000,updatedAt:now,progressedAt:now-1800000,expires:now+3600000,version:'53'},TEST:{code:'TEST',gid:'',status:'lobby',phase:'lobby',players:3,created:now-600000,updatedAt:now,progressedAt:now,expires:now+3600000,version:'49'}};
+    rooms={DEMO:{code:'DEMO',gid:'DEMO1234',status:'play',phase:'vote',players:7,created:now-3600000,started:now-1800000,updatedAt:now,progressedAt:now-1800000,expires:now+3600000,version:'54'},TEST:{code:'TEST',gid:'',status:'lobby',phase:'lobby',players:3,created:now-600000,updatedAt:now,progressedAt:now,expires:now+3600000,version:'49'}};
     for(let i=0;i<42;i++){
       const started=period.start+(i%7)*86400000+3600000*(10+i%12),ended=started+1800000+(i%4)*600000;
       if(started>now)continue;
       const code=i%2?'DEMO':'TEST',gid='DEMO'+String(i).padStart(4,'0'),finished=i%6!==0;
-      history.games.items[code+'_'+gid]={code,gid,status:finished?'end':'play',phase:finished?'end':'quest',players:5+i%6,started,ended:finished?ended:0,winner:finished?(i%3?'good':'evil'):'',modules:i%2?'merlin,percival,morgana,lady':'merlin,percival,morgana,excalibur',version:'53'};
+      history.games.items[code+'_'+gid]={code,gid,status:finished?'end':'play',phase:finished?'end':'quest',players:5+i%6,started,ended:finished?ended:0,winner:finished?(i%3?'good':'evil'):'',modules:i%2?'merlin,percival,morgana,lady':'merlin,percival,morgana,excalibur',version:'54'};
       for(let seat=0;seat<5;seat++)history.participants.items[code+'_'+gid+'_'+seat]={code,gid,uid:'sample'+seat,started,country:['MY','CN','SG','GB','ZZ'][(i+seat)%5],updatedAt:started};
       history.lobbies.items['sample'+i]={code,created:started-600000,readyAt:started-300000,started,ended:finished?ended:0,previousGid:i>1?'DEMO'+String(i-2).padStart(4,'0'):''};
     }
@@ -289,13 +313,14 @@
     }
     history.lobbies.items.waiting={code:'TEST',created:now-600000,readyAt:0,started:0,ended:0};
     presence.set('DEMO',{uids:new Set(['a','b','c','d','e','f']),host:'absent',ready:true,hostReady:true,audience:{a:{country:'MY'},b:{country:'MY'},c:{country:'CN'},d:{country:'SG'},e:{country:'SG'}}});presence.set('TEST',{uids:new Set(['g','h','i']),host:'g',ready:true,hostReady:true,audience:{g:{country:'MY'},h:{country:'JP'}}});
-    health={DEMO:{code:'DEMO',version:'53',read:1,write:0,reconnect:3,updatedAt:now}};loaded=true;updated=now;render();
+    health={DEMO:{code:'DEMO',version:'54',read:1,write:0,reconnect:3,updatedAt:now}};loaded=true;updated=now;render();
   }else{
     try{const app=firebase.initializeApp(window.AvalonAdminFirebase,'avalon-monitor'),config=window.AvalonAppCheckConfig;
       if(config?.allowedHosts.includes(location.hostname))app.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(config.siteKey),true);
       auth=app.auth();db=app.database();auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).then(()=>auth.onAuthStateChanged(signedIn,failed)).catch(failed);
     }catch{message('failure');$('login').disabled=true;}
   }
-  const tick=setInterval(()=>{if(loaded){if(!demo)watchPresence();render();}},30000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshHistory();});
+  const tick=setInterval(()=>{if(loaded){if(!demo){watchPresence();if(Date.now()-updated>=60000)refreshHistory();}render();}},30000);
   window.addEventListener('pagehide',()=>{clearInterval(tick);stop();});
 })();

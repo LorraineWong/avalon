@@ -51,3 +51,22 @@ deny=false;await drain();assert.equal(data.get('monitor/games/RETRY_LAST1234').s
 // Losing host ownership drops stale retry work rather than retrying forever.
 deny=true;observe(db,'STALE',room({...game,gid:'LOST1234'}),'host');await callbacks.shift()();
 observe(db,'STALE',{game:{host:'successor',j:JSON.stringify(game)}},'host');deny=false;await drain();assert.equal(data.has('monitor/rooms/STALE'),false);
+
+// A reload restores only public summaries, after observing the same current host.
+const saved=new Map();
+function reporter(){
+ const queue=[],events={};
+ const c={window:{addEventListener:(name,fn)=>events[name]=fn},firebase:{database:{ServerValue:{TIMESTAMP:stamp}}},sessionStorage:{getItem:key=>saved.get(key)||null,setItem:(key,value)=>saved.set(key,value)},setTimeout(fn){queue.push(fn);return queue.length;},Date,Map,JSON,Number,Object,String,Math};
+ vm.runInNewContext(read('site/assets/js/monitor.js'),c);
+ return {api:c.window.AvalonMonitor,events,queue,async drain(){let n=0;while(queue.length){assert.ok(++n<40);await queue.shift()();}}};
+}
+const recoveryGame={...ended,gid:'SAVE1234',created:Date.now()-60000,started:Date.now()-30000,ended:Date.now()-1000,expires:Date.now()+86400000};
+const firstReporter=reporter();deny=true;firstReporter.api.observe(db,'SAVED',room(recoveryGame),'host');await firstReporter.drain();
+assert.doesNotMatch([...saved.values()].join(''),/SECRET|merlin|nicks|roles|sec/,'outbox stores only public summary fields');
+const reloaded=reporter();deny=false;
+reloaded.api.observe(db,'SAVED',room({...recoveryGame,status:'lobby',gid:'',started:0,ended:0}),'host');await reloaded.drain();
+assert.equal(data.get('monitor/games/SAVED_SAVE1234').status,'end','completed summary survives reload and rapid rematch');
+assert.equal(JSON.parse(saved.get('lwav.monitor.outbox')).length,0,'acknowledged summaries removed');
+const oldOwner=reporter();deny=true;oldOwner.api.observe(db,'GIVEN',room({...recoveryGame,gid:'GIVE1234'}),'host');await oldOwner.drain();
+const successor=reporter();deny=false;successor.api.observe(db,'GIVEN',{...room(recoveryGame),game:{host:'newhost',j:JSON.stringify(recoveryGame)}},'host');await successor.drain();
+assert.equal(data.has('monitor/games/GIVEN_GIVE1234'),false,'reload never replays after host transfer');

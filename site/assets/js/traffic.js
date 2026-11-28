@@ -12,7 +12,8 @@ window.AvalonTraffic = (() => {
     return match?({'how-to-play':'guide',about:'about','privacy-policy':'privacy',terms:'terms'}[match[1]]):null;
   }
   const page=pageKind(path),enabled=!!page&&hosts.includes(location.hostname)&&navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl;
-  let db=null,uid=null,timer=null,busy=false,pending={},dead=false,memorySession=null;
+  let db=null,uid=null,timer=null,busy=false,pending={},dead=false,memorySession=null,retryAt=0;
+  const deferred={};
   function day(at=Date.now()){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'}).format(at);}
   function session(){
     const now=Date.now();let saved=memorySession;
@@ -28,12 +29,20 @@ window.AvalonTraffic = (() => {
       return 'other';}catch{return 'direct';}
   }
   function language(){const tag=document.documentElement.lang;return ({'zh-CN':'zh','zh-cn':'zh','zh-TW':'zh-TW','zh-tw':'zh-TW'})[tag]||(['en','zh','zh-TW','ru','es','pt','vi','ja','ko'].includes(tag)?tag:'en');}
+  function merge(key,item){
+    const next=pending[key];
+    if(!next){pending[key]=item;return;}
+    for(const kind of ['views','clicks','events'])for(const [name,n]of Object.entries(item[kind]))next[kind][name]=Math.min(10000,(next[kind][name]||0)+n);
+    next.failures=Math.max(next.failures||0,item.failures||0);
+  }
+  function schedule(){if(db&&!timer&&!busy&&!dead&&Object.keys(pending).length)timer=setTimeout(flush,Math.max(1200,retryAt-Date.now()));}
   function count(kind,name){
     if(!enabled||dead||!({views:pages,clicks,events}[kind]||[]).includes(name))return;
     const key=day()+'_'+session();
+    if(deferred[key]){merge(key,deferred[key]);delete deferred[key];}
     const item=pending[key]||(pending[key]={day:day(),sid:key.slice(11),language:language(),source:source(),screen:innerWidth<760?'small':innerWidth<1100?'medium':'large',views:{},clicks:{},events:{}});
     item[kind][name]=Math.min(10000,(item[kind][name]||0)+1);
-    if(db&&!timer&&!busy)timer=setTimeout(flush,1200);
+    schedule();
   }
   async function flush(){
     timer=null;if(busy||!db||!uid||dead)return;busy=true;
@@ -46,9 +55,13 @@ window.AvalonTraffic = (() => {
           for(const [kind,names]of Object.entries({views:pages,clicks,events}))for(const name of names)record[kind][name]=Math.min(10000,(old?.[kind]?.[name]||0)+(item[kind][name]||0));
           return record;
         });
-      }catch{} // Reports may be lost; never retry forever or delay navigation/gameplay.
+      }catch{
+        item.failures=(item.failures||0)+1;
+        if(item.failures<=3){merge(key,item);retryAt=Date.now()+Math.min(60000,5000*2**(item.failures-1));}
+        else deferred[key]=item;
+      } // Bound retries; gameplay and navigation never await reporting.
     }
-    busy=false;if(Object.keys(pending).length&&!timer)timer=setTimeout(flush,1200);
+    busy=false;schedule();
   }
   function bind(database,userId){if(!enabled||db)return;db=database;uid=userId;if(Object.keys(pending).length&&!timer)timer=setTimeout(flush,0);}
   function track(name){if(events.includes(name))count('events',name);}
@@ -56,7 +69,7 @@ window.AvalonTraffic = (() => {
   async function bootContent(){
     if(!enabled||page==='home')return;
     try{
-      for(const file of ['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=53','assets/js/app-check.js?v=53'])await load(file);
+      for(const file of ['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=54','assets/js/app-check.js?v=54'])await load(file);
       firebase.initializeApp(window.AvalonFirebase);window.AvalonAppCheck.activate(firebase);
       const auth=firebase.auth(),cred=auth.currentUser?null:await auth.signInAnonymously();bind(firebase.database(),(auth.currentUser||cred.user).uid);
     }catch{} // Public content remains usable when reporting services are blocked.
@@ -79,8 +92,9 @@ window.AvalonTraffic = (() => {
     },true);
     document.addEventListener('change',event=>{if(event.target.matches('[data-site-language],#siteLanguage'))count('clicks','language_change');});
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();});
+    window.addEventListener('online',()=>{for(const [key,item]of Object.entries(deferred)){item.failures=0;merge(key,item);delete deferred[key];}retryAt=0;schedule();});
     window.addEventListener('pagehide',()=>{flush();dead=true;});
-    window.addEventListener('pageshow',event=>{if(event.persisted){dead=false;count('views',page);}});
+    window.addEventListener('pageshow',event=>{if(event.persisted){dead=false;retryAt=0;count('views',page);schedule();}});
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bootContent,{once:true});else bootContent();
   }
   return {bind,track,pageKind};
