@@ -192,3 +192,14 @@ publication variable in the Cloudflare build environment. The old API-only
 route configuration would remove full-site routing on redeployment. The
 unmerged cross-origin country proposal is unnecessary once primary traffic
 runs through the Worker. Do not publish that proposal as a recovery step.
+
+Recovery verification: the eight existing apex A/AAAA records were changed
+to Proxied through the owner's authenticated DNS interface, without changing
+their origin addresses or other records. Cloudflare DNS, Google DNS and the
+network resolver return Cloudflare addresses for both address families. With
+those public DNS answers, HTTPS home and the private operator login return 200,
+`/api/region` returns country-only no-store JSON, and `/admin/` returns 404.
+The v50 Worker deployment is `98d11680-d09e-4238-84b6-b5187f4d110d`.
+Local macOS resolver caching can temporarily retain the previous Pages IPs.
+The unproxied www alias and former GitHub Pages alias remain separate recovery
+items; do not report their redirects as verified by the apex checks.
