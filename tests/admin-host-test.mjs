@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import worker from '../worker/index.mjs';
 const calls=[],env={AVALON_MONITOR_PATH:'ops-'+'a'.repeat(32),ASSETS:{fetch:async r=>{calls.push(r.url);return new Response('operator HTML or asset',{headers:{'content-type':'text/html'}});}}};
 const host='https://maskman.playavalonnow.com';
-for(const [url,path]of [['/?lang=en','/ops-'+'a'.repeat(32)+'/?lang=en'],['/_/console.js?v=53','/ops-'+'a'.repeat(32)+'/_/console.js?v=53'],['/index.html','/ops-'+'a'.repeat(32)+'/']]){const r=await worker.fetch(new Request(host+url),env);assert.equal(r.status,200);assert.equal(new URL(calls.at(-1)).pathname+new URL(calls.at(-1)).search,path);assert.equal(r.headers.get('location'),null);assert.match(r.headers.get('cache-control'),/no-store/);assert.match(r.headers.get('x-robots-tag'),/noindex/);}
+for(const [url,path]of [['/?lang=en','/ops-'+'a'.repeat(32)+'/?lang=en'],['/_/console.js?v=53','/ops-'+'a'.repeat(32)+'/_/console.js?v=53'],['/index.html','/ops-'+'a'.repeat(32)+'/']]){const r=await worker.fetch(new Request(host+url),env);assert.equal(r.status,200);assert.equal(new URL(calls.at(-1)).pathname+new URL(calls.at(-1)).search,path);assert.equal(r.headers.get('location'),null);assert.match(r.headers.get('cache-control'),/no-store/);assert.equal(r.headers.get('referrer-policy'),'strict-origin');assert.match(r.headers.get('x-robots-tag'),/noindex/);}
 assert.equal((await worker.fetch(new Request(host+'/'),{...env,AVALON_MONITOR_PATH:undefined})).status,503);
 for(const path of ['/unknown','/_/../private','/_/not-a-console.js'])assert.equal((await worker.fetch(new Request(host+path),env)).status,404);
 const robots=await worker.fetch(new Request(host+'/robots.txt'),env);assert.match(await robots.text(),/Disallow: \//);

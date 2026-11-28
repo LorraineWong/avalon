@@ -4,7 +4,7 @@ export default {
   async fetch(request,env){
     const url=new URL(request.url);
     if(url.hostname==='maskman.playavalonnow.com'){
-      const headers={'cache-control':'private, no-store','x-robots-tag':'noindex, nofollow, noarchive','referrer-policy':'no-referrer','x-content-type-options':'nosniff','x-frame-options':'DENY'};
+      const headers={'cache-control':'private, no-store','x-robots-tag':'noindex, nofollow, noarchive','referrer-policy':'strict-origin','x-content-type-options':'nosniff','x-frame-options':'DENY'};
       if(url.protocol!=='https:'){url.protocol='https:';return new Response(null,{status:308,headers:{...headers,location:url.href}});}
       if(url.pathname==='/robots.txt')return new Response('User-agent: *\nDisallow: /\n',{headers:{...headers,'content-type':'text/plain; charset=utf-8'}});
       const path=env.AVALON_MONITOR_PATH;
