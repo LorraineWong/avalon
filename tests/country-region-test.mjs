@@ -30,7 +30,7 @@ const known=client(),a=known.get(),b=known.get();assert.equal(await a,'MY');asse
 for(const config of [{privacy:true},{hostname:'localhost'},{endpoint:''},{endpoint:'https://third-party.test/lookup'}]){const c=client(config);assert.equal(await c.get(),'ZZ');assert.equal(c.calls(),0);}
 for(const config of [{country:'AA'},{source:'browser-language'}])assert.equal(await client(config).get(),'ZZ');
 const timed=client({timeout:true}),pending=timed.get();timed.timers[0]();assert.equal(await pending,'ZZ');
-console.log('Country metadata: trusted edge field only, country-only response, no cache, same-origin/timeout/privacy guards, no language guessing and static fallback.');
+console.log('Country metadata: trusted edge field only, country-only response, no cache, exact-origin CORS, endpoint/timeout/privacy guards, no language guessing and static fallback.');
 
 assert.equal(await client({endpoint:'https://avalon.yiting-wong0630.workers.dev/api/region'}).get(),'MY');
 for(const endpoint of ['https://avalon.yiting-wong0630.workers.dev/wrong','https://avalon.yiting-wong0630.workers.dev/api/region?leak=1','http://avalon.yiting-wong0630.workers.dev/api/region']){const c=client({endpoint});assert.equal(await c.get(),'ZZ');assert.equal(c.calls(),0);}

@@ -208,7 +208,7 @@ of historical date filters.
 `config/wrangler.jsonc` now references `worker/index.mjs` with the existing assets
 bound as `ASSETS`. Only `/api/region` runs the Worker first; normal static URLs
 retain asset-first serving and the existing 404 behavior. The endpoint accepts
-GET/HEAD, rejects cross-origin Origin headers, and returns only `{country,source}`
+GET/HEAD, rejects unapproved Origin headers, and returns only `{country,source}`
 from **trusted `request.cf.country`**, never a client-supplied header, query,
 interface language, raw IP, city or coordinates. Responses are `private, no-store`.
 The Worker does not log or persist requests or add a database/service binding.
