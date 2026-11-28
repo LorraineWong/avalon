@@ -88,7 +88,10 @@ History is queried over today / 7 / 30 calendar days in `Asia/Kuala_Lumpur`,
 and lobbies. Shared timestamps use the record key as a cursor tie-breaker. Until
 all pages are loaded, every figure is explicitly a partial count. “All reported
 records loaded” means the query range is exhausted, not that client reporting
-was infallible. Use Refresh to include later starts and updated old records.
+was infallible. Visible dashboards refresh the same loaded history depth every minute and on
+return to the tab. Date drafts and open details pause automatic refresh. Manual
+Refresh remains available. Temporary refresh failures retain the prior data and
+show a warning; revoked permissions clear it.
 
 Start/completion charts group games by **start day**; completed bars show the
 completed subset of that day's starts. Completion ratios include still-running
@@ -218,15 +221,11 @@ with credentials omitted, no referrer, no caching and a 1.5-second timeout. Resu
 are shared in memory for five minutes. DNT/GPC, development/preview hosts, missing
 metadata and failures return `ZZ`; game/network operations never await geography.
 
-**GitHub Pages cannot execute this API.** Before publishing country collection
-on the current Pages-hosted domain, the owner must deploy the existing Cloudflare
-Worker and route `/api/region` on that same confirmed origin to it, or deliberately
-move hosting through the separately approved release process. Merely deploying
-static files or a separate workers.dev preview does not activate country lookup
-on the game domain. Do not infer a Worker hostname or add Firebase authorized
-origins to work around this. No DNS, route, billing or production deployment is
-performed by the source changes. Until activation succeeds, country displays
-unknown and the rest of monitoring keeps working.
+The production game and this same-origin API now run on the existing Cloudflare
+Worker. Keep the main catch-all route, proxied primary DNS, exact operator custom
+domain and both build/runtime private-path settings during future deployments.
+The earlier API-only route configuration is obsolete. GitHub Pages remains a
+separate legacy publication and cannot execute this endpoint.
 
 Verify a real same-origin request yields country-only JSON with no-store headers,
 then test the authorized/unauthorized Firebase reads and temporary players from
@@ -302,3 +301,28 @@ Host telemetry retries failed summaries up to three times even without another
 room event, and drops stale queued work when host ownership changes. Reporting
 remains best effort; no loaded report means unknown collection coverage, not
 proof that no one played. Refresh pre-reporting clients when practical.
+
+
+## v54 delivery recovery
+
+Pending public host summaries are stored in a bounded (40 items, at most 24 hours)
+`sessionStorage` outbox for the current tab. Raw room snapshots, player names,
+roles, actions and keys are never persisted there. Replay starts only after a
+fresh snapshot confirms the same authenticated host for that room; expired or
+transferred work is discarded. Successful items are removed. Storage refusal
+falls back to memory. Closing the tab, old clients and unavailable services can
+still cause missing reports; this is not a server event log.
+
+Visit/click batches retry at most three times with backoff; returning online can
+resume a deferred in-memory batch. These reports remain best effort, not an
+exactly-once billing or verified visitor system. No missing country or historical
+end time is inferred. Retention and external alerting require an explicitly
+selected policy/channel; do not silently delete history or add paid services.
+
+
+The owner selected retaining all monitoring history on 29 November 2026; there
+is no automatic deletion job. Hourly Codex checks were configured for the public
+game, operator entry/assets, www redirect and country API. The read-only probe is
+`node scripts/check-operations.mjs`. It retries transient failures up to three
+times and needs no credentials or player data. Codex scheduling depends on the
+client being able to run; this is not an independent always-on uptime service.
