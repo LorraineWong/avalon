@@ -266,3 +266,18 @@ from room expiry; include them when pruning old traffic/game history.
 
 References: [Cloudflare request metadata](https://developers.cloudflare.com/workers/runtime-apis/request/)
 and [selective Worker-first asset routing](https://developers.cloudflare.com/workers/static-assets/binding/).
+
+## Memorable operator entry
+
+The owner selected `maskman.playavalonnow.com` on 29 November 2026. The hostname
+is attached to the existing Worker as a managed custom domain. A Cloudflare
+Single Redirect named `Private operations shortcut` matches that exact hostname
+and sends visitors to the existing private operator path on the primary domain.
+Its target is held in Cloudflare configuration, never recorded in public source.
+The redirect uses 302 and preserves query strings (for example, language).
+
+This is a shortcut, not a separately hosted operator application: Google login
+and App Check continue on the already configured primary origin. No Firebase
+origin or administrator change is needed. Keep the custom domain in Wrangler
+when redeploying the Worker, and update the redirect target if the private path
+is deliberately rotated. The primary game hostname is outside the rule.

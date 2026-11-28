@@ -15,6 +15,10 @@
     {
       "pattern": "playavalonnow.com/*",
       "zone_name": "playavalonnow.com"
+    },
+    {
+      "pattern": "maskman.playavalonnow.com",
+      "custom_domain": true
     }
   ],
   "workers_dev": true,
