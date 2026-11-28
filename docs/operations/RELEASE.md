@@ -203,3 +203,27 @@ The v50 Worker deployment is `98d11680-d09e-4238-84b6-b5187f4d110d`.
 Local macOS resolver caching can temporarily retain the previous Pages IPs.
 The unproxied www alias and former GitHub Pages alias remain separate recovery
 items; do not report their redirects as verified by the apex checks.
+
+## v53 operator hostname and reporting recovery
+
+The owner requested that the browser stay at `maskman.playavalonnow.com`, rather
+than following the initial shortcut. Worker-first root and console-asset routes
+now internally serve the existing private publication path using the runtime
+secret. Operator responses are no-store/noindex and HTTP upgrades to HTTPS.
+The initial shortcut redirect is disabled only after deployment is verified.
+
+The exact confirmed operator origin is added to the browser App Check allowlist,
+Firebase authorized domains and browser-key referrers. The registered reCAPTCHA
+parent domain already covers the subdomain; keep its threshold and enforcement.
+Administrator claims and the server-side owner UID remain unchanged. Ensure the
+private path is supplied both to static builds and the Worker runtime.
+
+The release also replaces the theme glyph with sun/moon actions, uses the live
+PNG mark in both READMEs, records actual Cloudflare hosting in all privacy
+translations, retries transient host reports with a bounded queue, and provides
+a pure recovery helper for surviving public game snapshots. Recovery never
+guesses end times, countries or overwritten games, and never edits game rooms.
+
+Local validation includes the Node 24 offline suite, 36 dashboard locale/theme/
+viewport cases, host-routing guards and failed-final-snapshot retry coverage.
+Live new-host sign-in, telemetry and rendered README checks follow publication.

@@ -1,9 +1,9 @@
 /* Bounded, best-effort host telemetry. No names, player IDs, private actions or keys. */
 window.AvalonMonitor = (() => {
-  const VERSION='52', phases=['lobby','loyalty','propose','vote','quest','excalibur','lady','recruit','assassin','end'];
+  const VERSION='53', phases=['lobby','loyalty','propose','vote','quest','excalibur','lady','recruit','assassin','end'];
   const modules=['merlin','percival','morgana','mordred','oberon','lancelot','lancelotSwitch','lunatic','brute','revealer','cleric','trickster','troublemaker','untrustworthy','lady','excalibur'];
   let pending=null,timer=null,busy=false,retryAt=0;
-  const milestones=[],sent=new Map(),healthPending=new Map(),playersSent=new Map();
+  const milestones=[],sent=new Map(),healthPending=new Map(),playersSent=new Map(),ownership=new Map();
   const valid=code=>/^[A-Z0-9]{4,8}$/.test(code||'');
   function summary(code,room){
     let g;try{g=JSON.parse(room.game.j);}catch{return null;}
@@ -48,7 +48,10 @@ window.AvalonMonitor = (() => {
         }
       }
       await writeHealth();retryAt=0;
-    }catch{retryAt=Date.now()+60000;}
+    }catch{
+      retryAt=Date.now()+60000;
+      if(work&&ownership.get(work.code)===work.pid&&(work.failures||0)<3)milestones.unshift({...work,failures:(work.failures||0)+1});
+    }
     finally{busy=false;schedule();}
   }
   async function player(db,code,room,pid){
@@ -67,6 +70,11 @@ window.AvalonMonitor = (() => {
     }catch{playersSent.delete(key);}
   }
   function observe(db,code,room,pid){
+    ownership.set(code,room.game?.host);if(ownership.size>20)ownership.delete(ownership.keys().next().value);
+    if(room.game?.host!==pid){
+      for(let i=milestones.length-1;i>=0;i--)if(milestones[i].code===code)milestones.splice(i,1);
+      if(pending?.code===code)pending=null;
+    }
     player(db,code,room,pid).catch(()=>{});
     if(!pid||room.game?.host!==pid)return;
     const v=summary(code,room);if(!v)return;
