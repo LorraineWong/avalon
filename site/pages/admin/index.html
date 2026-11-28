@@ -9,20 +9,20 @@
   <title>Avalon · Operations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site-shell.css?v=54">
-  <link rel="stylesheet" href="../assets/css/theme.css?v=54">
-  <link rel="stylesheet" href="./_/style.css?v=54">
+  <link rel="stylesheet" href="../assets/css/site-shell.css?v=55">
+  <link rel="stylesheet" href="../assets/css/theme.css?v=55">
+  <link rel="stylesheet" href="./_/style.css?v=55">
   <script defer src="../vendor/firebase-app-compat.js"></script>
   <script defer src="../vendor/firebase-auth-compat.js"></script>
   <script defer src="../vendor/firebase-database-compat.js"></script>
   <script defer src="../vendor/firebase-app-check-compat.js"></script>
-  <script defer src="../config/app-check.js?v=54"></script>
-  <script defer src="../assets/js/app-check.js?v=54"></script>
-  <script defer src="./_/config.js?v=54"></script>
-  <script defer src="./_/copy.js?v=54"></script>
-  <script defer src="../assets/js/country-codes.js?v=54"></script>
-  <script defer src="./_/model.js?v=54"></script>
-  <script defer src="./_/console.js?v=54"></script>
+  <script defer src="../config/app-check.js?v=55"></script>
+  <script defer src="../assets/js/app-check.js?v=55"></script>
+  <script defer src="./_/config.js?v=55"></script>
+  <script defer src="./_/copy.js?v=55"></script>
+  <script defer src="../assets/js/country-codes.js?v=55"></script>
+  <script defer src="./_/model.js?v=55"></script>
+  <script defer src="./_/console.js?v=55"></script>
 </head>
 <body class="operator">
   <header class="operator-header"><a href="https://playavalonnow.com/" class="av-brand"><img src="../assets/brand-mark-dark.svg" id="mark" alt="" width="36" height="40"><span><b>AVALON</b><small data-copy="readOnly"></small></span></a><div class="tools"><select id="language" aria-label="Language"></select><button id="theme" class="icon-button" aria-label="Theme"><span data-icon="sun"></span></button><button id="logout" class="icon-button" hidden><span data-icon="logout"></span></button></div></header>
@@ -37,8 +37,7 @@
       <button data-pane="health"><span data-icon="health"></span><span data-copy="health"></span></button>
     </nav>
     <main>
-      <section id="gate" class="panel gate"><span class="eyebrow" data-copy="eyebrow"></span><h1 data-copy="access"></h1><p data-copy="accessHint"></p><button id="login" class="primary" data-copy="login"></button></section>
-      <p id="message" role="status" aria-live="polite"></p>
+      <section id="gate" class="panel gate"><span class="eyebrow" data-copy="eyebrow"></span><h1 data-copy="access"></h1><p data-copy="accessHint"></p><button id="login" class="primary" data-copy="login"></button><p id="message" role="status" aria-live="polite" aria-atomic="true" hidden></p></section>
       <div id="dashboard" hidden>
         <div class="page-heading"><div><span class="eyebrow" data-copy="readOnly"></span><h1 id="page-title" tabindex="-1"></h1><p id="page-description" class="page-description"></p></div><span id="connection" class="connection"></span></div>
         <div class="toolbar">

@@ -33,3 +33,25 @@
 .operator .legend span+span::before{background:var(--chart-secondary)}
 .operator :is(.funnel-row i,.breakdown-row i,.party-size>i,.rank-label i){background:var(--chart-track)}
 .operator :is(.funnel-row i span,.breakdown-row i b,.party-size>i em,.rank-label i b){background:var(--chart-primary)}
+
+/* Shared navy/gold control states: primary actions retain their gold on hover. */
+.operator{--op-primary:#dfc184;--op-primary-hover:#ead19c;--op-primary-active:#d1b16e;--op-primary-border:#b08d49;--op-primary-ink:#241b0b;--op-control-hover:color-mix(in srgb,var(--surface-raised) 88%,var(--accent) 12%);--op-control-active:color-mix(in srgb,var(--surface-raised) 80%,var(--accent) 20%)}
+.operator button{transition:background-color .16s ease,border-color .16s ease,color .16s ease;box-shadow:none}
+.operator button:hover:not(:disabled){background:var(--op-control-hover);border-color:color-mix(in srgb,var(--border-strong) 65%,var(--accent) 35%);color:var(--ink)}
+.operator button:active:not(:disabled){background:var(--op-control-active);border-color:var(--accent-border)}
+.operator .primary{background:var(--op-primary);border-color:var(--op-primary-border);color:var(--op-primary-ink)}
+.operator .primary:hover:not(:disabled){background:var(--op-primary-hover);border-color:var(--op-primary-border);color:var(--op-primary-ink)}
+.operator .primary:active:not(:disabled){background:var(--op-primary-active);border-color:var(--op-primary-border);color:var(--op-primary-ink)}
+.operator button:disabled{opacity:.6;cursor:not-allowed}
+.operator button[aria-busy=true]{cursor:wait;opacity:1}
+.operator .primary[aria-busy=true]{background:color-mix(in srgb,var(--op-primary) 80%,var(--surface) 20%);color:var(--op-primary-ink);border-color:var(--op-primary-border)}
+.operator #navigation button:hover:not(:disabled){background:var(--op-control-hover);color:var(--ink)}
+.operator #navigation button[aria-current=page],.operator #navigation button[aria-current=page]:hover{background:var(--accent-wash);border-color:var(--accent-border);color:var(--accent)}
+.operator :is(.row-action,.text-action):hover:not(:disabled){background:var(--accent-wash);color:var(--accent);border-color:transparent}
+.operator #message{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 20px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-inset);color:var(--ink-muted);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.operator .gate #message{margin:20px 0 0}
+.operator #message[data-tone=loading]::before{content:'';flex:none;width:15px;height:15px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:operator-progress .8s linear infinite}
+.operator #message[data-tone=warning]{border-color:var(--accent-border);background:var(--accent-wash);color:var(--accent)}
+.operator #message[data-tone=error]{border-color:color-mix(in srgb,var(--evil-ink) 45%,var(--border));background:var(--evil-wash);color:var(--evil-ink)}
+@keyframes operator-progress{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.operator #message::before{animation:none!important}}
