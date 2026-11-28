@@ -44,3 +44,10 @@ assert.deepEqual(JSON.parse(JSON.stringify(config.window.AvalonAdminFirebase)),J
 const publicConfig={window:{}};vm.runInNewContext(read('site/config/firebase.js'),publicConfig);
 assert.deepEqual(JSON.parse(JSON.stringify(publicConfig.window.AvalonFirebase)),JSON.parse(JSON.stringify(config.window.AvalonAdminFirebase)));
 console.log('Monitor: host-only reports, privacy allowlist, deduplication, completion/rematch history and failure isolation.');
+
+// A failed final snapshot is retried even if no further room event arrives.
+deny=true;observe(db,'RETRY',room({...game,gid:'LAST1234'}),'host');await callbacks.shift()();
+deny=false;await drain();assert.equal(data.get('monitor/games/RETRY_LAST1234').status,'play');
+// Losing host ownership drops stale retry work rather than retrying forever.
+deny=true;observe(db,'STALE',room({...game,gid:'LOST1234'}),'host');await callbacks.shift()();
+observe(db,'STALE',{game:{host:'successor',j:JSON.stringify(game)}},'host');deny=false;await drain();assert.equal(data.has('monitor/rooms/STALE'),false);

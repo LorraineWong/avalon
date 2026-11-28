@@ -266,3 +266,39 @@ from room expiry; include them when pruning old traffic/game history.
 
 References: [Cloudflare request metadata](https://developers.cloudflare.com/workers/runtime-apis/request/)
 and [selective Worker-first asset routing](https://developers.cloudflare.com/workers/static-assets/binding/).
+
+## Operator hostname (v53)
+
+The owner selected `maskman.playavalonnow.com`. It is attached to the existing
+Worker as a managed custom domain. v53 serves the operator document at its root
+through an internal asset rewrite, so the browser address stays on this hostname.
+The runtime secret `AVALON_MONITOR_PATH` must match the private publication path;
+missing configuration fails closed. Shared styles, fonts and vendored SDKs retain
+their existing asset URLs. Operator responses are no-store and noindex, robots
+disallows crawling, HTTP upgrades to HTTPS, and unknown operator paths return 404.
+
+The initial `Private operations shortcut` Single Redirect must be disabled when
+v53 is activated; keeping it enabled would redirect before the Worker runs. Keep
+the disabled rule available as a rollback entry. The existing primary private
+link remains usable, and only the confirmed operator hostname is added to Firebase
+authorized domains, the browser key referrers and the client App Check allowlist.
+The reCAPTCHA parent-domain registration already covers this subdomain. No App
+Check enforcement, score threshold, administrator binding or billing is changed.
+Keep the custom domain and Worker-first path configuration when redeploying.
+
+## Surviving historical records and delivery retries
+
+Client reports start only when a reporting-capable host is running. Old tabs can
+continue playing without telemetry after publication. A trusted maintenance pass
+can recover a surviving latest-game snapshot with `recoverGameSummary` from
+`scripts/recover-monitor-records.mjs`. It accepts only validated public game
+metadata, retains actual start times, marks unknown client version as `0`, and
+leaves absent end times at `0`. Expiry is never treated as an observed end time.
+Recovered records do not invent participant countries, lobby milestones, phase
+observations or earlier games already overwritten by rematches. Recovery writes
+are insert-only with an ETag check and are verified after writing.
+
+Host telemetry retries failed summaries up to three times even without another
+room event, and drops stale queued work when host ownership changes. Reporting
+remains best effort; no loaded report means unknown collection coverage, not
+proof that no one played. Refresh pre-reporting clients when practical.

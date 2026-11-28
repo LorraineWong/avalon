@@ -16,7 +16,7 @@
     rooms:'<path d="M3 21h18M5 21V5l10-2v18M15 8h4v13M11 12h.01"/>',
     analysis:'<path d="M3 21h18M6 17v-5M12 17V5M18 17V9"/>',
     health:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/><path d="M3 12h4l2-4 3 8 2-4h7"/>',
-    theme:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/>',logout:'<path d="M9 3H5v18h4M9 12h12m-4-4 4 4-4 4"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>',moon:'<path d="M20.9 13a9 9 0 0 1-9.9-9.9A9 9 0 1 0 20.9 13Z"/>',logout:'<path d="M9 3H5v18h4M9 12h12m-4-4 4 4-4 4"/>',
     refresh:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 7a8 8 0 0 1 13-2L20 7M4 17l1.5 2a8 8 0 0 0 13-2"/>',
     arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',chevron:'<path d="m7 10 5 5 5-5"/>',
     info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',
@@ -85,6 +85,9 @@
   function render(){
     document.documentElement.lang=lang==='zh'?'zh-CN':lang;
     document.querySelectorAll('[data-copy]').forEach(el=>el.textContent=t(el.dataset.copy));
+    const dark=document.documentElement.dataset.theme==='dark';
+    $('theme').querySelector('[data-icon]').dataset.icon=dark?'sun':'moon';
+    $('theme').setAttribute('aria-pressed',String(dark));$('theme').title=t('theme');
     document.querySelectorAll('[data-icon]').forEach(el=>{if(el.dataset.renderedIcon!==el.dataset.icon){el.innerHTML=icon(el.dataset.icon);el.dataset.renderedIcon=el.dataset.icon;}});
     $('page-description').textContent=t(pane+'Description');
     $('page-title').textContent=t(pane);$('logout').setAttribute('aria-label',t('logout'));$('logout').title=t('logout');$('message').textContent=messageKey?t(messageKey):'';
@@ -270,12 +273,12 @@
   if(demo){
     $('gate').hidden=true;$('dashboard').hidden=false;$('navigation').hidden=false;
     const now=Date.now();
-    rooms={DEMO:{code:'DEMO',gid:'DEMO1234',status:'play',phase:'vote',players:7,created:now-3600000,started:now-1800000,updatedAt:now,progressedAt:now-1800000,expires:now+3600000,version:'50'},TEST:{code:'TEST',gid:'',status:'lobby',phase:'lobby',players:3,created:now-600000,updatedAt:now,progressedAt:now,expires:now+3600000,version:'49'}};
+    rooms={DEMO:{code:'DEMO',gid:'DEMO1234',status:'play',phase:'vote',players:7,created:now-3600000,started:now-1800000,updatedAt:now,progressedAt:now-1800000,expires:now+3600000,version:'53'},TEST:{code:'TEST',gid:'',status:'lobby',phase:'lobby',players:3,created:now-600000,updatedAt:now,progressedAt:now,expires:now+3600000,version:'49'}};
     for(let i=0;i<42;i++){
       const started=period.start+(i%7)*86400000+3600000*(10+i%12),ended=started+1800000+(i%4)*600000;
       if(started>now)continue;
       const code=i%2?'DEMO':'TEST',gid='DEMO'+String(i).padStart(4,'0'),finished=i%6!==0;
-      history.games.items[code+'_'+gid]={code,gid,status:finished?'end':'play',phase:finished?'end':'quest',players:5+i%6,started,ended:finished?ended:0,winner:finished?(i%3?'good':'evil'):'',modules:i%2?'merlin,percival,morgana,lady':'merlin,percival,morgana,excalibur',version:'50'};
+      history.games.items[code+'_'+gid]={code,gid,status:finished?'end':'play',phase:finished?'end':'quest',players:5+i%6,started,ended:finished?ended:0,winner:finished?(i%3?'good':'evil'):'',modules:i%2?'merlin,percival,morgana,lady':'merlin,percival,morgana,excalibur',version:'53'};
       for(let seat=0;seat<5;seat++)history.participants.items[code+'_'+gid+'_'+seat]={code,gid,uid:'sample'+seat,started,country:['MY','CN','SG','GB','ZZ'][(i+seat)%5],updatedAt:started};
       history.lobbies.items['sample'+i]={code,created:started-600000,readyAt:started-300000,started,ended:finished?ended:0,previousGid:i>1?'DEMO'+String(i-2).padStart(4,'0'):''};
     }
@@ -286,7 +289,7 @@
     }
     history.lobbies.items.waiting={code:'TEST',created:now-600000,readyAt:0,started:0,ended:0};
     presence.set('DEMO',{uids:new Set(['a','b','c','d','e','f']),host:'absent',ready:true,hostReady:true,audience:{a:{country:'MY'},b:{country:'MY'},c:{country:'CN'},d:{country:'SG'},e:{country:'SG'}}});presence.set('TEST',{uids:new Set(['g','h','i']),host:'g',ready:true,hostReady:true,audience:{g:{country:'MY'},h:{country:'JP'}}});
-    health={DEMO:{code:'DEMO',version:'50',read:1,write:0,reconnect:3,updatedAt:now}};loaded=true;updated=now;render();
+    health={DEMO:{code:'DEMO',version:'53',read:1,write:0,reconnect:3,updatedAt:now}};loaded=true;updated=now;render();
   }else{
     try{const app=firebase.initializeApp(window.AvalonAdminFirebase,'avalon-monitor'),config=window.AvalonAppCheckConfig;
       if(config?.allowedHosts.includes(location.hostname))app.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(config.siteKey),true);
