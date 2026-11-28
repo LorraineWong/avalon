@@ -17,4 +17,4 @@ c.location.href='https://playavalonnow.com/#ROOM';c.recordEvent('invite_shared',
 assert.equal(events.at(-1).props.method,'copy');assert.doesNotMatch(JSON.stringify(events),/PRIVATE|ROOM|merlin|gid/);
 c.window.AvalonAnalytics.track=()=>{throw Error('offline');};assert.doesNotThrow(()=>c.recordEvent('room_created'));
 c.window.AvalonAnalytics.track=()=>Promise.reject(Error('offline'));c.recordEvent('room_created');await new Promise(r=>setTimeout(r,0));
-console.log('Analytics: disabled by default, allowlisted events/fields/campaigns, local deduplication and sink failure isolation.');
+console.log('Analytics bridge: disabled without a sink, allowlisted events/fields/campaigns, local deduplication and sink failure isolation.');

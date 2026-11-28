@@ -1,6 +1,6 @@
 # Architecture
 
-Avalon Online is a static site. There is no application server: one player's browser (the host) runs the game engine, and Firebase Realtime Database relays state between browsers.
+Avalon Online serves a static game UI: one player's browser (the host) runs the game engine, and Firebase Realtime Database relays state between browsers. An optional Cloudflare Worker provides country-only connection metadata; it never runs the game engine or stores game state.
 
 ```text
 Player browsers
@@ -109,3 +109,44 @@ the public settings in `site/config/app-check.js`. Local fake-backend previews
 do not request production attestation. No debug tokens are published.
 Provider registration, client token validity and backend enforcement are
 separate operational states; report each accurately.
+
+## Private operations monitoring
+
+`site/assets/js/monitor.js` reports allowlisted room/game/lobby summaries,
+observed public phase changes, enabled public configurations and host error
+counters under `monitor/`. No private payloads or player identities are copied.
+Reports remain best-effort client observations, not trusted server analytics.
+The operator UI uses a separate named Firebase app and Google sign-in. Rules
+require both an admin claim and the single UID at `monitorAccess/owner` for
+aggregate access. Hosts retain transactional access to their own reports.
+
+The private operator route is supplied at packaging time via ignored local
+configuration or `AVALON_MONITOR_PATH`. Its page and assets are omitted when the
+path is unset. The service worker never embeds or caches this route. Synthetic
+mode is restricted to loopback hosts. History is paginated with explicit
+coverage. See the [monitoring operations guide](../operations/MONITORING.md) for
+enablement, trust, metric definitions, retention and local checks.
+
+Public page/click statistics use `traffic.js`, shared public Firebase identifiers
+in `site/config/firebase.js`, and owner-restricted `monitor/traffic` records.
+The collector binds to the game's existing anonymous connection or initializes
+the same default app on canonical public content pages, after App Check. It
+excludes private/dev/redirect routes and respects DNT/GPC. Session-level counters
+are allowlisted and never include raw page URLs, referrers or player input.
+See the monitoring guide for session and metric definitions.
+
+The optional `worker/index.mjs` endpoint `/api/region` reads only Cloudflare's
+`request.cf.country`, normalizes it to ISO alpha-2 (or `ZZ`), and returns no-store
+JSON. Static assets stay asset-first; only that exact API route is worker-first.
+GitHub Pages alone cannot execute this endpoint. Deployment must route the API
+on the confirmed same origin before country data can be identified there. The
+client never guesses geography from interface language or requests GPS/IP lookup.
+
+Private country reporting has separate paths: `monitor/audience/<code>/<scope>/
+<uid>` for each participant's current connection, and `monitor/participants/
+<code>_<gid>_<uid>` for each participant's first known game origin. Players can
+write/read only their own country entries; aggregate reads require the single
+operator identity. Online distributions filter by current presence; game
+distributions count seats, not distinct people. Old or unavailable reports
+remain unknown. The same shared country-code allowlist is used by the Worker,
+client and dashboard.

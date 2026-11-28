@@ -33,3 +33,24 @@ coverage, not proof of production multiplayer or browser/device coverage.
 
 These tests do not emulate a real iOS/Android software keyboard or the operating
 system share sheet. Use physical devices for final native keyboard/share review.
+
+- `admin.cjs`: 36 language/theme/phone/desktop cases for the synthetic monitoring
+  preview, four navigation panes, mobile room cards, filtering, details/Escape,
+  Firebase isolation, mocked administrator claims, 501-record pagination with
+  timestamp ties, empty data, escaping and permission-error cleanup. Private URL
+  comes from `AVALON_MONITOR_PATH` or ignored `.local/monitor-path.json`; demo
+  parameters are verified to require sign-in on non-loopback origins. Uses no production data.
+
+- `traffic.cjs`: serves all production-origin page/assets from local files with
+  mocked Firebase services (no production requests). Verifies content-page views,
+  navigation clicks, anchor exclusion, App Check before auth and DNT opt-out.
+  The admin check also covers the visits pane, chart keyboard tooltips and
+  diagnostics collapsed by default.
+
+The admin suite additionally verifies flag-prefixed languages, explicit
+party-size labels, country summaries with unknown coverage, manual date apply
+and preset restoration. Country and date calculation tests run offline by
+default; `country-region-test.mjs` exercises the real Worker handler without
+Cloudflare requests. The optional emulator suite also checks independent
+per-player countries and prevents hosts from reading/spoofing another player's
+country entry.
