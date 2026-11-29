@@ -326,6 +326,8 @@ game, operator entry/assets, www redirect and country API. The read-only probe i
 `node scripts/check-operations.mjs`. It retries transient failures up to three
 times and needs no credentials or player data. Codex scheduling depends on the
 client being able to run; this is not an independent always-on uptime service.
+The owner paused these hourly checks on 29 November 2026. Run the probe on
+demand, and after each release run `node scripts/check-public-site.mjs`.
 
 
 ## v56 data-quality labels and owner opt-out
