@@ -2,6 +2,14 @@
 <h1 align="center">PlayAvalonNow · Avalon Online</h1>
 <p align="center"><strong><a href="https://playavalonnow.com/">开始游戏</a></strong> · <a href="https://playavalonnow.com/how-to-play/zh-cn/">玩法指南</a> · <a href="docs/README.md">项目文档</a> · <a href="README.md">English</a></p>
 <p align="center">供 <strong>5–10 位朋友</strong>一起游玩的免费在线阿瓦隆。无需注册或下载。</p>
+<p align="center">免费 · 无广告 · 无需注册 · 9 种语言 · 手机电脑都能玩</p>
+
+<p align="center"><img src="docs/screenshots/game-desktop.png" width="820" alt="五人阿瓦隆对局进行中：圆桌显示座位、任务进度和当前的组队投票"></p>
+<p align="center">
+  <img src="docs/screenshots/home-mobile.png" width="200" alt="手机首页：输入昵称创建或加入房间">
+  <img src="docs/screenshots/game-mobile.png" width="200" alt="手机投票：赞成或反对这支队伍">
+  <img src="docs/screenshots/result-desktop.png" width="380" alt="结局画面：刺客没刺中梅林，好人阵营获胜">
+</p>
 
 ## 和朋友一起玩
 
@@ -17,6 +25,7 @@
 - 17 种角色、推荐预设，以及湖中仙女、王者之剑等可选模块。
 - 手机与桌面适配，浅色／深色主题，九种语言切换（英文、简体中文、繁体中文、俄文、西班牙文、葡萄牙文、越南文、日文、韩文）。
 - 身份与行动加密、本地推理笔记、断线重连及房主转移。
+- 有人离线时开局前会提醒；玩法指南附“新手小贴士”。
 
 ## 为什么做这个作品
 
@@ -30,12 +39,12 @@
 
 欢迎通过 [Ko-fi](https://ko-fi.com/lorrainewong) 自愿支持维护。也欢迎分享游戏、报告问题或提出建议；游戏保持免费，赞助不会解锁玩法特权。
 
+## 本地开发
+
 网站源文件归入 `site/`，九语言指南和翻译字典统一归入 `site/language/`；
 公开说明页面放在 `site/pages/`，脚本、样式和图片放在 `site/assets/`。
 文档按开发、游戏、运营和政策分类。发布脚本只复制静态文件，不安装依赖或引入框架，
 并保留原有的指南与声明网址。详见[目录职责](docs/development/MAINTENANCE.md)。
-
-## 本地开发
 
 使用原生 HTML、CSS 和 JavaScript，无需构建或安装依赖。
 

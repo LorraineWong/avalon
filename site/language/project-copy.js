@@ -2,6 +2,8 @@
 const PROJECT_COPY = {
     en: {
       paymentTitle: "Payments & privacy",
+      "highlightsTitle": "What makes this version different", "highlights": ["Free, with no player account and no ads.", "5–10 players, around one table or on your own call.", "Hidden roles are encrypted between browsers.", "Reconnect and host handoff if someone drops out.", "Nine languages, on phone and desktop."],
+      "updatesTitle": "Recent updates", "updates": [["November 2026", "A warning before starting with an offline player, clearer lobby buttons, an easier-to-read table on phones and a tidier results screen."], ["November 2026", "First-game tips in the How to Play guide."]],
       otherTitle: "Other ways to help", other: "Sharing the game, reporting a bug or suggesting an improvement is equally welcome. Thank you for taking the time to help.", feedback: "Feedback & bug reports",
       title: "About", storyTitle: "About the project",
       story: "I’m Lorraine Wong. I created Avalon Online to make it easier to play Avalon with friends and colleagues, without bringing a deck of cards. You can open a private room in your browser and share the link, with no player account to register.",
@@ -16,6 +18,8 @@ const PROJECT_COPY = {
     },
     zh: {
       paymentTitle: "支付与隐私说明",
+      "highlightsTitle": "这个版本有什么不同", "highlights": ["免费，不用注册玩家账号，也没有广告。", "5–10 人，可以围桌面对面，也可以用自己的语音通话。", "隐藏身份在浏览器之间加密传输。", "有人掉线可以重连，房主也可以转移。", "9 种语言，手机和电脑都能玩。"],
+      "updatesTitle": "最近更新", "updates": [["2026 年 11 月", "开局前提醒离线玩家、大厅按钮更清楚、手机圆桌更易读、结局页更简洁。"], ["2026 年 11 月", "玩法指南新增“新手小贴士”。"]],
       otherTitle: "也可以这样支持", other: "分享游戏、报告问题或提出改进建议，同样是很好的支持。感谢你愿意花时间帮助这个项目变得更好。", feedback: "反馈与问题报告",
       title: "关于项目", storyTitle: "项目介绍",
       story: "我是 Lorraine Wong。制作 Avalon Online 的初衷很简单：让朋友和同事聚会时，不用带上一副牌，也能方便地玩阿瓦隆。打开浏览器，创建房间并分享链接，就可以邀请大家加入，无需注册玩家账号。",
@@ -29,6 +33,8 @@ const PROJECT_COPY = {
     },
     'zh-TW': {
       paymentTitle: "支付與隱私說明",
+      "highlightsTitle": "這個版本有什麼不同", "highlights": ["免費，不用註冊玩家帳號，也沒有廣告。", "5–10 人，可以圍桌面對面，也可以用自己的語音通話。", "隱藏身分在瀏覽器之間加密傳輸。", "有人斷線可以重連，房主也可以轉移。", "9 種語言，手機和電腦都能玩。"],
+      "updatesTitle": "最近更新", "updates": [["2026 年 11 月", "開局前提醒離線玩家、大廳按鈕更清楚、手機圓桌更易讀、結局頁更簡潔。"], ["2026 年 11 月", "玩法指南新增「新手小提示」。"]],
       otherTitle: "也可以這樣支持", other: "分享遊戲、回報問題或提出改進建議，同樣是很好的支持。感謝你願意花時間幫助這個專案變得更好。", feedback: "回饋與問題回報",
       title: "關於專案", storyTitle: "專案介紹",
       story: "我是 Lorraine Wong。製作 Avalon Online 的初衷很簡單：讓朋友和同事聚會時，不用帶上一副牌，也能方便地玩阿瓦隆。打開瀏覽器，建立房間並分享連結，就可以邀請大家加入，無需註冊玩家帳號。",
@@ -42,6 +48,8 @@ const PROJECT_COPY = {
     },
     ru: {
       paymentTitle: "Платежи и конфиденциальность",
+      "highlightsTitle": "Чем отличается эта версия", "highlights": ["Бесплатно, без аккаунта игрока и без рекламы.", "5–10 игроков — за одним столом или в вашем голосовом звонке.", "Скрытые роли шифруются между браузерами.", "Переподключение и передача хоста, если кто-то выпал.", "Девять языков, на телефоне и компьютере."],
+      "updatesTitle": "Последние обновления", "updates": [["Ноябрь 2026", "Предупреждение перед стартом с игроком не в сети, понятные кнопки лобби, удобный стол на телефоне и аккуратный экран итогов."], ["Ноябрь 2026", "Советы для первой игры в руководстве «Как играть»."]],
       otherTitle: "Другие способы помочь", other: "Поделиться игрой, сообщить об ошибке или предложить улучшение — тоже ценная помощь. Спасибо за ваше время и участие.", feedback: "Отзывы и ошибки",
       title: "О проекте", storyTitle: "О проекте",
       story: "Меня зовут Lorraine Wong. Я создала Avalon Online, чтобы было проще играть в «Авалон» с друзьями и коллегами, не беря с собой колоду карт. Откройте приватную комнату в браузере и поделитесь ссылкой — регистрировать аккаунт игрока не нужно.",
@@ -55,6 +63,8 @@ const PROJECT_COPY = {
     },
     es: {
       paymentTitle: "Pagos y privacidad",
+      "highlightsTitle": "Qué hace diferente a esta versión", "highlights": ["Gratis, sin cuenta de jugador y sin anuncios.", "De 5 a 10 jugadores, en la misma mesa o en vuestra propia llamada.", "Los roles ocultos se cifran entre navegadores.", "Reconexión y traspaso del anfitrión si alguien se desconecta.", "Nueve idiomas, en móvil y ordenador."],
+      "updatesTitle": "Novedades recientes", "updates": [["Noviembre de 2026", "Aviso antes de empezar con un jugador desconectado, botones de sala más claros, una mesa más legible en el móvil y una pantalla de resultados más limpia."], ["Noviembre de 2026", "Consejos para la primera partida en la guía Cómo jugar."]],
       otherTitle: "Otras formas de ayudar", other: "Compartir el juego, informar de un error o proponer una mejora también es una ayuda valiosa. Gracias por dedicarle tu tiempo.", feedback: "Comentarios y errores",
       title: "Acerca del proyecto", storyTitle: "Acerca del proyecto",
       story: "Soy Lorraine Wong. Creé Avalon Online para que fuera más fácil jugar a Avalon con amigos y colegas sin llevar una baraja. Puedes abrir una sala privada en el navegador y compartir el enlace, sin registrar una cuenta de jugador.",
@@ -68,6 +78,8 @@ const PROJECT_COPY = {
     },
     pt: {
       paymentTitle: "Pagamentos e privacidade",
+      "highlightsTitle": "O que torna esta versão diferente", "highlights": ["Grátis, sem conta de jogador e sem anúncios.", "5 a 10 jogadores, à mesma mesa ou na vossa própria chamada.", "As funções ocultas são cifradas entre navegadores.", "Religação e passagem do anfitrião se alguém sair.", "Nove idiomas, no telemóvel e no computador."],
+      "updatesTitle": "Novidades recentes", "updates": [["Novembro de 2026", "Aviso antes de começar com um jogador desligado, botões da sala mais claros, uma mesa mais legível no telemóvel e um ecrã de resultados mais limpo."], ["Novembro de 2026", "Dicas para a primeira partida no guia Como jogar."]],
       otherTitle: "Outras formas de ajudar", other: "Partilhar o jogo, comunicar um erro ou sugerir uma melhoria também é uma ajuda valiosa. Obrigada pelo tempo que dedicas ao projeto.", feedback: "Sugestões e erros",
       title: "Sobre o projeto", storyTitle: "Sobre o projeto",
       story: "Sou Lorraine Wong. Criei o Avalon Online para facilitar os jogos de Avalon com amigos e colegas, sem precisar de levar um baralho. Podes abrir uma sala privada no navegador e partilhar a ligação, sem registar uma conta de jogador.",
@@ -81,6 +93,8 @@ const PROJECT_COPY = {
     },
     vi: {
       paymentTitle: "Thanh toán và quyền riêng tư",
+      "highlightsTitle": "Phiên bản này có gì khác biệt", "highlights": ["Miễn phí, không cần tài khoản người chơi, không quảng cáo.", "5–10 người, ngồi cùng bàn hoặc qua cuộc gọi của riêng bạn.", "Vai trò ẩn được mã hóa giữa các trình duyệt.", "Kết nối lại và chuyển quyền chủ phòng nếu có người rời đi.", "Chín ngôn ngữ, trên điện thoại và máy tính."],
+      "updatesTitle": "Cập nhật gần đây", "updates": [["Tháng 11 năm 2026", "Cảnh báo trước khi bắt đầu khi có người ngoại tuyến, nút phòng chờ rõ ràng hơn, bàn chơi dễ đọc hơn trên điện thoại và màn hình kết quả gọn gàng hơn."], ["Tháng 11 năm 2026", "Thêm mẹo cho ván đầu tiên trong hướng dẫn Cách chơi."]],
       otherTitle: "Cách khác để giúp đỡ", other: "Chia sẻ trò chơi, báo lỗi hoặc đề xuất cải tiến cũng là những đóng góp đáng quý. Cảm ơn bạn đã dành thời gian giúp dự án tốt hơn.", feedback: "Góp ý và báo lỗi",
       title: "Giới thiệu dự án", storyTitle: "Giới thiệu dự án",
       story: "Tôi là Lorraine Wong. Tôi tạo Avalon Online để việc chơi Avalon cùng bạn bè và đồng nghiệp thuận tiện hơn, không cần mang theo bộ bài. Bạn có thể tạo phòng riêng trên trình duyệt và chia sẻ liên kết mà không cần đăng ký tài khoản người chơi.",
@@ -94,6 +108,8 @@ const PROJECT_COPY = {
     },
 "ja": {
   "paymentTitle": "支払いとプライバシー",
+  "highlightsTitle": "このバージョンの特長", "highlights": ["無料。プレイヤーアカウントも広告もありません。", "5〜10人で、同じテーブルでも各自の通話でも遊べます。", "秘密の役職はブラウザ間で暗号化されます。", "切断しても再接続でき、ホストの引き継ぎも可能です。", "9言語対応、スマホでもパソコンでも。"],
+  "updatesTitle": "最近の更新", "updates": [["2026年11月", "オフラインのプレイヤーがいる時の開始前確認、わかりやすいロビーのボタン、スマホで見やすいテーブル、すっきりした結果画面。"], ["2026年11月", "遊び方ガイドに初心者向けのコツを追加。"]],
   "otherTitle": "ほかの応援方法",
   "other": "ゲームの紹介、不具合の報告、改善案も歓迎します。お時間を割いてくださり、ありがとうございます。",
   "feedback": "感想・不具合の報告",
@@ -114,6 +130,8 @@ const PROJECT_COPY = {
 },
 "ko": {
   "paymentTitle": "결제와 개인정보",
+  "highlightsTitle": "이 버전의 특징", "highlights": ["무료이며 플레이어 계정도 광고도 없습니다.", "5–10명이 한 테이블에서 또는 각자의 통화로 플레이할 수 있습니다.", "숨겨진 역할은 브라우저 간에 암호화됩니다.", "연결이 끊겨도 다시 접속할 수 있고 호스트를 넘길 수 있습니다.", "9개 언어, 휴대폰과 데스크톱 모두 지원."],
+  "updatesTitle": "최근 업데이트", "updates": [["2026년 11월", "오프라인 플레이어가 있을 때 시작 전 확인, 더 명확한 대기실 버튼, 휴대폰에서 읽기 쉬운 테이블, 간결해진 결과 화면."], ["2026년 11월", "플레이 방법 가이드에 초보자 팁 추가."]],
   "otherTitle": "다른 후원 방법",
   "other": "게임 공유, 버그 제보, 개선 제안도 환영합니다. 시간을 내어 도와주셔서 감사합니다.",
   "feedback": "의견 및 버그 제보",

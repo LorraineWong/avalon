@@ -2,6 +2,14 @@
 <h1 align="center">PlayAvalonNow · Avalon Online</h1>
 <p align="center"><strong><a href="https://playavalonnow.com/">Play Now</a></strong> · <a href="https://playavalonnow.com/how-to-play/en/">How to Play</a> · <a href="docs/README.md">Documentation</a> · <a href="README.zh-CN.md">简体中文</a></p>
 <p align="center">A free browser game of hidden roles, deduction and betrayal for <strong>5–10 friends</strong>. No sign-up or download required.</p>
+<p align="center">Free · No ads · No sign-up · 9 languages · Phone and desktop</p>
+
+<p align="center"><img src="docs/screenshots/game-desktop.png" width="820" alt="A five-player Avalon game in progress: the round table shows seats, the Quest track and the current team vote"></p>
+<p align="center">
+  <img src="docs/screenshots/home-mobile.png" width="200" alt="Home screen on a phone: create or join a room with a nickname">
+  <img src="docs/screenshots/game-mobile.png" width="200" alt="Voting on a phone: approve or reject the proposed team">
+  <img src="docs/screenshots/result-desktop.png" width="380" alt="Results screen: Good wins after the Assassin misses Merlin">
+</p>
 
 ## Play with friends
 
@@ -17,6 +25,7 @@ Use a voice call for remote games, or talk around the same table. Each player ne
 - 17 character types, role presets and optional modules, including Lady of the Lake and Excalibur.
 - Mobile and desktop layouts, light and dark themes, nine languages: English, 简体中文, 繁體中文, Русский, Español, Português, Tiếng Việt, 日本語 and 한국어.
 - Encrypted roles and actions, local deduction notes, reconnect support and host handoff.
+- A warning before starting with an offline player, and a first-game tips section in the guide.
 
 ## Why I made it
 
@@ -83,8 +92,6 @@ Focused pull requests and reproducible bug reports are welcome. For UI issues, i
 An unofficial fan project, unaffiliated with the creators or publishers of _The Resistance: Avalon_. Game names and concepts belong to their respective rights holders. Please support the official board game.
 
 Roles are encrypted between browsers, but the host browser remains trusted. See the [security policy](.github/SECURITY.md) for the threat model and private vulnerability reporting.
-
-<!-- Project-site /avalon/robots.txt is not a host-root robots file. Submit sitemap.xml through Search Console. 项目路径 robots.txt 不是站点根规则；通过 Search Console 提交 sitemap。 -->
 
 Licensing: source code and documentation are under the [MIT License](LICENSE). Images are [not included in that licence](site/assets/LICENSE.md); see [NOTICE](NOTICE) for the full scope. Third-party notices and game rights remain separate.
 

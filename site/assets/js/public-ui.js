@@ -21,9 +21,8 @@
       document.querySelector('main').innerHTML=window.AvalonProject.render(lang);
       document.querySelector('main').classList.add('project-page');
     } else if(kind!=='guide'){
-      document.querySelector('main').innerHTML=window.AvalonPolicies.get(lang,kind);
+      const policy=window.AvalonPolicies.get(lang,kind);document.querySelector('main').innerHTML=kind==='privacy'&&window.AvalonPrivacyPage?window.AvalonPrivacyPage(policy,lang):policy;
       document.querySelector('main h1').textContent=l[kind==='privacy'?2:3];
-      if(kind==='privacy'){document.querySelector('#privacy-additions')?.remove();document.querySelector('main').insertAdjacentHTML('beforeend','<section id="privacy-additions">'+(window.AvalonPrivacyAdditions?.[lang]||'')+'</section>');}
     }
     if(kind==='privacy'||kind==='legal') decoratePolicy();
     document.documentElement.lang=registry.languages.find(x=>x.id===lang).tag;
@@ -31,7 +30,7 @@
   }
   function decoratePolicy(){
     const main=document.querySelector('main');
-    const headings=[...main.querySelectorAll('h2')];
+    const headings=[...main.querySelectorAll('h2')].filter(h=>!h.closest('.policy-glance')); // The summary box is not a policy section.
     const nav=document.createElement('nav');nav.className='policy-toc';
     nav.setAttribute('aria-label',registry.packs[lang].shell[kind==='privacy'?2:3]);
     headings.forEach((heading,i)=>{heading.id='section-'+(i+1);const a=document.createElement('a');a.href='#'+heading.id;a.textContent=String(i+1).padStart(2,'0')+' · '+heading.textContent;nav.append(a);});
