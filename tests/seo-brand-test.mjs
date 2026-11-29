@@ -10,14 +10,14 @@ try{
   const read=route=>readFileSync(path.join(out,route));
   const html=route=>read(route+'index.html').toString();
   const version=read('service-worker.js').toString().match(/avalon-shell-v(\d+)/)[1];
-  const home=html(''),title='Play Avalon Online Free | PlayAvalonNow';
+  const home=html(''),title='Play Avalon Online with Friends | PlayAvalonNow';
   for(const file of readdirSync(path.join(out,'dev')).filter(name=>name.endsWith('.html'))){
     const meta=elements(read('dev/'+file).toString(),'meta');
     assert.ok(meta.some(tag=>tag.name==='robots'&&tag.content.split(/[\s,]+/).includes('noindex')),'development page must not be indexed: '+file);
   }
   assert.ok(home.includes('<title>'+title+'</title>'));
-  assert.ok(home.includes('Create a private room, invite your friends and enjoy social deduction in your browser. No signup or download.'));
-  const description='Play Avalon online for free with 5–10 players. Create a private room, invite your friends and enjoy social deduction in your browser. No signup or download.';
+  assert.ok(home.includes('at one table or on your own voice call'),'home explains that discussion happens in person or on a call');
+  const description='Play Avalon with 5–10 players at one table or on your own voice call. Phones deal hidden roles and run votes and Quests. Free, no signup or download.';
   for(const field of ['description','og:description','twitter:description'])assert.equal(elements(home,'meta').find(m=>m.name===field||m.property===field)?.content,description,'home '+field);
   assert.ok(!home.includes('5–10 friends'),'player count includes the host');
   assert.match(home,/<p id="startup-status"[^>]*role="status">Loading game…<\/p>/);

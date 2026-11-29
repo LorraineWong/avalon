@@ -74,7 +74,7 @@ export function writeContentPages(root,out){
   }
   // Page-name roots have a useful default even when typed without a language.
   for(const name of Object.values(names)){
-    const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Avalon Online</title><link rel="canonical" href="'+origin+name+'/en/"><meta http-equiv="refresh" content="0;url=en/"></head><body><p><a href="en/">Continue to Avalon Online</a></p></body></html>';
+    const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlayAvalonNow</title><link rel="canonical" href="'+origin+name+'/en/"><meta http-equiv="refresh" content="0;url=en/"></head><body><p><a href="en/">Continue to Avalon Online</a></p></body></html>';
     writeFileSync(path.join(out,name,'index.html'),html);
   }
   const redirects=[];

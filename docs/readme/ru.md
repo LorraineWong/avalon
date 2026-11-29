@@ -1,11 +1,11 @@
-<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="Avalon Online"></p>
-<h1 align="center">PlayAvalonNow · Avalon Online</h1>
+<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="PlayAvalonNow"></p>
+<h1 align="center">PlayAvalonNow</h1>
 <p align="center"><a href="../../README.md">English</a> · <a href="zh-CN.md">简体中文</a> · <a href="zh-TW.md">繁體中文</a> · <a href="ru.md"><strong>Русский</strong></a> · <a href="es.md">Español</a> · <a href="pt.md">Português</a> · <a href="vi.md">Tiếng Việt</a> · <a href="ja.md">日本語</a> · <a href="ko.md">한국어</a></p>
 <p align="center">Неофициальная браузерная адаптация <em>The Resistance: Avalon</em> для <strong>5–10 игроков</strong>. Создайте приватную комнату, пригласите друзей и играйте в социальную дедукцию со скрытыми ролями. Бесплатно, без рекламы, регистрации игрока и скачивания.</p>
 <p align="center"><a href="https://playavalonnow.com/?lang=ru">Играть</a> · <a href="https://playavalonnow.com/how-to-play/ru/">Как играть</a> · <a href="../README.md">Документация</a> · <a href="https://playavalonnow.com/about/ru/">О проекте</a></p>
 <p align="center"><sub>Независимый фанатский проект, не разрешённый и не одобренный авторами или издателями оригинала. Поддержите официальную настольную игру.</sub></p>
 
-<p align="center"><a href="https://playavalonnow.com/?lang=ru"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Промопостер Avalon Online: пять игроков со скрытыми ролями и картами голосования за команду."></a></p>
+<p align="center"><a href="https://playavalonnow.com/?lang=ru"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Промопостер PlayAvalonNow: пять игроков со скрытыми ролями и картами голосования за команду."></a></p>
 
 ## Игра с друзьями
 

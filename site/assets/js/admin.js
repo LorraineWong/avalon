@@ -130,7 +130,7 @@
     html('traffic-metrics',metric('pageViews',num(visits.views),joined('PV',change(visits.views,pastVisits?.views)))+metric('sessions',num(visits.sessions),change(visits.sessions,pastVisits?.sessions))+ratioMetric('engagement',visits.engaged,visits.sessions)+ratioMetric('createConversion',visits.createdSessions,visits.homeSessions,t('homeCohort')));
     html('page-ranking',table(['pageRanking','pageViews','sessions'],visits.pages.map(r=>[rank(t(r.name),r.count,visits.pages[0]?.count),num(r.count),num(r.sessions)])));
     html('click-ranking',table(['buttonLabel','clicks','countSessions','shareOfSessions'],visits.buttons.map(r=>[rank(t('click_'+r.name),r.count,visits.buttons[0]?.count),num(r.count),num(r.sessions),esc(percent(r.sessions,visits.sessions))])));
-    html('sources',breakdown(Object.fromEntries(Object.entries(visits.sources).map(([key,n])=>[t(key),n]))));
+    html('sources',Object.keys(visits.sources).length?table(['sources','sessions','createConversion'],Object.entries(visits.sources).sort(([,a],[,b])=>b-a).map(([key,n])=>[rank(t(key),n,Math.max(...Object.values(visits.sources))),num(n),esc(percent(visits.sourceRooms?.[key]||0,n))])):empty());
     html('screens',breakdown(Object.fromEntries(Object.entries(visits.screens).map(([key,n])=>[t(key),n]))));
     html('returning',visits.browsers?breakdown({[t('uniqueBrowsers')]:visits.browsers,[t('returning')]:visits.returning})+'<p class="note">'+esc(t('returning')+' · '+percent(visits.returning,visits.browsers))+'</p>':empty());
     html('languages',breakdown(Object.fromEntries(Object.entries(visits.languages).sort(([,a],[,b])=>b-a).map(([key,n])=>[languages[key]||t('unknown'),n]))));
