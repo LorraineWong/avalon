@@ -7,17 +7,6 @@
 
 <p align="center"><a href="https://playavalonnow.com/?lang=ko"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Avalon Online 홍보 이미지: 역할을 숨기고 팀 투표 카드를 고르는 다섯 명의 플레이어."></a></p>
 
-<details>
-<summary>스크린샷 더 보기</summary>
-
-<p align="center"><img src="../screenshots/game-desktop.png" width="900" alt="아발론 게임 화면: 원탁 좌석, 퀘스트 진행 상황, 팀 투표."></p>
-
-<p align="center">
-  <img src="../screenshots/game-mobile.png" width="180" alt="휴대전화에서 팀 투표하기.">
-  <img src="../screenshots/result-desktop.png" width="580" alt="게임 결과와 공개된 역할.">
-</p>
-</details>
-
 ## 친구와 플레이
 
 1. 닉네임을 입력하고 방을 만드세요.
@@ -61,6 +50,8 @@ python3 -m http.server 4173 --directory dist
 ## 프로젝트와 라이선스
 
 코드와 문서는 [MIT](../../LICENSE)입니다. 이미지는 [해당 라이선스에서 제외](../../site/assets/LICENSE.md)되며 [NOTICE](../../NOTICE)를 참고하세요. 원작의 권리와 외부 라이브러리 라이선스는 별도로 적용됩니다.
+
+원작 보드게임 The Resistance: Avalon은 Don Eskridge가 디자인하고 Indie Boards & Cards가 출판했습니다. [원작 보드게임 공식 사이트](https://indieboardsandcards.com/our-games/the-resistance-avalon/).
 
 역할을 암호화하더라도 방장 브라우저를 신뢰하는 설계입니다. 위협 모델과 비공개 취약점 보고는 [보안 정책](../../.github/SECURITY.md)을 참고하세요.
 

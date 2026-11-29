@@ -140,3 +140,8 @@
 @media(max-width:400px){
   :root[data-theme] main.wrap.document-page .project-highlights{grid-template-columns:1fr}
 }
+
+/* Contact icons retain the address as the accessible link name. */
+:root[data-theme] .mail-icon{margin-inline-end:.4em}
+:root[data-theme] main.wrap.document-page .project-original{color:var(--ink-muted);font-size:14px;line-height:1.75;margin:20px 0 28px}
+:root[data-theme] main.wrap.document-page .project-original a{display:inline-flex;align-items:center;gap:6px}
