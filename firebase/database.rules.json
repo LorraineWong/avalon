@@ -96,6 +96,9 @@
           },
           "attempt": {
             ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5"
+          },
+          "internal": {
+            ".validate": "newData.isBoolean() && newData.val() === true"
           }
         }
       },
@@ -167,6 +170,9 @@
           },
           "attempt": {
             ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5"
+          },
+          "internal": {
+            ".validate": "newData.isBoolean() && newData.val() === true"
           }
         }
       },
@@ -208,6 +214,9 @@
           },
           "$other": {
             ".validate": false
+          },
+          "internal": {
+            ".validate": "newData.isBoolean() && newData.val() === true"
           }
         }
       },
@@ -297,7 +306,7 @@
             ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
           },
           "source": {
-            ".validate": "newData.val() === 'direct' || newData.val() === 'internal' || newData.val() === 'search' || newData.val() === 'social' || newData.val() === 'other'"
+            ".validate": "newData.val() === 'direct' || newData.val() === 'invite' || newData.val() === 'internal' || newData.val() === 'search' || newData.val() === 'social' || newData.val() === 'other'"
           },
           "screen": {
             ".validate": "newData.val() === 'small' || newData.val() === 'medium' || newData.val() === 'large'"
@@ -444,6 +453,41 @@
           },
           "country": {
             ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{2}$/)"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "errors": {
+        ".read": "auth != null && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid && query.orderByChild === 'day' && query.limitToLast > 0 && query.limitToLast <= 500",
+        ".indexOn": [
+          "day"
+        ],
+        "$id": {
+          ".read": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || (auth != null && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid))",
+          ".write": "auth != null && newData.child('uid').val() === auth.uid && $id === auth.uid + '_' + newData.child('day').val() + '_' + newData.child('version').val() + '_' + newData.child('kind').val() + '_' + newData.child('screen').val() && (data.exists() ? data.child('uid').val() === auth.uid && newData.child('count').val() > data.child('count').val() && newData.child('count').val() <= data.child('count').val() + 5 : newData.child('count').val() <= 5)",
+          ".validate": "newData.hasChildren(['uid','day','version','kind','screen','count','updatedAt'])",
+          "uid": {
+            ".validate": "newData.isString() && newData.val() === auth.uid"
+          },
+          "day": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+          },
+          "version": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{1,6}$/)"
+          },
+          "kind": {
+            ".validate": "newData.val() === 'script' || newData.val() === 'promise'"
+          },
+          "screen": {
+            ".validate": "newData.val() === 'small' || newData.val() === 'medium' || newData.val() === 'large'"
+          },
+          "count": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 1000"
           },
           "updatedAt": {
             ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"

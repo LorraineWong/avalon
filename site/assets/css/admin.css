@@ -55,3 +55,12 @@
 .operator #message[data-tone=error]{border-color:color-mix(in srgb,var(--evil-ink) 45%,var(--border));background:var(--evil-wash);color:var(--evil-ink)}
 @keyframes operator-progress{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.operator #message::before{animation:none!important}}
+
+/* Data-quality labels and the owner's opt-out links. */
+.operator .pill.recovered{margin-left:8px;color:var(--accent);background:var(--accent-wash)}
+.operator .funnel-gap{margin:12px 0 0;color:var(--accent)}
+.operator .internal-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.operator .internal-links a{text-decoration:underline;text-underline-offset:4px}
+.operator .metric.low-sample>b{color:var(--ink-dim)}
+.operator .metric.low-sample>small{color:var(--accent)}
+.operator .pill.suspected{color:var(--evil-ink);background:var(--evil-wash)}

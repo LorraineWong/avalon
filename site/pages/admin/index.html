@@ -9,20 +9,20 @@
   <title>Avalon · Operations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site-shell.css?v=55">
-  <link rel="stylesheet" href="../assets/css/theme.css?v=55">
-  <link rel="stylesheet" href="./_/style.css?v=55">
+  <link rel="stylesheet" href="../assets/css/site-shell.css?v=56">
+  <link rel="stylesheet" href="../assets/css/theme.css?v=56">
+  <link rel="stylesheet" href="./_/style.css?v=56">
   <script defer src="../vendor/firebase-app-compat.js"></script>
   <script defer src="../vendor/firebase-auth-compat.js"></script>
   <script defer src="../vendor/firebase-database-compat.js"></script>
   <script defer src="../vendor/firebase-app-check-compat.js"></script>
-  <script defer src="../config/app-check.js?v=55"></script>
-  <script defer src="../assets/js/app-check.js?v=55"></script>
-  <script defer src="./_/config.js?v=55"></script>
-  <script defer src="./_/copy.js?v=55"></script>
-  <script defer src="../assets/js/country-codes.js?v=55"></script>
-  <script defer src="./_/model.js?v=55"></script>
-  <script defer src="./_/console.js?v=55"></script>
+  <script defer src="../config/app-check.js?v=56"></script>
+  <script defer src="../assets/js/app-check.js?v=56"></script>
+  <script defer src="./_/config.js?v=56"></script>
+  <script defer src="./_/copy.js?v=56"></script>
+  <script defer src="../assets/js/country-codes.js?v=56"></script>
+  <script defer src="./_/model.js?v=56"></script>
+  <script defer src="./_/console.js?v=56"></script>
 </head>
 <body class="operator">
   <header class="operator-header"><a href="https://playavalonnow.com/" class="av-brand"><img src="../assets/brand-mark-dark.svg" id="mark" alt="" width="36" height="40"><span><b>AVALON</b><small data-copy="readOnly"></small></span></a><div class="tools"><select id="language" aria-label="Language"></select><button id="theme" class="icon-button" aria-label="Theme"><span data-icon="sun"></span></button><button id="logout" class="icon-button" hidden><span data-icon="logout"></span></button></div></header>
@@ -40,7 +40,7 @@
       <section id="gate" class="panel gate"><span class="eyebrow" data-copy="eyebrow"></span><h1 data-copy="access"></h1><p data-copy="accessHint"></p><button id="login" class="primary" data-copy="login"></button><p id="message" role="status" aria-live="polite" aria-atomic="true" hidden></p></section>
       <div id="dashboard" hidden>
         <div class="page-heading"><div><span class="eyebrow" data-copy="readOnly"></span><h1 id="page-title" tabindex="-1"></h1><p id="page-description" class="page-description"></p></div><span id="connection" class="connection"></span></div>
-        <div class="toolbar">
+        <div class="toolbar" id="toolbar">
           <div class="filter-controls">
             <label class="filter-field" for="range"><span data-copy="range"></span><select id="range"><option value="1" data-copy="day1"></option><option value="7" data-copy="day7" selected></option><option value="30" data-copy="day30"></option><option value="custom" data-copy="custom"></option></select></label>
             <div class="date-range">
@@ -52,7 +52,7 @@
           </div>
           <div class="toolbar-meta"><span id="date-pending" class="note" hidden data-copy="pendingFilter"></span><span id="updated" class="note"></span></div>
         </div>
-        <div class="coverage-row"><div id="coverage" class="coverage" role="status"></div><button id="more" data-copy="more" hidden></button><details class="data-notes"><summary><span data-icon="info"></span><span data-copy="coverage"></span></summary><div><p data-copy="scopeV2"></p><p data-copy="trafficHint"></p><p data-copy="pvDefinition"></p><p data-copy="sessionDefinition"></p><p data-copy="clickDefinition"></p></div></details></div>
+        <div class="coverage-row" id="coverage-row"><div id="coverage" class="coverage" role="status"></div><button id="more" data-copy="more" hidden></button><details class="data-notes"><summary><span data-icon="info"></span><span data-copy="coverage"></span></summary><div><p data-copy="scopeV2"></p><p data-copy="trafficHint"></p><p data-copy="pvDefinition"></p><p data-copy="sessionDefinition"></p><p data-copy="clickDefinition"></p></div></details></div>
         <section data-panel="overview">
           <div id="metrics" class="metrics"></div><div id="live-strip" class="live-strip"></div>
           <section class="panel traffic-feature"><div class="section-head"><h2 data-copy="trafficTrend"></h2><button class="text-action" data-go="traffic"><span data-copy="traffic"></span><span data-icon="arrow"></span></button></div><div id="overview-traffic"></div></section>
@@ -65,6 +65,8 @@
           <div class="two-column equal"><section class="panel"><h2 data-copy="pageRanking"></h2><div id="page-ranking"></div></section><section class="panel"><h2 data-copy="sources"></h2><div id="sources"></div></section></div>
           <section class="panel"><h2 data-copy="clickRanking"></h2><div id="click-ranking"></div></section>
           <div class="two-column equal"><section class="panel"><h2 data-copy="eventResults"></h2><div id="event-results"></div></section><section class="panel"><h2 data-copy="screens"></h2><div id="screens"></div></section></div>
+          <div class="two-column equal"><section class="panel"><h2 data-copy="returningTitle"></h2><p class="note" data-copy="returningHint"></p><div id="returning"></div></section><section class="panel"><h2 data-copy="languagesTitle"></h2><div id="languages"></div></section></div>
+          <section class="panel internal-device"><h2 data-copy="internalTitle"></h2><p class="note" data-copy="internalHint"></p><div class="internal-links"><a class="text-action" href="https://playavalonnow.com/?internal=on" target="_blank" rel="noopener" data-copy="internalOn"></a><a class="text-action" href="https://playavalonnow.com/?internal=off" target="_blank" rel="noopener" data-copy="internalOff"></a></div></section>
         </section>
         <section data-panel="origins" hidden>
           <p class="country-explainer" data-copy="countryHint"></p>
@@ -77,11 +79,13 @@
         <section data-panel="analysis" hidden>
           <div id="quality" class="metrics"></div>
           <div class="two-column"><section class="panel"><h2 data-copy="partySize"></h2><p class="note" data-copy="sizeHint"></p><div id="distribution"></div></section><section class="panel"><h2 data-copy="hours"></h2><div id="hours"></div></section></div>
+          <div class="two-column equal"><section class="panel"><h2 data-copy="lobbyFillTitle"></h2><p class="note" data-copy="lobbyFillHint"></p><div id="lobby-fill"></div></section><section class="panel"><h2 data-copy="stalledTitle"></h2><p class="note" data-copy="stalledHint"></p><div id="stalled"></div></section></div>
           <section class="panel"><h2 data-copy="moduleUse"></h2><div id="modules"></div></section>
           <section class="panel"><div class="section-head"><h2 data-copy="games"></h2><select id="game-players" aria-label="Players"><option value="" data-copy="allPlayers"></option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div><div id="games"></div></section>
         </section>
         <section data-panel="health" hidden>
           <div id="health-metrics" class="metrics"></div><p class="note" data-copy="healthScope"></p>
+          <section class="panel"><h2 data-copy="clientErrors"></h2><p class="note" data-copy="clientErrorsHint"></p><div id="client-errors"></div></section>
           <details class="panel technical"><summary><span data-icon="settings"></span><span data-copy="diagnostics"></span><span data-icon="chevron"></span></summary><h3 data-copy="errorDetails"></h3><div id="health"></div></details>
         </section>
         <footer><span data-icon="lock"></span><span data-copy="footerV2"></span></footer>
