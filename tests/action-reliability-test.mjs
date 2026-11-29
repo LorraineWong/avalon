@@ -28,16 +28,29 @@ function context(extra={}){
  await c.createRoom();assert.equal(c.S.code,null);assert.equal(c.S.ui.busy,false);assert.deepEqual(messages,['writeFail']);
 }
 // No partial role delivery: encryption failure must leave the lobby untouched.
-for(const fail of [true,false]){
- const commits=[],events=[];
+const startContext=(fail,online,commits,events,confirms)=>{
  const {c}=context({isHost:()=>true,lobbyOrder:()=>['host','guest'],buildRoles:()=>({roles:['merlin','assassin']}),shuffle:a=>a,
  side:r=>r==='merlin'?'good':'evil',rnd:()=>0,SIZES:{2:[2,2,2,2,2]},privateRoleData:id=>({id}),
  enc:async(_pub,obj)=>{if(fail)throw Error('crypto failure');return {encrypted:obj};},
- Net:{ref:{update:async v=>commits.push(v)}},recordEvent:(...e)=>events.push(e)});
+ nickOf:id=>id==='guest'?'Sara':'Alex',extra:k=>k==='offlineStartOne'?'{0} is offline':k,askConfirm:(...a)=>confirms.push(a),
+ Net:{isOnline:id=>online.includes(id),ref:{update:async v=>commits.push(v)}},recordEvent:(...e)=>events.push(e)});
  c.S.game={status:'lobby',settings:{},code:'ABCDE',created:1};c.S.seats={host:{pub:{},nick:'A'},guest:{pub:{},nick:'B'}};
- vm.runInContext(section('async function startGame(){','async function playAgain(){'),c);
- await c.startGame();assert.equal(c.S.ui.busy,false);assert.equal(commits.length,fail?0:1);
+ vm.runInContext(section('function offlineSeated(){','async function playAgain(){'),c);
+ return c;
+};
+for(const fail of [true,false]){
+ const commits=[],events=[],confirms=[];
+ const c=startContext(fail,['host','guest'],commits,events,confirms);
+ await c.startGame();assert.equal(c.S.ui.busy,false);assert.equal(commits.length,fail?0:1);assert.equal(confirms.length,0);
  if(!fail){assert.deepEqual(Object.keys(commits[0]).sort(),['game','sec/guest','sec/host','sec/master']);assert.equal(JSON.parse(commits[0].game.j).status,'play');assert.equal(events[0][0],'game_started');}
+}
+// An offline seated player needs an explicit "start anyway" before roles are dealt.
+{
+ const commits=[],events=[],confirms=[];
+ const c=startContext(false,['host'],commits,events,confirms);
+ await c.startGame();assert.equal(commits.length,0,'offline player must not be dealt in silently');
+ assert.equal(confirms.length,1);assert.equal(confirms[0][0],'Sara is offline');assert.equal(confirms[0][1],'start');assert.deepEqual(Array.from(confirms[0][3]),['guest']);
+ await c.startGame(true);assert.equal(commits.length,1,'confirmed start deals roles');assert.equal(c.S.ui.busy,false);
 }
 // Action encryption and writes share one busy period, and merge the latest seat.
 {
@@ -81,9 +94,9 @@ console.log('Action reliability: duplicate creation, reservation failure, atomic
  const commits=[];
  const {c}=context({isHost:()=>true,lobbyOrder:()=>['host','guest'],buildRoles:()=>({roles:['lancelotGood','lancelotEvil']}),shuffle:a=>a,
  side:r=>r==='lancelotGood'?'good':'evil',rnd:()=>0,SIZES:{2:[2,2,2,2,2]},privateRoleData:id=>({id}),
- enc:async(_pub,obj)=>({encrypted:obj}),Net:{ref:{update:async updates=>commits.push(updates)}}});
+ enc:async(_pub,obj)=>({encrypted:obj}),Net:{isOnline:()=>true,ref:{update:async updates=>commits.push(updates)}}});
  c.S.game={status:'lobby',settings:{lancelot:true,lancelotSwitch:true},code:'ABCDE',created:1};c.S.seats={host:{pub:{},nick:'A'},guest:{pub:{},nick:'B'}};
- vm.runInContext(section('async function startGame(){','async function playAgain(){'),c);await c.startGame();
+ vm.runInContext(section('function offlineSeated(){','async function playAgain(){'),c);await c.startGame();
  const publicState=JSON.parse(commits[0].game.j),privateState=JSON.parse(commits[0]['sec/master'].j).box.encrypted;
  assert.equal(privateState.lancelotDeck.length,5);assert.equal(privateState.lancelotOffset,1);
  assert.doesNotMatch(JSON.stringify(publicState),/deck/i);assert.equal(publicState.lancelot.draws.length,1);
