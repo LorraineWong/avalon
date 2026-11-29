@@ -466,3 +466,23 @@ Role, module and brand-mark images have localized descriptive alt text. Game
 rules, engine, Firebase rules and the operator console logic are unchanged.
 URLs, sitemap entries and hreflang families are unchanged. Not deployed.
 Runtime/cache version is v64.
+
+## v65 single Invite entry
+
+The lobby room card now has one gold Invite button instead of Share, Copy link
+and QR. It opens the existing invite sheet (title "Invite players"), which shows
+the QR code with a "Scan to join this room" caption, the room code, Share and
+Copy invite link. Share uses native sharing where available; otherwise it copies
+the same localized title, description and link, so a pasted invitation (for
+example in WhatsApp) keeps its description. Copy invite link copies only the
+link. The manual link field now appears only after a copy fails. Closing the
+sheet returns focus to Invite. Tapping the room code still copies the code. On phones the room code and Invite
+sit side by side, and the "send the link" hint is now shown below them.
+The host's Start game and Leave room buttons are now the same size: side by side
+in equal columns on wider screens, stacked full width at 600px and below. New
+labels are bundled in all nine languages. In the guide's "This game's roles" tab every
+role card has the same height and its portrait fills the card. The
+remove-player confirmation shows the avatar and name without a background box.
+Game rules, engine, Firebase rules,
+analytics event names and URLs are unchanged. Not deployed. Runtime/cache
+version is v65.
