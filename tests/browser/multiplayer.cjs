@@ -157,7 +157,8 @@ const mock = `(()=>{let connected=true;window.auditConnected=v=>connected=v;cons
   const privateBoundaries = await Promise.all(
     pages.map((p) => p.evaluate(() => ({ host: isHost(), master: !!S.master, mine: !!S.mine }))),
   );
-  await pages[0].locator('[data-a=copy]').click();
+  await pages[0].locator('[data-a=invite]').click();
+  await pages[0].locator('#qrModal [data-a=copy]').click();
   await pages[0].waitForFunction(
     () => !document.querySelector('#toast').classList.contains('hidden') || S.ui.qrOpen,
   );
