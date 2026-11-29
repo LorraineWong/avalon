@@ -1,0 +1,26 @@
+Edited with the built-in OpenAI image_gen tool.
+Reference: avalon-poster-five-players-refined.png.
+Promotional concept artwork, not a literal gameplay screenshot.
+Existing image exclusions under NOTICE and site/assets/LICENSE.md apply.
+Keep project-status disclosure in adjacent README or post copy.
+
+Precise typography/art-direction edit of the supplied Avalon Online promotional poster.
+The RIGHT-SIDE scene is approved: preserve exactly FIVE people, their identities/positions/expressions/gestures, private role card, paired blue-check/red-X voting cards, refined matte navy table with fine gold bevel, five tiny Quest marks, cinematic light and blue arc. Do not redesign this illustration or move the people. Keep the same landscape framing.
+User feedback: the LEFT text feels monotonous, like a block of white sans-serif paragraphs. Redesign ONLY the left typography to be a sophisticated, expressive premium game campaign, with stronger editorial rhythm and information hierarchy. Keep it polished and restrained, not dense, ornate or loud.
+Brand masthead: retain 'AVALON' in its elegant ivory serif and smaller widely tracked 'ONLINE'; it remains distinct from the campaign message.
+Replace the current headline and supporting sentence with this exact SHORT campaign headline, arranged over three expressive lines:
+'Every friend.'
+'A hidden role.'
+'Who do you trust?'
+Art direction for headline: first two lines in a refined contemporary high-contrast serif, mixed case, beautifully kerned, ivory. 'hidden role' can take a restrained champagne-gold emphasis while the 'A' stays ivory. Final question in a smaller confident clean sans-serif, warm gold, giving a clear change in rhythm. The first line must not be tiny. Avoid a huge block of heavy white bold sans-serif. Set the lines with deliberate varied scale and generous leading. Add one subtle fine rule or a short vertical accent ONLY if it reinforces the typography.
+Below the headline, place one small clean sans-serif line that explains the experience:
+'Bluff. Debate. Uncover the truth.'
+Then a neat three-column benefits strip, lightweight and without pill boxes:
+large '5–10' with small 'PLAYERS' below,
+large 'FREE' with small 'TO PLAY' below,
+large 'NO' with small 'SIGN-UP' below.
+Use readable restrained type, subtle separators, consistent baseline. This strip conveys information rather than competing with the headline. No icons needed, no rounded badges or oversized button.
+Small quiet footer signature at bottom left:
+'playavalonnow.com'
+These are the ONLY words. Remove all old headline/support/feature wording before adding the new copy; no duplicate phrases.
+Preserve clean left-side margins and a consistent text-column edge. Everything must fit in the existing left approximately 40% with no overlap into the players. Brand, headline, explanation, benefits, URL must have visibly DIFFERENT weights/scales/spacings, not five equally weighted blocks. Use ivory/champagne, no extra accent color. Tiny texture and subtle metallic light in the brand are okay, but no exaggerated bevel, glitter, fiery lettering or calligraphic ornament. Keep readable at GitHub README width. The emotional promise is hidden identities among friends, intelligent bluffing and suspense; the typography should carry that feeling while the right scene stays intact.

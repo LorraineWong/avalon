@@ -344,3 +344,71 @@ must already be live.
 - Terms text is otherwise unchanged. Policies outside English/Simplified Chinese still keep
   their earlier structure; native-speaker review remains advisable.
 Runtime/cache version is v58.
+
+## v59 public-page consistency and private action reliability (local, not deployed)
+
+- Public documents share a 16px reading scale and constrained prose. Privacy and
+  Terms use the same static/runtime policy composer: the summary precedes the
+  contents, desktop contents sit beside the text, and mobile contents collapse.
+  Keyboard selection closes mobile contents, focuses the target heading and
+  preserves direct section links after reload. Static contents work without JS.
+- All nine guide sources explain goals and the game loop before player setup,
+  with navigation in matching reading order. Existing URLs and section IDs stay.
+- About in all nine languages places the independently maintained, unauthorised
+  fan-project notice near the introduction, gives highlights and contact their
+  own headings, and places optional support after credits and updates.
+  Both READMEs surface the same project status before the screenshots.
+- Privacy summaries distinguish player registration from random Firebase
+  identifiers, and describe usage/error statistics as first-party statistics
+  with identifiers. Collection, providers, retention and opt-out behavior are
+  unchanged; this is a wording clarification, not a compliance certification.
+- Loyalty inspection results now commit atomically with the next phase.
+  Successful recruitment commits the recipient payload, recoverable host master
+  and public phase together. Failed encryption/writes leave the master unchanged.
+  The existing private-update mechanism also preserves simultaneous Lancelot
+  changes. No database schema or rule change is needed.
+- Validation: offline suite; focused failure/retry cases for Lady, Cleric,
+  Trickster, recruitment and combined Lancelot changes; 144 browser layout
+  checks (nine languages, two themes, 320px and 1280px, four public page types);
+  keyboard contents, hash reload and the simulated render-stability page.
+  Evidence: test-results/public-v59-20261129/.
+
+These are local/simulated checks. Live Firebase, a new production deployment
+and real-device testing have not been performed for v59. Follow the protected
+release path above before publication. Runtime/cache version is v59.
+
+## v60 editorial layouts for About, Privacy and Terms (local, not deployed)
+
+- The three page types share a document header and a dedicated, scoped
+  `public-pages.css`. About uses a project column and a compact contact/support
+  sidebar, numbered highlights and consistent secondary disclosures. Repetitive
+  support copy is shortened in all nine translations; payment and free-play
+  disclosures remain available.
+- Privacy and Terms use a narrow left contents rail and a constrained reading
+  column. Each section groups its heading and paragraphs semantically. Contents
+  collapse on phones/tablets and highlight the current section while scrolling.
+  Existing numbered anchors, keyboard focus and deep-link reload behavior remain.
+- Every original privacy/terms paragraph is preserved. The static publication
+  test compares those paragraphs in all nine languages to prevent a visual
+  reorganisation from silently removing factual disclosures.
+- Validation: the full offline suite and 216 browser layout checks (three page
+  types, nine languages, both themes, 320/390/768/1280px), plus keyboard
+  disclosures, active sections, heading focus and section-link reloads.
+  Evidence: `test-results/public-v60-20261129/`.
+
+v60 includes the earlier unpublished v59 fixes. It adds no database or
+collection behavior change. Production deployment and live Firebase validation
+have not been performed. Runtime/cache version is v60; publish via the existing
+protected release path.
+
+## v61 About presentation (local, not deployed)
+
+Remove the About updates section and its copy from all nine language bundles.
+Project credits are a normal visible section with a heading and paragraphs.
+The concise README now links to eight translations under `docs/readme/`, leaving
+only the English entry at the repository root. All versions use the selected
+five-player promotional poster and keep real game screenshots in a disclosure.
+The packaging map preserves the former published Chinese README URL.
+Local validation: offline suite and 36 About browser cases covering nine
+languages, both themes and 320/1280px widths. Evidence is in
+`test-results/about-v61-20261129/`. Runtime/cache version is v61.

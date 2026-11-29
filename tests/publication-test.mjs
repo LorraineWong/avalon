@@ -4,7 +4,8 @@ import os from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {prepareSite} from '../scripts/prepare-site.mjs';
-import {languages,sourceForPublic} from '../scripts/site-layout.mjs';
+import {languages,readmes,sourceForPublic} from '../scripts/site-layout.mjs';
+import {elements} from './helpers/html.mjs';
 const first=mkdtempSync(path.join(os.tmpdir(),'avalon-site-first-')),second=mkdtempSync(path.join(os.tmpdir(),'avalon-site-second-'));
 function hashes(root,dir=''){
  return readdirSync(path.join(root,dir)).sort().flatMap(name=>{const relative=path.join(dir,name),full=path.join(root,relative);return lstatSync(full).isDirectory()?hashes(root,relative):[[relative,createHash('sha256').update(readFileSync(full)).digest('hex')]];});
@@ -22,6 +23,15 @@ try{
   assert.equal((published.match(/class="[^"]*\bmodule-reference\b[^"]*"/g)||[]).length,3,'publish module quick reference');
  }
  const files=hashes(first).map(([name])=>name);
+ for(const name of [...readmes,'README.zh-CN.md']){
+  const readme=readFileSync(path.join(first,name),'utf8');
+  const languageLinks=elements(readme,'a').filter(link=>link.href?.endsWith('.md')).slice(0,readmes.length);
+  assert.deepEqual(languageLinks.map(link=>path.posix.normalize(path.posix.join(path.posix.dirname(name),link.href))),readmes,'language navigation resolves from '+name);
+  for(const image of elements(readme,'img').filter(image=>!/^https?:/.test(image.src))){
+   assert.ok(files.includes(path.posix.normalize(path.posix.join(path.posix.dirname(name),image.src))),'README image resolves from '+name);
+  }
+ }
+ assert.ok(!readmes.includes('README.zh-CN.md'),'Chinese source is grouped under docs/readme; only its published alias remains');
  assert.ok(files.includes('index.html')&&files.includes('service-worker.js')&&files.includes('assets/js/game-base.js'));
  assert.ok(files.includes('docs/RELEASE.md'),'preserve published maintenance URL');
  assert.ok(files.every(file=>!file.startsWith('site/')&&!file.startsWith('tests/')&&!file.startsWith('firebase/')&&!file.includes('.git/')),'exclude maintenance internals');

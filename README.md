@@ -1,69 +1,41 @@
-<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="80" height="80" alt="Avalon Online"></p>
+<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="Avalon Online"></p>
 <h1 align="center">PlayAvalonNow · Avalon Online</h1>
-<p align="center"><strong><a href="https://playavalonnow.com/">Play Now</a></strong> · <a href="https://playavalonnow.com/how-to-play/en/">How to Play</a> · <a href="docs/README.md">Documentation</a> · <a href="README.zh-CN.md">简体中文</a></p>
-<p align="center">A free browser game of hidden roles, deduction and betrayal for <strong>5–10 friends</strong>. No sign-up or download required.</p>
-<p align="center">Free · No ads · No sign-up · 9 languages · Phone and desktop</p>
+<p align="center"><a href="README.md"><strong>English</strong></a> · <a href="docs/readme/zh-CN.md">简体中文</a> · <a href="docs/readme/zh-TW.md">繁體中文</a> · <a href="docs/readme/ru.md">Русский</a> · <a href="docs/readme/es.md">Español</a> · <a href="docs/readme/pt.md">Português</a> · <a href="docs/readme/vi.md">Tiếng Việt</a> · <a href="docs/readme/ja.md">日本語</a> · <a href="docs/readme/ko.md">한국어</a></p>
+<p align="center">An unofficial browser adaptation of <em>The Resistance: Avalon</em> for <strong>5–10 players</strong>. Create a private room, invite friends, and play a game of hidden roles and deduction. Free, with no ads, player registration or download.</p>
+<p align="center"><a href="https://playavalonnow.com/?lang=en">Play</a> · <a href="https://playavalonnow.com/how-to-play/en/">How to Play</a> · <a href="docs/README.md">Documentation</a> · <a href="https://playavalonnow.com/about/en/">About</a></p>
+<p align="center"><sub>Independent fan project. Not authorised or endorsed by the original designers or publishers. Please support the official board game.</sub></p>
 
-<p align="center"><img src="docs/screenshots/game-desktop.png" width="820" alt="A five-player Avalon game in progress: the round table shows seats, the Quest track and the current team vote"></p>
+<p align="center"><a href="https://playavalonnow.com/?lang=en"><img src="docs/screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Avalon Online promotional artwork: five players with hidden roles and team voting cards."></a></p>
+
+<details>
+<summary>More screenshots</summary>
+
+<p align="center"><img src="docs/screenshots/game-desktop.png" width="900" alt="Avalon gameplay: player seats around the round table, Quest progress and team voting."></p>
+
 <p align="center">
-  <img src="docs/screenshots/home-mobile.png" width="200" alt="Home screen on a phone: create or join a room with a nickname">
-  <img src="docs/screenshots/game-mobile.png" width="200" alt="Voting on a phone: approve or reject the proposed team">
-  <img src="docs/screenshots/result-desktop.png" width="380" alt="Results screen: Good wins after the Assassin misses Merlin">
+  <img src="docs/screenshots/game-mobile.png" width="180" alt="Team voting on a phone.">
+  <img src="docs/screenshots/result-desktop.png" width="580" alt="Game result and revealed roles.">
 </p>
+</details>
 
 ## Play with friends
 
 1. Enter a nickname and create a room.
 2. Share the invite link, room code or QR code.
-3. Choose a role preset and start when at least five players have joined.
+3. Choose a role preset and start once 5–10 players have joined.
 
-Use a voice call for remote games, or talk around the same table. Each player needs a private browser screen.
+Discuss around the same table or on your own voice call. Each player needs a private browser screen.
 
 ## Features
 
-- Full game flow: team proposals, voting, secret Quest cards, assassination and rematches.
-- 17 character types, role presets and optional modules, including Lady of the Lake and Excalibur.
-- Mobile and desktop layouts, light and dark themes, nine languages: English, 简体中文, 繁體中文, Русский, Español, Português, Tiếng Việt, 日本語 and 한국어.
-- Encrypted roles and actions, local deduction notes, reconnect support and host handoff.
-- A warning before starting with an offline player, and a first-game tips section in the guide.
-
-## Why I made it
-
-I wanted to play Avalon with colleagues and friends at gatherings, but we did
-not always have the cards. The online versions I tried had interfaces I found
-awkward, required registration, or ran into bugs during play. I decided to try
-building my own with AI: open a room and play, without a player account.
-
-[hello@playavalonnow.com](mailto:hello@playavalonnow.com) ·
-[About & support](https://playavalonnow.com/about/en/) ·
-[GitHub](https://github.com/LorraineWong) ·
-[LinkedIn](https://www.linkedin.com/in/lorrainewongyiting/)
-
-Voluntary support is available on [Ko-fi](https://ko-fi.com/lorrainewong).
-Sharing the game, reporting bugs and suggesting improvements are also welcome.
-Playing stays free; support gives no gameplay advantages.
-
-## Repository map
-
-```text
-site/                      Website source only
-  language/                Nine guide languages and all translation dictionaries
-  pages/                   Privacy, notices and project support
-  assets/                  Scripts, styles and separately licensed images
-  config/                  Public App Check settings
-  pwa/, meta/              PWA, sitemap, robots and domain metadata
-scripts/                   Static publication mapping and packaging
-config/                    Deployment/tool configuration
-docs/                      Development, game, operations and policies
-tests/, dev/               Offline regressions and fake-backend UI preview
-firebase/                  Normal and emergency database rules
-```
+- Team proposals, voting, secret Quest cards, assassination and rematches.
+- 17 character types, role presets, and optional modules including Lady of the Lake and Excalibur.
+- Phone and desktop layouts, light and dark themes.
+- Encrypted roles and actions, local deduction notes, reconnect support and explicit host handoff.
 
 ## Local development
 
-Plain HTML, CSS and JavaScript. No framework or runtime package installation.
-A dependency-free Node.js script copies the classified sources into the static
-publication directory while keeping existing guide and notice URLs stable.
+Requires **Node.js 24** and **Python 3**. Plain HTML, CSS and JavaScript; no framework or runtime package installation. The host browser runs the game, while Firebase relays state.
 
 ```sh
 git clone https://github.com/LorraineWong/avalon.git
@@ -72,30 +44,26 @@ node scripts/prepare-site.mjs
 python3 -m http.server 4173 --directory dist
 ```
 
-Open the [offline UI preview](http://localhost:4173/dev/ui-preview.html?state=home&lang=en) to work with simulated players. The regular home page uses the configured live Firebase backend.
+Use the [offline UI preview](http://localhost:4173/dev/ui-preview.html?state=home&lang=en) with simulated players. The regular home page connects to the configured live Firebase backend.
 
-Run the automated checks with Node.js:
+Run offline checks with `node tests/run-all.mjs`. For setup and implementation details, see [Development](docs/development/DEVELOPMENT.md) and [Architecture](docs/development/ARCHITECTURE.md).
 
-```sh
-node tests/run-all.mjs
-```
+`site/` contains the website; `scripts/` packages it; `tests/` and `dev/` provide offline checks and previews; `firebase/` holds database rules.
 
-For Firebase configuration, deployment and multiplayer testing, see the [development guide](docs/development/DEVELOPMENT.md).
+## Languages and contributions
 
-## Documentation and contributions
+The interface, guides and README are available in the nine languages linked above. Detailed developer documentation is mainly in English and Simplified Chinese.
 
-[Documentation index](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Supported rules](docs/game/BIG_BOX_RULES.md) · [Security policy](.github/SECURITY.md) · [Privacy](https://playavalonnow.com/privacy-policy/en/)
+Bug reports, focused pull requests and translation improvements are welcome. Include reproduction steps; for wording changes, name the language and suggest a replacement.
 
-Focused pull requests and reproducible bug reports are welcome. For UI issues, include the device, viewport and theme. For game-flow changes, test with isolated player sessions.
+[Contributing](CONTRIBUTING.md) · [Localization](docs/development/LOCALIZATION.md) · [Supported rules](docs/game/BIG_BOX_RULES.md) · [Documentation index](docs/README.md)
 
-## Project notice
+## Project and licensing
 
-An unofficial fan project, unaffiliated with the creators or publishers of _The Resistance: Avalon_. Game names and concepts belong to their respective rights holders. Please support the official board game.
+Code and documentation: [MIT](LICENSE). Images are [excluded from that licence](site/assets/LICENSE.md); see [NOTICE](NOTICE). Original game rights and third-party licences remain separate.
 
-Roles are encrypted between browsers, but the host browser remains trusted. See the [security policy](.github/SECURITY.md) for the threat model and private vulnerability reporting.
+The host browser remains trusted despite role encryption. See the [security policy](.github/SECURITY.md) for the threat model and private vulnerability reporting.
 
-Licensing: source code and documentation are under the [MIT License](LICENSE). Images are [not included in that licence](site/assets/LICENSE.md); see [NOTICE](NOTICE) for the full scope. Third-party notices and game rights remain separate.
+Created and maintained by Lorraine Wong to make game nights easier to organise. Development primarily uses Claude Code and OpenAI Codex; site images were generated with GPT. No official card artwork is used, and AI-tool use implies no endorsement.
 
-## Creation credits
-
-Avalon Online is maintained by Lorraine, with development primarily using Claude Code and OpenAI Codex. Site images were generated with GPT. AI assistance does not imply endorsement by Anthropic, OpenAI or the original game publishers. No official board-game card artwork is used.
+[Contact](mailto:hello@playavalonnow.com) · [About & support](https://playavalonnow.com/about/en/) · [Optional support](https://ko-fi.com/lorrainewong) · Support does not unlock features or gameplay advantages.

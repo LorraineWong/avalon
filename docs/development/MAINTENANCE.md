@@ -19,7 +19,8 @@
 | `tests/`, `dev/`                                                        | Offline regressions and fake-backend UI preview                                                                        |
 | `.github/`                                                              | CI, Pages publication, issue/PR templates, sponsorship and private security reporting                                  |
 
-Root README, CONTRIBUTING, AGENTS, CLAUDE, LICENSE, NOTICE and editor/Git control
+The root English README stays at `README.md`; eight translated introductions
+are grouped in `docs/readme/`. CONTRIBUTING, AGENTS, CLAUDE, LICENSE, NOTICE and editor/Git control
 files stay at their conventional locations so GitHub and development tools can
 find them. There are no individual language directories or runtime assets left
 in the repository root. Generated `dist/` is ignored and never edited by hand.
