@@ -50,13 +50,14 @@ function pageCheck(route,html,headers,version){
 export async function checkPublicSite({fetcher=fetch,attempts=3,retryMs=5000,sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),concurrency=4}={}){
   const version=source('site/pwa/service-worker.js').toString().match(/avalon-shell-v(\d+)/)[1];
   const checks=[];
-  function add(url,validate,status=200){checks.push({url,validate,status});}
+  // `extensionless`: the Cloudflare asset host may first redirect `x.html` to `x` on the same origin; follow that one hop.
+  function add(url,validate,status=200,extensionless=false){checks.push({url,validate,status,extensionless});}
   function html(route){add(origin+route,async r=>{requireCheck(/text\/html/i.test(r.headers.get('content-type')||''),'HTML content type differs');pageCheck(route,await r.text(),r.headers,version);});}
   publicRoutes.forEach(html);
   add(origin+'?lang=zh&utm_source=healthcheck',async r=>pageCheck('',await r.text(),r.headers,version));
   add(origin+'robots.txt',async r=>{const text=await r.text();requireCheck(/^User-agent:\s*\*/mi.test(text)&&/^Sitemap:\s*https:\/\/playavalonnow.com\/sitemap.xml\s*$/mi.test(text),'robots sitemap/agent differs');requireCheck(!/^Disallow:\s*\/\s*$/mi.test(text),'robots blocks root');});
   add(origin+'sitemap.xml',async r=>{const urls=[...((await r.text()).matchAll(/<loc>([^<]+)<\/loc>/g))].map(m=>m[1]);requireCheck(urls.length===publicRoutes.length&&new Set(urls).size===urls.length&&publicRoutes.every(route=>urls.includes(origin+route)),'sitemap URL set differs');});
-  for(const file of ['ui-preview.html','social-preview.html','render-stability.html'])add(origin+'dev/'+file,async r=>{requireCheck(tags(await r.text(),'meta').some(m=>m.name==='robots'&&/\bnoindex\b/i.test(m.content)),'developer page lacks noindex');});
+  for(const file of ['ui-preview.html','social-preview.html','render-stability.html'])add(origin+'dev/'+file,async r=>{requireCheck(tags(await r.text(),'meta').some(m=>m.name==='robots'&&/\bnoindex\b/i.test(m.content)),'developer page lacks noindex');},200,true);
   const assets=[
     ['service-worker.js','site/pwa/service-worker.js','javascript'],
     ['assets/js/app.js?v='+version,'site/assets/js/app.js','javascript'],
@@ -86,10 +87,17 @@ export async function checkPublicSite({fetcher=fetch,attempts=3,retryMs=5000,sle
   add(origin+'__public-site-check-not-found__/',async()=>{},404);
   const results=[];let cursor=0;
   await Promise.all(Array.from({length:concurrency},async()=>{while(cursor<checks.length){
-    const {url,validate,status}=checks[cursor++];let lastError='';
+    const {url,validate,status,extensionless}=checks[cursor++];let lastError='';
     for(let attempt=1;attempt<=attempts;attempt++){
       try{
-        const response=await fetcher(url,{method:'GET',redirect:'manual',credentials:'omit',signal:AbortSignal.timeout(15000),headers:{'User-Agent':'PlayAvalonNow-Public-Healthcheck/1.0','Cache-Control':'no-cache'}});
+        const request=target=>fetcher(target,{method:'GET',redirect:'manual',credentials:'omit',signal:AbortSignal.timeout(15000),headers:{'User-Agent':'PlayAvalonNow-Public-Healthcheck/1.0','Cache-Control':'no-cache'}});
+        let response=await request(url);
+        if(extensionless&&[301,302,307,308].includes(response.status)){
+          const next=new URL(response.headers.get('location')||'',url),expected=new URL(url);expected.pathname=expected.pathname.replace(/\.html$/,'');
+          await response.body?.cancel().catch(()=>{});
+          requireCheck(next.href===expected.href,'redirect leaves the page: '+next.href);
+          response=await request(next.href);
+        }
         try{
           requireCheck(response.status===status,'expected HTTP '+status+', received '+response.status);
           await validate(response);

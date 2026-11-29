@@ -47,6 +47,14 @@ try{
   }
   const brokenRedirect=await run((url,options)=>url.startsWith('https://www.')?new Response(null,{status:308,headers:{location:origin+'/'}}):fixture(url,options));
   assert.ok(brokenRedirect.results.some(r=>!r.ok&&r.error.includes('redirect')),'lost path/query detected');
+  // Cloudflare-style hosts drop `.html` with a same-page 307; that hop is followed, but only to the same page.
+  const extensionless=(url,options)=>{const u=new URL(url);if(u.origin===origin&&/^\/dev\/[^/]+\.html$/.test(u.pathname))return new Response(null,{status:307,headers:{location:u.pathname.replace(/\.html$/,'')}});if(u.origin===origin&&/^\/dev\/[^/.]+$/.test(u.pathname))return fixture(origin+u.pathname+'.html',options);return fixture(url,options);};
+  const cloudflare=await run(extensionless);
+  assert.equal(cloudflare.failed,0,JSON.stringify(cloudflare.results.filter(r=>!r.ok)));
+  const escaped=await run((url,options)=>{const u=new URL(url);return u.origin===origin&&u.pathname==='/dev/ui-preview.html'?new Response(null,{status:307,headers:{location:'/'}}):extensionless(url,options);});
+  assert.ok(escaped.results.some(r=>!r.ok&&r.url.endsWith('/dev/ui-preview.html')&&r.error.includes('redirect leaves')),'redirect to another page is a failure');
+  const stillIndexed=await run(async(url,options)=>{const u=new URL(url);const r=await extensionless(url,options);return u.pathname==='/dev/social-preview'?new Response((await r.text()).replace(/noindex/g,'index'),{headers:r.headers}):r;});
+  assert.ok(stillIndexed.results.some(r=>!r.ok&&r.error.includes('noindex')),'followed page is still validated');
   let calls=0,waits=0;
   const retry=await checkPublicSite({attempts:3,retryMs:0,sleep:async()=>{waits++;},fetcher:(url,options)=>{
     if(url===origin+'/robots.txt'&&++calls<3)return new Response('temporary',{status:503});

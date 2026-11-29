@@ -281,3 +281,19 @@ The privacy notice (all nine languages) now discloses page-error counts.
 Checks before publication: offline suite, dashboard and traffic browser suites,
 and the rules emulator (`tests/emulator/monitor.cjs`, including the new error
 and owner-flag cases). Runtime/cache version is v56. See MONITORING.md.
+
+### v56 rollout record (29 November 2026)
+
+- The owner published the normal database rules from the v56 branch in the
+  Firebase console before the site. Verified read-only from the operator
+  session: the owner account can list `monitor/errors`, and existing monitor
+  reads are unchanged. The rules in `main` now match the published rules.
+- PR #48 was merged (`fe89a8b`). Pages packaging and deployment succeeded, but
+  the post-deploy check failed 66/70. Plain HTTP returned 200 (the owner then
+  enabled HTTPS redirection in Cloudflare; every path now returns 301), and
+  `/dev/*.html` returned the Worker's same-page 307. PR #49 lets the check follow
+  only that same-page hop.
+- Production check after both fixes: `node scripts/check-public-site.mjs`
+  PASS 70/70 at v56. The operator entry serves v56 assets.
+- Not yet observed: real page-error counts, invite arrivals and owner-marked
+  browsers. These appear as traffic arrives.
