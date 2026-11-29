@@ -1,11 +1,11 @@
-<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="Avalon Online"></p>
-<h1 align="center">PlayAvalonNow · Avalon Online</h1>
+<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="PlayAvalonNow"></p>
+<h1 align="center">PlayAvalonNow</h1>
 <p align="center"><a href="../../README.md">English</a> · <a href="zh-CN.md">简体中文</a> · <a href="zh-TW.md">繁體中文</a> · <a href="ru.md">Русский</a> · <a href="es.md">Español</a> · <a href="pt.md">Português</a> · <a href="vi.md"><strong>Tiếng Việt</strong></a> · <a href="ja.md">日本語</a> · <a href="ko.md">한국어</a></p>
 <p align="center">Bản chuyển thể không chính thức của <em>The Resistance: Avalon</em> trên trình duyệt dành cho <strong>5–10 người chơi</strong>. Tạo phòng riêng, mời bạn bè và suy luận danh tính ẩn. Miễn phí, không quảng cáo, không cần đăng ký người chơi hay tải xuống.</p>
 <p align="center"><a href="https://playavalonnow.com/?lang=vi">Chơi ngay</a> · <a href="https://playavalonnow.com/how-to-play/vi/">Cách chơi</a> · <a href="../README.md">Tài liệu</a> · <a href="https://playavalonnow.com/about/vi/">Giới thiệu</a></p>
 <p align="center"><sub>Dự án người hâm mộ độc lập, không được tác giả hoặc nhà phát hành gốc cấp phép hay chứng thực. Hãy ủng hộ trò chơi bàn chính thức.</sub></p>
 
-<p align="center"><a href="https://playavalonnow.com/?lang=vi"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Áp phích Avalon Online: năm người chơi với vai trò ẩn và thẻ bỏ phiếu chọn đội."></a></p>
+<p align="center"><a href="https://playavalonnow.com/?lang=vi"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Áp phích PlayAvalonNow: năm người chơi với vai trò ẩn và thẻ bỏ phiếu chọn đội."></a></p>
 
 ## Chơi cùng bạn bè
 

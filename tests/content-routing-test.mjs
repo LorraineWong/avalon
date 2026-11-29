@@ -9,7 +9,7 @@ const out=mkdtempSync(path.join(os.tmpdir(),'avalon-site-routes-'));
 const policies={window:{}};
 vm.createContext(policies);
 for(const name of ['policy-copy','policy-pages'])vm.runInContext(readFileSync(new URL('../site/language/'+name+'.js',import.meta.url),'utf8'),policies);
-const paragraphs=html=>[...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(match=>match[1]).filter(text=>text!=='Avalon Online').sort();
+const paragraphs=html=>[...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(match=>match[1]).filter(text=>text!=='PlayAvalonNow').sort();
 try{
  prepareSite(out);
  for(const lang of languages)for(const page of ['how-to-play','privacy-policy','terms','about']){

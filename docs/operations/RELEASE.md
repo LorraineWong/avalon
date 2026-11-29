@@ -433,3 +433,17 @@ languages, both themes and 320/1280px widths. Evidence is in
   Browser screenshots: `test-results/contact-v62-20261129/`.
 
 Runtime/cache version is v62. These changes are not deployed.
+
+## v63 brand name, play expectation and sharing card
+
+The owner authorized publication on 29 November 2026. Prose, titles, structured
+data, invitations and READMEs use the PlayAvalonNow name; the header, footer and
+loading-screen wordmark keep the original lettering at the owner's request.
+The home page, lobby and invitation text now state that players talk at one
+table or on their own call while the site deals roles and runs votes and Quests.
+About adds a licensing/collaboration contact line. NOTICE states that the
+PlayAvalonNow name, marks and domain are not MIT-licensed. The footer and
+mobile menu no longer link GitHub; About, Privacy and Terms still do. The sharing
+card is cropped from the README five-player poster. The operator source table
+adds each source's same-session room-creation rate. No database rules, Firebase,
+App Check, DNS or billing changes are part of this release. Runtime/cache version is v63.

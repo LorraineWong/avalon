@@ -1,11 +1,11 @@
-<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="Avalon Online"></p>
-<h1 align="center">PlayAvalonNow · Avalon Online</h1>
+<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="PlayAvalonNow"></p>
+<h1 align="center">PlayAvalonNow</h1>
 <p align="center"><a href="../../README.md">English</a> · <a href="zh-CN.md">简体中文</a> · <a href="zh-TW.md">繁體中文</a> · <a href="ru.md">Русский</a> · <a href="es.md">Español</a> · <a href="pt.md">Português</a> · <a href="vi.md">Tiếng Việt</a> · <a href="ja.md"><strong>日本語</strong></a> · <a href="ko.md">한국어</a></p>
 <p align="center"><strong>5〜10人</strong>で遊べる、<em>The Resistance: Avalon</em>の非公式ブラウザ版です。プライベートルームを作り、友だちを招いて正体隠匿と推理を楽しめます。無料・広告なし。プレイヤー登録やダウンロードは不要です。</p>
 <p align="center"><a href="https://playavalonnow.com/?lang=ja">遊ぶ</a> · <a href="https://playavalonnow.com/how-to-play/ja/">遊び方</a> · <a href="../README.md">ドキュメント</a> · <a href="https://playavalonnow.com/about/ja/">プロジェクトについて</a></p>
 <p align="center"><sub>独立して運営する非公式ファンプロジェクトです。原作のデザイナーや出版社の許諾・推薦は受けていません。正規のボードゲームを応援してください。</sub></p>
 
-<p align="center"><a href="https://playavalonnow.com/?lang=ja"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Avalon Onlineの宣伝ビジュアル：役職を隠し、チーム投票のカードを選ぶ5人。"></a></p>
+<p align="center"><a href="https://playavalonnow.com/?lang=ja"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="PlayAvalonNowの宣伝ビジュアル：役職を隠し、チーム投票のカードを選ぶ5人。"></a></p>
 
 ## 友だちと遊ぶ
 
