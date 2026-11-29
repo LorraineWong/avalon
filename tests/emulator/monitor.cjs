@@ -96,6 +96,21 @@ const {ref,set,get,query,orderByChild,limitToLast,runTransaction}=require(deps+'
   await assertFails(get(query(ref(admin,'monitor/participants'),orderByChild('started'),limitToLast(501))));
   await assertFails(set(ref(guest,'monitor/participants/ABCDE_LIVE1234_guest'),{...participants.val().ABCDE_LIVE1234_guest,ip:'SECRET'}));
   await assertFails(set(ref(guest,'monitor/participants/ABCDE_LIVE1234_guest'),{...participants.val().ABCDE_LIVE1234_guest,country:'US'}));
-  console.log('PASS emulator: admin limits, unauthenticated/player denial, host transactions, validation, immutable results, host handoff.');
+  // v56: owner-hosted flag, invite source and bounded per-browser page-error counts.
+  await assertSucceeds(runTransaction(ref(successor,room),old=>({...old,updatedAt:Date.now(),internal:true})));
+  await assertFails(runTransaction(ref(successor,room),old=>({...old,updatedAt:Date.now(),internal:false})));
+  const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'}).format(Date.now());
+  const errorId='guest_'+day+'_56_script_small',fault={uid:'guest',day,version:'56',kind:'script',screen:'small',count:2,updatedAt:Date.now()};
+  await assertSucceeds(runTransaction(ref(guest,'monitor/errors/'+errorId),()=>fault));
+  await assertSucceeds(runTransaction(ref(guest,'monitor/errors/'+errorId),old=>({...fault,count:(old?.count||0)+5,updatedAt:Date.now()})));
+  await assertFails(set(ref(guest,'monitor/errors/'+errorId),{...fault,count:20,updatedAt:Date.now()}));
+  await assertFails(set(ref(guest,'monitor/errors/'+errorId),{...fault,count:1,updatedAt:Date.now()}));
+  await assertFails(set(ref(host,'monitor/errors/'+errorId),{...fault,uid:'host',updatedAt:Date.now()}));
+  await assertFails(set(ref(guest,'monitor/errors/'+errorId),{...fault,count:9,message:'SECRET',updatedAt:Date.now()}));
+  await assertFails(get(ref(host,'monitor/errors/'+errorId)));
+  const faults=await assertSucceeds(get(query(ref(admin,'monitor/errors'),orderByChild('day'),limitToLast(500))));
+  assert.equal(faults.val()[errorId].count,7);
+  await assertFails(get(query(ref(guest,'monitor/errors'),orderByChild('day'),limitToLast(500))));
+  console.log('PASS emulator: admin limits, unauthenticated/player denial, host transactions, validation, immutable results, host handoff, owner flag and page-error counts.');
  }finally{await env.cleanup();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

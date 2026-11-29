@@ -5,11 +5,11 @@ const source=readFileSync(new URL('../site/assets/js/traffic.js',import.meta.url
 let now=Date.parse('2026-11-28T12:00:00+08:00');
 const records=new Map(),storage=new Map();
 const db={ref:key=>({async transaction(update){const old=records.get(key);const next=update(old);if(next!==undefined)records.set(key,JSON.parse(JSON.stringify(next)));}})};
-function boot({host='playavalonnow.com',path='/',dnt=false,blocked=false,seed=7}={}){
+function boot({host='playavalonnow.com',path='/',dnt=false,blocked=false,seed=7,query='?nickname=PRIVATE',local=null}={}){
  const handlers={},timers=[];
  class Clock extends Date{static now(){return now;}}
  const document={currentScript:{src:'https://'+host+'/assets/js/traffic.js'},documentElement:{lang:'zh-CN'},referrer:'https://www.google.com/search?q=PRIVATE',readyState:'loading',addEventListener(name,fn){handlers[name]=fn;}};
- const c={window:{addEventListener(name,fn){handlers[name]=fn;}},document,location:{pathname:path,hostname:host,origin:'https://'+host,href:'https://'+host+path+'?nickname=PRIVATE#ROOM'},navigator:{doNotTrack:dnt?'1':'0'},URL,Intl,Date:Clock,Number,Uint8Array,Object,Array,Math,JSON,Promise,crypto:{getRandomValues(bytes){bytes.fill(seed);}},innerWidth:390,sessionStorage:{getItem:key=>{if(blocked)throw Error('blocked');return storage.get(key)||null;},setItem:(key,value)=>{if(blocked)throw Error('blocked');storage.set(key,value);}},setTimeout(fn){timers.push(fn);return timers.length;},firebase:{database:{ServerValue:{TIMESTAMP:now}}}};
+ const c={window:{addEventListener(name,fn){handlers[name]=fn;}},document,location:{pathname:path,hostname:host,origin:'https://'+host,href:'https://'+host+path+query+'#ROOM'},navigator:{doNotTrack:dnt?'1':'0'},URL,Intl,Date:Clock,Number,Uint8Array,Object,Array,Math,JSON,Promise,crypto:{getRandomValues(bytes){bytes.fill(seed);}},innerWidth:390,sessionStorage:{getItem:key=>{if(blocked)throw Error('blocked');return storage.get(key)||null;},setItem:(key,value)=>{if(blocked)throw Error('blocked');storage.set(key,value);}},setTimeout(fn){timers.push(fn);return timers.length;},...(local?{localStorage:{getItem:key=>local.get(key)??null,setItem:(key,value)=>local.set(key,value),removeItem:key=>local.delete(key)},history:{state:null,replaceState(state,title,url){local.replaced=url;}}}:{}),firebase:{database:{ServerValue:{TIMESTAMP:now}}}};
  vm.runInNewContext(source,c);
  return {c,handlers,async drain(){while(timers.length)await timers.shift()();}};
 }
@@ -45,3 +45,12 @@ let attempts=0,online=false;
 const reconnect=boot({seed:12});reconnect.c.window.AvalonTraffic.bind({ref:key=>({transaction:async fn=>{attempts++;if(!online)throw Error('offline');return db.ref(key).transaction(fn);}})},'reconnect');
 await reconnect.drain();assert.equal(attempts,4,'retry budget is finite');online=true;reconnect.handlers.online();await reconnect.drain();
 assert.equal([...records.entries()].find(([key])=>key.startsWith('monitor/traffic/reconnect_'))[1].views.home,1,'online resumes deferred batch once');
+
+// The owner's marked browser reports nothing; the marker is removed from the address bar.
+const before=records.size,device=new Map();
+const mark=boot({seed:13,local:device,query:'?room=ABCD&internal=on'});mark.c.window.AvalonTraffic.bind(db,'owner');mark.c.window.AvalonTraffic.track('room_created');await mark.drain();
+assert.equal(device.get('lwav.internal'),'1');assert.equal(device.replaced,'/?room=ABCD#ROOM');assert.equal(records.size,before,'marked browser does not report');
+const marked=boot({seed:14,local:device,query:''});marked.c.window.AvalonTraffic.bind(db,'owner');await marked.drain();assert.equal(records.size,before,'marker persists');
+const unmark=boot({seed:15,local:device,query:'?internal=off'});unmark.c.window.AvalonTraffic.bind(db,'owner');await unmark.drain();
+assert.equal(device.has('lwav.internal'),false);assert.equal(records.size,before+1,'unmarked browser reports again');
+console.log('Traffic: owner devices can opt out with ?internal=on and back in with ?internal=off.');

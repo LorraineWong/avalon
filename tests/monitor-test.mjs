@@ -32,6 +32,7 @@ observe(db,'ABCDE',room({...ended,gid:'FAST1234',step:'FAST1234:end',started:700
 observe(db,'ABCDE',room({...game,status:'lobby',gid:'',step:'lobby',started:0}),'host');
 await drain();
 assert.equal(data.get('monitor/games/ABCDE_FAST1234').status,'end');
+assert.equal(data.get('monitor/games/ABCDE_FAST1234').ended,stamp,'an end time before the start falls back to server time');
 await drain();
 assert.equal(data.get('monitor/rooms/ABCDE').status,'lobby');
 assert.ok(data.has('monitor/timeline/ABCDE/GAME1234/GAME1234-vote'));

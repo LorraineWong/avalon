@@ -267,3 +267,17 @@ themes. Secondary controls, navigation, icon buttons and text actions use the
 shared navy/slate surfaces and gold accent, with visible keyboard focus. The
 change is scoped to the operator UI; Google-hosted account-picker styling is
 outside this application. Runtime/cache version is v55.
+
+## v56 data quality and operations insights
+
+**Publish the normal database rules before the site.** The v56 client sends a
+new `invite` traffic source, an optional `internal` flag and page-error counts.
+Under the v55 rules those writes are rejected, so invite-arrival sessions would
+lose their visit records until the rules are live. The rules only add fields and
+one path, so publishing them first is safe for v55 clients. Keep Spark and the
+existing App Check settings unchanged; the emergency rules stay on standby.
+
+The privacy notice (all nine languages) now discloses page-error counts.
+Checks before publication: offline suite, dashboard and traffic browser suites,
+and the rules emulator (`tests/emulator/monitor.cjs`, including the new error
+and owner-flag cases). Runtime/cache version is v56. See MONITORING.md.

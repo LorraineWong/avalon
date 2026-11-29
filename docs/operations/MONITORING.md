@@ -326,3 +326,56 @@ game, operator entry/assets, www redirect and country API. The read-only probe i
 `node scripts/check-operations.mjs`. It retries transient failures up to three
 times and needs no credentials or player data. Codex scheduling depends on the
 client being able to run; this is not an independent always-on uptime service.
+
+
+## v56 data-quality labels and owner opt-out
+
+The dashboard no longer lets recovered or legacy records contradict the funnel.
+Games in the period whose lobby record was never loaded (no lobby with the same
+room code and game ID) are excluded from the funnel and counted in a note below
+it. Recovered records (client version `0`) carry a "Recovered" label in recent
+games. A finished game without a valid end time shows "Not recorded" instead of
+a dash, and the median-duration card states how many were left out. Durations are
+never inferred. For new reports, the host client records the server time as the
+end time when a finished game has no valid end time from its own clock.
+
+The owner can stop their own browsers from reporting visits and clicks by opening
+`https://playavalonnow.com/?internal=on` once in each browser (links are in the
+"Visits and clicks" pane). This stores `lwav.internal=1` in that origin's
+`localStorage` and removes the parameter from the address bar. `?internal=off`
+removes the mark. Marked browsers send no traffic records at all; nothing about
+the mark is uploaded. Game summaries are still reported, because the owner may host
+real games. The mark is lost when site data is cleared, and private windows need
+it again. Existing records from before the mark are not changed.
+
+### More v56 views
+
+- **Period comparison.** History loads the selected period plus the same number
+  of days before it. Overview and visit cards show the change against that
+  previous window only when nothing is left unloaded; a previous value of zero
+  is labelled instead of shown as an infinite rise.
+- **Owner-hosted games.** A host browser marked with `?internal=on` adds
+  `internal: true` to its room, lobby and game summaries. These are excluded
+  from every figure and counted in the coverage line. Unmarked hosts never send
+  the field.
+- **Lobbies that never started.** Lobbies in the period with no start and no
+  update for 30 minutes, grouped by peak seated count (5 = five or more).
+- **Where unfinished games stopped.** Game summaries now also update when the
+  public phase changes. Games idle for two hours are grouped by their last
+  phase. Summaries from older clients hold only their first observed phase.
+- **Visitors and returns.** Distinct anonymous browsers in the period, and those
+  seen on two or more days. Cleared site data or another device counts as new.
+- **Interface language.** Version distribution stays out of the operator UI;
+  versions appear only as a column of the page-error table, to identify a faulty release.
+- **Invite source.** A first visit whose address carries a room code in the hash
+  is classified as `invite` (same-site navigation stays `internal`).
+- **Page errors** (`monitor/errors/<uid>_<day>_<version>_<kind>_<screen>`).
+  Public pages count unhandled script errors from same-origin files and
+  unhandled promise rejections, at most five per page load, honouring Do Not
+  Track/GPC and the owner mark. Only the anonymous ID, day, asset version, kind,
+  screen size and count are stored. No message, stack, URL or input is kept.
+  Rules allow own-record increments of at most five and owner-only list reads.
+  Until these rules are published, the dashboard shows that error counts are
+  unavailable instead of failing.
+- Live rooms hide the date controls, and alerts are merged per room. Ratios over
+  fewer than ten items are dimmed and labelled as a small sample.
