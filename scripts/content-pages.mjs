@@ -16,7 +16,7 @@ export function writeContentPages(root,out){
   vm.runInContext(readFileSync(path.join(root,'site/assets/js/site-shell.js'),'utf8'),context);
   const searchCopy=JSON.parse(readFileSync(path.join(root,'site/language/seo-copy.json'),'utf8'));
   const escape=value=>value.replaceAll('&','&amp;').replaceAll('\"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-  const {AvalonShell:shell,AvalonLocales:registry,AvalonPolicies:policies,AvalonProject:project,AvalonPrivacyAdditions:additions}=context.window;
+  const {AvalonShell:shell,AvalonLocales:registry,AvalonPolicies:policies,AvalonProject:project}=context.window;
   const origin='https://playavalonnow.com/';
   const names={guide:'how-to-play',privacy:'privacy-policy',legal:'terms',support:'about'};
   const items=[];
@@ -40,6 +40,8 @@ export function writeContentPages(root,out){
         html=html.replace('<!-- guide:modules -->',guide.modules(id));
         html=html.replace('<!-- guide:players -->',guide.players(id));
         html=html.replace('<!-- guide:player-note -->',guide.copy(id).hint);
+        // First-game tips render as cards, like the four rule steps above them.
+        html=html.replace('<!-- guide:tips -->','<section id="tips"><div class="kicker">'+escape(extra.tipsKicker)+'</div><h2>'+escape(extra.tipsTitle)+'</h2><div class="grid">'+extra.tips.map(([title,text])=>'<article class="card"><strong>'+escape(title)+'</strong><p>'+escape(text)+'</p></article>').join('')+'</div></section>');
         // Legacy guides remain readable without JS as well as redirect-compatible.
         writeFileSync(path.join(out,route,'index.html'),html);
       }
@@ -47,7 +49,7 @@ export function writeContentPages(root,out){
       if(kind!=='guide'){
         let content=kind==='support'?project.render(id):policies.get(id,kind);
         if(kind!=='support')content=content.replace(/<h1>[\s\S]*?<\/h1>/,'<h1>'+escape(registry.packs[id].shell[{privacy:2,legal:3}[kind]])+'</h1>');
-        if(kind==='privacy')content+='<section id="privacy-additions">'+additions[id]+'</section>';
+        if(kind==='privacy')content=context.window.AvalonPrivacyPage(content,id);
         html=html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/,'<main class="wrap legal-main'+(kind==='support'?' project-page':'')+'">'+content+'</main>');
       }
       html=html.replace(/<html lang="[^"]*">/,'<html lang="'+tag+'">');

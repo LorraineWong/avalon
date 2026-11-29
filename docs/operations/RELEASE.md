@@ -317,3 +317,30 @@ assassination detail; the table centre keeps only the final score.
 
 Runtime/cache version is v57. No database rule change is needed; v56's rules
 must already be live.
+
+## v58 public copy refresh
+
+- Privacy (all nine languages): a plain-language "At a glance" summary under the
+  last-updated line; the additional disclosures now have their own headings
+  (operations monitoring, visit statistics, page errors, country and region)
+  and sit before the final contact/updates section. One shared composer,
+  `AvalonPrivacyPage` in `site/language/policy-copy.js`, is used by the static
+  page, the runtime page and the in-game notice. The summary is excluded from the
+  contents list. Disclosed processing is unchanged.
+- How to Play (nine languages): a "Tips for your first game" section before the
+  FAQ, rendered from `extra.tips` into the `guide:tips` slot. English wording now
+  uses "three Quests" consistently (guide and in-game role text).
+- About (nine languages): a short highlights list under the introduction and a
+  collapsed "Recent updates" detail. The page keeps one support section, as
+  recorded in PUBLIC_PAGE_REVIEW.md.
+- README (English and Chinese): current v58 screenshots in `docs/screenshots/`,
+  a highlights line; a stale robots comment was removed, and the Chinese folder
+  notes moved under Local development.
+- Public contact: the owner set up `hello@playavalonnow.com` (Cloudflare Email
+  Routing, forwarded to the owner's mailbox) and approved it on 29 November 2026.
+  It appears on About, at the end of Privacy and Terms in all nine languages, and
+  in both READMEs. Terms are dated 29 November 2026 for this contact change only.
+  Security reports stay on GitHub private vulnerability reporting.
+- Terms text is otherwise unchanged. Policies outside English/Simplified Chinese still keep
+  their earlier structure; native-speaker review remains advisable.
+Runtime/cache version is v58.
