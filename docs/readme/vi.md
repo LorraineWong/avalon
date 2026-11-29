@@ -7,17 +7,6 @@
 
 <p align="center"><a href="https://playavalonnow.com/?lang=vi"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Áp phích Avalon Online: năm người chơi với vai trò ẩn và thẻ bỏ phiếu chọn đội."></a></p>
 
-<details>
-<summary>Thêm ảnh chụp màn hình</summary>
-
-<p align="center"><img src="../screenshots/game-desktop.png" width="900" alt="Ván Avalon: chỗ ngồi quanh bàn tròn, tiến độ nhiệm vụ và bỏ phiếu chọn đội."></p>
-
-<p align="center">
-  <img src="../screenshots/game-mobile.png" width="180" alt="Bỏ phiếu chọn đội trên điện thoại.">
-  <img src="../screenshots/result-desktop.png" width="580" alt="Kết quả ván chơi và vai trò được tiết lộ.">
-</p>
-</details>
-
 ## Chơi cùng bạn bè
 
 1. Nhập biệt danh và tạo phòng.
@@ -61,6 +50,8 @@ Hoan nghênh báo lỗi có thể tái hiện, PR có phạm vi rõ ràng và c�
 ## Dự án và giấy phép
 
 Mã nguồn và tài liệu: [MIT](../../LICENSE). Hình ảnh [không thuộc giấy phép này](../../site/assets/LICENSE.md); xem [NOTICE](../../NOTICE). Quyền đối với trò chơi gốc và giấy phép bên thứ ba được xử lý riêng.
+
+Trò chơi bàn gốc The Resistance: Avalon do Don Eskridge thiết kế và Indie Boards & Cards phát hành. [Trò chơi bàn chính thức](https://indieboardsandcards.com/our-games/the-resistance-avalon/).
 
 Mã hóa vai trò vẫn dựa trên việc tin cậy trình duyệt chủ phòng. Xem [chính sách bảo mật](../../.github/SECURITY.md) về mô hình đe dọa và báo cáo lỗ hổng riêng tư.
 

@@ -7,17 +7,6 @@
 
 <p align="center"><a href="https://playavalonnow.com/?lang=ru"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Промопостер Avalon Online: пять игроков со скрытыми ролями и картами голосования за команду."></a></p>
 
-<details>
-<summary>Другие снимки экрана</summary>
-
-<p align="center"><img src="../screenshots/game-desktop.png" width="900" alt="Партия Avalon: места за круглым столом, ход квестов и голосование за команду."></p>
-
-<p align="center">
-  <img src="../screenshots/game-mobile.png" width="180" alt="Голосование за команду на телефоне.">
-  <img src="../screenshots/result-desktop.png" width="580" alt="Результат партии и раскрытые роли.">
-</p>
-</details>
-
 ## Игра с друзьями
 
 1. Введите ник и создайте комнату.
@@ -61,6 +50,8 @@ python3 -m http.server 4173 --directory dist
 ## Проект и лицензии
 
 Код и документация: [MIT](../../LICENSE). Изображения [исключены из этой лицензии](../../site/assets/LICENSE.md); см. [NOTICE](../../NOTICE). Права на оригинальную игру и лицензии сторонних компонентов рассматриваются отдельно.
+
+Оригинальная настольная игра The Resistance: Avalon создана Don Eskridge и издана Indie Boards & Cards. [Официальная настольная игра](https://indieboardsandcards.com/our-games/the-resistance-avalon/).
 
 Шифрование ролей предполагает доверие браузеру хоста. Модель угроз и закрытые отчёты об уязвимостях описаны в [политике безопасности](../../.github/SECURITY.md).
 

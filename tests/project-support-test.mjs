@@ -29,17 +29,17 @@ for(const {id} of window.AvalonLocales.languages){
   const mail=links.filter(l=>l.href.startsWith('mailto:'));
   assert.deepEqual(mail.map(l=>l.href),['mailto:hello@playavalonnow.com'],id+' only the approved public contact address');
   assert.ok(links.filter(l=>!l.href.startsWith('mailto:')).every(l=>l.target==='_blank'&&l.rel==='noopener noreferrer'),id+' external links');
-  assert.equal(links.length,6,id+' verified payment link and contact address are active');
+  assert.equal(links.length,7,id+' verified payment link and contact address are active');
   assert.doesNotMatch(html,/<iframe|<script|<form/i,id+' no payment embed or form');
   assert.match(html,/Claude Code/);assert.match(html,/OpenAI Codex/);assert.match(html,/GPT/);
 }
 assert.equal(window.AvalonProject.title('unknown'),window.AvalonProject.title('en'));
 for(const url of ['javascript:alert(1)','http://example.com','https://user:pass@example.com','not a URL']){
   const invalid=project(projectSource.replace("support: 'https://ko-fi.com/lorrainewong'","support: "+JSON.stringify(url))).AvalonProject.render('en');
-  assert.equal(elements(invalid,'a').length,5,'unsafe payment URL must stay hidden');
+  assert.equal(elements(invalid,'a').length,6,'unsafe payment URL must stay hidden');
 }
 const enabled=project(projectSource.replace("support: 'https://ko-fi.com/lorrainewong'",`support: 'https://example.com/support?note=%22%3E%3Cscript%3E'`)).AvalonProject.render('en');
-assert.equal(elements(enabled,'a').length,6,'approved HTTPS payment page can be enabled');
+assert.equal(elements(enabled,'a').length,7,'approved HTTPS payment page can be enabled');
 for(const email of ['someone@gmail.com','x@playavalonnow.com.evil.example','"><script>@playavalonnow.com']){
   const html=project(projectSource.replace("email: 'hello@playavalonnow.com'","email: "+JSON.stringify(email))).AvalonProject.render('en');
   assert.doesNotMatch(html,/mailto:/,'only a playavalonnow.com contact address is shown');

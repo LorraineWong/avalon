@@ -7,17 +7,6 @@
 
 <p align="center"><a href="https://playavalonnow.com/?lang=ja"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Avalon Onlineの宣伝ビジュアル：役職を隠し、チーム投票のカードを選ぶ5人。"></a></p>
 
-<details>
-<summary>その他のスクリーンショット</summary>
-
-<p align="center"><img src="../screenshots/game-desktop.png" width="900" alt="Avalonの対局画面：円卓の座席、クエストの進行、チームへの投票。"></p>
-
-<p align="center">
-  <img src="../screenshots/game-mobile.png" width="180" alt="スマートフォンでのチーム投票。">
-  <img src="../screenshots/result-desktop.png" width="580" alt="対局結果と公開された役職。">
-</p>
-</details>
-
 ## 友だちと遊ぶ
 
 1. ニックネームを入力してルームを作成します。
@@ -61,6 +50,8 @@ UI、遊び方、READMEは上部リンクの9言語に対応しています。�
 ## プロジェクトとライセンス
 
 コードと文書は[MIT](../../LICENSE)です。画像は[このライセンスの対象外](../../site/assets/LICENSE.md)で、詳細は[NOTICE](../../NOTICE)を参照してください。原作の権利と外部ライブラリのライセンスは別扱いです。
+
+原作ボードゲーム「The Resistance: Avalon」はDon Eskridgeがデザインし、Indie Boards & Cardsが出版しています。 [原作ボードゲームの公式サイト](https://indieboardsandcards.com/our-games/the-resistance-avalon/)。
 
 役職の暗号化は、ホストのブラウザを信頼する設計を前提とします。脅威モデルと非公開の脆弱性報告については[セキュリティポリシー](../../.github/SECURITY.md)を参照してください。
 

@@ -7,17 +7,6 @@
 
 <p align="center"><a href="https://playavalonnow.com/?lang=zh-TW"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Avalon Online 宣傳海報：五人圍桌，隱藏身分並選擇組隊投票牌。"></a></p>
 
-<details>
-<summary>更多截圖</summary>
-
-<p align="center"><img src="../screenshots/game-desktop.png" width="900" alt="阿瓦隆對局：圓桌座位、任務進度與組隊投票。"></p>
-
-<p align="center">
-  <img src="../screenshots/game-mobile.png" width="180" alt="手機上的組隊投票。">
-  <img src="../screenshots/result-desktop.png" width="580" alt="對局結果與身分揭曉。">
-</p>
-</details>
-
 ## 和朋友一起玩
 
 1. 輸入暱稱並建立房間。
@@ -61,6 +50,8 @@ python3 -m http.server 4173 --directory dist
 ## 專案與授權
 
 程式碼與文件採用 [MIT](../../LICENSE)；圖片[不在該授權範圍內](../../site/assets/LICENSE.md)，詳見 [NOTICE](../../NOTICE)。原作權利與第三方授權分別處理。
+
+原作桌遊《The Resistance: Avalon》由 Don Eskridge 設計，Indie Boards & Cards 出版。 [正版桌遊官網](https://indieboardsandcards.com/our-games/the-resistance-avalon/)。
 
 身分加密仍以房主瀏覽器可信為前提。威脅模型與私密漏洞回報方式見[安全政策](../../.github/SECURITY.md)。
 
