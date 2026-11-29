@@ -6,7 +6,10 @@ window.AvalonGuide = (() => {
     const c=copy(lang), room=variant==='room';
     const indexes=settings?[0,1,2].filter(i=>i===0?settings.lady&&n>=7:i===1?settings.excalibur:settings.lancelot):[0,1,2];
     if(!indexes.length)return '<p class="guide-secondary">'+escape(c.none)+'</p>';
-    const art=i=>i===2?'<span class="'+(room?'guide-art':'module-art')+' module-pair" aria-hidden="true">'+['lancelot-good','lancelot-evil'].map(name=>'<img src="'+base+'assets/roles/'+name+'.webp" width="768" height="1024" alt="" loading="lazy">').join('')+'</span>':'<img class="'+(room?'guide-art':'module-art')+'" src="'+base+'assets/modules/'+['lady-of-the-lake','excalibur'][i]+'.webp" width="600" height="800" alt="" loading="lazy">';
+    // Image descriptions use the localized module name, e.g. "Excalibur illustration".
+    const extra=window.AvalonLocales.packs[lang]?.extra||{}, english=window.AvalonLocales.packs.en?.extra||{};
+    const alt=i=>escape((extra.artAlt||english.artAlt||'{name}').replace('{name}',c.names[i]));
+    const art=i=>i===2?'<span class="'+(room?'guide-art':'module-art')+' module-pair">'+['lancelot-good','lancelot-evil'].map(name=>'<img src="'+base+'assets/roles/'+name+'.webp" width="768" height="1024" alt="'+alt(i)+'" loading="lazy">').join('')+'</span>':'<img class="'+(room?'guide-art':'module-art')+'" src="'+base+'assets/modules/'+['lady-of-the-lake','excalibur'][i]+'.webp" width="600" height="800" alt="'+alt(i)+'" loading="lazy">';
     const cards=indexes.map(i=>{
       const id='module-'+['lady','excalibur','lancelots'][i];
       if(room)return '<div class="role-guide neutral module-reference" id="'+id+'">'+art(i)+'<span><b>'+escape(c.names[i])+'</b><br><span class="module-meta">'+escape(c.meta[i])+'</span><br><span class="muted">'+escape(c.body[i])+'</span></span></div>';

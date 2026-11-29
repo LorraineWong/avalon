@@ -72,9 +72,16 @@ export function writeContentPages(root,out){
       const target=path.join(out,dest,'index.html');mkdirSync(path.dirname(target),{recursive:true});writeFileSync(target,html);items.push(dest);
     }
   }
+  // The homepage footer is static HTML, so credits are readable without JavaScript.
+  const homeFile=path.join(out,'index.html'),home=readFileSync(homeFile,'utf8');
+  if(!home.includes('<!-- home:footer -->'))throw Error('Missing homepage footer marker');
+  if(!home.includes('<!-- home:header -->'))throw Error('Missing homepage header marker');
+  // Theme, language and menu controls need JavaScript, so the static header keeps the brand and links only.
+  const staticHeader=shell.header('en','./','home').replace(/<div class="av-controls">[\s\S]*?<\/div><\/header>$/,'</header>');
+  writeFileSync(homeFile,home.replace('<!-- home:header -->',staticHeader).replace('<!-- home:footer -->',shell.footer('en','./')));
   // Page-name roots have a useful default even when typed without a language.
   for(const name of Object.values(names)){
-    const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlayAvalonNow</title><link rel="canonical" href="'+origin+name+'/en/"><meta http-equiv="refresh" content="0;url=en/"></head><body><p><a href="en/">Continue to Avalon Online</a></p></body></html>';
+    const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlayAvalonNow</title><link rel="canonical" href="'+origin+name+'/en/"><meta http-equiv="refresh" content="0;url=en/"></head><body><p><a href="en/">Continue to Avalon Online</a></p><p>'+escape(registry.packs.en.extra.credits)+'</p></body></html>';
     writeFileSync(path.join(out,name,'index.html'),html);
   }
   const redirects=[];

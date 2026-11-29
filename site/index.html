@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -9,6 +9,14 @@
     />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#f6f3eb" />
+    <script>
+      // Runs before first paint: hide the crawler-facing block and apply the saved or system theme.
+      (() => {
+        const root=document.documentElement; root.classList.add('js');
+        let theme; try { theme=JSON.parse(localStorage.getItem('lwav.theme')||'null'); } catch {}
+        root.dataset.theme=['light','dark'].includes(theme)?theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+      })();
+    </script>
     <title>Play Avalon Online with Friends | PlayAvalonNow</title>
     <meta name="description" content="Play Avalon with 5–10 players at one table or on your own voice call. Phones deal hidden roles and run votes and Quests. Free, no signup or download." />
     <link rel="alternate" hreflang="en" href="https://playavalonnow.com/" />
@@ -20,14 +28,14 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="zh_CN" />
     <meta property="og:url" content="https://playavalonnow.com/" />
-    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=63" />
+    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=64" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Play Avalon Online with Friends | PlayAvalonNow" />
     <meta name="twitter:description" content="Play Avalon with 5–10 players at one table or on your own voice call. Phones deal hidden roles and run votes and Quests. Free, no signup or download." />
     <meta
       name="twitter:image"
-      content="https://playavalonnow.com/assets/social-preview.png?v=63"
+      content="https://playavalonnow.com/assets/social-preview.png?v=64"
     />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png" />
@@ -42,12 +50,12 @@
     />
     <link rel="preload" as="image" href="assets/roles/merlin.webp" />
     <link rel="preload" as="image" href="assets/roles/morgana.webp" />
-    <link rel="stylesheet" href="assets/css/style.css?v=63" />
+    <link rel="stylesheet" href="assets/css/style.css?v=64" />
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"VideoGame","name":"PlayAvalonNow","alternateName":["Avalon Online","阿瓦隆在线版"],"url":"https://playavalonnow.com/","description":"A free, unofficial browser adaptation for 5–10 players with encrypted hidden roles and no account required.","applicationCategory":"Game","gamePlatform":"Web browser","operatingSystem":"Any modern web browser","playMode":"https://schema.org/MultiPlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":5,"maxValue":10},"inLanguage":["en","zh-CN","zh-TW","ru","es","pt","vi","ja","ko"],"isAccessibleForFree":true,"image":"https://playavalonnow.com/assets/social-preview.png?v=63"}
+      {"@context":"https://schema.org","@type":"VideoGame","name":"PlayAvalonNow","alternateName":["Avalon Online","阿瓦隆在线版"],"url":"https://playavalonnow.com/","description":"A free, unofficial browser adaptation for 5–10 players with encrypted hidden roles and no account required.","applicationCategory":"Game","gamePlatform":"Web browser","operatingSystem":"Any modern web browser","playMode":"https://schema.org/MultiPlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":5,"maxValue":10},"inLanguage":["en","zh-CN","zh-TW","ru","es","pt","vi","ja","ko"],"isAccessibleForFree":true,"image":"https://playavalonnow.com/assets/social-preview.png?v=64"}
     </script>
-    <link rel="stylesheet" href="assets/css/site-shell.css?v=63" />
-    <link rel="stylesheet" href="assets/css/theme.css?v=63" />
+    <link rel="stylesheet" href="assets/css/site-shell.css?v=64" />
+    <link rel="stylesheet" href="assets/css/theme.css?v=64" />
     <!-- <meta name="google-site-verification" content="PASTE_CODE_HERE"> -->
     <!-- <meta name="msvalidate.01" content="PASTE_CODE_HERE"> -->
     <meta property="og:site_name" content="PlayAvalonNow" />
@@ -77,39 +85,90 @@
       @keyframes startup-loading{from{transform:translateX(-100%)}to{transform:translateX(350%)}}
       @media(max-height:600px){.startup-screen{min-height:calc(100svh - 40px);padding:12px 0}.startup-art{height:160px;margin-bottom:20px}#startup-status{margin-top:20px}}
       @media(prefers-reduced-motion:reduce){.startup-track span{animation:none;width:100%;opacity:.65}}
+      .js .static-home{display:none}
+      .static-home{width:min(1208px,calc(100% - 32px));margin:0 auto;color:var(--ink);font:16px/1.8 Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+      .static-home .av-header{padding-top:16px}
+      .static-main{max-width:860px;padding:32px 0 8px}
+      .static-main h1{margin:8px 0 16px;font:700 clamp(28px,4vw,38px)/1.3 Cinzel,"Noto Serif SC",Georgia,serif;color:var(--ink)}
+      .static-lead{max-width:720px;margin:0;color:var(--ink-muted);font-size:15px;line-height:1.7}
+      .static-kicker{margin:0 0 6px;font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent)}
+      .static-main section{padding-top:32px}
+      .static-main h2{margin:0 0 12px;font-size:22px;font-weight:600;line-height:1.35}
+      .static-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+      .static-steps li{padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+      .static-steps strong{display:block;margin-bottom:4px;font-weight:600}
+      .static-steps span{display:block;color:var(--ink-muted);font-size:15px;line-height:1.6}
+      .static-note{margin:20px 0 0;padding:14px 18px;border:1px solid var(--accent-border);border-radius:12px;background:var(--accent-wash);color:var(--ink-muted);font-size:14px;line-height:1.6}
+      .static-main details{padding:14px 4px;border-bottom:1px solid var(--border)}
+      .static-main summary{cursor:pointer;font-weight:700}
+      .static-main details p{margin:8px 0 0;color:var(--ink-muted)}
+      .static-main p{margin:0}
+      .static-main a{color:var(--accent);text-underline-offset:3px}
+      .static-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:4px}
     </style>
   </head>
   <body>
     <noscript>
       <style>#startup-screen{display:none}</style>
-      <main class="noscript">
-        <h1>PlayAvalonNow</h1>
-        <p>PlayAvalonNow is a free, unofficial fan-made companion for The Resistance: Avalon, the social deduction game for 5–10 players. Talk in person or on your own voice call while the site deals hidden roles. No signup or download.</p>
-        <p>Enable JavaScript for encrypted multiplayer play. You can read the rules without JavaScript.</p>
-        <p><a href="how-to-play/en/">How to play</a> · <a href="how-to-play/zh-cn/">中文玩法</a> · <a href="about/en/">About PlayAvalonNow</a></p>
-      </main>
     </noscript>
     <div id="app">
-      <main id="startup-screen" class="startup-screen" aria-labelledby="startup-title" aria-busy="true">
+      <div id="startup-screen" class="startup-screen" aria-busy="true">
         <div class="startup-art" aria-hidden="true">
-          <img class="startup-role startup-merlin" src="assets/roles/merlin.webp" alt="" width="180" height="240" fetchpriority="high" />
-          <img class="startup-role startup-morgana" src="assets/roles/morgana.webp" alt="" width="180" height="240" fetchpriority="high" />
-          <span class="startup-crest"><img id="startup-logo" src="assets/brand-mark-dark.svg?v=63" data-brand-mark="assets/" alt="" width="80" height="80" /></span>
+          <img class="startup-role startup-merlin" src="assets/roles/merlin.webp" alt="Merlin character illustration" width="180" height="240" fetchpriority="high" />
+          <img class="startup-role startup-morgana" src="assets/roles/morgana.webp" alt="Morgana character illustration" width="180" height="240" fetchpriority="high" />
+          <span class="startup-crest"><img id="startup-logo" src="assets/brand-mark-dark.svg?v=64" data-brand-mark="assets/" alt="PlayAvalonNow logo" width="80" height="80" /></span>
         </div>
-        <h1 id="startup-title">AVALON <span>ONLINE</span></h1>
+        <p id="startup-title">AVALON <span>ONLINE</span></p>
         <p id="startup-status" role="status">Loading game…</p>
         <div class="startup-track" role="progressbar" aria-labelledby="startup-status"><span></span></div>
-      </main>
+      </div>
+      <!-- Readable without JavaScript. Hidden by the .js class and removed when the game first renders. -->
+      <div class="static-home">
+        <!-- home:header -->
+        <main class="static-main" aria-labelledby="static-home-title">
+          <p class="static-kicker">Unofficial fan project</p>
+          <h1 id="static-home-title">PlayAvalonNow: play Avalon with friends</h1>
+          <p class="static-lead">PlayAvalonNow is a free, unofficial fan-made web companion for The Resistance: Avalon, the social deduction game for 5–10 players. It deals each player's secret role to their own phone and runs team votes and Quests, while you talk face to face or on your own voice call.</p>
+          <p class="static-note">JavaScript is needed to create or join a room. The how-to-play pages linked below, with full rules, roles and player setups, are readable without it.</p>
+          <section>
+            <p class="static-kicker">Getting started</p>
+            <h2>How it works</h2>
+            <ol class="static-steps">
+              <li><strong>1 · Create a room</strong><span>One player creates a room and shares the invite link, QR code or room code.</span></li>
+              <li><strong>2 · Join on your own phone</strong><span>Everyone opens the link in a browser. The host chooses the setup and starts, and each player privately sees their secret role.</span></li>
+              <li><strong>3 · Talk, vote and play Quests</strong><span>Discuss at the table or on your call, then propose teams, vote and play Quest cards on your phones until Good or Evil wins.</span></li>
+            </ol>
+          </section>
+          <section>
+            <p class="static-kicker">Setup</p>
+            <h2>Player counts</h2>
+            <p>PlayAvalonNow supports 5 to 10 players, including the host. See the <a href="how-to-play/en/#players">player setup table</a> for the number of Good and Evil players and the team size for each Quest.</p>
+          </section>
+          <section>
+            <p class="static-kicker">FAQ</p>
+            <h2>Questions</h2>
+            <details><summary>Do I need an app or an account?</summary><p>No. It runs in a modern web browser on phones and computers. There is nothing to install and no account to create.</p></details>
+            <details><summary>Does the site run the conversation?</summary><p>No. There is no voice or text chat. Players still talk face to face or on their own call; the site only handles secret roles, votes and Quests.</p></details>
+            <details><summary>Is this the official Avalon game?</summary><p>No. Game design by Don Eskridge. Published by Indie Boards &amp; Cards. PlayAvalonNow is an unofficial fan project, not affiliated with or endorsed by them. If you enjoy it, please support the official board game.</p></details>
+          </section>
+          <section>
+            <p class="static-kicker">Nine languages</p>
+            <h2>Rules in nine languages</h2>
+            <p class="static-links"><a href="how-to-play/en/">English</a><a href="how-to-play/zh-cn/" lang="zh-CN">简体中文</a><a href="how-to-play/zh-tw/" lang="zh-TW">繁體中文</a><a href="how-to-play/ru/" lang="ru">Русский</a><a href="how-to-play/es/" lang="es">Español</a><a href="how-to-play/pt/" lang="pt">Português</a><a href="how-to-play/vi/" lang="vi">Tiếng Việt</a><a href="how-to-play/ja/" lang="ja">日本語</a><a href="how-to-play/ko/" lang="ko">한국어</a></p>
+          </section>
+        </main>
+        <!-- home:footer -->
+      </div>
     </div>
     <script>
       (() => {
         let theme; try { theme=JSON.parse(localStorage.getItem('lwav.theme')||'null'); } catch {}
         theme=['light','dark'].includes(theme)?theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
         document.documentElement.dataset.theme=theme;
-        document.getElementById('startup-logo').src='assets/brand-mark-'+(theme==='dark'?'light':'dark')+'.svg?v=63';
+        document.getElementById('startup-logo').src='assets/brand-mark-'+(theme==='dark'?'light':'dark')+'.svg?v=64';
       })();
     </script>
-    <script src="assets/js/locales.js?v=63"></script>
+    <script src="assets/js/locales.js?v=64"></script>
     <script>
       (() => {
         let saved; try { saved=JSON.parse(localStorage.getItem('lwav.lang')||'null'); } catch {}
@@ -120,8 +179,8 @@
         document.getElementById('startup-status').textContent=registry?.packs[language?.id]?.extra.loadingGame||'Loading game…';
       })();
     </script>
-    <script src="assets/js/policy-copy.js?v=63"></script>
-    <script src="assets/js/site-shell.js?v=63"></script>
+    <script src="assets/js/policy-copy.js?v=64"></script>
+    <script src="assets/js/site-shell.js?v=64"></script>
     <div id="ov"></div>
     <div id="rulesModal"></div>
     <div id="infoModal"></div>
@@ -133,17 +192,17 @@
     <script src="vendor/firebase-auth-compat.js"></script>
     <script src="vendor/firebase-database-compat.js"></script>
     <script src="vendor/firebase-app-check-compat.js"></script>
-    <script src="config/app-check.js?v=63"></script>
-    <script src="assets/js/app-check.js?v=63"></script>
+    <script src="config/app-check.js?v=64"></script>
+    <script src="assets/js/app-check.js?v=64"></script>
     <script src="vendor/qrcode.min.js"></script>
-    <script src="assets/js/game-base.js?v=63"></script>
-    <script src="assets/js/guide.js?v=63"></script>
-    <script src="assets/js/country-codes.js?v=63"></script>
-    <script src="config/region.js?v=63"></script>
-    <script src="assets/js/region.js?v=63"></script>
-    <script src="config/firebase.js?v=63"></script>
-    <script src="assets/js/traffic.js?v=63"></script>
-    <script src="assets/js/monitor.js?v=63"></script>
-    <script src="assets/js/app.js?v=63"></script>
+    <script src="assets/js/game-base.js?v=64"></script>
+    <script src="assets/js/guide.js?v=64"></script>
+    <script src="assets/js/country-codes.js?v=64"></script>
+    <script src="config/region.js?v=64"></script>
+    <script src="assets/js/region.js?v=64"></script>
+    <script src="config/firebase.js?v=64"></script>
+    <script src="assets/js/traffic.js?v=64"></script>
+    <script src="assets/js/monitor.js?v=64"></script>
+    <script src="assets/js/app.js?v=64"></script>
   </body>
 </html>

@@ -24,7 +24,24 @@ try{
   assert.match(home,/role="progressbar" aria-labelledby="startup-status"/);
   assert.doesNotMatch(home,/aria-valuenow=/);
   assert.doesNotMatch(home,/static-game-introduction|How to play with friends|intro-title/);
-  assert.match(home,/<noscript>[\s\S]*?social deduction[\s\S]*?5–10[\s\S]*?<\/noscript>/);
+  // Crawler-readable homepage: one H1, static intro/steps/FAQ and credits, hidden from players while JS starts the game.
+  assert.equal((home.match(/<h1\b/g)||[]).length,1,'homepage has exactly one H1');
+  assert.equal((home.match(/<main\b/g)||[]).length,1,'homepage has exactly one main landmark');
+  const staticHome=home.match(/<div class="static-home">([\s\S]*?)<\/footer>\s*<\/div>/)?.[1]||'';
+  assert.match(staticHome,/social deduction[\s\S]*?5–10/);
+  assert.match(staticHome,/<h2>How it works<\/h2>\s*<ol\b[^>]*>(?:\s*<li>[\s\S]*?<\/li>){3}\s*<\/ol>/);
+  assert.match(staticHome,/app or an account[\s\S]*?face to face[\s\S]*?official Avalon/);
+  assert.match(staticHome,/<footer class="av-footer">/,'homepage footer is static HTML');
+  assert.match(staticHome,/<header class="av-header">[\s\S]*?<\/header>/,'homepage header is static HTML');
+  assert.doesNotMatch(staticHome,/data-theme-toggle|data-site-language|data-mobile-menu/,'static header has no JavaScript-only controls');
+  assert.match(home,/<head>[\s\S]*?classList\.add\('js'\)[\s\S]*?\.js \.static-home\{display:none\}/,'static block never flashes for players');
+  const credits='Game design by Don Eskridge. Published by Indie Boards &amp; Cards. PlayAvalonNow is an unofficial fan project, not affiliated with or endorsed by them.';
+  assert.ok(staticHome.split(credits).length>2,'disclaimer appears in the homepage block and footer');
+  for(const page of readdirSync(out,{recursive:true}).filter(name=>String(name).endsWith('.html')&&!/^(dev|docs|ops-)/.test(String(name)))){
+    const source=read(String(page)).toString();
+    assert.match(source,/Don Eskridge[\s\S]*?Indie Boards &amp; Cards/,'static credits: '+page);
+    assert.doesNotMatch(source,/<img\b[^>]*\balt=""/,'descriptive alt text: '+page);
+  }
   assert.match(html('how-to-play/zh-cn/'), /<title>阿瓦隆玩法指南：规则、角色与 5–10 人配置 \| PlayAvalonNow<\/title>/);
   assert.match(html('how-to-play/en/'), /<title>How to Play Avalon: Rules, Roles &amp; 5–10 Players \| PlayAvalonNow<\/title>/);
   assert.doesNotMatch(html('how-to-play/en/'), /&amp;amp;|five minutes/);
