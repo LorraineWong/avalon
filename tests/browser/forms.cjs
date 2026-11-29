@@ -24,7 +24,8 @@ const assert = require('node:assert/strict');
           configurable: true,
         });
       }, theme);
-      await p.locator('[data-a=copy]').click();
+      await p.locator('[data-a=invite]').click();
+      await p.locator('#qrModal [data-a=copy]').click();
       await p.waitForFunction(() => document.activeElement.id === 'manualInvite');
       await p.evaluate(() =>
         Promise.all(
