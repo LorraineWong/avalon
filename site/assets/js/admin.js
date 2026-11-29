@@ -7,7 +7,7 @@
   const demo=params.get('demo')==='1'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   let lang=Object.hasOwn(copy,params.get('lang'))?params.get('lang'):'zh',pane='overview',rooms={},health={},presence=new Map(),stops=[],roomStops=new Map();
   let auth=null,db=null,connected=false,loaded=false,epoch=0,historyEpoch=0,updated=0,busy=false,dialogStop=null,dialogEpoch=0,messageKey='';
-  let period=M.range(7),history={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState()};
+  let period=M.range(7),history={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState(),errors:pageState()};
   function pageState(){return {items:{},cursor:null,more:false,pages:0};}
   const paths={
     globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
@@ -46,8 +46,12 @@
     node.dataset.tone=['loading','historyLoading','authLoading'].includes(key)?'loading':key==='refreshFailed'?'warning':'error';
   }
   function table(heads,rows){return rows.length?'<div class="table-wrap"><table><thead><tr>'+heads.map(k=>'<th scope="col">'+esc(t(k))+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':empty();}
-  function metric(label,value,note=''){const glyph=({pageViews:'eye',sessions:'users',clicks:'cursor',startedStage:'play',endedStage:'check',median:'clock',completion:'check',goodRate:'analysis',rematch:'refresh',engagement:'cursor',createConversion:'rooms',readErrors:'warn',writeErrors:'warn',reconnects:'refresh',sample:'users',reportingRooms:'rooms'})[label]||'analysis';return '<article class="metric"><div class="metric-heading"><span class="metric-icon">'+icon(glyph)+'</span><span>'+esc(t(label))+'</span></div><b>'+esc(value)+'</b><small>'+esc(note)+'</small></article>';}
-  function ratioMetric(label,a,b,note=''){return metric(label,b?new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(a/b):'—',num(a)+' / '+num(b)+(note?' · '+note:''));}
+  function metric(label,value,note='',cls=''){const glyph=({pageViews:'eye',sessions:'users',clicks:'cursor',startedStage:'play',endedStage:'check',median:'clock',completion:'check',goodRate:'analysis',rematch:'refresh',engagement:'cursor',createConversion:'rooms',readErrors:'warn',writeErrors:'warn',reconnects:'refresh',sample:'users',reportingRooms:'rooms'})[label]||'analysis';return '<article class="metric'+(cls?' '+cls:'')+'"><div class="metric-heading"><span class="metric-icon">'+icon(glyph)+'</span><span>'+esc(t(label))+'</span></div><b>'+esc(value)+'</b><small>'+esc(note)+'</small></article>';}
+  // Ratios over fewer than ten items are dimmed and labelled, so a single game never reads as a trend.
+  function ratioMetric(label,a,b,note=''){const low=b>0&&b<10;return metric(label,b?new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(a/b):'—',num(a)+' / '+num(b)+(note?' · '+note:'')+(low?' · '+t('lowSample'):''),low?'low-sample':'');}
+  function change(current,before){if(before==null)return '';if(!before)return current?t('previousZero'):'';const d=(current-before)/before;return t('vsPrevious').replace('{0}',(d>0?'+':'')+new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(d));}
+  function joined(...parts){return parts.filter(Boolean).join(' · ');}
+  function gameDuration(g){return g.ended>0&&g.ended>=g.started?minutes((g.ended-g.started)/60000):g.status==='end'?t('untimed'):'—';}
   function phaseDuration(r){return minutes(r.progressedAt?(Date.now()-r.progressedAt)/60000:null);}
   function bars(rows,labelKey,dual=false,labels=['startedChart','endedChart']){
     if(!rows.length)return empty();
@@ -86,6 +90,7 @@
   function onlineOrigins(code){const state=presence.get(code);return M.audience(state?.audience||{},state?.uids.size||0,state?.uids||new Set());}
   function originBadges(code){const data=onlineOrigins(code);return Object.entries(data.counts).sort(([,a],[,b])=>b-a).map(([country,n])=>'<span class="origin-badge">'+countryLabel(country)+' <b>'+num(n)+'</b></span>').join('')||'—';}
   function action(r){return '<button class="row-action" data-room="'+esc(r.code)+'" data-gid="'+esc(r.gid||'')+'">'+esc(t('details'))+'</button>';}
+  function roomPill(r){const s=suspected(r);return '<span class="pill '+(s?'suspected':esc(r.status))+'">'+esc(t(s?'suspected':r.status))+'</span>';}
   function suspected(r){const p=presence.get(r.code);return r.status!=='end'&&p?.ready&&!p.uids.size&&Date.now()-r.updatedAt>1800000;}
   function render(){
     document.documentElement.lang=lang==='zh'?'zh-CN':lang;
@@ -101,6 +106,8 @@
     $('connection').textContent=demo?t('preview'):t(connected?'connected':'disconnected');$('connection').classList.toggle('offline',!connected&&!demo);
     document.querySelectorAll('[data-pane]').forEach(el=>{if(el.dataset.pane===pane)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
     document.querySelectorAll('[data-panel]').forEach(el=>el.hidden=el.dataset.panel!==pane);
+    // Live rooms ignore the date range, so the date controls are hidden there.
+    $('toolbar').hidden=pane==='rooms';$('coverage-row').hidden=pane==='rooms';
     $('date-start').max=M.day(Date.now());$('date-end').max=M.day(Date.now());
     $('date-pending').hidden=$('date-start').value===M.day(period.start)&&$('date-end').value===M.day(period.end);
     $('apply-dates').disabled=busy;
@@ -108,42 +115,51 @@
     if(!loaded)return;
     $('updated').textContent=t('lastUpdate')+' · '+date(updated)+' · '+t('autoRefresh');
     const more=Object.values(history).some(p=>p.more),gs=history.games.items,ls=history.lobbies.items,tr=history.traffic.items;
-    $('coverage').textContent=t(more?'partial':'complete')+' · '+t('totalGames')+' '+num(Object.keys(gs).length)+' · '+t('trafficRecords')+' '+num(Object.keys(tr).length)+' · '+t('countriesRecorded')+' '+num(Object.keys(history.participants.items).length);
-    $('coverage').classList.toggle('partial',more);$('more').hidden=!more;
     const report=M.report(gs,ls,period),visits=M.traffic(tr,period),live=Object.values(rooms).filter(r=>r.expires>Date.now()).sort((a,b)=>b.updatedAt-a.updatedAt);
+    // The previous window is loaded with the period; it is compared only when nothing is left unloaded.
+    const before=more?null:M.previous(period),pastReport=before&&M.report(gs,ls,before),pastVisits=before&&M.traffic(tr,before);
+    const trafficInPeriod=Object.values(tr).filter(r=>r.day>=M.day(period.start)&&r.day<=M.day(period.end)).length;
+    $('coverage').textContent=joined(t(more?'partial':'complete'),t('totalGames')+' '+num(report.started),t('trafficRecords')+' '+num(trafficInPeriod),t('countriesRecorded')+' '+num(Object.keys(history.participants.items).length),report.own?t('ownHosted').replace('{0}',num(report.own)):'');
+    $('coverage').classList.toggle('partial',more);$('more').hidden=!more;
     const identities=new Set(live.flatMap(r=>[...(presence.get(r.code)?.uids||[])])),ready=live.every(r=>presence.get(r.code)?.ready);
-    html('metrics',metric('pageViews',num(visits.views),'PV')+metric('sessions',num(visits.sessions))+metric('clicks',num(visits.clicks))+metric('startedStage',num(report.started)));
+    html('metrics',metric('pageViews',num(visits.views),joined('PV',change(visits.views,pastVisits?.views)))+metric('sessions',num(visits.sessions),change(visits.sessions,pastVisits?.sessions))+metric('clicks',num(visits.clicks),change(visits.clicks,pastVisits?.clicks))+metric('startedStage',num(report.started),change(report.started,pastReport?.started)));
     html('live-strip','<span class="live-label">'+icon('health')+esc(t('liveNow'))+'</span><span>'+esc(t('online'))+' <b>'+esc(ready?num(identities.size):'…')+'</b></span><span>'+esc(t('active'))+' <b>'+esc(ready?num(live.filter(r=>presence.get(r.code)?.uids.size>0).length):'…')+'</b></span>');
     const trafficRows=visits.days.map(d=>({label:d.day.slice(5),a:d.views,b:d.clicks}));
     html('overview-traffic',bars(trafficRows,'trafficTrend',true,['pageViews','clicks']));
     html('traffic-trend',bars(trafficRows,'trafficTrend',true,['pageViews','clicks']));
-    html('traffic-metrics',metric('pageViews',num(visits.views),'PV')+metric('sessions',num(visits.sessions))+ratioMetric('engagement',visits.engaged,visits.sessions)+ratioMetric('createConversion',visits.createdSessions,visits.homeSessions,t('homeCohort')));
+    html('traffic-metrics',metric('pageViews',num(visits.views),joined('PV',change(visits.views,pastVisits?.views)))+metric('sessions',num(visits.sessions),change(visits.sessions,pastVisits?.sessions))+ratioMetric('engagement',visits.engaged,visits.sessions)+ratioMetric('createConversion',visits.createdSessions,visits.homeSessions,t('homeCohort')));
     html('page-ranking',table(['pageRanking','pageViews','sessions'],visits.pages.map(r=>[rank(t(r.name),r.count,visits.pages[0]?.count),num(r.count),num(r.sessions)])));
     html('click-ranking',table(['buttonLabel','clicks','countSessions','shareOfSessions'],visits.buttons.map(r=>[rank(t('click_'+r.name),r.count,visits.buttons[0]?.count),num(r.count),num(r.sessions),esc(percent(r.sessions,visits.sessions))])));
     html('sources',breakdown(Object.fromEntries(Object.entries(visits.sources).map(([key,n])=>[t(key),n]))));
     html('screens',breakdown(Object.fromEntries(Object.entries(visits.screens).map(([key,n])=>[t(key),n]))));
+    html('returning',visits.browsers?breakdown({[t('uniqueBrowsers')]:visits.browsers,[t('returning')]:visits.returning})+'<p class="note">'+esc(t('returning')+' · '+percent(visits.returning,visits.browsers))+'</p>':empty());
+    html('languages',breakdown(Object.fromEntries(Object.entries(visits.languages).sort(([,a],[,b])=>b-a).map(([key,n])=>[languages[key]||t('unknown'),n]))));
     html('event-results',table(['eventsLabel','number'],Object.entries(visits.events).filter(([,n])=>n>0).map(([key,n])=>[esc(t('click_'+key)),num(n)])));
     html('trend',bars(report.days.map(d=>({label:d.day.slice(5),a:d.starts,b:d.ends})),'trend',true));
     const stages=['createdStage','readyStage','startedStage','endedStage'],base=report.funnel[0];
-    html('funnel',stages.map((k,i)=>'<div class="funnel-row"><span>'+esc(t(k))+'</span><b>'+esc(num(report.funnel[i]))+' <small>'+esc(base?new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(report.funnel[i]/base):'—')+'</small></b><i aria-hidden="true"><span style="width:'+(base?report.funnel[i]/base*100:0)+'%"></span></i></div>').join(''));
+    html('funnel',stages.map((k,i)=>'<div class="funnel-row"><span>'+esc(t(k))+'</span><b>'+esc(num(report.funnel[i]))+' <small>'+esc(base?new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(report.funnel[i]/base):'—')+'</small></b><i aria-hidden="true"><span style="width:'+(base?report.funnel[i]/base*100:0)+'%"></span></i></div>').join('')+(report.unlinked?'<p class="note funnel-gap">'+esc(t('funnelUnlinked').replace('{0}',num(report.unlinked)))+'</p>':''));
+    // One line per room; "possibly interrupted" already implies a stale summary.
     const alerts=[];
-    for(const r of live){const p=presence.get(r.code);
-      if(suspected(r))alerts.push([r,'suspected']);
-      else if(r.status==='play'&&p?.ready&&p.hostReady&&!p.uids.has(p.host))alerts.push([r,'hostOffline']);
-      if(r.status==='play'&&Date.now()-r.progressedAt>1200000)alerts.push([r,'stalled']);
-      if(r.status!=='end'&&Date.now()-r.updatedAt>1800000)alerts.push([r,'stale']);
+    for(const r of live){const p=presence.get(r.code),keys=[];
+      if(suspected(r))keys.push('suspected');
+      else if(r.status==='play'&&p?.ready&&p.hostReady&&!p.uids.has(p.host))keys.push('hostOffline');
+      if(r.status==='play'&&Date.now()-r.progressedAt>1200000)keys.push('stalled');
+      if(!keys.includes('suspected')&&r.status!=='end'&&Date.now()-r.updatedAt>1800000)keys.push('stale');
+      if(keys.length)alerts.push([r,keys]);
     }
-    html('alerts',alerts.length?alerts.map(([r,key])=>'<div class="alert"><code>'+esc(r.code)+'</code> · '+esc(t(key))+' '+action(r)+'</div>').join(''):'<p class="empty">'+esc(t('noAlerts'))+'</p>');
+    html('alerts',alerts.length?alerts.map(([r,keys])=>'<div class="alert"><code>'+esc(r.code)+'</code> · '+esc(keys.map(t).join(' · '))+' '+action(r)+'</div>').join(''):'<p class="empty">'+esc(t('noAlerts'))+'</p>');
     const filter=$('filter').value.trim().toUpperCase(),state=$('room-state').value;
     const selected=live.filter(r=>r.code.includes(filter)&&(!state||(state==='suspected'?suspected(r):r.status===state)));
-    html('rooms','<div class="room-table">'+table(['room','status','phase','players','roomOrigins','time','details'],selected.map(r=>['<code>'+esc(r.code)+'</code>','<span class="pill '+esc(r.status)+'">'+esc(t(r.status))+'</span>',esc(phase(r)+' · '+phaseDuration(r)),esc((presence.get(r.code)?.ready?presence.get(r.code).uids.size:'…')+' / '+r.players),originBadges(r.code),esc(date(r.started||r.lobbyStarted||r.created)),action(r)]))+'</div><div class="room-cards">'+(selected.length?selected.map(r=>'<article class="room-card"><div><code>'+esc(r.code)+'</code><span class="pill '+esc(r.status)+'">'+esc(t(r.status))+'</span></div><p>'+esc(phase(r)+' · '+phaseDuration(r))+' · '+esc(t('players'))+' '+esc((presence.get(r.code)?.ready?presence.get(r.code).uids.size:'…')+' / '+r.players)+'</p><div class="room-origin-badges">'+originBadges(r.code)+'</div><p>'+esc(date(r.started||r.created))+'</p>'+action(r)+'</article>').join(''):empty())+'</div>');
+    html('rooms','<div class="room-table">'+table(['room','status','phase','players','roomOrigins','time','details'],selected.map(r=>['<code>'+esc(r.code)+'</code>',''+roomPill(r)+'',esc(phase(r)+' · '+phaseDuration(r)),esc((presence.get(r.code)?.ready?presence.get(r.code).uids.size:'…')+' / '+r.players),originBadges(r.code),esc(date(r.started||r.lobbyStarted||r.created)),action(r)]))+'</div><div class="room-cards">'+(selected.length?selected.map(r=>'<article class="room-card"><div><code>'+esc(r.code)+'</code>'+roomPill(r)+'</div><p>'+esc(phase(r)+' · '+phaseDuration(r))+' · '+esc(t('players'))+' '+esc((presence.get(r.code)?.ready?presence.get(r.code).uids.size:'…')+' / '+r.players)+'</p><div class="room-origin-badges">'+originBadges(r.code)+'</div><p>'+esc(date(r.started||r.created))+'</p>'+action(r)+'</article>').join(''):empty())+'</div>');
     const known=report.games.filter(g=>g.status==='end'&&['good','evil'].includes(g.winner));
-    html('quality',ratioMetric('completion',report.done,report.started)+metric('median',minutes(report.median))+ratioMetric('goodRate',report.good,known.length)+ratioMetric('rematch',report.rematches,report.done));
+    html('quality',ratioMetric('completion',report.done,report.started)+metric('median',minutes(report.median),report.untimed?t('untimedNote').replace('{0}',num(report.untimed)):'')+ratioMetric('goodRate',report.good,known.length)+ratioMetric('rematch',report.rematches,report.done));
     html('distribution','<div class="party-sizes">'+[5,6,7,8,9,10].map(n=>{const count=report.distribution[n]||0;return '<div class="party-size"><b>'+esc(t('sizeGame').replace('{0}',n))+'</b><span>'+esc(t('gameCountValue').replace('{0}',num(count)))+'</span><i aria-hidden="true"><em style="width:'+(report.started?count/report.started*100:0)+'%"></em></i><small>'+esc(percent(count,report.started))+'</small></div>';}).join('')+'</div><p class="note">'+esc(t('waitMedian'))+' · '+esc(minutes(report.waitMedian))+'</p>');
+    html('lobby-fill',breakdown(Object.fromEntries([1,2,3,4,5].filter(k=>report.unfilled[k]).map(k=>[t(k===5?'seatsFive':'seatsValue').replace('{0}',k),report.unfilled[k]]))));
+    html('stalled',breakdown(Object.fromEntries(Object.entries(report.stalled).sort(([,a],[,b])=>b-a).map(([key,n])=>[copy[lang]['phase_'+key]||t('unknown'),n]))));
     html('hours',bars(report.hours.map((a,h)=>({label:String(h).padStart(2,'0'),a})),'hours'));
     html('modules',table(['moduleLabel','sample','goodRate'],Object.entries(report.modules).map(([key,row])=>[esc(copy[lang]['module_'+key]||key),num(row.games),esc(percent(row.good,row.done))])));
     const n=$('game-players').value;
-    html('games',table(['room','players','status','time','result','details'],report.games.filter(g=>!n||String(g.players)===n).sort((a,b)=>b.started-a.started).map(g=>['<code>'+esc(g.code)+'</code>',num(g.players),esc(t(g.status)),esc(date(g.started)+' / '+minutes(g.ended>=g.started&&g.ended>0?(g.ended-g.started)/60000:null)),esc(g.winner?t(g.winner):'—'),action(g)])));
+    html('games',table(['room','players','status','time','result','details'],report.games.filter(g=>!n||String(g.players)===n).sort((a,b)=>b.started-a.started).map(g=>['<code>'+esc(g.code)+'</code>',num(g.players),esc(t(g.status)),esc(date(g.started)+' / '+gameDuration(g))+(g.version==='0'?' <span class="pill recovered">'+esc(t('recovered'))+'</span>':''),esc(g.winner?t(g.winner):'—'),action(g)])));
     const countries=Object.entries(visits.countries).sort(([a,x],[b,y])=>a==='ZZ'?1:b==='ZZ'?-1:y.sessions-x.sessions);
     const knownCountries=visits.sessions-(visits.countries.ZZ?.sessions||0);
     html('visit-origins',visits.sessions?'<p class="note">'+esc(t('knownCoverage'))+' · '+esc(percent(knownCountries,visits.sessions))+'</p>'+table(['country','sessions','pageViews','clicks'],countries.map(([code,r])=>[countryLabel(code),num(r.sessions),num(r.views),num(r.clicks)]))+(knownCountries===0?'<p class="note">'+esc(t('countryEmpty'))+'</p>':''):empty());
@@ -152,14 +168,16 @@
     html('live-origins',countryList(M.audience(people,Object.keys(people).length),'online'));
     const errors=Object.values(health),totals=kind=>errors.length?num(errors.reduce((sum,h)=>sum+(h[kind]||0),0)):'—';
     html('health-metrics',metric('readErrors',totals('read'))+metric('writeErrors',totals('write'))+metric('reconnects',totals('reconnect'))+metric('reportingRooms',num(errors.length)));
+    const clientErrors=M.errors(history.errors.items,period);
+    html('client-errors',history.errors.unavailable?'<p class="empty">'+esc(t('errorsUnavailable'))+'</p>':clientErrors.total?'<p class="note">'+esc(t('clientErrors')+' · '+num(clientErrors.total))+'</p>'+table(['versionLabel','errorKind','screenLabel','number','lastSeen'],clientErrors.groups.map(g=>['<code>'+esc(g.version)+'</code>',esc(t('error_'+g.kind)),esc(t(g.screen)),num(g.count),esc(date(g.last))])):empty());
     html('health',table(['room','readErrors','writeErrors','reconnects','time'],errors.sort((a,b)=>b.updatedAt-a.updatedAt).map(h=>['<code>'+esc(h.code)+'</code>',num(h.read),num(h.write),num(h.reconnect),esc(date(h.updatedAt))])));
   }
   function closeDetail(){++dialogEpoch;if(dialogStop){dialogStop();dialogStop=null;}}
   function stop(){
     rendered.clear();++epoch;++historyEpoch;stops.splice(0).forEach(off=>off());roomStops.forEach(off=>off());roomStops.clear();presence.clear();closeDetail();if($('room-dialog').open)$('room-dialog').close();
-    rooms={};health={};history={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState()};loaded=false;busy=false;connected=false;updated=0;
+    rooms={};health={};history={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState(),errors:pageState()};loaded=false;busy=false;connected=false;updated=0;
     $('dashboard').hidden=true;$('navigation').hidden=true;$('gate').hidden=false;
-    for(const id of ['rooms','games','metrics','alerts','quality','trend','funnel','health','health-metrics','modules','timeline','detail-summary','hours','distribution','coverage','live-strip','overview-traffic','traffic-trend','traffic-metrics','page-ranking','click-ranking','sources','screens','event-results','visit-origins','live-origins','game-origins','detail-countries'])$(id).replaceChildren();
+    for(const id of ['rooms','games','metrics','alerts','quality','trend','funnel','health','health-metrics','modules','timeline','detail-summary','hours','distribution','coverage','live-strip','overview-traffic','traffic-trend','traffic-metrics','page-ranking','click-ranking','sources','screens','event-results','visit-origins','live-origins','game-origins','detail-countries','returning','languages','lobby-fill','stalled','client-errors'])$(id).replaceChildren();
   }
   function failed(){stop();message('failure');}
   function watchPresence(){
@@ -178,22 +196,24 @@
     }
   }
   async function loadPage(name,generation,state=history[name],selected=period){
-    const order=name==='traffic'?'day':name==='lobbies'?'created':'started';
-    let query=db.ref('monitor/'+name).orderByChild(order).startAt(name==='traffic'?M.day(selected.start):selected.start);
-    query=state.cursor?query.endAt(state.cursor.value,state.cursor.key):query.endAt(name==='traffic'?M.day(selected.end):selected.end);
+    const byDay=name==='traffic'||name==='errors',order=byDay?'day':name==='lobbies'?'created':'started',from=M.previous(selected).start;
+    let query=db.ref('monitor/'+name).orderByChild(order).startAt(byDay?M.day(from):from);
+    query=state.cursor?query.endAt(state.cursor.value,state.cursor.key):query.endAt(byDay?M.day(selected.end):selected.end);
     const snap=await query.limitToLast(500).once('value');if(generation!==historyEpoch)return;
     const rows=Object.entries(snap.val()||{}).sort(([a,x],[b,y])=>(x[order]<y[order]?-1:x[order]>y[order]?1:0)||(a<b?-1:a>b?1:0));
     for(const [id,row] of rows)state.items[id]=row;
     state.pages++;const first=rows[0];state.more=rows.length===500&&(!state.cursor||first?.[0]!==state.cursor.key);
     state.cursor=first?{value:first[1][order],key:first[0]}:state.cursor;
   }
+  // Error counts are optional: before their rules are published, reading them must not break the dashboard.
+  function optional(name,work,state){return name==='errors'?work.catch(()=>{state.unavailable=true;state.more=false;}):work;}
   async function loadHistory(reset=false,useInputs=true){
     if(demo){try{period=M.between(useInputs?$('date-start').value:M.day(period.start),useInputs?$('date-end').value:M.day(period.end));updated=Date.now();message('');}catch(e){message(e.message==='dateTooLong'?'dateTooLong':'dateInvalid');}render();return;}
     if(busy)return;busy=true;
-    if(reset){let selected;try{selected=M.between(useInputs?$('date-start').value:M.day(period.start),useInputs?$('date-end').value:M.day(period.end));}catch(e){busy=false;message(e.message==='dateTooLong'?'dateTooLong':'dateInvalid');render();return;}history={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState()};period=selected;}
+    if(reset){let selected;try{selected=M.between(useInputs?$('date-start').value:M.day(period.start),useInputs?$('date-end').value:M.day(period.end));}catch(e){busy=false;message(e.message==='dateTooLong'?'dateTooLong':'dateInvalid');render();return;}history={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState(),errors:pageState()};period=selected;}
     const generation=++historyEpoch,session=epoch;message('historyLoading');render();
     try{
-      if(!demo)await Promise.all(['games','lobbies','traffic','participants'].filter(name=>reset||history[name].more).map(name=>loadPage(name,generation)));
+      if(!demo)await Promise.all(['games','lobbies','traffic','participants','errors'].filter(name=>reset||history[name].more).map(name=>optional(name,loadPage(name,generation),history[name])));
       if(session!==epoch||generation!==historyEpoch)return;
       loaded=true;updated=Date.now();message('');
     }catch{if(session===epoch)failed();}
@@ -207,11 +227,11 @@
     busy=true;const session=epoch,generation=++historyEpoch;
     const draftStart=$('date-start').value,draftEnd=$('date-end').value;
     const selected=$('range').value==='custom'?period:M.range(Number($('range').value));
-    const next={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState()};
+    const next={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState(),errors:pageState()};
     try{
       await Promise.all(Object.keys(next).map(async name=>{
         for(let i=0;i<Math.max(1,history[name].pages);i++){
-          await loadPage(name,generation,next[name],selected);
+          await optional(name,loadPage(name,generation,next[name],selected),next[name]);
           if(session!==epoch||generation!==historyEpoch||!next[name].more)break;
         }
       }));
@@ -247,7 +267,7 @@
     closeDetail();const generation=dialogEpoch;
     const r=gid?(rooms[code]?.gid===gid?rooms[code]:Object.values(history.games.items).find(g=>g.code===code&&g.gid===gid)):rooms[code];if(!r)return;
     $('detail-title').textContent=code+' · '+t('details');
-    const p=presence.get(code),fields=[['status',t(r.status)],['phase',phase(r)],['players',r.players],['phaseDuration',phaseDuration(r)],['summaryUpdated',date(r.updatedAt)],['hostStatus',rooms[code]?.gid===r.gid&&p?.ready&&p.hostReady?t(p.uids.has(p.host)?'hostOnline':'hostOffline'):t('unknown')],['time',date(r.started||r.lobbyStarted||r.created)],['durationLabel',minutes(r.ended>0&&r.ended>=r.started?(r.ended-r.started)/60000:null)]];
+    const p=presence.get(code),current=!gid||rooms[code]?.gid===gid,fields=[['status',t(current&&suspected(r)?'suspected':r.status)],['phase',phase(r)],['players',current&&p?.ready?p.uids.size+' / '+r.players:r.players],['phaseDuration',phaseDuration(r)],['summaryUpdated',date(r.updatedAt)],['hostStatus',rooms[code]?.gid===r.gid&&p?.ready&&p.hostReady?t(p.uids.has(p.host)?'hostOnline':'hostOffline'):t('unknown')],['startTime',date(r.started||r.lobbyStarted||r.created)],['durationLabel',gameDuration(r)]];
     html('detail-summary','<div class="detail-grid">'+fields.map(([key,value])=>'<div><small>'+esc(t(key))+'</small><b>'+esc(value)+'</b></div>').join('')+'</div>');
     html('timeline',empty());if(!$('room-dialog').open)$('room-dialog').showModal();
     const scope=gid||'lobby-'+(r.lobbyStarted||r.created);
@@ -307,16 +327,19 @@
       const started=period.start+(i%7)*86400000+3600000*(10+i%12),ended=started+1800000+(i%4)*600000;
       if(started>now)continue;
       const code=i%2?'DEMO':'TEST',gid='DEMO'+String(i).padStart(4,'0'),finished=i%6!==0;
-      history.games.items[code+'_'+gid]={code,gid,status:finished?'end':'play',phase:finished?'end':'quest',players:5+i%6,started,ended:finished?ended:0,winner:finished?(i%3?'good':'evil'):'',modules:i%2?'merlin,percival,morgana,lady':'merlin,percival,morgana,excalibur',version:'55'};
+      history.games.items[code+'_'+gid]={code,gid,status:finished?'end':'play',phase:finished?'end':['quest','vote','assassin'][i%3],progressedAt:started+600000,players:5+i%6,started,ended:finished&&i!==1?ended:0,winner:finished?(i%3?'good':'evil'):'',modules:i%2?'merlin,percival,morgana,lady':'merlin,percival,morgana,excalibur',version:i===1?'0':'56'}; // i=1: a recovered record without an end time
       for(let seat=0;seat<5;seat++)history.participants.items[code+'_'+gid+'_'+seat]={code,gid,uid:'sample'+seat,started,country:['MY','CN','SG','GB','ZZ'][(i+seat)%5],updatedAt:started};
-      history.lobbies.items['sample'+i]={code,created:started-600000,readyAt:started-300000,started,ended:finished?ended:0,previousGid:i>1?'DEMO'+String(i-2).padStart(4,'0'):''};
+      if(i!==1)history.lobbies.items['sample'+i]={code,gid,created:started-600000,readyAt:started-300000,started,ended:finished?ended:0,previousGid:i>1?'DEMO'+String(i-2).padStart(4,'0'):''};
     }
+    for(let i=0;i<40;i++){const at=period.start-period.days*86400000+(i%7)*86400000+3600000*(8+i%12);history.traffic.items['before'+i]={uid:'earlier'+i,sid:'old'+i,day:M.day(at),firstAt:at,country:'MY',source:'direct',screen:'large',language:'zh',views:{home:2},clicks:{create_tab:1},events:{}};}
     for(let i=0;i<56;i++){
       const at=period.start+(i%7)*86400000+3600000*(8+i%12);if(at>now)continue;
       const made=i%4===0;
-      history.traffic.items['sample'+i]={uid:'synthetic'+i,sid:'tab'+i,day:M.day(at),firstAt:at,country:['MY','SG','CN','US','JP','ZZ'][i%6],source:['direct','search','social','internal'][i%4],screen:i%3?'small':'large',language:'zh',views:{home:2+i%3,guide:i%2,about:i%5===0?1:0},clicks:{create_tab:1,join_tab:i%2,create_submit:made?1:0,guide_open:i%2},events:{room_created:made?1:0,room_joined:i%3===0?1:0}};
+      history.traffic.items['sample'+i]={uid:'synthetic'+i%20,sid:'tab'+i,day:M.day(at),firstAt:at,country:['MY','SG','CN','US','JP','ZZ'][i%6],source:['direct','search','social','internal','invite'][i%5],screen:i%3?'small':'large',language:['zh','en','zh','ja','zh-TW'][i%5],views:{home:2+i%3,guide:i%2,about:i%5===0?1:0},clicks:{create_tab:1,join_tab:i%2,create_submit:made?1:0,guide_open:i%2},events:{room_created:made?1:0,room_joined:i%3===0?1:0}};
     }
-    history.lobbies.items.waiting={code:'TEST',created:now-600000,readyAt:0,started:0,ended:0};
+    history.lobbies.items.waiting={code:'TEST',created:now-600000,updatedAt:now,readyAt:0,started:0,ended:0,peak:3};
+    for(let i=0;i<14;i++){const at=period.start+(i%7)*86400000+3600000*(9+i);if(at<now-1800000)history.lobbies.items['empty'+i]={code:'IDLE',created:at,updatedAt:at+60000,readyAt:0,started:0,ended:0,peak:[1,1,1,2,2,3,4][i%7]};}
+    for(let i=0;i<9;i++){const day=M.day(period.start+(i%7)*86400000);history.errors.items['sample'+i]={uid:'synthetic'+i,day,version:i%3?'56':'55',kind:i%4?'script':'promise',screen:i%2?'small':'large',count:1+i%3,updatedAt:period.start+(i%7)*86400000+3600000};}
     presence.set('DEMO',{uids:new Set(['a','b','c','d','e','f']),host:'absent',ready:true,hostReady:true,audience:{a:{country:'MY'},b:{country:'MY'},c:{country:'CN'},d:{country:'SG'},e:{country:'SG'}}});presence.set('TEST',{uids:new Set(['g','h','i']),host:'g',ready:true,hostReady:true,audience:{g:{country:'MY'},h:{country:'JP'}}});
     health={DEMO:{code:'DEMO',version:'55',read:1,write:0,reconnect:3,updatedAt:now}};loaded=true;updated=now;render();
   }else{

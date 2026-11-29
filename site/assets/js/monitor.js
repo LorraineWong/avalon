@@ -1,6 +1,6 @@
 /* Bounded host telemetry. Published summaries omit names, player IDs, private actions and keys. */
 window.AvalonMonitor = (() => {
-  const VERSION='55', phases=['lobby','loyalty','propose','vote','quest','excalibur','lady','recruit','assassin','end'];
+  const VERSION='56', phases=['lobby','loyalty','propose','vote','quest','excalibur','lady','recruit','assassin','end'];
   const modules=['merlin','percival','morgana','mordred','oberon','lancelot','lancelotSwitch','lunatic','brute','revealer','cleric','trickster','troublemaker','untrustworthy','lady','excalibur'];
   let pending=null,timer=null,busy=false,retryAt=0;
   const milestones=[],sent=new Map(),healthPending=new Map(),playersSent=new Map(),ownership=new Map(),outbox=new Map();
@@ -27,6 +27,8 @@ window.AvalonMonitor = (() => {
     }
     restored=remaining;
   }
+  // Rooms hosted from the owner's marked browser (?internal=on) are flagged so the dashboard can leave them out.
+  function internalHost(){try{return localStorage.getItem('lwav.internal')==='1';}catch{return false;}}
   function summary(code,room){
     let g;try{g=JSON.parse(room.game.j);}catch{return null;}
     if(!valid(code)||!['lobby','play','end'].includes(g.status))return null;
@@ -36,7 +38,7 @@ window.AvalonMonitor = (() => {
       created:Number(g.created)||Date.now(),lobbyStarted,previousGid:/^[A-Z0-9]{8}$/.test(g.previousGid||'')?g.previousGid:'',
       started:Number(g.started)||0,ended:Number(g.ended)||0,expires:Number(g.expires)||Date.now(),
       step:String(g.step||'lobby').replace(/[^A-Za-z0-9:_-]/g,'').slice(0,128),winner:['good','evil'].includes(g.winner)?g.winner:'',
-      modules:modules.filter(k=>g.settings?.[k]).join(','),version:VERSION,quest:Math.max(0,Math.min(4,Number(g.q)||0)),attempt:Math.max(0,Math.min(5,Number(g.att)||0))};
+      modules:modules.filter(k=>g.settings?.[k]).join(','),version:VERSION,quest:Math.max(0,Math.min(4,Number(g.q)||0)),attempt:Math.max(0,Math.min(5,Number(g.att)||0)),...(internalHost()?{internal:true}:{})};
   }
   function schedule(){if((pending||milestones.length||healthPending.size)&&!timer&&!busy)timer=setTimeout(flush,Math.max(1000,retryAt-Date.now()));}
   async function writeHealth(){
@@ -57,11 +59,14 @@ window.AvalonMonitor = (() => {
           await db.ref('monitor/rooms/'+code).transaction(old=>({...v,updatedAt:stamp,progressedAt:old?.step===v.step?old.progressedAt:stamp}));
           await db.ref('monitor/lobbies/'+code+'_'+v.lobbyStarted).transaction(old=>({code,created:v.lobbyStarted,updatedAt:stamp,
             readyAt:old?.readyAt||(v.players>=5?(v.started||stamp):0),started:old?.started||v.started,ended:old?.ended||v.ended,
-            gid:v.gid||old?.gid||'',previousGid:v.previousGid||old?.previousGid||'',peak:Math.max(old?.peak||0,v.players)}));
+            gid:v.gid||old?.gid||'',previousGid:v.previousGid||old?.previousGid||'',peak:Math.max(old?.peak||0,v.players),...(v.internal?{internal:true}:{})}));
           if(v.gid&&v.started){
             await db.ref('monitor/games/'+code+'_'+v.gid).transaction(old=>{
-              if(old?.status==='end'||old?.status===v.status)return;
-              return {...v,updatedAt:stamp,progressedAt:stamp};
+              // Keep the latest public phase so unfinished games show where they stopped.
+              if(old?.status==='end'||(old?.status===v.status&&old?.phase===v.phase))return;
+              // A finished game always gets an end time so durations can be measured.
+              const ended=v.status==='end'&&!(v.ended>0&&v.ended>=v.started)?stamp:v.ended;
+              return {...v,ended,updatedAt:stamp,progressedAt:stamp};
             });
             const step=v.step.replace(/[^A-Za-z0-9_-]/g,'-')||v.phase;
             await db.ref('monitor/timeline/'+code+'/'+v.gid+'/'+step).transaction(old=>old?undefined:{phase:v.phase,at:stamp,quest:v.quest,attempt:v.attempt});

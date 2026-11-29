@@ -15,9 +15,12 @@ window.AvalonAdminModel = (() => {
     const days=Math.round((b-a)/DAY)+1;if(days>3660)throw Error('dateTooLong');
     return {start:a,end:Math.min(now,b+DAY-1),days};
   }
-  function report(games,lobbies,period){
-    const gs=Object.values(games).filter(g=>g.started>=period.start&&g.started<=period.end);
-    const ls=Object.values(lobbies).filter(l=>l.created>=period.start&&l.created<=period.end);
+  // The comparison window: the same number of days immediately before the period.
+  function previous(period){return {start:period.start-period.days*DAY,end:period.start-1,days:period.days};}
+  function report(games,lobbies,period,now=Date.now()){
+    // Games and lobbies hosted from the owner's marked browser are excluded from every figure.
+    const inGames=Object.values(games).filter(g=>g.started>=period.start&&g.started<=period.end),gs=inGames.filter(g=>g.internal!==true);
+    const ls=Object.values(lobbies).filter(l=>l.created>=period.start&&l.created<=period.end&&l.internal!==true);
     const done=gs.filter(g=>g.status==='end'),durations=done.filter(g=>g.ended>=g.started&&g.started>0&&g.ended>0).map(g=>(g.ended-g.started)/60000).sort((a,b)=>a-b);
     const median=durations.length?(durations[Math.floor((durations.length-1)/2)]+durations[Math.floor(durations.length/2)])/2:null;
     const waiting=ls.filter(l=>l.started>=l.created&&l.started>0).map(l=>(l.started-l.created)/60000).sort((a,b)=>a-b);
@@ -34,18 +37,27 @@ window.AvalonAdminModel = (() => {
     for(const g of gs){const row=days.find(d=>d.day===day(g.started));if(row){row.starts++;if(g.status==='end')row.ends++;}}
     // Rematch denominator: ended games in this cohort, linked by an observed successor lobby.
     const followed=new Set(Object.values(lobbies).filter(l=>l.previousGid).map(l=>l.code+'_'+l.previousGid));
+    // Games whose lobby was never observed (recovered snapshots, legacy clients) sit outside the funnel.
+    const lobbyGames=new Set(Object.values(lobbies).filter(l=>l.gid).map(l=>l.code+'_'+l.gid));
     return {games:gs,lobbies:ls,started:gs.length,done:done.length,median,waitMedian:waiting.length?(waiting[Math.floor((waiting.length-1)/2)]+waiting[Math.floor(waiting.length/2)])/2:null,
       good:done.filter(g=>g.winner==='good').length,completion:gs.length?done.length/gs.length:null,
       rematches:done.filter(g=>followed.has(g.code+'_'+g.gid)).length,
       funnel:[ls.length,ls.filter(l=>l.readyAt>0).length,ls.filter(l=>l.started>0).length,ls.filter(l=>l.ended>0).length],
+      own:inGames.length-gs.length,
+      // Lobbies quiet for 30 minutes without a start, grouped by their peak seated count (5 = five or more).
+      unfilled:ls.filter(l=>!(l.started>0)&&(l.updatedAt||l.created)<now-1800000).reduce((bag,l)=>{const k=Math.max(1,Math.min(5,Number(l.peak)||1));bag[k]=(bag[k]||0)+1;return bag;},{}),
+      // Unfinished games without progress for two hours, grouped by their last recorded public phase.
+      stalled:gs.filter(g=>g.status!=='end'&&(g.progressedAt||g.started)<now-7200000).reduce((bag,g)=>{const k=g.phase||'unknown';bag[k]=(bag[k]||0)+1;return bag;},{}),
+      unlinked:gs.filter(g=>!lobbyGames.has(g.code+'_'+g.gid)).length,recovered:gs.filter(g=>g.version==='0').length,untimed:done.length-durations.length,
       distribution,modules,hours,versions,days};
   }
   function traffic(records,period){
     const rows=Object.values(records).filter(r=>r.day>=day(period.start)&&r.day<=day(period.end));
     const sessions=new Map(),pages={},clicks={},events={},sources={},screens={},languages={},countries={};
     const days=Array.from({length:period.days},(_,i)=>({day:day(period.start+i*DAY),views:0,clicks:0}));
-    let views=0,totalClicks=0;
+    let views=0,totalClicks=0;const browserDays=new Map();
     for(const r of rows){
+      if(!browserDays.has(r.uid))browserDays.set(r.uid,new Set());browserDays.get(r.uid).add(r.day);
       const id=r.uid+'_'+r.sid,s=sessions.get(id)||{firstAt:Infinity,home:0,created:0,clicks:0};
       if(r.firstAt<s.firstAt)Object.assign(s,{firstAt:r.firstAt,source:r.source,screen:r.screen,language:r.language});
       const code=normalize(r.country);if(code!=='ZZ'&&(!s.countryAt||r.firstAt<s.countryAt)){s.country=code;s.countryAt=r.firstAt;}
@@ -59,7 +71,7 @@ window.AvalonAdminModel = (() => {
     for(const s of sessions.values())for(const [bag,key]of [[sources,s.source],[screens,s.screen],[languages,s.language]])bag[key||'unknown']=(bag[key||'unknown']||0)+1;
     for(const s of sessions.values()){const code=normalize(s.country),group=countries[code]||(countries[code]={sessions:0,views:0,clicks:0});group.sessions++;group.views+=s.views||0;group.clicks+=s.clicks||0;}
     const home=[...sessions.values()].filter(s=>s.home>0);
-    return {views,clicks:totalClicks,sessions:sessions.size,engaged:[...sessions.values()].filter(s=>s.clicks>0).length,homeSessions:home.length,createdSessions:home.filter(s=>s.created>0).length,
+    return {views,clicks:totalClicks,sessions:sessions.size,browsers:browserDays.size,returning:[...browserDays.values()].filter(d=>d.size>1).length,engaged:[...sessions.values()].filter(s=>s.clicks>0).length,homeSessions:home.length,createdSessions:home.filter(s=>s.created>0).length,
       pages:Object.entries(pages).filter(([,r])=>r.count>0).map(([name,r])=>({name,count:r.count,sessions:r.sessions.size})).sort((a,b)=>b.count-a.count),
       buttons:Object.entries(clicks).filter(([,r])=>r.count>0).map(([name,r])=>({name,count:r.count,sessions:r.sessions.size})).sort((a,b)=>b.count-a.count),events,sources,screens,languages,countries,days};
   }
@@ -77,5 +89,11 @@ window.AvalonAdminModel = (() => {
     for(const g of games){const row=audience(byGame.get(g.code+'_'+g.gid),Number(g.players)||0);total+=row.total;known+=row.known;reported+=row.reported;for(const [code,n]of Object.entries(row.counts))counts[code]=(counts[code]||0)+n;}
     return {counts,total,known,reported};
   }
-  return {day,range,between,report,traffic,audience,origins};
+  // Unhandled public-page errors, summed by version, kind and screen size.
+  function errors(records,period){
+    const rows=Object.values(records||{}).filter(r=>r.day>=day(period.start)&&r.day<=day(period.end)),groups={};let total=0;
+    for(const r of rows){const key=r.version+'|'+r.kind+'|'+r.screen,n=Number(r.count)||0,g=groups[key]||(groups[key]={version:r.version,kind:r.kind,screen:r.screen,count:0,last:0});g.count+=n;g.last=Math.max(g.last,r.updatedAt||0);total+=n;}
+    return {total,groups:Object.values(groups).sort((a,b)=>b.count-a.count)};
+  }
+  return {day,range,between,previous,report,traffic,errors,audience,origins};
 })();
