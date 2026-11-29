@@ -447,3 +447,22 @@ mobile menu no longer link GitHub; About, Privacy and Terms still do. The sharin
 card is cropped from the README five-player poster. The operator source table
 adds each source's same-session room-creation rate. No database rules, Firebase,
 App Check, DNS or billing changes are part of this release. Runtime/cache version is v63.
+
+## v64 creator credits, crawler-readable homepage and image descriptions
+
+Every public page footer now carries a static, nine-language credit: game design
+by Don Eskridge, published by Indie Boards & Cards, and PlayAvalonNow is an
+unofficial fan project not affiliated with or endorsed by them. Named pages get it
+from `AvalonShell.footer`; the homepage footer is injected at packaging time; the
+legacy guide/policy sources carry it in their own footers. The homepage adds a
+static English introduction, three steps, player counts, a short FAQ and the
+disclaimer, readable without JavaScript. An early `.js` class hides that block
+before first paint, so players still see only the v35 loading screen and the game
+removes it on first render. The block uses the guide-page look (static brand header
+without JS-only controls, cards, FAQ details); `<html>` defaults to the light theme
+and the saved/system theme is now applied in `<head>`. The homepage now has one H1
+and one main landmark.
+Role, module and brand-mark images have localized descriptive alt text. Game
+rules, engine, Firebase rules and the operator console logic are unchanged.
+URLs, sitemap entries and hreflang families are unchanged. Not deployed.
+Runtime/cache version is v64.

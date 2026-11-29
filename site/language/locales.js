@@ -3317,3 +3317,63 @@ window.AvalonLocales.guide = {
     "quick": "빠른 안내"
   }
 };
+/* Creator credits and image descriptions (v64). Names of people and companies stay untranslated. */
+(() => {
+  const additions = {
+    en: {
+      credits: 'Game design by Don Eskridge. Published by Indie Boards & Cards. PlayAvalonNow is an unofficial fan project, not affiliated with or endorsed by them.',
+      roleArtAlt: '{name} character illustration',
+      artAlt: '{name} illustration',
+      brandAlt: 'PlayAvalonNow logo'
+    },
+    zh: {
+      credits: '游戏设计：Don Eskridge。发行：Indie Boards & Cards。PlayAvalonNow 是非官方粉丝项目，与上述设计者和发行商无关联，也未获得其认可。',
+      roleArtAlt: '{name}角色插画',
+      artAlt: '{name}插画',
+      brandAlt: 'PlayAvalonNow 标志'
+    },
+    'zh-TW': {
+      credits: '遊戲設計：Don Eskridge。發行：Indie Boards & Cards。PlayAvalonNow 是非官方粉絲專案，與上述設計者和發行商沒有關聯，也未獲得其認可。',
+      roleArtAlt: '{name}角色插畫',
+      artAlt: '{name}插畫',
+      brandAlt: 'PlayAvalonNow 標誌'
+    },
+    ru: {
+      credits: 'Автор игры — Don Eskridge. Издатель — Indie Boards & Cards. PlayAvalonNow — неофициальный фанатский проект, не связанный с ними и не одобренный ими.',
+      roleArtAlt: 'Иллюстрация персонажа: {name}',
+      artAlt: 'Иллюстрация: {name}',
+      brandAlt: 'Логотип PlayAvalonNow'
+    },
+    es: {
+      credits: 'Diseño del juego: Don Eskridge. Publicado por Indie Boards & Cards. PlayAvalonNow es un proyecto de fans no oficial, sin afiliación con ellos ni respaldo de su parte.',
+      roleArtAlt: 'Ilustración del personaje {name}',
+      artAlt: 'Ilustración de {name}',
+      brandAlt: 'Logotipo de PlayAvalonNow'
+    },
+    pt: {
+      credits: 'Design do jogo: Don Eskridge. Publicado pela Indie Boards & Cards. O PlayAvalonNow é um projeto de fãs não oficial, sem afiliação nem aprovação deles.',
+      roleArtAlt: 'Ilustração da personagem {name}',
+      artAlt: 'Ilustração: {name}',
+      brandAlt: 'Logótipo do PlayAvalonNow'
+    },
+    vi: {
+      credits: 'Thiết kế trò chơi: Don Eskridge. Phát hành: Indie Boards & Cards. PlayAvalonNow là dự án không chính thức của người hâm mộ, không liên kết với họ và không được họ chứng thực.',
+      roleArtAlt: 'Hình minh họa nhân vật {name}',
+      artAlt: 'Hình minh họa {name}',
+      brandAlt: 'Biểu trưng PlayAvalonNow'
+    },
+    ja: {
+      credits: 'ゲームデザイン：Don Eskridge。発行：Indie Boards & Cards。PlayAvalonNow は非公式のファンプロジェクトであり、両者とは提携しておらず、承認も受けていません。',
+      roleArtAlt: '{name}のキャラクターイラスト',
+      artAlt: '{name}のイラスト',
+      brandAlt: 'PlayAvalonNow のロゴ'
+    },
+    ko: {
+      credits: '게임 디자인: Don Eskridge. 퍼블리셔: Indie Boards & Cards. PlayAvalonNow는 비공식 팬 프로젝트이며, 이들과 제휴하지 않았고 이들의 승인도 받지 않았습니다.',
+      roleArtAlt: '{name} 캐릭터 일러스트',
+      artAlt: '{name} 일러스트',
+      brandAlt: 'PlayAvalonNow 로고'
+    }
+  };
+  for (const [id, values] of Object.entries(additions)) Object.assign(window.AvalonLocales.packs[id].extra, values);
+})();
