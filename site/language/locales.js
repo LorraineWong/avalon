@@ -462,7 +462,13 @@ window.AvalonLocales = {
         "roomCodeCopied": "房間碼已複製",
         "guideRoleIntro": "先了解經典角色。擴充角色與變體請展開查看；每局只使用已啟用的角色。",
         "homeStartHint": "分享邀請連結，面對面討論，或使用自己的語音通話。",
-        "hostRefreshRequired": "請先讓這位玩家重新整理房間頁面，再轉移房主。"
+        "hostRefreshRequired": "請先讓這位玩家重新整理房間頁面，再轉移房主。",
+        "offlineStartOne": "{0} 目前離線。仍要開始嗎？輪到 TA 時遊戲會等待 TA 回來。",
+        "offlineStartMany": "{0} 位玩家目前離線：{1}。仍要開始嗎？輪到他們時遊戲會等待。",
+        "startAnyway": "仍然開始",
+        "lobbyOfflineOne": "1 位玩家離線",
+        "lobbyOfflineMany": "{0} 位玩家離線",
+        "questShort": "任務{0}"
       },
       "policies": {
         "privacy": "<h1>隱私政策</h1><p>最後更新：2026 年 11 月 29 日。</p><h2>遊戲運行所需的數據</h2><p>網站使用 Firebase Anonymous Authentication 與 Realtime Database，處理隨機生成的匿名 Firebase 用戶 ID、玩家選擇的暱稱、房間成員與在線狀態、公開遊戲狀態，以及多人遊戲所需的加密身份和行動資料。</p><p>請只使用遊戲暱稱，不要把真實姓名、聯繫方式或其他敏感資料作為暱稱或筆記內容。</p><h2>保存在當前瀏覽器的資料</h2><p>身份解密私鑰、暱稱、語言和主題偏好、上次房間號和私人推理筆記保存在當前瀏覽器的 <code>localStorage</code>。私人筆記不會上傳 Firebase，也不會分享給房主或其他玩家；能使用同一設備與瀏覽器的人仍可能看到它們。</p><p>你可以在筆記面板中清空本局筆記，也可以通過瀏覽器設置刪除本站的全部網站資料。</p><h2>保存期限</h2><p>新房間帶有 72 小時有效期標記；已結束的遊戲使用 24 小時標記。房主再次連接到過期房間時，房主客戶端會刪除房間資料。維護期間也可能刪除舊資料；有效期不構成保證歸檔或準時刪除的服務。</p><h2>第三方服務與追蹤</h2><p>本站目前不包含廣告追蹤器，也不出售玩家資料。Firebase 與網頁字體服務可能依據各自政策處理 IP 地址等必要網絡資料。多人遊戲仍需連接網絡。</p><h2>安全邊界</h2><p>身份與行動資料在瀏覽器中加密，但房主瀏覽器仍受信任並負責推進遊戲。此設計能防止普通客戶端和一般數據庫查看，不防禦已被入侵的房主瀏覽器或主動修改的客戶端。請勿使用本服務處理敏感資料。</p><h2>聯繫與報告</h2><p>隱私或安全問題請通過 GitHub 倉庫的 <strong>Security → Report a vulnerability</strong> 功能私密報告。不要在公開 Issue 中附上其他玩家的房間資料。</p><div class=\"actions\" style=\"justify-content:flex-start;margin-top:40px\"><a class=\"button\" href=\"../\">返回遊戲</a><a class=\"button alt\" href=\"https://github.com/LorraineWong/avalon/security\">Security 頁面</a></div><p>最後更新：2026 年 11 月 29 日。</p><h2>服務、存儲與政策更新</h2><p>Realtime Database 位於亞洲東南區（asia-southeast1）。字體由 Google Fonts（fonts.googleapis.com 與 fonts.gstatic.com）提供；服務商可能按其政策處理 IP 地址等必要服務資料。</p><p>本站使用第一方頁面訪問與點擊統計，詳見下方；不包含廣告追蹤器，也不出售玩家資料。應用不設定廣告 Cookie；Firebase 與託管服務商可能依各自政策使用必要的瀏覽器儲存或 Cookie。</p><p>政策可能更新，變更以最後更新日期為準。私密安全報告請使用 GitHub Security。</p>",
@@ -865,7 +871,13 @@ window.AvalonLocales = {
         "roomCodeCopied": "Код комнаты скопирован",
         "guideRoleIntro": "Сначала показаны классические роли. Дополнительные роли и варианты можно развернуть. В игре участвуют только включённые роли.",
         "homeStartHint": "Поделитесь ссылкой. Обсуждайте за столом или в своём голосовом звонке.",
-        "hostRefreshRequired": "Попросите этого игрока обновить страницу комнаты перед передачей роли ведущего."
+        "hostRefreshRequired": "Попросите этого игрока обновить страницу комнаты перед передачей роли ведущего.",
+        "offlineStartOne": "{0} сейчас оффлайн. Всё равно начать? В свой ход игра будет ждать, пока игрок не вернётся.",
+        "offlineStartMany": "Оффлайн игроков: {0} ({1}). Всё равно начать? Игра будет ждать их ходов.",
+        "startAnyway": "Начать всё равно",
+        "lobbyOfflineOne": "1 игрок оффлайн",
+        "lobbyOfflineMany": "Оффлайн игроков: {0}",
+        "questShort": "К{0}"
       },
       "policies": {
         "privacy": "<h1>Уведомление о конфиденциальности</h1><p>Последнее обновление: 29 ноября 2026 года.</p><h2>Данные, используемые для запуска игры</h2><p>Анонимная аутентификация Firebase и база данных реального времени обрабатывают анонимный идентификатор пользователя, выбранный вами псевдоним, членство в комнате, присутствие в сети, состояние общедоступной игры, а также зашифрованные полезные данные ролей и действий. Не вводите конфиденциальную информацию.</p><h2>Хранилище браузера</h2><p>Ваш закрытый ключ для расшифровки, псевдоним, язык, тема отображения, код последней комнаты и личные примечания к выводам остаются в локальном хранилище этого браузера. Заметки не загружаются и не передаются хосту. Их может увидеть любой, кто использует этот браузер. Очистите заметки в игре или удалите данные браузера этого сайта.</p><h2>Удержание</h2><p>Новые комнаты имеют маркер срока действия 72 часа; в завершенных играх используется 24-часовой маркер. Хост-клиент удаляет комнаты с истекшим сроком действия при повторном подключении. Старые данные также могут быть удалены во время обслуживания. Эти маркеры не гарантируют запланированное удаление или архивирование.</p><h2>Третьи лица и отслеживание</h2><p>На сайте нет рекламных трекеров и не продаются данные игроков. Firebase и поставщик шрифтов могут обрабатывать необходимую сетевую информацию, такую ​​как IP-адреса, в соответствии со своими политиками.</p><h2>Безопасность и контакты</h2><p>Роли и действия зашифрованы, но хост-браузеру по-прежнему доверяют запуск игры. Это не защищает от взлома хоста или модифицированного клиента. Сообщайте о проблемах конфиденциальности или безопасности в частном порядке через функцию «Безопасность» → «Сообщить об уязвимости» репозитория. Не размещайте данные о комнатах в пабликах.</p><h2>Обновления служб, хранилища и политик</h2><p>База данных реального времени размещена в Юго-Восточной Азии (asia-southeast1). Шрифты предоставляются Google Fonts (fonts.googleapis.com и fonts.gstatic.com). Эти провайдеры могут обрабатывать IP-адреса и необходимые служебные данные в соответствии со своими собственными политиками.</p><p>Сайт использует собственную статистику страниц и кликов, описанную ниже. Рекламных трекеров нет, данные игроков не продаются. Рекламные cookie не устанавливаются; Firebase и хостинг могут использовать необходимое хранилище или cookie по своим правилам.</p><p>Эта политика может быть обновлена; дата последнего обновления отражает изменения. Для отчетов о частной безопасности используйте GitHub Security.</p>",
@@ -1268,7 +1280,13 @@ window.AvalonLocales = {
         "roomCodeCopied": "Código de sala copiado",
         "guideRoleIntro": "Primero aparecen los roles clásicos. Despliega los roles y variantes opcionales para ver las expansiones. Solo se usan los roles activados.",
         "homeStartHint": "Comparte el enlace. Hablad en persona o en vuestra propia llamada de voz.",
-        "hostRefreshRequired": "Pide a este jugador que recargue la sala antes de transferirle el control."
+        "hostRefreshRequired": "Pide a este jugador que recargue la sala antes de transferirle el control.",
+        "offlineStartOne": "{0} está fuera de línea. ¿Empezar de todos modos? La partida esperará su turno hasta que vuelva.",
+        "offlineStartMany": "{0} jugadores están fuera de línea: {1}. ¿Empezar de todos modos? La partida esperará sus turnos.",
+        "startAnyway": "Empezar igualmente",
+        "lobbyOfflineOne": "1 jugador fuera de línea",
+        "lobbyOfflineMany": "{0} jugadores fuera de línea",
+        "questShort": "M{0}"
       },
       "policies": {
         "privacy": "<h1>Aviso de privacidad</h1><p>Última actualización: 29 de noviembre de 2026.</p><h2>Datos utilizados para ejecutar un juego.</h2><p>Firebase Anonymous Authentication y Realtime Database procesan una identificación de usuario anónimo, su apodo elegido, membresía de sala, presencia en línea, estado de juego público y cargas útiles de rol y acción cifradas. No ingrese información sensible.</p><h2>Almacenamiento del navegador</h2><p>Su clave privada de descifrado, apodo, idioma, tema de visualización, código de la última habitación y notas de deducción privadas permanecen en el almacenamiento local de este navegador. Las notas no se cargan ni se comparten con el anfitrión. Cualquiera que utilice este navegador puede verlos. Borra notas en el juego o elimina los datos del navegador de este sitio.</p><h2>Retención</h2><p>Las nuevas habitaciones tienen un marcador de vencimiento de 72 horas; Los juegos completados utilizan un marcador de 24 horas. El cliente anfitrión elimina las habitaciones caducadas cuando se vuelve a conectar. Los datos antiguos también pueden eliminarse durante el mantenimiento. Estos marcadores no garantizan la eliminación o el archivo programados.</p><h2>Terceros y seguimiento</h2><p>El sitio no tiene rastreadores de publicidad y no vende datos de jugadores. Firebase y el proveedor de fuentes pueden procesar la información de red necesaria, como las direcciones IP, según sus políticas.</p><h2>Seguridad y contacto</h2><p>Los roles y acciones están encriptados, pero el navegador anfitrión sigue siendo confiable para ejecutar el juego. Esto no protege contra un host comprometido o un cliente modificado. Informar problemas de privacidad o seguridad de forma privada a través de la función Seguridad → Informar una vulnerabilidad del repositorio. No publique datos de habitaciones en publicaciones públicas.</p><h2>Actualizaciones de servicios, almacenamiento y políticas</h2><p>Realtime Database está alojada en el sudeste asiático (asia-sudeste1). Las fuentes las proporciona Google Fonts (fonts.googleapis.com y fonts.gstatic.com). Estos proveedores pueden procesar direcciones IP y datos de servicio necesarios según sus propias políticas.</p><p>Realtime Database está alojada en el sudeste asiático (asia-sudeste1). Las fuentes las proporciona Google Fonts (fonts.googleapis.com y fonts.gstatic.com). Estos proveedores pueden procesar direcciones IP y datos de servicio necesarios según sus propias políticas.</p><p>Esta política puede actualizarse; la fecha de la última actualización refleja los cambios. Para informes de seguridad privados, utilice GitHub Security.</p>",
@@ -1671,7 +1689,13 @@ window.AvalonLocales = {
         "roomCodeCopied": "Código da sala copiado",
         "guideRoleIntro": "Os papéis clássicos aparecem primeiro. Expande os papéis e variantes opcionais para ver as expansões. Só entram no jogo os papéis ativados.",
         "homeStartHint": "Partilha o convite. Conversem pessoalmente ou na vossa própria chamada de voz.",
-        "hostRefreshRequired": "Pede a este jogador que atualize a página da sala antes de transferir a função de anfitrião."
+        "hostRefreshRequired": "Pede a este jogador que atualize a página da sala antes de transferir a função de anfitrião.",
+        "offlineStartOne": "{0} está off-line. Começar mesmo assim? O jogo vai esperar a vez dessa pessoa até ela voltar.",
+        "offlineStartMany": "{0} jogadores estão off-line: {1}. Começar mesmo assim? O jogo vai esperar a vez deles.",
+        "startAnyway": "Começar mesmo assim",
+        "lobbyOfflineOne": "1 jogador off-line",
+        "lobbyOfflineMany": "{0} jogadores off-line",
+        "questShort": "M{0}"
       },
       "policies": {
         "privacy": "<h1>Aviso de privacidade</h1><p>Última atualização: 29 de novembro de 2026.</p><h2>Dados usados para rodar um jogo</h2><p>O Firebase Anonymous Authentication e o Realtime Database processam um ID de usuário anônimo, o apelido escolhido, a associação à sala, a presença on-line, o estado do jogo público e funções criptografadas e cargas úteis de ação. Não insira informações confidenciais.</p><h2>Armazenamento do navegador</h2><p>Sua chave privada de descriptografia, apelido, idioma, tema de exibição, código da última sala e notas de dedução privada permanecem no armazenamento local deste navegador. As notas não são carregadas ou compartilhadas com o anfitrião. Qualquer pessoa que use este navegador poderá vê-los. Limpe as notas do jogo ou exclua os dados do navegador deste site.</p><h2>Retenção</h2><p>As novas salas possuem um marcador de validade de 72 horas; jogos concluídos usam um marcador de 24 horas. O cliente host remove salas expiradas ao se reconectar. Dados antigos também podem ser removidos durante a manutenção. Esses marcadores não garantem exclusão ou arquivamento programado.</p><h2>Terceiros e rastreamento</h2><p>O site não possui rastreadores de publicidade e não vende dados de jogadores. O Firebase e o provedor de fontes podem processar informações de rede necessárias, como endereços IP, de acordo com suas políticas.</p><h2>Segurança e contato</h2><p>As funções e ações são criptografadas, mas o navegador host permanece confiável para executar o jogo. Isso não protege contra um host comprometido ou um cliente modificado. Relate questões de privacidade ou segurança de forma privada por meio do recurso Segurança → Relatar uma vulnerabilidade do repositório. Não publique dados da sala em questões públicas.</p><h2>Serviços, armazenamento e atualizações de políticas</h2><p>O Realtime Database está hospedado no sudeste da Ásia (asia-southeast1). As fontes são fornecidas pelo Google Fonts (fonts.googleapis.com e fonts.gstatic.com). Esses provedores podem processar endereços IP e dados de serviço necessários de acordo com suas próprias políticas.</p><p>O Realtime Database está hospedado no sudeste da Ásia (asia-southeast1). As fontes são fornecidas pelo Google Fonts (fonts.googleapis.com e fonts.gstatic.com). Esses provedores podem processar endereços IP e dados de serviço necessários de acordo com suas próprias políticas.</p><p>Esta política pode ser atualizada; a data da última atualização reflete as alterações. Para relatórios de segurança privados, use GitHub Security.</p>",
@@ -2074,7 +2098,13 @@ window.AvalonLocales = {
         "roomCodeCopied": "Đã sao chép mã phòng",
         "guideRoleIntro": "Các vai trò cổ điển được hiển thị trước. Mở phần vai trò và biến thể tùy chọn để xem mở rộng. Chỉ các vai trò đã bật mới xuất hiện trong ván.",
         "homeStartHint": "Chia sẻ liên kết mời. Thảo luận trực tiếp hoặc qua cuộc gọi thoại riêng.",
-        "hostRefreshRequired": "Hãy yêu cầu người chơi này tải lại trang phòng trước khi chuyển quyền chủ phòng."
+        "hostRefreshRequired": "Hãy yêu cầu người chơi này tải lại trang phòng trước khi chuyển quyền chủ phòng.",
+        "offlineStartOne": "{0} đang ngoại tuyến. Vẫn bắt đầu? Trò chơi sẽ chờ đến lượt người này quay lại.",
+        "offlineStartMany": "{0} người chơi đang ngoại tuyến: {1}. Vẫn bắt đầu? Trò chơi sẽ chờ đến lượt họ.",
+        "startAnyway": "Vẫn bắt đầu",
+        "lobbyOfflineOne": "1 người chơi ngoại tuyến",
+        "lobbyOfflineMany": "{0} người chơi ngoại tuyến",
+        "questShort": "NV{0}"
       },
       "policies": {
         "privacy": "<h1>Thông báo về quyền riêng tư</h1><p>Cập nhật lần cuối: ngày 29 tháng 11 năm 2026.</p><h2>Dữ liệu được sử dụng để chạy trò chơi</h2><p>Cơ sở dữ liệu thời gian thực và xác thực ẩn danh Firebase xử lý ID người dùng ẩn danh, biệt hiệu bạn đã chọn, tư cách thành viên phòng, sự hiện diện trực tuyến, trạng thái trò chơi công khai cũng như tải trọng hành động và vai trò được mã hóa. Không nhập thông tin nhạy cảm.</p><h2>Bộ nhớ trình duyệt</h2><p>Khóa riêng giải mã, biệt hiệu, ngôn ngữ, chủ đề hiển thị, mã phòng cuối cùng và ghi chú khấu trừ riêng tư của bạn vẫn nằm trong localStorage của trình duyệt này. Ghi chú không được tải lên hoặc chia sẻ với máy chủ. Bất cứ ai sử dụng trình duyệt này đều có thể nhìn thấy chúng. Xóa ghi chú trong trò chơi hoặc xóa dữ liệu trình duyệt của trang web này.</p><h2>giữ lại</h2><p>Các phòng mới có mốc hết hạn 72 giờ; các trò chơi đã hoàn thành sử dụng điểm đánh dấu 24 giờ. Máy chủ lưu trữ sẽ xóa các phòng đã hết hạn khi kết nối lại. Dữ liệu cũ cũng có thể bị xóa trong quá trình bảo trì. Những điểm đánh dấu này không đảm bảo việc xóa hoặc lưu trữ theo lịch trình.</p><h2>Bên thứ ba và theo dõi</h2><p>Trang web không có trình theo dõi quảng cáo và không bán dữ liệu người chơi. Firebase và nhà cung cấp phông chữ có thể xử lý thông tin mạng cần thiết như địa chỉ IP theo chính sách của họ.</p><h2>Bảo mật và liên lạc</h2><p>Vai trò và hành động được mã hóa nhưng trình duyệt máy chủ vẫn được tin cậy để chạy trò chơi. Điều này không bảo vệ khỏi máy chủ bị xâm nhập hoặc máy khách bị sửa đổi. Báo cáo các mối lo ngại về quyền riêng tư hoặc bảo mật một cách riêng tư thông qua Bảo mật của kho lưu trữ → Báo cáo tính năng dễ bị tổn thương. Không đăng dữ liệu phòng trên các ấn phẩm công khai.</p><h2>Cập nhật dịch vụ, lưu trữ và chính sách</h2><p>Cơ sở dữ liệu thời gian thực được lưu trữ tại Đông Nam Á (Châu Á-Đông Nam1). Phông chữ được cung cấp bởi Google Fonts (fonts.googleapis.com và font.gstatic.com). Các nhà cung cấp này có thể xử lý địa chỉ IP và dữ liệu dịch vụ cần thiết theo chính sách riêng của họ.</p><p>Trang sử dụng thống kê trang và nhấp của chính mình như mô tả bên dưới. Không có trình theo dõi quảng cáo và không bán dữ liệu người chơi. Không đặt cookie quảng cáo; Firebase và nhà cung cấp lưu trữ có thể dùng bộ nhớ hoặc cookie cần thiết theo chính sách riêng.</p><p>Chính sách này có thể được cập nhật; ngày cập nhật cuối cùng phản ánh những thay đổi. Đối với các báo cáo bảo mật riêng tư, hãy sử dụng GitHub Security.</p>",
@@ -2117,7 +2147,13 @@ window.AvalonLocales = {
         "roomCodeCopied": "Room code copied",
         "guideRoleIntro": "Classic roles come first. Open optional roles & variants for expansions. Only enabled roles appear in a game.",
         "homeStartHint": "Share the invite link. Talk in person or on your own voice call.",
-        "hostRefreshRequired": "Ask this player to refresh the room page before transferring the host."
+        "hostRefreshRequired": "Ask this player to refresh the room page before transferring the host.",
+        "offlineStartOne": "{0} is offline. Start anyway? The game will wait at their turn until they return.",
+        "offlineStartMany": "{0} players are offline: {1}. Start anyway? The game will wait at their turns until they return.",
+        "startAnyway": "Start anyway",
+        "lobbyOfflineOne": "1 player is offline",
+        "lobbyOfflineMany": "{0} players are offline",
+        "questShort": "Q{0}"
       }
     },
     "zh": {
@@ -2156,7 +2192,13 @@ window.AvalonLocales = {
         "roomCodeCopied": "房间码已复制",
         "guideRoleIntro": "先了解经典角色。扩展角色与变体请展开查看；每局只使用已启用的角色。",
         "homeStartHint": "分享邀请链接，面对面讨论，或使用自己的语音通话。",
-        "hostRefreshRequired": "请先让这位玩家刷新房间页面，再转移房主。"
+        "hostRefreshRequired": "请先让这位玩家刷新房间页面，再转移房主。",
+        "offlineStartOne": "{0} 当前离线。仍要开始吗？轮到 TA 时游戏会等待 TA 回来。",
+        "offlineStartMany": "{0} 位玩家当前离线：{1}。仍要开始吗？轮到他们时游戏会等待。",
+        "startAnyway": "仍然开始",
+        "lobbyOfflineOne": "1 位玩家离线",
+        "lobbyOfflineMany": "{0} 位玩家离线",
+        "questShort": "任务{0}"
       }
     },
     "ja": {
@@ -2547,7 +2589,13 @@ window.AvalonLocales = {
         "roomCodeCopied": "ルームコードをコピーしました",
         "guideRoleIntro": "まず基本の役職を紹介します。追加役職とバリアントは展開して確認できます。有効な役職だけがゲームに登場します。",
         "homeStartHint": "招待リンクを共有。対面、または普段の音声通話で話し合いましょう。",
-        "hostRefreshRequired": "ホストを引き継ぐ前に、このプレイヤーにルームのページを再読み込みしてもらってください。"
+        "hostRefreshRequired": "ホストを引き継ぐ前に、このプレイヤーにルームのページを再読み込みしてもらってください。",
+        "offlineStartOne": "{0} さんはオフラインです。このまま開始しますか？その人の番では戻るまでゲームが止まります。",
+        "offlineStartMany": "{0} 人がオフラインです：{1}。このまま開始しますか？その人たちの番ではゲームが止まります。",
+        "startAnyway": "このまま開始",
+        "lobbyOfflineOne": "1 人がオフライン",
+        "lobbyOfflineMany": "{0} 人がオフライン",
+        "questShort": "Q{0}"
       },
       "shell": [
         "ホーム",
@@ -2950,7 +2998,13 @@ window.AvalonLocales = {
         "roomCodeCopied": "방 코드를 복사했습니다",
         "guideRoleIntro": "기본 역할을 먼저 소개합니다. 선택 역할과 변형 규칙은 펼쳐서 확인하세요. 활성화된 역할만 게임에 등장합니다.",
         "homeStartHint": "초대 링크를 공유하세요. 직접 만나거나 별도의 음성 통화로 토론하세요.",
-        "hostRefreshRequired": "방장을 넘기기 전에 이 플레이어에게 방 페이지를 새로고침해 달라고 요청하세요."
+        "hostRefreshRequired": "방장을 넘기기 전에 이 플레이어에게 방 페이지를 새로고침해 달라고 요청하세요.",
+        "offlineStartOne": "{0}님이 오프라인입니다. 그래도 시작할까요? 차례가 오면 돌아올 때까지 게임이 기다립니다.",
+        "offlineStartMany": "{0}명이 오프라인입니다: {1}. 그래도 시작할까요? 차례가 오면 게임이 기다립니다.",
+        "startAnyway": "그래도 시작",
+        "lobbyOfflineOne": "1명 오프라인",
+        "lobbyOfflineMany": "{0}명 오프라인",
+        "questShort": "Q{0}"
       },
       "shell": [
         "홈",
