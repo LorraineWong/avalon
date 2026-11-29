@@ -1,6 +1,9 @@
 /* Project-page translations for the nine supported languages. */
 const PROJECT_COPY = {
     en: {
+      original: "Original board game: The Resistance: Avalon, designed by Don Eskridge and published by Indie Boards & Cards.",
+      originalLink: "Official board game",
+      rightsContact: "Rights holders can use the contact details on this page for enquiries or requests about site content.",
       status: "An independently maintained, unofficial fan project based on The Resistance: Avalon. It is not authorised or endorsed by the original designers or publishers. Please support the official board game.",
       paymentTitle: "Payments & privacy",
       "highlightsTitle": "What makes this version different", "highlights": ["Free, with no player account and no ads.", "5–10 players, around one table or on your own call.", "Hidden roles are encrypted between browsers.", "Reconnect and host handoff if someone drops out.", "Nine languages, on phone and desktop."],
@@ -14,9 +17,12 @@ const PROJECT_COPY = {
       pending: 'Financial support is not open yet. You can still help by sharing the game, reporting a bug or suggesting an improvement on GitHub.',
       pay: "Support on Ko-fi", payment: 'The link opens an external payment provider. Review the amount, currency, fees and any recurring-payment choice there before paying. Payment and refund terms are provided by that service; this site does not collect payment details or publish donor names.',
       contact: "Feedback & contact", security: 'For security or privacy concerns, use GitHub’s private vulnerability reporting. Do not post private room data in public issues.', report: 'Report a vulnerability',
-      notice: 'Avalon Online is an unofficial fan project, unaffiliated with the original game’s creators or publishers. Voluntary support is for this website’s maintenance and development; it does not sell or license the original game’s content.'
+      notice: "Avalon Online is an unofficial fan project, unaffiliated with the original game’s creators or publishers. Voluntary support funds this website’s maintenance and development; it grants no rights to the original game."
     },
     zh: {
+      original: "原作桌游《The Resistance: Avalon》由 Don Eskridge 设计，Indie Boards & Cards 出版。",
+      originalLink: "正版桌游官网",
+      rightsContact: "权利方如对本站内容有疑问或调整请求，可通过本页联系方式联系维护者。",
       status: "基于《The Resistance: Avalon》的独立维护、非官方粉丝项目，未获得原作设计者或出版商的授权或认可。请支持正版桌游。",
       paymentTitle: "支付与隐私说明",
       "highlightsTitle": "这个版本有什么不同", "highlights": ["免费，不用注册玩家账号，也没有广告。", "5–10 人，可以围桌面对面，也可以用自己的语音通话。", "隐藏身份在浏览器之间加密传输。", "有人掉线可以重连，房主也可以转移。", "9 种语言，手机和电脑都能玩。"],
@@ -29,9 +35,12 @@ const PROJECT_COPY = {
       pending: '暂未开放收款。你也可以通过分享游戏、在 GitHub 报告问题或提出建议来支持项目。',
       pay: "通过 Ko-fi 支持", payment: '链接将打开第三方收款平台。付款前请在那里确认金额、币种、费用及是否为重复付款。支付和退款按该平台提供的条款处理；本站不收集付款资料，也不公开赞助者姓名。',
       contact: "联系与反馈", security: '安全或隐私问题请使用 GitHub 私密漏洞报告，不要在公开 Issue 中发布私人房间资料。', report: '私密报告漏洞',
-      notice: 'Avalon Online 是非官方粉丝项目，与原作创作者或发行方无关联。自愿支持用于本网站维护与开发，不构成出售或授权原作内容。'
+      notice: "Avalon Online 是非官方粉丝项目，与原作创作者或发行方无关联。自愿支持用于本网站维护与开发，不授予原作的任何使用权。"
     },
     'zh-TW': {
+      original: "原作桌遊《The Resistance: Avalon》由 Don Eskridge 設計，Indie Boards & Cards 出版。",
+      originalLink: "正版桌遊官網",
+      rightsContact: "權利方如對本站內容有疑問或調整請求，可透過本頁聯絡方式聯絡維護者。",
       status: "基於《The Resistance: Avalon》的獨立維護、非官方粉絲專案，未獲得原作設計者或出版商的授權或認可。請支持正版桌遊。",
       paymentTitle: "支付與隱私說明",
       "highlightsTitle": "這個版本有什麼不同", "highlights": ["免費，不用註冊玩家帳號，也沒有廣告。", "5–10 人，可以圍桌面對面，也可以用自己的語音通話。", "隱藏身分在瀏覽器之間加密傳輸。", "有人斷線可以重連，房主也可以轉移。", "9 種語言，手機和電腦都能玩。"],
@@ -44,9 +53,12 @@ const PROJECT_COPY = {
       pending: '暫未開放收款。你也可以透過分享遊戲、在 GitHub 回報問題或提出建議來支持專案。',
       pay: "透過 Ko-fi 支持", payment: '連結將開啟第三方收款平台。付款前請在該平台確認金額、幣別、費用及是否為重複付款。支付與退款按該平台提供的條款處理；本站不收集付款資料，也不公開贊助者姓名。',
       contact: "聯繫與回饋", security: '安全或隱私問題請使用 GitHub 私密漏洞報告，不要在公開 Issue 中發布私人房間資料。', report: '私密回報漏洞',
-      notice: 'Avalon Online 是非官方粉絲專案，與原作創作者或發行方無關聯。自願支持用於本網站維護與開發，不構成出售或授權原作內容。'
+      notice: "Avalon Online 是非官方粉絲專案，與原作創作者或發行方無關聯。自願支持用於本網站維護與開發，不授予原作的任何使用權。"
     },
     ru: {
+      original: "Оригинальная настольная игра The Resistance: Avalon создана Don Eskridge и издана Indie Boards & Cards.",
+      originalLink: "Официальная настольная игра",
+      rightsContact: "Правообладатели могут использовать контакты на этой странице для вопросов или запросов об изменении материалов сайта.",
       status: "Независимый неофициальный фанатский проект по The Resistance: Avalon. Не разрешён и не одобрен авторами или издателями оригинала. Поддержите официальную настольную игру.",
       paymentTitle: "Платежи и конфиденциальность",
       "highlightsTitle": "Чем отличается эта версия", "highlights": ["Бесплатно, без аккаунта игрока и без рекламы.", "5–10 игроков — за одним столом или в вашем голосовом звонке.", "Скрытые роли шифруются между браузерами.", "Переподключение и передача хоста, если кто-то выпал.", "Девять языков, на телефоне и компьютере."],
@@ -59,9 +71,12 @@ const PROJECT_COPY = {
       pending: 'Приём пожертвований пока не открыт. Помочь можно, поделившись игрой, сообщив об ошибке или предложив улучшение на GitHub.',
       pay: "Поддержать на Ko-fi", payment: 'Ссылка откроет внешний платёжный сервис. Перед оплатой проверьте сумму, валюту, комиссии и условия повторных платежей. Условия оплаты и возврата определяет сервис; этот сайт не собирает платёжные данные и не публикует имена спонсоров.',
       contact: "Связь и отзывы", security: 'О проблемах безопасности или конфиденциальности сообщайте через приватные отчёты GitHub. Не публикуйте приватные данные комнат в открытых задачах.', report: 'Сообщить об уязвимости',
-      notice: 'Avalon Online — неофициальный фанатский проект, не связанный с авторами и издателями оригинальной игры. Добровольная поддержка идёт на обслуживание и разработку сайта, а не на продажу или лицензирование материалов оригинальной игры.'
+      notice: "Avalon Online — неофициальный фанатский проект, не связанный с авторами или издателями оригинальной игры. Добровольная поддержка идёт на обслуживание и разработку сайта и не предоставляет прав на оригинальную игру."
     },
     es: {
+      original: "El juego de mesa original The Resistance: Avalon fue diseñado por Don Eskridge y publicado por Indie Boards & Cards.",
+      originalLink: "Juego de mesa oficial",
+      rightsContact: "Los titulares de derechos pueden usar los datos de contacto de esta página para consultas o solicitudes sobre el contenido del sitio.",
       status: "Proyecto independiente de aficionados basado en The Resistance: Avalon. No está autorizado ni respaldado por los diseñadores o editores originales. Apoya el juego de mesa oficial.",
       paymentTitle: "Pagos y privacidad",
       "highlightsTitle": "Qué hace diferente a esta versión", "highlights": ["Gratis, sin cuenta de jugador y sin anuncios.", "De 5 a 10 jugadores, en la misma mesa o en vuestra propia llamada.", "Los roles ocultos se cifran entre navegadores.", "Reconexión y traspaso del anfitrión si alguien se desconecta.", "Nueve idiomas, en móvil y ordenador."],
@@ -74,9 +89,12 @@ const PROJECT_COPY = {
       pending: 'Todavía no se aceptan aportaciones económicas. Puedes ayudar compartiendo el juego, informando de errores o proponiendo mejoras en GitHub.',
       pay: "Apoyar en Ko-fi", payment: 'El enlace abre un proveedor de pagos externo. Comprueba allí el importe, la moneda, las comisiones y cualquier opción de pago recurrente antes de pagar. Ese servicio proporciona las condiciones de pago y reembolso; este sitio no recoge datos de pago ni publica nombres de donantes.',
       contact: "Contacto y comentarios", security: 'Para asuntos de seguridad o privacidad, usa los informes privados de vulnerabilidades de GitHub. No publiques datos privados de salas en incidencias públicas.', report: 'Informar de una vulnerabilidad',
-      notice: 'Avalon Online es un proyecto de aficionados no oficial, sin relación con los creadores ni editores del juego original. El apoyo voluntario se destina al mantenimiento y desarrollo del sitio; no vende ni licencia contenido del juego original.'
+      notice: "Avalon Online es un proyecto de fans no oficial, sin afiliación con los creadores ni editores del juego original. El apoyo voluntario financia el mantenimiento y desarrollo del sitio y no otorga derechos sobre el juego original."
     },
     pt: {
+      original: "O jogo de tabuleiro original The Resistance: Avalon foi criado por Don Eskridge e publicado pela Indie Boards & Cards.",
+      originalLink: "Jogo de tabuleiro oficial",
+      rightsContact: "Os titulares de direitos podem usar os contactos desta página para questões ou pedidos relativos ao conteúdo do site.",
       status: "Projeto independente e não oficial de fãs baseado em The Resistance: Avalon. Não é autorizado nem apoiado pelos autores ou editores originais. Apoia o jogo de tabuleiro oficial.",
       paymentTitle: "Pagamentos e privacidade",
       "highlightsTitle": "O que torna esta versão diferente", "highlights": ["Grátis, sem conta de jogador e sem anúncios.", "5 a 10 jogadores, à mesma mesa ou na vossa própria chamada.", "As funções ocultas são cifradas entre navegadores.", "Religação e passagem do anfitrião se alguém sair.", "Nove idiomas, no telemóvel e no computador."],
@@ -89,9 +107,12 @@ const PROJECT_COPY = {
       pending: 'Ainda não estão abertas contribuições financeiras. Podes ajudar partilhando o jogo, comunicando erros ou sugerindo melhorias no GitHub.',
       pay: "Apoiar no Ko-fi", payment: 'A ligação abre um serviço de pagamentos externo. Confirma o montante, a moeda, as taxas e qualquer opção de pagamento recorrente antes de pagar. As condições de pagamento e reembolso são fornecidas por esse serviço; este site não recolhe dados de pagamento nem publica nomes de doadores.',
       contact: "Contacto e sugestões", security: 'Para problemas de segurança ou privacidade, usa os relatórios privados de vulnerabilidades do GitHub. Não publiques dados privados de salas em issues públicas.', report: 'Comunicar uma vulnerabilidade',
-      notice: 'Avalon Online é um projeto não oficial de fãs, sem ligação aos criadores ou editores do jogo original. O apoio voluntário destina-se à manutenção e ao desenvolvimento do site; não vende nem licencia conteúdo do jogo original.'
+      notice: "Avalon Online é um projeto de fãs não oficial, sem ligação aos criadores ou editores do jogo original. O apoio voluntário financia a manutenção e o desenvolvimento deste site e não concede direitos sobre o jogo original."
     },
     vi: {
+      original: "Trò chơi bàn gốc The Resistance: Avalon do Don Eskridge thiết kế và Indie Boards & Cards phát hành.",
+      originalLink: "Trò chơi bàn chính thức",
+      rightsContact: "Chủ sở hữu quyền có thể dùng thông tin liên hệ trên trang này để đặt câu hỏi hoặc gửi yêu cầu về nội dung trang web.",
       status: "Dự án người hâm mộ không chính thức, được duy trì độc lập, dựa trên The Resistance: Avalon. Không được tác giả hoặc nhà phát hành gốc cấp phép hay chứng thực. Hãy ủng hộ trò chơi bàn chính thức.",
       paymentTitle: "Thanh toán và quyền riêng tư",
       "highlightsTitle": "Phiên bản này có gì khác biệt", "highlights": ["Miễn phí, không cần tài khoản người chơi, không quảng cáo.", "5–10 người, ngồi cùng bàn hoặc qua cuộc gọi của riêng bạn.", "Vai trò ẩn được mã hóa giữa các trình duyệt.", "Kết nối lại và chuyển quyền chủ phòng nếu có người rời đi.", "Chín ngôn ngữ, trên điện thoại và máy tính."],
@@ -104,9 +125,12 @@ const PROJECT_COPY = {
       pending: 'Chưa mở nhận ủng hộ tài chính. Bạn vẫn có thể giúp bằng cách chia sẻ trò chơi, báo lỗi hoặc đề xuất cải tiến trên GitHub.',
       pay: "Ủng hộ trên Ko-fi", payment: 'Liên kết mở dịch vụ thanh toán bên ngoài. Hãy kiểm tra số tiền, loại tiền, phí và mọi lựa chọn thanh toán định kỳ trước khi trả tiền. Điều khoản thanh toán và hoàn tiền do dịch vụ đó cung cấp; trang này không thu thập dữ liệu thanh toán hay công khai tên người ủng hộ.',
       contact: "Liên hệ và góp ý", security: 'Với vấn đề bảo mật hoặc quyền riêng tư, hãy dùng báo cáo lỗ hổng riêng tư của GitHub. Không đăng dữ liệu phòng riêng tư trong issue công khai.', report: 'Báo cáo lỗ hổng',
-      notice: 'Avalon Online là dự án người hâm mộ không chính thức, không liên kết với tác giả hoặc nhà phát hành trò chơi gốc. Khoản ủng hộ tự nguyện dành cho duy trì và phát triển trang web; không bán hay cấp phép nội dung trò chơi gốc.'
+      notice: "Avalon Online là dự án người hâm mộ không chính thức, không liên kết với tác giả hoặc nhà phát hành trò chơi gốc. Khoản ủng hộ tự nguyện dùng để duy trì và phát triển trang web, không cấp quyền đối với trò chơi gốc."
     },
 "ja": {
+      original: "原作ボードゲーム「The Resistance: Avalon」はDon Eskridgeがデザインし、Indie Boards & Cardsが出版しています。",
+      originalLink: "原作ボードゲームの公式サイト",
+      rightsContact: "権利者の方は、サイトの内容に関するお問い合わせや変更のご要望を、このページの連絡先へお寄せください。",
       status: "The Resistance: Avalonを基に独立して運営する非公式ファンプロジェクトです。原作のデザイナーや出版社の許諾・推薦を受けていません。正規のボードゲームを応援してください。",
   "paymentTitle": "支払いとプライバシー",
   "highlightsTitle": "このバージョンの特長", "highlights": ["無料。プレイヤーアカウントも広告もありません。", "5〜10人で、同じテーブルでも各自の通話でも遊べます。", "秘密の役職はブラウザ間で暗号化されます。", "切断しても再接続でき、ホストの引き継ぎも可能です。", "9言語対応、スマホでもパソコンでも。"],
@@ -126,9 +150,12 @@ const PROJECT_COPY = {
   "contact": "連絡とフィードバック",
   "security": "セキュリティやプライバシーに関する問題はGitHubの非公開脆弱性報告をご利用ください。公開Issueに私的な部屋情報を投稿しないでください。",
   "report": "脆弱性を非公開で報告",
-  "notice": "Avalon Onlineは非公式ファン作品で、原作の制作者や出版社とは無関係です。任意の支援はサイトの保守・開発のためであり、原作の内容を販売・使用許諾するものではありません。"
+  "notice": "Avalon Onlineは原作の制作者・出版社とは関係のない非公式ファンプロジェクトです。任意の支援はサイトの保守・開発に使われ、原作ゲームに関する権利を付与するものではありません。"
 },
 "ko": {
+      original: "원작 보드게임 The Resistance: Avalon은 Don Eskridge가 디자인하고 Indie Boards & Cards가 출판했습니다.",
+      originalLink: "원작 보드게임 공식 사이트",
+      rightsContact: "권리자는 이 페이지의 연락처로 사이트 콘텐츠에 관한 문의나 변경 요청을 보내실 수 있습니다.",
       status: "The Resistance: Avalon을 기반으로 독립 운영하는 비공식 팬 프로젝트입니다. 원작 디자이너나 출판사의 허가 또는 승인을 받지 않았습니다. 정식 보드게임을 응원해 주세요.",
   "paymentTitle": "결제와 개인정보",
   "highlightsTitle": "이 버전의 특징", "highlights": ["무료이며 플레이어 계정도 광고도 없습니다.", "5–10명이 한 테이블에서 또는 각자의 통화로 플레이할 수 있습니다.", "숨겨진 역할은 브라우저 간에 암호화됩니다.", "연결이 끊겨도 다시 접속할 수 있고 호스트를 넘길 수 있습니다.", "9개 언어, 휴대폰과 데스크톱 모두 지원."],
@@ -148,6 +175,6 @@ const PROJECT_COPY = {
   "contact": "연락과 의견",
   "security": "보안 또는 개인정보 문제는 GitHub의 비공개 취약점 보고를 이용해 주세요. 공개 이슈에 비공개 방 정보를 올리지 마세요.",
   "report": "취약점 비공개 제보",
-  "notice": "Avalon Online은 원작 제작자나 출판사와 관련 없는 비공식 팬 프로젝트입니다. 자율 후원은 사이트 유지보수와 개발에 쓰이며 원작 콘텐츠 판매나 사용 허가를 의미하지 않습니다."
+  "notice": "Avalon Online은 원작 제작자나 출판사와 관련 없는 비공식 팬 프로젝트입니다. 자율 후원은 사이트 유지보수와 개발에 쓰이며 원작 게임에 관한 권리를 부여하지 않습니다."
 }
   };

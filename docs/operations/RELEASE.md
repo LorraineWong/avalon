@@ -412,3 +412,24 @@ The packaging map preserves the former published Chinese README URL.
 Local validation: offline suite and 36 About browser cases covering nine
 languages, both themes and 320/1280px widths. Evidence is in
 `test-results/about-v61-20261129/`. Runtime/cache version is v61.
+
+
+## v62 public contact and original-game attribution (local, not deployed)
+
+- Remove the additional screenshots disclosure from all nine README versions;
+  retain the selected promotional poster and existing screenshot files.
+- Add decorative envelope icons beside the public email on About, Privacy and
+  Terms in all nine languages, including static publication without JavaScript.
+- Credit Don Eskridge and Indie Boards & Cards in About and every README,
+  with a verified official original-game product link. About offers a clear
+  contact route for rights-holder content requests. Support copy describes
+  maintenance funding and makes clear it grants no rights to the original game.
+- Rules coverage describes selected unofficial adaptations and distinguishes
+  source references from permission. Gameplay and expansion availability are
+  unchanged; no authorisation or endorsement has been obtained by these edits.
+- Validation: all offline checks, `git diff --check`, and 108 local browser cases
+  (nine languages, two themes, 320/1280px, About/Privacy/Terms), plus static email
+  links/icons with JavaScript disabled. No production Firebase requests were made.
+  Browser screenshots: `test-results/contact-v62-20261129/`.
+
+Runtime/cache version is v62. These changes are not deployed.

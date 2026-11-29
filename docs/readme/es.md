@@ -7,17 +7,6 @@
 
 <p align="center"><a href="https://playavalonnow.com/?lang=es"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Cartel de Avalon Online: cinco jugadores con roles ocultos y cartas de votación del equipo."></a></p>
 
-<details>
-<summary>Más capturas</summary>
-
-<p align="center"><img src="../screenshots/game-desktop.png" width="900" alt="Partida de Avalon: asientos en la mesa redonda, progreso de misiones y votación del equipo."></p>
-
-<p align="center">
-  <img src="../screenshots/game-mobile.png" width="180" alt="Votación del equipo en un teléfono.">
-  <img src="../screenshots/result-desktop.png" width="580" alt="Resultado de la partida y roles revelados.">
-</p>
-</details>
-
 ## Juega con amigos
 
 1. Introduce un apodo y crea una sala.
@@ -61,6 +50,8 @@ Se agradecen informes reproducibles, PR de alcance concreto y mejoras de traducc
 ## Proyecto y licencias
 
 Código y documentación: [MIT](../../LICENSE). Las imágenes [quedan excluidas](../../site/assets/LICENSE.md); consulta [NOTICE](../../NOTICE). Los derechos del juego original y las licencias de terceros se tratan por separado.
+
+El juego de mesa original The Resistance: Avalon fue diseñado por Don Eskridge y publicado por Indie Boards & Cards. [Juego de mesa oficial](https://indieboardsandcards.com/our-games/the-resistance-avalon/).
 
 El navegador anfitrión sigue siendo de confianza pese al cifrado. Consulta la [política de seguridad](../../.github/SECURITY.md) para el modelo de amenazas y los informes privados.
 

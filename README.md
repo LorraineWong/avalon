@@ -7,17 +7,6 @@
 
 <p align="center"><a href="https://playavalonnow.com/?lang=en"><img src="docs/screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Avalon Online promotional artwork: five players with hidden roles and team voting cards."></a></p>
 
-<details>
-<summary>More screenshots</summary>
-
-<p align="center"><img src="docs/screenshots/game-desktop.png" width="900" alt="Avalon gameplay: player seats around the round table, Quest progress and team voting."></p>
-
-<p align="center">
-  <img src="docs/screenshots/game-mobile.png" width="180" alt="Team voting on a phone.">
-  <img src="docs/screenshots/result-desktop.png" width="580" alt="Game result and revealed roles.">
-</p>
-</details>
-
 ## Play with friends
 
 1. Enter a nickname and create a room.
@@ -61,6 +50,8 @@ Bug reports, focused pull requests and translation improvements are welcome. Inc
 ## Project and licensing
 
 Code and documentation: [MIT](LICENSE). Images are [excluded from that licence](site/assets/LICENSE.md); see [NOTICE](NOTICE). Original game rights and third-party licences remain separate.
+
+Original board game: The Resistance: Avalon, designed by Don Eskridge and published by Indie Boards & Cards. [Official board game](https://indieboardsandcards.com/our-games/the-resistance-avalon/).
 
 The host browser remains trusted despite role encryption. See the [security policy](.github/SECURITY.md) for the threat model and private vulnerability reporting.
 
