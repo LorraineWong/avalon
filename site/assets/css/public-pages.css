@@ -1,0 +1,142 @@
+/* Public reading pages: one editorial system, separate from the game UI. */
+:root[data-theme] main.wrap.document-page{
+  --content-body:16px;
+  width:min(1080px,calc(100% - 48px));max-width:1080px!important;
+  margin-inline:auto;padding:44px 0 64px;box-sizing:border-box;
+}
+:root[data-theme] main.wrap.document-page .document-header{
+  margin:0;padding:0 0 32px;border:0;border-bottom:1px solid var(--border);text-align:left;
+}
+:root[data-theme] main.wrap.document-page .document-eyebrow{
+  margin:0 0 12px;color:var(--accent);font:600 11px/1.5 var(--av-font);
+  letter-spacing:2px;text-transform:uppercase;
+}
+:root[data-theme] main.wrap.document-page h1{
+  margin:0 0 16px;font:600 clamp(28px,3.5vw,40px)/1.2 var(--content-title-font,var(--av-heading))!important;
+  text-align:left;letter-spacing:0;color:var(--ink);max-width:24ch;text-wrap:balance;
+}
+:root[data-theme] main.wrap.document-page .document-header>p:not(.document-eyebrow){
+  max-width:72ch;margin:12px 0 0;color:var(--ink-muted);font:400 16px/1.75 var(--av-font);
+}
+:root[data-theme] main.wrap.document-page .document-header :is(.document-meta,.document-byline){
+  font:400 13px/1.6 var(--av-font)!important;color:var(--ink-dim);
+}
+:root[data-theme] main.wrap.document-page h2{
+  margin:0 0 16px;padding:0;border:0;font:600 20px/1.4 var(--av-font);color:var(--ink);letter-spacing:0;
+}
+:root[data-theme] main.wrap.document-page p{margin:0 0 16px;max-width:none;font:400 16px/1.75 var(--av-font);overflow-wrap:anywhere}
+:root[data-theme] main.wrap.document-page section{padding:0}
+:root[data-theme] main.wrap.document-page a{overflow-wrap:anywhere}
+:root[data-theme] main.wrap.document-page :is(a,summary):focus-visible{
+  outline:2px solid var(--accent);outline-offset:4px;border-radius:4px;
+}
+
+/* About: a narrative column and a compact practical sidebar. */
+:root[data-theme] main.wrap.document-page .about-grid{
+  display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start;padding-top:32px;
+}
+:root[data-theme] main.wrap.document-page :is(.about-main,.about-sidebar){min-width:0}
+:root[data-theme] main.wrap.document-page .project-status{
+  margin:0 0 32px;padding:0 0 0 16px;border:0;border-left:2px solid var(--accent);border-radius:0;background:none;
+}
+:root[data-theme] main.wrap.document-page .project-status p{margin:0;font:400 14px/1.75 var(--av-font);color:var(--ink-muted)}
+:root[data-theme] main.wrap.document-page .project-overview{padding:0;margin:0 0 32px;border:0}
+:root[data-theme] main.wrap.document-page .project-highlights{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0;padding:0;list-style:none;
+}
+:root[data-theme] main.wrap.document-page .project-highlights li{
+  display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;margin:0;padding:16px 0;
+  border-top:1px solid var(--border);font:400 14px/1.7 var(--av-font);color:var(--ink);
+}
+:root[data-theme] main.wrap.document-page .project-highlights li::before{content:none}
+:root[data-theme] main.wrap.document-page .feature-number{font:500 11px/1.9 var(--av-font);color:var(--accent)}
+:root[data-theme] main.wrap.document-page #project-credits{margin-top:32px;padding-top:28px;border-top:1px solid var(--border)}
+:root[data-theme] main.wrap.document-page .project-details{margin:0;border-bottom:1px solid var(--border)}
+:root[data-theme] main.wrap.document-page .project-details summary{
+  width:auto;min-height:48px;box-sizing:border-box;padding:12px 0;cursor:pointer;
+  font:500 14px/1.7 var(--av-font);color:var(--ink);
+}
+:root[data-theme] main.wrap.document-page .project-details>p{font:400 14px/1.75 var(--av-font);color:var(--ink-muted);margin:0 0 16px}
+:root[data-theme] main.wrap.document-page .about-sidebar{
+  padding:24px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-sizing:border-box;
+}
+:root[data-theme] main.wrap.document-page .project-contact-section{margin:0;padding:0 0 24px;border:0;border-bottom:1px solid var(--border)}
+:root[data-theme] main.wrap.document-page .about-sidebar h2{font-size:18px;margin-bottom:12px}
+:root[data-theme] main.wrap.document-page .project-contact{
+  display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin:0;
+}
+:root[data-theme] main.wrap.document-page .project-contact a{min-height:44px;font-size:13px;line-height:1.5}
+:root[data-theme] main.wrap.document-page .project-email{grid-column:1/-1;font-weight:600}
+:root[data-theme] main.wrap.document-page .project-feedback{display:grid;gap:4px;padding:12px 0 0;margin:0}
+:root[data-theme] main.wrap.document-page .project-feedback a{min-height:36px;font-size:13px;line-height:1.5}
+:root[data-theme] main.wrap.document-page .project-support-simple{padding:24px 0 0;margin:0;border:0;background:none;box-shadow:none}
+:root[data-theme] main.wrap.document-page .project-support-simple p{font-size:14px;line-height:1.75}
+:root[data-theme] main.wrap.document-page .project-support-simple .project-small{font-size:13px;line-height:1.7}
+:root[data-theme] main.wrap.document-page .support-action{margin:16px 0}
+:root[data-theme] main.wrap.document-page .support-action a{display:flex;justify-content:center;width:100%;min-height:44px;box-sizing:border-box;font-size:14px}
+
+/* Policy documents: a narrow navigation rail and an uninterrupted reading column. */
+:root[data-theme] main.wrap.document-page .policy-layout{
+  display:grid;grid-template-columns:224px minmax(0,1fr);gap:56px;align-items:start;margin-top:32px;
+}
+:root[data-theme] main.wrap.document-page .policy-toc{
+  position:sticky;top:24px;display:block;margin:0;padding:0 20px 0 0;
+  border:0;border-right:1px solid var(--border);border-radius:0;background:none;box-sizing:border-box;
+  max-height:calc(100dvh - 48px);overflow:auto;scrollbar-width:thin;
+}
+:root[data-theme] main.wrap.document-page .policy-toc summary{
+  min-height:36px;margin:0 0 8px;padding:0;font:600 13px/1.6 var(--av-font);color:var(--ink);cursor:pointer;
+}
+:root[data-theme] main.wrap.document-page .policy-toc nav{display:grid;gap:4px}
+:root[data-theme] main.wrap.document-page .policy-toc a{
+  display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;
+  min-height:36px;padding:8px 8px;border-radius:6px;font:400 13px/1.55 var(--av-font);
+  color:var(--ink-muted);text-decoration:none;box-sizing:border-box;
+}
+:root[data-theme] main.wrap.document-page .toc-number{font-size:11px;color:var(--ink-dim);padding-top:2px}
+:root[data-theme] main.wrap.document-page .policy-toc a:hover,
+:root[data-theme] main.wrap.document-page .policy-toc a[aria-current]{
+  background:var(--surface-raised);color:var(--accent);
+}
+:root[data-theme] main.wrap.document-page .policy-body{min-width:0;max-width:76ch;margin:0;padding:0}
+:root[data-theme] main.wrap.document-page .policy-glance{
+  max-width:none;margin:0 0 32px;padding:24px;border:1px solid var(--border);border-radius:12px;background:var(--surface);
+}
+:root[data-theme] main.wrap.document-page .policy-glance h2{font-size:16px!important;margin:0 0 16px!important;border:0}
+:root[data-theme] main.wrap.document-page .policy-glance ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+:root[data-theme] main.wrap.document-page .policy-glance li{
+  position:relative;margin:0;padding-left:18px;font:400 14px/1.7 var(--av-font);color:var(--ink-muted);
+}
+:root[data-theme] main.wrap.document-page .policy-glance li::before{
+  content:'';position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--accent);
+}
+:root[data-theme] main.wrap.document-page .policy-section{margin:0;padding:28px 0;border-top:1px solid var(--border)}
+:root[data-theme] main.wrap.document-page .policy-section:first-child{padding-top:0;border-top:0}
+:root[data-theme] main.wrap.document-page .policy-section h2{scroll-margin-top:24px}
+:root[data-theme] main.wrap.document-page .policy-section p:last-child{margin-bottom:0}
+
+@media(max-width:999px){
+  :root[data-theme] main.wrap.document-page{width:calc(100% - 40px);padding-top:32px}
+  :root[data-theme] main.wrap.document-page .about-grid{grid-template-columns:minmax(0,1fr) 280px;gap:32px}
+  :root[data-theme] main.wrap.document-page .policy-layout{display:flex;flex-direction:column;gap:24px}
+  :root[data-theme] main.wrap.document-page .policy-toc{
+    position:static;width:100%;max-height:none;padding:12px 16px;border:1px solid var(--border);border-radius:8px;background:var(--surface);
+  }
+  :root[data-theme] main.wrap.document-page .policy-toc summary{min-height:44px;margin:0;display:list-item}
+  :root[data-theme] main.wrap.document-page .policy-toc nav{padding-top:8px}
+  :root[data-theme] main.wrap.document-page .policy-toc a{min-height:44px;font-size:14px}
+  :root[data-theme] main.wrap.document-page .policy-body{width:100%}
+  :root[data-theme] main.wrap.document-page .project-feedback a{min-height:44px}
+}
+@media(max-width:720px){
+  :root[data-theme] main.wrap.document-page{width:calc(100% - 32px);padding:28px 0 40px}
+  :root[data-theme] main.wrap.document-page .document-header{padding-bottom:24px}
+  :root[data-theme] main.wrap.document-page .about-grid{grid-template-columns:1fr;gap:28px;padding-top:24px}
+  :root[data-theme] main.wrap.document-page .project-highlights{gap:0 20px}
+  :root[data-theme] main.wrap.document-page .about-sidebar{padding:20px}
+  :root[data-theme] main.wrap.document-page .policy-layout{margin-top:24px}
+  :root[data-theme] main.wrap.document-page .policy-glance{padding:20px;margin-bottom:28px}
+}
+@media(max-width:400px){
+  :root[data-theme] main.wrap.document-page .project-highlights{grid-template-columns:1fr}
+}

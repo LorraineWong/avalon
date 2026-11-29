@@ -12,15 +12,15 @@ window.AvalonPrivacyAdditions = {
 };
 // Plain-language summary shown above the full privacy policy.
 window.AvalonPrivacyGlance = {
-  "en": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">At a glance</h2><ul><li>No account or email: a nickname is enough.</li><li>Hidden roles and actions are encrypted between browsers.</li><li>No advertising trackers, and player data is never sold.</li><li>Anonymous visit and error counts help keep the game working; Do Not Track or Global Privacy Control turns them off.</li><li>Your private notes stay in this browser and are never uploaded.</li></ul></aside>",
-  "zh": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">一分钟看懂</h2><ul><li>无需账号或邮箱，一个昵称就能玩。</li><li>隐藏身份与行动在浏览器之间加密传输。</li><li>没有广告追踪器，也绝不出售玩家资料。</li><li>匿名的访问与错误计数用于维持游戏正常运行；开启 Do Not Track 或 Global Privacy Control 即可关闭。</li><li>你的私人笔记只保存在当前浏览器，不会上传。</li></ul></aside>",
-  "zh-TW": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">一分鐘看懂</h2><ul><li>無需帳號或電子郵件，一個暱稱就能玩。</li><li>隱藏身分與行動在瀏覽器之間加密傳輸。</li><li>沒有廣告追蹤器，也絕不出售玩家資料。</li><li>匿名的造訪與錯誤計數用於維持遊戲正常運作；開啟 Do Not Track 或 Global Privacy Control 即可關閉。</li><li>你的私人筆記只保存在目前的瀏覽器，不會上傳。</li></ul></aside>",
-  "ru": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">Коротко</h2><ul><li>Не нужны аккаунт и e-mail: достаточно ника.</li><li>Скрытые роли и действия шифруются между браузерами.</li><li>Нет рекламных трекеров, данные игроков никогда не продаются.</li><li>Анонимные счётчики посещений и ошибок помогают поддерживать игру; Do Not Track или Global Privacy Control их отключает.</li><li>Личные заметки остаются в этом браузере и не загружаются.</li></ul></aside>",
-  "es": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">En resumen</h2><ul><li>Sin cuenta ni correo: basta con un apodo.</li><li>Los roles ocultos y las acciones se cifran entre navegadores.</li><li>Sin rastreadores publicitarios; nunca se venden datos de jugadores.</li><li>Los recuentos anónimos de visitas y errores ayudan a mantener el juego; Do Not Track o Global Privacy Control los desactiva.</li><li>Tus notas privadas se quedan en este navegador y nunca se suben.</li></ul></aside>",
-  "pt": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">Em resumo</h2><ul><li>Sem conta nem e-mail: basta uma alcunha.</li><li>Funções ocultas e ações são cifradas entre navegadores.</li><li>Sem rastreadores publicitários; os dados dos jogadores nunca são vendidos.</li><li>Contagens anónimas de visitas e erros ajudam a manter o jogo a funcionar; Do Not Track ou Global Privacy Control desativa-as.</li><li>As suas notas privadas ficam neste navegador e nunca são enviadas.</li></ul></aside>",
-  "vi": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">Tóm tắt nhanh</h2><ul><li>Không cần tài khoản hay email: chỉ cần biệt danh.</li><li>Vai trò ẩn và hành động được mã hóa giữa các trình duyệt.</li><li>Không có trình theo dõi quảng cáo, không bao giờ bán dữ liệu người chơi.</li><li>Số liệu ẩn danh về lượt truy cập và lỗi giúp trò chơi hoạt động ổn định; Do Not Track hoặc Global Privacy Control sẽ tắt chúng.</li><li>Ghi chú riêng của bạn chỉ ở trong trình duyệt này và không được tải lên.</li></ul></aside>",
-  "ja": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">ひと目でわかるポイント</h2><ul><li>アカウントやメールは不要。ニックネームだけで遊べます。</li><li>秘密の役職と行動はブラウザ間で暗号化されます。</li><li>広告トラッカーはなく、プレイヤーのデータを販売することはありません。</li><li>匿名の訪問数とエラー件数はゲームの安定運営に使います。Do Not TrackまたはGlobal Privacy Controlで停止できます。</li><li>個人メモはこのブラウザ内にのみ保存され、送信されません。</li></ul></aside>",
-  "ko": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">한눈에 보기</h2><ul><li>계정이나 이메일 없이 닉네임만으로 플레이할 수 있습니다.</li><li>숨겨진 역할과 행동은 브라우저 간에 암호화됩니다.</li><li>광고 추적기가 없으며 플레이어 데이터를 판매하지 않습니다.</li><li>익명 방문 및 오류 집계는 게임 운영에 사용되며 Do Not Track 또는 Global Privacy Control로 끌 수 있습니다.</li><li>개인 메모는 이 브라우저에만 저장되고 업로드되지 않습니다.</li></ul></aside>"
+  "en": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">At a glance</h2><ul><li>No player registration or email required; Firebase creates a random identifier.</li><li>Hidden roles and actions are encrypted between browsers.</li><li>No advertising trackers, and player data is never sold.</li><li>First-party usage and error statistics use random identifiers; Do Not Track or Global Privacy Control turns them off.</li><li>Your private notes stay in this browser and are never uploaded.</li></ul></aside>",
+  "zh": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">一分钟看懂</h2><ul><li>无需注册玩家账号或提供邮箱；Firebase 会生成随机身份标识。</li><li>隐藏身份与行动在浏览器之间加密传输。</li><li>没有广告追踪器，也绝不出售玩家资料。</li><li>第一方访问与错误统计使用随机标识符；开启 Do Not Track 或 Global Privacy Control 即可关闭。</li><li>你的私人笔记只保存在当前浏览器，不会上传。</li></ul></aside>",
+  "zh-TW": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">一分鐘看懂</h2><ul><li>無需註冊玩家帳號或提供電子郵件；Firebase 會產生隨機身分識別碼。</li><li>隱藏身分與行動在瀏覽器之間加密傳輸。</li><li>沒有廣告追蹤器，也絕不出售玩家資料。</li><li>第一方造訪與錯誤統計使用隨機識別碼；開啟 Do Not Track 或 Global Privacy Control 即可關閉。</li><li>你的私人筆記只保存在目前的瀏覽器，不會上傳。</li></ul></aside>",
+  "ru": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">Коротко</h2><ul><li>Регистрация игрока и e-mail не нужны; Firebase создаёт случайный идентификатор.</li><li>Скрытые роли и действия шифруются между браузерами.</li><li>Нет рекламных трекеров, данные игроков никогда не продаются.</li><li>Собственная статистика посещений и ошибок использует случайные идентификаторы; Do Not Track или Global Privacy Control их отключает.</li><li>Личные заметки остаются в этом браузере и не загружаются.</li></ul></aside>",
+  "es": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">En resumen</h2><ul><li>Sin registro de jugador ni correo; Firebase crea un identificador aleatorio.</li><li>Los roles ocultos y las acciones se cifran entre navegadores.</li><li>Sin rastreadores publicitarios; nunca se venden datos de jugadores.</li><li>Las estadísticas propias de uso y errores emplean identificadores aleatorios; Do Not Track o Global Privacy Control los desactiva.</li><li>Tus notas privadas se quedan en este navegador y nunca se suben.</li></ul></aside>",
+  "pt": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">Em resumo</h2><ul><li>Sem registo de jogador nem e-mail; o Firebase cria um identificador aleatório.</li><li>Funções ocultas e ações são cifradas entre navegadores.</li><li>Sem rastreadores publicitários; os dados dos jogadores nunca são vendidos.</li><li>As estatísticas próprias de utilização e erros usam identificadores aleatórios; Do Not Track ou Global Privacy Control desativa-as.</li><li>As suas notas privadas ficam neste navegador e nunca são enviadas.</li></ul></aside>",
+  "vi": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">Tóm tắt nhanh</h2><ul><li>Không cần đăng ký người chơi hay email; Firebase tạo mã định danh ngẫu nhiên.</li><li>Vai trò ẩn và hành động được mã hóa giữa các trình duyệt.</li><li>Không có trình theo dõi quảng cáo, không bao giờ bán dữ liệu người chơi.</li><li>Thống kê sử dụng và lỗi của trang web dùng mã định danh ngẫu nhiên; Do Not Track hoặc Global Privacy Control sẽ tắt chúng.</li><li>Ghi chú riêng của bạn chỉ ở trong trình duyệt này và không được tải lên.</li></ul></aside>",
+  "ja": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">ひと目でわかるポイント</h2><ul><li>プレイヤー登録やメールは不要です。Firebaseがランダムな識別子を作成します。</li><li>秘密の役職と行動はブラウザ間で暗号化されます。</li><li>広告トラッカーはなく、プレイヤーのデータを販売することはありません。</li><li>サイト独自の利用・エラー統計にはランダムな識別子を使います。Do Not TrackまたはGlobal Privacy Controlで停止できます。</li><li>個人メモはこのブラウザ内にのみ保存され、送信されません。</li></ul></aside>",
+  "ko": "<aside class=\"policy-glance\" aria-labelledby=\"privacy-glance\"><h2 id=\"privacy-glance\">한눈에 보기</h2><ul><li>플레이어 등록이나 이메일은 필요하지 않으며 Firebase가 무작위 식별자를 생성합니다.</li><li>숨겨진 역할과 행동은 브라우저 간에 암호화됩니다.</li><li>광고 추적기가 없으며 플레이어 데이터를 판매하지 않습니다.</li><li>사이트 자체 이용 및 오류 통계는 무작위 식별자를 사용하며 Do Not Track 또는 Global Privacy Control로 끌 수 있습니다.</li><li>개인 메모는 이 브라우저에만 저장되고 업로드되지 않습니다.</li></ul></aside>"
 };
 /* Compose the full privacy policy: summary after the "last updated" line, and the
    additional disclosures before the final section (contact / policy updates). */
@@ -32,4 +32,32 @@ window.AvalonPrivacyPage = function(base, lang){
   html=html.indexOf('</h1>')>=0&&intro>=0?html.slice(0,intro+4)+glance+html.slice(intro+4):glance+html;
   const last=html.lastIndexOf('<h2>');
   return last>html.indexOf('</aside>')?html.slice(0,last)+extra+html.slice(last):html+extra;
+};
+
+/* Static publication and the browser use the same readable policy structure.
+ * Input is bundled, maintainer-authored policy HTML, never player content. */
+window.AvalonPolicyLayout = function(content, lang){
+  const labels={en:'On this page',zh:'本页目录','zh-TW':'本頁目錄',ru:'На этой странице',es:'En esta página',pt:'Nesta página',vi:'Trên trang này',ja:'このページの内容',ko:'이 페이지의 내용'};
+  const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let html=String(content),glance='',index=0;
+  html=html.replace(/<aside class="policy-glance"[\s\S]*?<\/aside>/,block=>{glance=block;return '';});
+  const links=[];
+  html=html.replace(/<h2(?:\s[^>]*)?>([\s\S]*?)<\/h2>/g,(_,title)=>{
+    const id='section-'+(++index);
+    links.push('<a href="#'+id+'"><span class="toc-number" aria-hidden="true">'+String(index).padStart(2,'0')+'</span><span>'+title+'</span></a>');
+    return '<h2 id="'+id+'">'+title+'</h2>';
+  });
+  const start=html.indexOf('<h2');
+  if(start<0)return html;
+  const label=escape(labels[lang]||labels.en);
+  let intro=html.slice(0,start),body=html.slice(start);
+  // Keep all disclosures and the existing addition anchor, while making each
+  // heading/paragraph group a real reading section rather than a loose stream.
+  body=body.replace('<section id="privacy-additions">','<div id="privacy-additions"></div>').replace(/<\/section>/g,'');
+  body=body.replace(/(<h2 id="(section-\d+)">[\s\S]*?<\/h2>)([\s\S]*?)(?=<h2|$)/g,(_,heading,id,copy)=>'<section class="policy-section" aria-labelledby="'+id+'">'+heading+copy+'</section>');
+  intro=intro.replace(/(<\/h1>)\s*<p>([\s\S]*?)<\/p>/,'$1<p class="document-meta">$2</p>');
+  return '<header class="document-header"><p class="document-eyebrow">Avalon Online</p>'+intro+'</header>'+
+    '<div class="policy-layout"><details class="policy-toc"><summary>'+label+'</summary>'+
+    '<nav aria-label="'+label+'">'+links.join('')+'</nav></details>'+
+    '<article class="policy-body">'+glance+body+'</article></div>';
 };

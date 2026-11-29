@@ -4,7 +4,7 @@ Avalon Online supports English (`en`), Simplified Chinese (`zh`), Traditional Ch
 
 - `site/language/locales.js` holds language metadata, supplemental interface copy, and the seven added message and role dictionaries. English and Simplified Chinese game dictionaries are in `site/language/game-base.js`.
 - Each language has a static rules and role guide at its registered `route`, with its own title, description, canonical URL and reciprocal `hreflang` links.
-- Privacy and notice pages use the same language preference. Developer documentation remains in English and Simplified Chinese.
+- Privacy and notice pages use the same language preference. The project README is available in all nine languages; detailed developer documentation remains mainly in English and Simplified Chinese.
 - Translations are bundled static files. Players’ text is never sent to a translation service. The offline shell includes the dictionaries.
 
 ## Editing translations
@@ -51,6 +51,23 @@ The selected compact control uses JA/KO; its expanded list shows 日本語/한�
 Source metadata, legacy routes, public path parsing, static generation and the
 service-worker About cache must all include the new IDs. Do not translate
 player-entered names, notes or room data.
+
+### Project READMEs
+
+The root keeps only the English `README.md`. Its eight translations are grouped
+in `docs/readme/`: `docs/readme/zh-CN.md`,
+`docs/readme/zh-TW.md`, `docs/readme/ru.md`, `docs/readme/es.md`, `docs/readme/pt.md`,
+`docs/readme/vi.md`, `docs/readme/ja.md` and `docs/readme/ko.md`. Each version starts with reciprocal
+language links and includes the same brief overview, game entry, features,
+developer quick start, contribution links and licence boundaries.
+
+When those shared facts or commands change, update every version. Keep locale
+IDs in play/preview queries distinct from guide route segments: Simplified
+Chinese uses `lang=zh` with `/zh-cn/`, Traditional Chinese uses `lang=zh-TW`
+with `/zh-tw/`. Package all nine through the explicit `readmes` allowlist in
+`scripts/site-layout.mjs`; README language links must also work in the packaged
+documentation. Detailed development and operations documents are not all
+translated. Native-speaker wording improvements are welcome.
 
 ### v32 search metadata
 

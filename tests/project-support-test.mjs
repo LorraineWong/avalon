@@ -19,7 +19,9 @@ for(const {id} of window.AvalonLocales.languages){
   const html=window.AvalonProject.render(id);
   assert.ok(window.AvalonProject.title(id).trim(),id+' title');
   assert.equal(elements(html,'h1').length,1,id+' single page heading');
-  assert.equal(elements(html,'h2').length,1,id+' one support section; secondary details stay compact');
+  assert.equal(elements(html,'h2').length,4,id+' highlights, credits, contact and support have clear section headings');
+  assert.ok(html.indexOf('class="project-status"')<html.indexOf('class="project-overview"'),id+' project status is immediately visible');
+  assert.ok(html.indexOf('class="project-contact-section"')<html.indexOf('class="project-support-simple"'),id+' contact precedes optional support');
   const links=elements(html,'a');
   assert.ok(links.some(l=>l.href==='https://github.com/LorraineWong'),id+' approved GitHub profile');
   assert.ok(links.some(l=>l.href==='https://www.linkedin.com/in/lorrainewongyiting/'),id+' approved LinkedIn profile');
