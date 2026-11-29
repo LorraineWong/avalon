@@ -67,6 +67,56 @@ for(const fail of [true,false]){
 }
 console.log('Action reliability: duplicate creation, reservation failure, atomic role deal, encryption failure, action acknowledgement, merge and rejected writes.');
 
+// Private inspection results and recruitment must survive failed writes without
+// advancing the public phase or changing the host's recoverable private state.
+for(const variant of ['lady','cleric','trickster','recruit','lady-switch']){
+ let rejected=true,encryptionFails=false;
+ const writes=[];
+ const {c}=context({console:{error(){}},isHost:()=>true,side:r=>r==='lancelotEvil'?'evil':'good',
+   shownLoyalty:(_role,side)=>side,roleSideFor:(_roles,id,a)=>a[id],
+   privateRoleData:(id,roles,_settings,a)=>({role:roles[id],side:a[id]}),
+   decC:async box=>box,enc:async(_pub,data)=>{if(encryptionFails)throw Error('crypto');return {encrypted:data};},
+   Net:{ver:()=>1,ref:{update:async updates=>{if(rejected)throw Error('denied');writes.push(updates);}}}});
+ vm.runInContext(section('const PRIVATE_UPDATES=','/* ================= Rendering'),c);
+ const roles={host:'assassin',guest:'untrustworthy',viewer:'cleric',lg:'lancelotGood',le:'lancelotEvil'};
+ const original={roles,allegiances:{host:'evil',guest:'good',viewer:'good',lg:'good',le:'evil'},
+   ...(variant==='lady-switch'?{lancelotDeck:[true],lancelotOffset:1}:{})};
+ const order=Object.keys(roles),step='g:'+variant;
+ const phase=variant==='recruit'?'recruit':variant.startsWith('lady')?'lady':'loyalty';
+ c.S.game={gid:'g',host:'host',status:'play',phase,step,q:2,att:1,order,
+   pubs:Object.fromEntries(order.map(id=>[id,{}])),settings:{lancelotSwitch:variant==='lady-switch'},
+   lady:{holder:'host',used:['host'],log:[]},lancelot:variant==='lady-switch'?{draws:[{q:0,switched:false}]}:null,
+   loyalty:{source:variant==='cleric'?'cleric':'lady',viewer:'viewer',target:'guest'}};
+ c.S.master=original;
+ const actor=phase==='loyalty'?'guest':'host',value=phase==='loyalty'?'evil':'guest';
+ c.S.seats[actor]={act:{k:step,box:{v:value}}};
+ await c.hostTick();
+ assert.equal(c.S.master,original,variant+' rejected write preserves master identity');
+ assert.equal(original.allegiances.guest,'good',variant+' never mutates state before acknowledgement');
+ assert.equal(writes.length,0);
+ rejected=false;encryptionFails=true;await c.hostTick();
+ assert.equal(writes.length,0,variant+' encryption failure has no partial writes');
+ encryptionFails=false;await c.hostTick();
+ assert.equal(writes.length,1,variant+' retry commits exactly once');
+ const saved=writes[0],game=JSON.parse(saved.game.j);
+ assert.equal(game.phase,variant==='recruit'?'assassin':'propose');
+ if(variant==='recruit'){
+   assert.ok(saved['sec/guest']&&saved['sec/master']);
+   assert.equal(c.S.master.allegiances.guest,'evil');
+ }else{
+   const key=variant==='cleric'?'sec/check-cleric-2':'sec/lady-2';
+   assert.ok(saved[key],variant+' inspection delivered in the phase update');
+   const secret=JSON.parse(saved[key].j);
+   assert.equal(secret.to,phase==='loyalty'?'viewer':'host');
+   assert.equal(secret.box.encrypted.side,phase==='loyalty'?'evil':'good');
+ }
+ if(variant==='lady-switch'){
+   assert.ok(saved['sec/lg']&&saved['sec/le']&&saved['sec/master'],'inspection preserves simultaneous Lancelot updates');
+   assert.equal(c.S.master.allegiances.lg,'evil');
+ }
+ assert.doesNotMatch(saved.game.j,/encrypted|lancelotDeck|private updates/,'private payloads never enter public game JSON');
+}
+
 {
  const {c}=context();c.S.seats={host:{nick:'Alex'},guest:{nick:'Ｐｌａｙｅｒ'}};
  vm.runInContext(section('function nickInUse(', 'async function takeSeat('),c);

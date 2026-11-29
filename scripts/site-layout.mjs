@@ -5,6 +5,7 @@ import {monitorPath} from './monitor-route.mjs';
 const privateMonitorPath=monitorPath();
 export const repositoryRoot=fileURLToPath(new URL('../',import.meta.url));
 export const languages=['en','zh-cn','zh-tw','ru','es','pt','vi','ja','ko'];
+export const readmes=['README.md','docs/readme/zh-CN.md','docs/readme/zh-TW.md','docs/readme/ru.md','docs/readme/es.md','docs/readme/pt.md','docs/readme/vi.md','docs/readme/ja.md','docs/readme/ko.md'];
 export const entries=[
  ['site/meta/favicon.ico','favicon.ico'],['site/index.html','index.html'],['site/assets','assets'],['site/vendor','vendor'],['site/config','config'],
  ...['locales','game-base','project-copy','policy-copy','policy-pages'].map(name=>['site/language/'+name+'.js','assets/js/'+name+'.js']),
@@ -14,7 +15,9 @@ export const entries=[
  ['site/meta/robots.txt','robots.txt'],['site/meta/sitemap.xml','sitemap.xml'],['dev','dev'],
  ['docs/README.md','docs/README.md'],['docs/licenses','docs/licenses'],['docs/screenshots','docs/screenshots'],
  ...['development','game','operations','policies'].flatMap(group=>readdirSync(path.join(repositoryRoot,'docs',group)).filter(name=>name.endsWith('.md')).map(name=>['docs/'+group+'/'+name,'docs/'+name])),
- ...['README.md','README.zh-CN.md','CONTRIBUTING.md','AGENTS.md','CLAUDE.md','LICENSE','NOTICE'].map(name=>[name,name])
+ ...[...readmes,'CONTRIBUTING.md','AGENTS.md','CLAUDE.md','LICENSE','NOTICE'].map(name=>[name,name]),
+ // Keep the previously published Chinese README URL without a root source file.
+ ['docs/readme/zh-CN.md','README.zh-CN.md']
 ];
 if(privateMonitorPath)entries.push(['site/pages/admin',privateMonitorPath],
  ['site/assets/js/admin.js',privateMonitorPath+'/_/console.js'],

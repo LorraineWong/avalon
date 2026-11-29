@@ -19,23 +19,48 @@
     document.querySelector('[data-site-language]').onchange=e=>{const next=e.target.value;try{localStorage.setItem('lwav.lang',JSON.stringify(next));}catch{}location.href=new URL(AvalonShell.pagePath(kind,next)+location.hash,base).href;};
     if(kind==='support'){
       document.querySelector('main').innerHTML=window.AvalonProject.render(lang);
-      document.querySelector('main').classList.add('project-page');
+      document.querySelector('main').classList.add('project-page','document-page');
     } else if(kind!=='guide'){
       const policy=window.AvalonPolicies.get(lang,kind);document.querySelector('main').innerHTML=kind==='privacy'&&window.AvalonPrivacyPage?window.AvalonPrivacyPage(policy,lang):policy;
       document.querySelector('main h1').textContent=l[kind==='privacy'?2:3];
     }
-    if(kind==='privacy'||kind==='legal') decoratePolicy();
+    if(kind==='privacy'||kind==='legal'){
+      const main=document.querySelector('main');
+      main.innerHTML=window.AvalonPolicyLayout(main.innerHTML,lang);
+      main.classList.add('policy-page','document-page');
+      const toc=main.querySelector('.policy-toc');
+      const desktop=matchMedia('(min-width: 1000px)');
+      const sync=()=>{toc.open=desktop.matches;};
+      sync();desktop.addEventListener('change',sync);
+      const reveal=target=>requestAnimationFrame(()=>{
+        target.scrollIntoView({behavior:'instant',block:'start'});
+        target.tabIndex=-1;target.focus({preventScroll:true});
+      });
+      toc.addEventListener('click',event=>{
+        const link=event.target.closest('a[href^="#"]');
+        if(!link)return;
+        const target=document.getElementById(link.hash.slice(1));
+        if(!target)return;
+        if(!desktop.matches)toc.open=false;
+        reveal(target);
+      });
+      if(location.hash){
+        const target=document.getElementById(location.hash.slice(1));
+        if(target)reveal(target);
+      }
+      const links=[...toc.querySelectorAll('a')];
+      const sections=links.map(link=>document.getElementById(link.hash.slice(1)));
+      let queued=false;
+      const updateCurrent=()=>{
+        queued=false;let index=0;
+        sections.forEach((section,i)=>{if(section.getBoundingClientRect().top<=140)index=i;});
+        links.forEach((link,i)=>{if(i===index)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
+      };
+      addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(updateCurrent);}},{passive:true});
+      updateCurrent();
+    }
     document.documentElement.lang=registry.languages.find(x=>x.id===lang).tag;
     document.querySelector('footer').outerHTML=AvalonShell.footer(lang,base.href);
-  }
-  function decoratePolicy(){
-    const main=document.querySelector('main');
-    const headings=[...main.querySelectorAll('h2')].filter(h=>!h.closest('.policy-glance')); // The summary box is not a policy section.
-    const nav=document.createElement('nav');nav.className='policy-toc';
-    nav.setAttribute('aria-label',registry.packs[lang].shell[kind==='privacy'?2:3]);
-    headings.forEach((heading,i)=>{heading.id='section-'+(i+1);const a=document.createElement('a');a.href='#'+heading.id;a.textContent=String(i+1).padStart(2,'0')+' · '+heading.textContent;nav.append(a);});
-    main.querySelector('h1').insertAdjacentElement('afterend',nav);
-    main.classList.add('policy-page');
   }
   render();
   if(kind==='guide'){

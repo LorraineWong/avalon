@@ -9,7 +9,7 @@
 - [v38 首页横幅](operations/BANNER_V38.md) — 桌面双主题增高与人物裁切，保留手机紧凑布局。
 - [SEO and brand v32](operations/SEO_BRAND_V32.md) — candidate assets, verification scope and owner Search Console steps.
 
-- [Main README](../README.md) / [简体中文](../README.zh-CN.md) — project, play links and local preview.
+- [Project README](../README.md) — concise overview, play links and developer quick start in nine languages; choose a language at the top.
 - [Contributing](../CONTRIBUTING.md) — setup, formatting and pull requests.
 - [Shared AI instructions](../AGENTS.md) — maintenance rules used by Codex and Claude Code.
 

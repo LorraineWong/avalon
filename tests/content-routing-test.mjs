@@ -1,10 +1,15 @@
 import assert from 'node:assert/strict';
 import {mkdtempSync,readFileSync,rmSync,existsSync} from 'node:fs';
 import os from 'node:os';import path from 'node:path';
+import vm from 'node:vm';
 import {prepareSite} from '../scripts/prepare-site.mjs';
 import {languages} from '../scripts/site-layout.mjs';
 import {elements} from './helpers/html.mjs';
 const out=mkdtempSync(path.join(os.tmpdir(),'avalon-site-routes-'));
+const policies={window:{}};
+vm.createContext(policies);
+for(const name of ['policy-copy','policy-pages'])vm.runInContext(readFileSync(new URL('../site/language/'+name+'.js',import.meta.url),'utf8'),policies);
+const paragraphs=html=>[...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(match=>match[1]).filter(text=>text!=='Avalon Online').sort();
 try{
  prepareSite(out);
  for(const lang of languages)for(const page of ['how-to-play','privacy-policy','terms','about']){
@@ -17,6 +22,28 @@ try{
   assert.equal((html.match(/id="privacy-additions"/g)||[]).length,page==='privacy-policy'?1:0,'no duplicate privacy content');
   assert.equal((html.match(/id="project-credits"/g)||[]).length,page==='about'?1:0,'credits live only on About');
   const anchors=elements(html,'a');
+  if(page==='privacy-policy'||page==='terms'){
+   const toc=elements(html,'details').filter(node=>node.class==='policy-toc');
+   assert.equal(toc.length,1,'one native, script-independent contents disclosure');
+   assert.equal(toc[0].open,undefined,'contents start collapsed without scripts');
+   const headings=elements(html,'h2').filter(node=>node.id!=='privacy-glance');
+   const targets=anchors.filter(node=>/^#section-\d+$/.test(node.href));
+   assert.equal(targets.length,headings.length,'every policy section is reachable');
+   assert.deepEqual(targets.map(node=>node.href.slice(1)),headings.map(node=>node.id),'static anchors match headings in order');
+   assert.equal(elements(html,'section').filter(node=>node.class==='policy-section').length,headings.length,'each policy section groups its heading and paragraphs');
+   const id=lang==='zh-cn'?'zh':lang==='zh-tw'?'zh-TW':lang,kind=page==='privacy-policy'?'privacy':'legal';
+   let original=policies.window.AvalonPolicies.get(id,kind);
+   if(kind==='privacy')original=policies.window.AvalonPrivacyPage(original,id);
+   const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+   assert.deepEqual(paragraphs(main),paragraphs(original),'layout preserves every factual disclosure and terms paragraph');
+   if(page==='privacy-policy'){
+    assert.ok(html.indexOf('class="policy-glance"')<html.indexOf('class="policy-section"'),'summary precedes the full policy');
+    assert.ok(!targets.some(node=>node.href==='#privacy-glance'),'summary is not duplicated in the contents');
+   }
+  }
+  if(page!=='how-to-play'){
+   assert.ok(links.some(node=>node.href?.includes('/assets/css/public-pages.css?')),'document pages use the shared editorial styles');
+  }
   for(const name of ['how-to-play','privacy-policy','terms','about'])assert.ok(anchors.some(l=>l.href==='../../'+name+'/'+lang+'/'),'static localized navigation '+name);
   for(const element of [...elements(html,'script'),...links]){
    const href=element.src||element.href;if(!href||/^https?:/.test(href))continue;

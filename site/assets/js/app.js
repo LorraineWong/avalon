@@ -767,13 +767,13 @@ async function readAct(pid, step){
 function endPatch(g, winner, reason, extra){
   return Object.assign({}, extra, {status:'end', phase:'end', ended:Date.now(), winner, reason, roles:S.master.roles, allegiances:S.master.allegiances, expires:Date.now()+END_TTL_MS, step:g.gid+':end'});
 }
-async function saveMaster(g, master=S.master){
-  if(await Net.pub('sec/master', {gid:g.gid, box:await enc(ME.pub,master)})===false) throw new Error('private state write failed');
-}
-async function publishLoyalty(g, source, viewer, target, shown){
+async function withLoyalty(patch, g, source, viewer, target, shown){
   const payload={source, target, side:shown, q:g.q};
   const key=source==='lady' ? 'lady-'+g.q : 'check-'+source+'-'+g.q;
-  Net.pub('sec/'+key, {gid:g.gid, to:viewer, box:await enc(g.pubs[viewer],payload)});
+  const change=patch[PRIVATE_UPDATES]||{updates:{},master:S.master};
+  change.updates['sec/'+key]={j:JSON.stringify({gid:g.gid,to:viewer,box:await enc(g.pubs[viewer],payload)})};
+  patch[PRIVATE_UPDATES]=change;
+  return patch;
 }
 async function beginQuest(g, base, q){
   let master=S.master;
@@ -882,28 +882,28 @@ async function computeNext(g){
       const h=g.lady.holder, tg=await readAct(h, g.step);
       if(!inGame(tg) || tg===h || g.lady.used.includes(tg)) return null;
       if(roles[tg]==='trickster') return {phase:'loyalty',loyalty:{source:'lady',viewer:h,target:tg,next:'propose'},step:gid+':loyalty:lady:'+g.q};
-      await publishLoyalty(g,'lady',h,tg,shownLoyalty(roles[tg],roleSideFor(roles,tg,S.master.allegiances)));
       const base={lady:{holder:tg,used:g.lady.used.concat([tg]),log:(g.lady.log||[]).concat([{q:g.q,from:h,to:tg}])},loyalty:null,att:1,team:[]};
-      return beginQuest(g,base,g.q);
+      return withLoyalty(await beginQuest(g,base,g.q),g,'lady',h,tg,shownLoyalty(roles[tg],roleSideFor(roles,tg,S.master.allegiances)));
     }
     case 'loyalty': {
       const x=g.loyalty, shown=await readAct(x.target,g.step);
       if(shown!=='good'&&shown!=='evil') return null;
-      await publishLoyalty(g,x.source,x.viewer,x.target,shown);
       if(x.source==='lady'){
         const base={lady:{holder:x.target,used:g.lady.used.concat([x.target]),log:(g.lady.log||[]).concat([{q:g.q,from:x.viewer,to:x.target}])},loyalty:null,att:1,team:[]};
-        return beginQuest(g,base,g.q);
+        return withLoyalty(await beginQuest(g,base,g.q),g,x.source,x.viewer,x.target,shown);
       }
-      return {phase:'propose',loyalty:null,step:gid+':propose:'+g.q+':'+g.att};
+      return withLoyalty({phase:'propose',loyalty:null,step:gid+':propose:'+g.q+':'+g.att},g,x.source,x.viewer,x.target,shown);
     }
     case 'recruit': {
       const a=g.order.find(u=>roles[u]==='assassin'), tg=await readAct(a,g.step); if(!inGame(tg)||tg===a) return null;
       const servant=g.order.find(u=>roles[u]==='untrustworthy');
       if(tg===servant){
-        S.master.allegiances=Object.assign({},S.master.allegiances,{[servant]:'evil'});
-        Net.pub('sec/'+servant,{gid,box:await enc(g.pubs[servant],privateRoleData(servant,roles,g.settings,S.master.allegiances))});
-        await saveMaster(g);
-        return {phase:'assassin',recruitedPlayer:servant,recruitPick:tg,events:(g.events||[]).concat([{type:'recruited',player:servant}]),step:gid+':assassin'};
+        const master=Object.assign({},S.master,{allegiances:Object.assign({},S.master.allegiances,{[servant]:'evil'})});
+        const updates={
+          ['sec/'+servant]:{j:JSON.stringify({gid,box:await enc(g.pubs[servant],privateRoleData(servant,roles,g.settings,master.allegiances))})},
+          'sec/master':{j:JSON.stringify({gid,box:await enc(ME.pub,master)})}
+        };
+        return {phase:'assassin',recruitedPlayer:servant,recruitPick:tg,events:(g.events||[]).concat([{type:'recruited',player:servant}]),step:gid+':assassin',[PRIVATE_UPDATES]:{updates,master}};
       }
       return {phase:'assassin',recruitPick:tg,step:gid+':assassin'};
     }
@@ -999,7 +999,7 @@ function topBar(){
   const conn=Net.connected();
   const st = !Net.everConnected ? t('connecting') : (conn ? t('online') : t('offline'));
   if(!S.code && typeof AvalonShell!=='undefined') return AvalonShell.header(LANG,'./','home','<span class="av-status '+(conn?'is-online':Net.everConnected?'is-offline':'is-connecting')+'" role="status" aria-label="'+esc(st)+'" title="'+esc(st)+'"><span class="status-dot" aria-hidden="true"></span>'+st+'</span>')+((Net.authFailed || (!Net.everConnected && S.bootAt && Date.now()-S.bootAt>15000))?'<div class="banner-off">'+t('noNet')+'</div>':'');
-  return '<div class="top"><button class="brand av-brand" data-a="home" aria-label="'+t('home')+'"><span class="av-mark"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=58" data-brand-mark="assets/" alt="" width="40" height="40"></span><span><b>AVALON</b><small>'+t('sub')+'</small></span></button>'
+  return '<div class="top"><button class="brand av-brand" data-a="home" aria-label="'+t('home')+'"><span class="av-mark"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=61" data-brand-mark="assets/" alt="" width="40" height="40"></span><span><b>AVALON</b><small>'+t('sub')+'</small></span></button>'
     +(!S.code?'<nav class="site-navigation" aria-label="Main navigation"><button data-a="home" aria-current="page">'+t('home')+'</button><a href="'+guideRoute()+'">'+t('guide')+'</a><a href="privacy/">'+t('privacy')+'</a><a href="unofficial-notice/">'+t('legal')+'</a></nav>':'')
     +'<div class="top-r">'+(S.code&&S.game?((S.game.status!=='lobby'?'<button class="chip btn privacy-cover-btn" data-a="privacyCover" aria-label="'+t('privacyCover')+'">'+ic('eyeoff')+'<span>'+t('privacyCover')+'</span></button>':'')+(S.game.status==='lobby'?'<button class="chip btn rules-access" data-a="rules" aria-label="'+t('rulesAnytime')+'">'+ic('book')+'<span>'+t('rulesAnytime')+'</span></button>':'')+'<span class="chip room-chip"><span class="dot '+(conn?'on':'')+'"></span><b style="letter-spacing:2px">'+esc(S.code)+'</b></span>'):'<span class="chip"><span class="dot '+(conn?'on':'')+'"></span>'+st+'</span>')
     +(typeof AvalonShell!=='undefined'?AvalonShell.themeControl(LANG)+AvalonShell.languageControl(LANG,'siteLanguage')+AvalonShell.menuControl(LANG,'./','',Boolean(S.code)):'')+'</div></div>'
@@ -1138,7 +1138,7 @@ function renderConfirmModal(){
 }
 function privacyCoverHtml(){
   if(!S.ui.privacyCover) return '';
-  return '<div class="privacy-cover" role="dialog" aria-modal="true"><div class="privacy-cover-crest"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=58" data-brand-mark="assets/" alt="" width="78" height="78"></div><h2>'+t('coveredTitle')+'</h2><p>'+t('coveredHint')+'</p><button class="btn pri big" data-a="privacyCover">'+t('revealScreen')+'</button></div>';
+  return '<div class="privacy-cover" role="dialog" aria-modal="true"><div class="privacy-cover-crest"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=61" data-brand-mark="assets/" alt="" width="78" height="78"></div><h2>'+t('coveredTitle')+'</h2><p>'+t('coveredHint')+'</p><button class="btn pri big" data-a="privacyCover">'+t('revealScreen')+'</button></div>';
 }
 function setHomeMode(mode){
   if(S.code || S.ui.busy || !['create','join'].includes(mode)) return;
@@ -1462,7 +1462,7 @@ function roleBar(){
   // Who am I at this table: portrait, seat number and name, with rename one tap away.
   const id='<button class="me-id" data-a="editName" aria-label="'+t('editName')+'"><i class="player-avatar" style="'+avStyle(me)+'"></i><span class="me-text"><small>'+t('youAre')+' · '+t('seatNo', g.order.indexOf(me)+1)+'</small><b><span>'+esc(nickOf(me))+'</span><em>'+ic('pencil')+'</em></b></span></button>';
   const role=!S.mine ? '<span class="me-role muted small">'+t('loadingRole')+'</span>'
-    : '<button class="me-role '+(S.peek?s:'')+'" data-a="peek" aria-expanded="'+!!S.peek+'"><span class="rb-ic">'+(S.peek?roleArt(S.mine.role,'rolebar-art'):'<span class="card-seal"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=58" data-brand-mark="assets/" alt="" width="32" height="32"></span>')+'</span><span class="me-text"><small>'+t('myRole')+'</small><b>'+(S.peek?rName(S.mine.role):t('tapReveal'))+'</b></span></button>';
+    : '<button class="me-role '+(S.peek?s:'')+'" data-a="peek" aria-expanded="'+!!S.peek+'"><span class="rb-ic">'+(S.peek?roleArt(S.mine.role,'rolebar-art'):'<span class="card-seal"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=61" data-brand-mark="assets/" alt="" width="32" height="32"></span>')+'</span><span class="me-text"><small>'+t('myRole')+'</small><b>'+(S.peek?rName(S.mine.role):t('tapReveal'))+'</b></span></button>';
   return '<div class="glass card mebar">'+id+role+'</div>'
     +(S.peek&&S.mine?'<button class="sheet-backdrop" data-a="peek" aria-label="'+t('hideRole')+'"></button><div class="glass card know-card sheet"><div class="sheet-head"><b class="'+(s==='good'?'res-s':'res-f')+'">'+roleIcon(S.mine.role)+' '+rName(S.mine.role)+' · '+t(s)+'</b><button class="btn ghost sm sheet-close" data-a="peek">'+ic('eyeoff')+t('hideRole')+'</button></div><div class="identity-detail"><div class="identity-portrait '+s+'">'+roleArt(S.mine.role,'identity-art')+'<span>'+t(s)+'</span></div><div class="identity-knowledge">'+knowBlock()+'</div></div></div>':'');
 }
@@ -1512,7 +1512,7 @@ function renderOverlay(){
     const m=S.mine; if(!m){ S.ov.shift(); return renderOverlay(); }
     const s=m.allegiance||side(m.role);
     h='<h2>'+ic('moon')+' '+t('nightTitle')+'</h2><p class="lead">'+t('nightLead')+'</p>'
-      +'<button type="button" class="rolecard '+(o.flipped?'flip':'')+'" data-a="flipcard" aria-label="'+(o.flipped?rName(m.role):t('flip'))+'"><span class="in"><span class="face back"><span class="card-orbit" aria-hidden="true"></span><span class="card-seal large"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=58" data-brand-mark="assets/" alt="" width="72" height="72"></span><span class="card-wordmark">AVALON</span><span class="card-secret">'+ic('lock')+extra('secretIdentity')+'</span></span>'
+      +'<button type="button" class="rolecard '+(o.flipped?'flip':'')+'" data-a="flipcard" aria-label="'+(o.flipped?rName(m.role):t('flip'))+'"><span class="in"><span class="face back"><span class="card-orbit" aria-hidden="true"></span><span class="card-seal large"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=61" data-brand-mark="assets/" alt="" width="72" height="72"></span><span class="card-wordmark">AVALON</span><span class="card-secret">'+ic('lock')+extra('secretIdentity')+'</span></span>'
       +'<span class="face front '+s+'">'+roleArt(m.role,'rolecard-art')+'<span class="rolecard-caption"><span class="rs">'+ic(s==='good'?'shield':'sword')+t(s)+'</span><span class="rn">'+rName(m.role)+'</span></span></span></span></button>'
       +(o.flipped?knowBlock()+'<button class="btn pri big" style="width:100%" data-a="ovnext">'+t('gotIt')+'</button>':'<button class="btn pri big" style="width:100%" data-a="flipcard">'+t('flip')+'</button>');
   } else if(o.type==='vote'){

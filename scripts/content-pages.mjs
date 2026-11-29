@@ -50,7 +50,8 @@ export function writeContentPages(root,out){
         let content=kind==='support'?project.render(id):policies.get(id,kind);
         if(kind!=='support')content=content.replace(/<h1>[\s\S]*?<\/h1>/,'<h1>'+escape(registry.packs[id].shell[{privacy:2,legal:3}[kind]])+'</h1>');
         if(kind==='privacy')content=context.window.AvalonPrivacyPage(content,id);
-        html=html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/,'<main class="wrap legal-main'+(kind==='support'?' project-page':'')+'">'+content+'</main>');
+        if(kind!=='support')content=context.window.AvalonPolicyLayout(content,id);
+        html=html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/,'<main class="wrap legal-main'+(kind==='support'?' project-page document-page':' policy-page document-page')+'">'+content+'</main>');
       }
       html=html.replace(/<html lang="[^"]*">/,'<html lang="'+tag+'">');
       html=html.replace(/<link rel="canonical"[^>]*>/,'<link rel="canonical" href="'+origin+dest+'" />');
