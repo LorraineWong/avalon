@@ -69,11 +69,13 @@ window.AvalonAdminModel = (() => {
       s.home+=r.views?.home||0;s.created+=r.events?.room_created||0;sessions.set(id,s);
     }
     for(const s of sessions.values())for(const [bag,key]of [[sources,s.source],[screens,s.screen],[languages,s.language]])bag[key||'unknown']=(bag[key||'unknown']||0)+1;
+    // Sessions per first-touch source that went on to create a room (same session only).
+    const sourceRooms={};for(const s of sessions.values())if(s.created>0)sourceRooms[s.source||'unknown']=(sourceRooms[s.source||'unknown']||0)+1;
     for(const s of sessions.values()){const code=normalize(s.country),group=countries[code]||(countries[code]={sessions:0,views:0,clicks:0});group.sessions++;group.views+=s.views||0;group.clicks+=s.clicks||0;}
     const home=[...sessions.values()].filter(s=>s.home>0);
     return {views,clicks:totalClicks,sessions:sessions.size,browsers:browserDays.size,returning:[...browserDays.values()].filter(d=>d.size>1).length,engaged:[...sessions.values()].filter(s=>s.clicks>0).length,homeSessions:home.length,createdSessions:home.filter(s=>s.created>0).length,
       pages:Object.entries(pages).filter(([,r])=>r.count>0).map(([name,r])=>({name,count:r.count,sessions:r.sessions.size})).sort((a,b)=>b.count-a.count),
-      buttons:Object.entries(clicks).filter(([,r])=>r.count>0).map(([name,r])=>({name,count:r.count,sessions:r.sessions.size})).sort((a,b)=>b.count-a.count),events,sources,screens,languages,countries,days};
+      buttons:Object.entries(clicks).filter(([,r])=>r.count>0).map(([name,r])=>({name,count:r.count,sessions:r.sessions.size})).sort((a,b)=>b.count-a.count),events,sources,sourceRooms,screens,languages,countries,days};
   }
   function normalize(value){return window.AvalonCountries?window.AvalonCountries.normalize(value):'ZZ';}
   function audience(people,expected=0,ids=null){

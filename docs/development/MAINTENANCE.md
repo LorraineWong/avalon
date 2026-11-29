@@ -172,3 +172,19 @@ route segments. See LOCALIZATION.md for the current registry and review scope.
 The global header uses its side menu at widths up to 1200px; CSS and the menu's
 resize/focus handling must keep that breakpoint aligned. It must not wrap the
 navigation into a second row at intermediate widths.
+
+## Brand name, sharing card and lobby expectation
+
+In prose, structured data, titles and invitations the product name is
+**PlayAvalonNow**; use "Avalon" only to describe the original game (for example
+"an unofficial fan-made companion for The Resistance: Avalon"). The header,
+footer and loading-screen wordmark intentionally keep the original
+"AVALON / Avalon · Online" lettering, which the owner prefers visually.
+
+The sharing card `site/assets/social-preview.png` (1200×630) is cropped from
+`docs/screenshots/avalon-poster-five-players-editorial.png`, the README poster.
+All 37 public pages use it.
+
+The lobby shows `lobbyTalk`: the site deals roles and runs votes and Quests, while
+discussion happens at one table or on the players' own call. Keep that expectation
+visible on the home page, in the lobby and in invitation text.

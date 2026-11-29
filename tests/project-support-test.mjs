@@ -20,6 +20,7 @@ for(const {id} of window.AvalonLocales.languages){
   assert.ok(window.AvalonProject.title(id).trim(),id+' title');
   assert.equal(elements(html,'h1').length,1,id+' single page heading');
   assert.equal(elements(html,'h2').length,4,id+' highlights, credits, contact and support have clear section headings');
+  assert.ok(/licens|授权|授權|лиценз|licencia|licenciamento|cấp phép|ライセンス|라이선스/i.test(html),id+' licensing and collaboration contact is visible');
   assert.ok(html.indexOf('class="project-status"')<html.indexOf('class="project-overview"'),id+' project status is immediately visible');
   assert.ok(html.indexOf('class="project-contact-section"')<html.indexOf('class="project-support-simple"'),id+' contact precedes optional support');
   const links=elements(html,'a');

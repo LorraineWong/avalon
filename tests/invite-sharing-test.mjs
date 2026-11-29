@@ -32,7 +32,7 @@ for(const {id} of context.LOCALES.languages){
   context.navigator={share:async data=>{payload=data;}};
   await context.shareRoomInvite();
   assert.equal(messages.pop(),context.extra('inviteShared'));
-  assert.equal(payload.title,context.extra('inviteShareTitle'));assert.ok(payload.title.startsWith('🎭 Avalon Online — '));
+  assert.equal(payload.title,context.extra('inviteShareTitle'));assert.ok(payload.title.startsWith('🎭 PlayAvalonNow — '));
   assert.equal(payload.text,payload.title+'\n\n'+context.extra('inviteShareText')+'\n');
   assert.ok(payload.text.includes('😈\n\n👇 '),'emoji and paragraph breaks retained');
   assert.doesNotMatch(payload.text,/https?:/,'URL passed once in the url field');
@@ -66,6 +66,6 @@ for(const name of ['AbortError','NotAllowedError']){
 context.navigator={share(){throw Error('unavailable');}};
 context.shareRoomInvite();assert.equal(manual,4,'synchronous share failure');
 assert.equal(messages.length,0);
-assert.equal(context.LOCALES.packs.en.extra.inviteShareTitle,'🎭 Avalon Online — Join the Game!');
-assert.equal(context.LOCALES.packs.en.extra.inviteShareText,'The room is ready! Gather your friends for a game of strategy, deduction, and deception. 😈\n\n👇 Join the room:');
+assert.equal(context.LOCALES.packs.en.extra.inviteShareTitle,'🎭 PlayAvalonNow — Join the Game!');
+assert.equal(context.LOCALES.packs.en.extra.inviteShareText,'The room is ready! Join us at the table or on our call — the link deals your secret role. 😈\n\n👇 Join the room:');
 console.log('Invites: nine languages, short URLs, full multiline native payloads, primary share/accessible copy, no-share fallback, clipboard success/failure and native cancellation/failure.');

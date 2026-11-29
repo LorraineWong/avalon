@@ -8,6 +8,6 @@ const rows={a:{...base,day:'2026-11-28',views:{home:2},clicks:{create_submit:2},
 const result=M.traffic(rows,p);
 assert.equal(result.views,4);assert.equal(result.sessions,2,'cross-day session deduplicated');assert.equal(result.clicks,3);
 assert.equal(result.engaged,1);assert.equal(result.createdSessions,1);assert.equal(result.homeSessions,2);
-assert.equal(result.sources.search,2);assert.equal(result.buttons[0].sessions,1);assert.equal(result.buttons[0].count,2);
+assert.equal(result.sources.search,2);assert.equal(result.sourceRooms.search,1,'one search session created a room');assert.equal(result.buttons[0].sessions,1);assert.equal(result.buttons[0].count,2);
 assert.equal(result.days.reduce((n,d)=>n+d.views,0),4);assert.equal(M.traffic({},p).sessions,0);
 console.log('Traffic reporting: views vs sessions, cross-day deduplication, unique-click denominators, creation cohort and source/period aggregation.');

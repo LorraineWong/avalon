@@ -1002,3 +1002,7 @@ html.menu-open{overflow:hidden}
 :root[data-theme] main.project-page .project-highlights{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 :root[data-theme] main.project-page .project-highlights li{position:relative;padding-left:20px;color:var(--ink-muted);font-size:14px;line-height:1.6}
 :root[data-theme] main.project-page .project-highlights li::before{content:'';position:absolute;left:3px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+/* Lobby reminder: discussion happens in person or on the players' own call. */
+:root[data-theme] .lobby-talk{display:flex;align-items:flex-start;gap:10px;margin:0 0 16px;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--surface-inset);color:var(--ink);font-size:14px;line-height:1.6}
+:root[data-theme] .lobby-talk svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--accent)}
+@media(max-width:600px){:root[data-theme] .lobby-talk{font-size:13px;padding:10px 12px}}
