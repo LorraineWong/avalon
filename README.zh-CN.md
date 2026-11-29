@@ -33,6 +33,7 @@
 有的界面不顺手、有的需要注册账号，玩着玩着也遇到过 bug。于是想试试用 AI
 做一个自己的版本：打开房间就能玩，不用注册玩家账号。
 
+[hello@playavalonnow.com](mailto:hello@playavalonnow.com) ·
 [关于与支持](https://playavalonnow.com/about/zh-cn/) ·
 [GitHub](https://github.com/LorraineWong) ·
 [LinkedIn](https://www.linkedin.com/in/lorrainewongyiting/)

@@ -34,6 +34,7 @@ not always have the cards. The online versions I tried had interfaces I found
 awkward, required registration, or ran into bugs during play. I decided to try
 building my own with AI: open a room and play, without a player account.
 
+[hello@playavalonnow.com](mailto:hello@playavalonnow.com) ·
 [About & support](https://playavalonnow.com/about/en/) ·
 [GitHub](https://github.com/LorraineWong) ·
 [LinkedIn](https://www.linkedin.com/in/lorrainewongyiting/)

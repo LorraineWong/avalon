@@ -336,6 +336,11 @@ must already be live.
 - README (English and Chinese): current v58 screenshots in `docs/screenshots/`,
   a highlights line; a stale robots comment was removed, and the Chinese folder
   notes moved under Local development.
-- Terms are unchanged. Policies outside English/Simplified Chinese still keep
+- Public contact: the owner set up `hello@playavalonnow.com` (Cloudflare Email
+  Routing, forwarded to the owner's mailbox) and approved it on 29 November 2026.
+  It appears on About, at the end of Privacy and Terms in all nine languages, and
+  in both READMEs. Terms are dated 29 November 2026 for this contact change only.
+  Security reports stay on GitHub private vulnerability reporting.
+- Terms text is otherwise unchanged. Policies outside English/Simplified Chinese still keep
   their earlier structure; native-speaker review remains advisable.
 Runtime/cache version is v58.
