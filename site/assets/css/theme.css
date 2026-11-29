@@ -487,17 +487,17 @@
 /* Table geometry uses the portrait center; labels no longer displace heads. */
 :root[data-theme] .table{aspect-ratio:1/1.22}
 :root[data-theme] .table .disc{width:56%;height:auto;aspect-ratio:1/1;box-shadow:0 0 0 1cqw var(--border),0 0 0 2cqw var(--surface-raised),var(--theme-shadow)}
-:root[data-theme] .seatp{transform:translate(-50%,0);width:18cqw;gap:.6cqw}
+:root[data-theme] .seatp{transform:translate(-50%,0);width:var(--seat-w,18cqw);gap:.6cqw}
 :root[data-theme] .seatp .pav{width:var(--seat-avatar);height:var(--seat-avatar);flex:none}
-:root[data-theme] .seatp .pn{max-width:18cqw;font-size:clamp(10px,2.35cqw,13px);line-height:1.5;min-height:1.5em}
-:root[data-theme] .table[data-players="9"] .seatp,:root[data-theme] .table[data-players="10"] .seatp{width:17cqw}
-:root[data-theme] .seatp .pt{max-width:18cqw;min-height:0}
-:root[data-theme] .seatp .pt .tag{max-width:18cqw;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}
+:root[data-theme] .seatp .pn{max-width:var(--seat-w,18cqw);font-size:clamp(10px,2.35cqw,13px);line-height:1.5;min-height:1.5em}
+:root[data-theme] .seatp .pt{max-width:var(--seat-w,18cqw);min-height:0}
+:root[data-theme] .seatp .pt .tag{max-width:var(--seat-w,18cqw);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}
 :root[data-theme] .disc .ph{font-size:clamp(11px,2.9cqw,18px);letter-spacing:.1cqw;max-width:48cqw}
 :root[data-theme] .disc .phs{font-size:clamp(9px,2.05cqw,12px);max-width:45cqw;line-height:1.5}
 :root[data-theme] .qt{width:7.5cqw;height:7.5cqw;font-size:clamp(11px,2.9cqw,18px)}
-:root[data-theme] .qtoks{gap:1.4cqw}
+:root[data-theme] .qtoks{gap:2cqw}
 :root[data-theme] .scoreline{font-size:clamp(14px,3.2cqw,20px)}
+:root[data-theme] .disc .scoreline.end-score{font-size:clamp(22px,6cqw,36px)}
 /* Secret Quest cards stay luminous and distinct in either page theme. */
 :root[data-theme]{--quest-blue-bg:#e4f2ff;--quest-blue-ink:#18547d;--quest-red-bg:#ffebe6;--quest-red-ink:#8e342b}
 :root[data-theme="dark"]{--quest-blue-bg:#cfe7f9;--quest-blue-ink:#164c72;--quest-red-bg:#f7dbd4;--quest-red-ink:#84332c}
@@ -533,7 +533,7 @@
 :root[data-theme] .quest-confirm .btn.ghost,:root[data-theme] .quest-confirm .btn.ghost:hover:not(:disabled){background:transparent;color:inherit;border-color:color-mix(in srgb,currentColor 35%,transparent);box-shadow:none}
 :root[data-theme] .quest-confirm .btn.good:hover:not(:disabled){background:#145e95;color:#fff}
 :root[data-theme] .quest-confirm .btn.evil:hover:not(:disabled){background:#91352d;color:#fff}
-:root[data-theme] .seatp.me .pn{max-width:24cqw}
+:root[data-theme] .seatp.me .pn{max-width:var(--seat-w,24cqw)}
 /* Consistent, restrained interaction colors. Focus rings are keyboard-only. */
 :root[data-theme] .btn:where(:not(.quest-choice)):hover:not(:disabled),:root[data-theme] .tool-tab:hover{background:var(--surface-raised);border-color:var(--border-strong);box-shadow:none}
 :root[data-theme] .rules-tabs .btn:hover:not(:disabled){background:transparent;color:var(--accent);border-color:transparent;box-shadow:inset 0 -2px var(--border-strong)}
@@ -585,7 +585,9 @@
 :root[data-theme] :is(main.wrap,.av-footer,.rules-content,.act,.identity-copy){overflow-wrap:anywhere;min-width:0}
 :root[data-theme] :is(.av-header,.top) .compact-language select{overflow-wrap:normal}
 :root:lang(ru) :is(h1,h2,.card-wordmark),:root:lang(vi) :is(h1,h2,.card-wordmark){font-family:var(--av-font);letter-spacing:0}
-:root[data-theme] .qt small{top:calc(100% + 1cqw);bottom:auto;width:8.5cqw;white-space:normal;overflow-wrap:anywhere;line-height:1.15;font-size:clamp(7px,1.5cqw,9px)}
+:root[data-theme] .qt small{top:calc(100% + 1cqw);bottom:auto;left:50%;transform:translateX(-50%);width:max-content;max-width:9cqw;text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:normal;line-height:1.2;font-size:clamp(11px,1.9cqw,12px);font-weight:600;color:var(--ink-muted)}
+:root[data-theme] .qt .ql-short{display:none}
+@container (max-width:560px){:root[data-theme] .qt small{max-width:none;white-space:nowrap}:root[data-theme] .qt .ql-full{display:none}:root[data-theme] .qt .ql-short{display:inline}:root[data-theme] .qtoks{gap:3.4cqw}}
 :root[data-theme] .rejs{margin-top:6cqw}
 
 /* Mobile navigation stays outside the app render tree while a room updates. */
@@ -636,6 +638,14 @@ html.menu-open{overflow:hidden}
 :root[data-theme] .btn.start-action:hover:not(:disabled){background:#195570;border-color:#72afc9;color:#fff}
 :root[data-theme] .btn.danger{background:#a43e38;border:1px solid #be6258;color:#fff}
 :root[data-theme] .btn.danger:hover:not(:disabled){background:#892f2b;border-color:#d68c80;color:#fff}
+:root[data-theme] .btn.start-action.ready:not(:disabled){background:#e5c47a;border:1px solid #ac8136;color:#271d0d;box-shadow:0 3px 8px #5c42101a}
+:root[data-theme] .btn.start-action.ready:hover:not(:disabled){background:#efd397;border-color:#96702c;color:#271d0d}
+:root[data-theme] .btn.leave-action{flex:none;min-height:44px;background:transparent;border:1px solid var(--border-strong);color:var(--evil-ink);box-shadow:none}
+:root[data-theme] .btn.leave-action:hover:not(:disabled){background:var(--evil-wash);border-color:var(--evil-ink);color:var(--evil-ink)}
+:root[data-theme] .lobby-actions:has(.leave-action){gap:12px 20px}
+:root[data-theme] .lobby-status .lobby-offline{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent)}
+:root[data-theme] .lobby-status .lobby-offline::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ink-dim)}
+@media(max-width:600px){:root[data-theme] .lobby-actions:has(.leave-action){flex-direction:column;align-items:stretch}:root[data-theme] .lobby-actions .btn.leave-action{align-self:center;min-width:60%}}
 :root[data-theme] .btn:disabled{background:var(--surface-raised);color:var(--ink-dim);border:1px solid var(--border);box-shadow:none;cursor:not-allowed;transform:none}
 :root[data-theme] :is(.button,.btn):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 :root[data-theme] .home-grid .btn{min-height:46px}

@@ -297,3 +297,23 @@ and owner-flag cases). Runtime/cache version is v56. See MONITORING.md.
   PASS 70/70 at v56. The operator entry serves v56 assets.
 - Not yet observed: real page-error counts, invite arrivals and owner-marked
   browsers. These appear as traffic arrives.
+
+## v57 lobby, table and end-screen clarity
+
+The host now confirms before starting when any seated player's presence is
+offline, because roles are dealt to every seat and the game would wait at that
+player's turn. The lobby's ready banner shows how many seated players are
+offline. Once enough players have joined, the host's start button becomes the
+gold primary action, the invite actions become secondary, and leaving the room
+is a quieter outline button set apart from start (below it on phones). Guests
+keep their existing lobby controls.
+
+On narrow tables the quest-track labels use at least 11px text without
+mid-word wrapping, switching to a compact quest number or Fail-card count
+(full text stays in the token title). Seat names get a width based on the
+player count and edge distance instead of a fixed 18% of the table. The end
+screen shows the winner once in the result panel, followed by the
+assassination detail; the table centre keeps only the final score.
+
+Runtime/cache version is v57. No database rule change is needed; v56's rules
+must already be live.
