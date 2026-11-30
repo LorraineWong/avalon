@@ -53,4 +53,6 @@ and preset restoration. Country and date calculation tests run offline by
 default; `country-region-test.mjs` exercises the real Worker handler without
 Cloudflare requests. The optional emulator suite also checks independent
 per-player countries and prevents hosts from reading/spoofing another player's
-country entry.
+country entry. `tests/emulator/rooms.cjs` checks room rules on the emulator:
+the game-start update, fixed and seat-bound secret keys, payload size caps,
+ownership and cleanup.
