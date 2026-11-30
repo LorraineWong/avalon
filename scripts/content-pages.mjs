@@ -59,7 +59,7 @@ export function writeContentPages(root,out){
       html=html.replace(/<link rel="canonical"[^>]*>/,'<link rel="canonical" href="'+origin+dest+'" />');
       const socialTitle=title, socialDescription=description;
       for(const [attribute,name,value] of [
-        ['property','og:site_name','PlayAvalonNow'],['property','og:locale',({en:'en_US','zh-CN':'zh_CN','zh-TW':'zh_TW',ru:'ru_RU',es:'es_ES',pt:'pt_PT',vi:'vi_VN',ja:'ja_JP',ko:'ko_KR'}[tag])],['property','og:url',origin+dest],['property','og:title',socialTitle],
+        ['property','og:site_name','PlayAvalonNow'],['property','og:locale',({en:'en_US','zh-CN':'zh_CN','zh-TW':'zh_TW',ru:'ru_RU',es:'es_ES',pt:'pt_BR',vi:'vi_VN',ja:'ja_JP',ko:'ko_KR'}[tag])],['property','og:url',origin+dest],['property','og:title',socialTitle],
         ['property','og:description',socialDescription],['name','twitter:title',socialTitle],
         ['name','twitter:description',socialDescription]
       ])html=setMetadata(html,attribute,name,value);
@@ -83,7 +83,7 @@ export function writeContentPages(root,out){
   writeFileSync(homeFile,home.replace('<!-- home:header -->',staticHeader).replace('<!-- home:footer -->',shell.footer('en','./')));
   // Each other language gets its own homepage document, served by the Worker at /?lang=<id>.
   // It is the same game page with that language's head, canonical and static header/footer.
-  const locales={en:'en_US','zh-CN':'zh_CN','zh-TW':'zh_TW',ru:'ru_RU',es:'es_ES',pt:'pt_PT',vi:'vi_VN',ja:'ja_JP',ko:'ko_KR'};
+  const locales={en:'en_US','zh-CN':'zh_CN','zh-TW':'zh_TW',ru:'ru_RU',es:'es_ES',pt:'pt_BR',vi:'vi_VN',ja:'ja_JP',ko:'ko_KR'};
   for(const language of registry.languages){
     const {id,tag,route}=language;if(id==='en')continue;
     const extra=registry.packs[id].extra,description=searchCopy[id]?.home?.description;
