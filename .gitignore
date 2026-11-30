@@ -27,3 +27,8 @@ dist/
 
 # Private operator URL (injected separately into deployment)
 .local/
+
+# Internal material lives in the private operations repository
+docs/design/
+docs/operations/
+*.prompt.txt

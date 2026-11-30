@@ -11,7 +11,8 @@
       "/",
       "/index.html",
       "/_/*",
-      "/robots.txt"
+      "/robots.txt",
+      "/ops-*"
     ]
   },
   "main": "../worker/index.mjs",

@@ -8,7 +8,7 @@ export default {
       if(url.protocol!=='https:'){url.protocol='https:';return new Response(null,{status:308,headers:{...headers,location:url.href}});}
       if(url.pathname==='/robots.txt')return new Response('User-agent: *\nDisallow: /\n',{headers:{...headers,'content-type':'text/plain; charset=utf-8'}});
       const path=env.AVALON_MONITOR_PATH;
-      if(!/^[a-z][a-z0-9-]{23,63}$/.test(path||''))return new Response('Operator entry unavailable',{status:503,headers});
+      if(!/^ops-[a-z0-9-]{20,60}$/.test(path||''))return new Response('Operator entry unavailable',{status:503,headers});
       if(url.pathname==='/'||url.pathname==='/index.html')url.pathname='/'+path+'/';
       else if(/^\/_\/(style\.css|console\.js|copy\.js|model\.js|config\.js)$/.test(url.pathname))url.pathname='/'+path+url.pathname;
       else return new Response('Not found',{status:404,headers});
@@ -17,6 +17,8 @@ export default {
       for(const [name,value]of Object.entries(headers))result.headers.set(name,value);
       return result;
     }
+    // The operator UI is reachable only through its own host.
+    if(/^\/ops-/.test(url.pathname))return new Response('Not found',{status:404,headers:{'content-type':'text/plain; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex'}});
     if(url.pathname!=='/api/region')return env.ASSETS.fetch(request);
     const headers={'content-type':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'};
     if(!['GET','HEAD'].includes(request.method))return new Response(JSON.stringify({error:'method_not_allowed'}),{status:405,headers:{...headers,allow:'GET, HEAD'}});

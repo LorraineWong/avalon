@@ -2,6 +2,7 @@
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), [architecture](docs/development/ARCHITECTURE.md) and
 [maintenance notes](docs/development/MAINTENANCE.md) before changing this repository.
+If a private `../avalon-ops` checkout exists, also read and follow its `AGENTS.md`.
 
 - Start with `git status`, fetch the remote, and inspect incoming commits.
   Preserve existing work. Use the current suitable checkout rather than moving
@@ -17,21 +18,26 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), [architecture](docs/development/ARCHITE
   checks; the VM tests cannot verify layout.
 - `--live` creates temporary production Firebase users/rooms. Use it only within
   an authorised session, clean up, and never modify real players' rooms.
-- Keep Firebase on Spark. Normal rules are `firebase/database.rules.json`;
-  `firebase/emergency-deny-all.rules.json` is standby, not a deployment default.
-  Do not change billing, enforce App Check or expand allowed origins implicitly.
+- Normal rules are `firebase/database.rules.json`; `firebase/emergency-deny-all.rules.json`
+  is standby, not a deployment default. Do not change billing, backend
+  protection settings or allowed origins implicitly.
+- This repository and the website are public. Do not add operational runbooks,
+  capacity or quota figures, protection settings or their gaps, owner identity
+  details, the private operator path, growth/SEO strategy, image-generation
+  prompts or absolute local paths here; they belong in the private operations
+  repository. Describe changes in PRs and commits without those details.
 - A domain is not confirmed until the owner supplies it. Do not infer one from
   examples, browsing history or another deployment.
 - Keep asset query versions and the service-worker cache version aligned when
   changing runtime JS/CSS/assets. Formatting-only HTML and documentation do not
   need a runtime version bump. Never reformat vendored code or upstream licences.
-- Code/docs use MIT; images are excluded under `NOTICE` and `site/assets/LICENSE.md`.
-  Preserve the fan-project notice and creation credits. Do not silently change
-  licensing or change payment links without the owner’s supplied URL. The approved link is
-  `https://ko-fi.com/lorrainewong`.
+- Code/docs use AGPL-3.0-or-later; images, the name and brand marks are excluded
+  under `NOTICE` and `site/assets/LICENSE.md`. Preserve the fan-project notice and
+  creation credits. Do not silently change licensing or change payment links
+  without the owner’s supplied URL. The approved link is `https://ko-fi.com/lorrainewong`.
 - Merge/publish only when the active session authorises it, after required
-  checks. Follow [RELEASE.md](docs/operations/RELEASE.md). Clean up only the completed task's
+  checks. Follow [RELEASE.md](docs/development/RELEASE.md). Clean up only the completed task's
   branch; retain `main`. Distinguish GitHub Pages checks from separate Cloudflare checks; inspect the
   current deployment results before attributing a failure.
 - Never print authentication tokens or Firebase CLI login JSON, commit secrets,
-  or put service-account credentials in browser code.
+  or put service-account credentials in browser code or public CI.

@@ -1,7 +1,7 @@
 # Third-party notices
 
 These notices apply to the named dependencies, not to Avalon Online as a whole.
-The project's own source code and documentation are under the [MIT License](../../LICENSE);
+The project's own source code and documentation are under the [GNU AGPL-3.0-or-later](../../LICENSE);
 its images are excluded, as described in [NOTICE](../../NOTICE) and
 [site/assets/LICENSE.md](../../site/assets/LICENSE.md).
 
@@ -42,7 +42,7 @@ The maintainer confirms that site images were generated with GPT, and that
 no official board-game card artwork is used. Development primarily uses Claude
 Code and OpenAI Codex. These creation credits are not an endorsement by the tool
 providers. The code, artwork and third-party game rights remain separate: the
-MIT License covers code and documentation only, and no artwork redistribution
+AGPL-3.0 licence covers code and documentation only, and no artwork redistribution
 licence is granted.
 
 Avalon Online is an unofficial fan project. Game names, concepts and any

@@ -49,7 +49,7 @@ python3 -m http.server 4173 --directory dist
 
 ## Проект и лицензии
 
-Код и документация: [MIT](../../LICENSE). Изображения [исключены из этой лицензии](../../site/assets/LICENSE.md); см. [NOTICE](../../NOTICE). Права на оригинальную игру и лицензии сторонних компонентов рассматриваются отдельно.
+Код и документация: [AGPL-3.0](../../LICENSE). Изображения [исключены из этой лицензии](../../site/assets/LICENSE.md); см. [NOTICE](../../NOTICE). Права на оригинальную игру и лицензии сторонних компонентов рассматриваются отдельно.
 
 Оригинальная настольная игра The Resistance: Avalon создана Don Eskridge и издана Indie Boards & Cards. [Официальная настольная игра](https://indieboardsandcards.com/our-games/the-resistance-avalon/).
 

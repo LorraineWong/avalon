@@ -34,6 +34,9 @@ try{
  assert.ok(!readmes.includes('README.zh-CN.md'),'Chinese source is grouped under docs/readme; only its published alias remains');
  assert.ok(files.includes('index.html')&&files.includes('service-worker.js')&&files.includes('assets/js/game-base.js'));
  assert.ok(files.includes('docs/RELEASE.md'),'preserve published maintenance URL');
+ for(const internal of ['AGENTS.md','CLAUDE.md','docs/EMERGENCY.md','docs/OWNER_HANDBOOK_ZH.md','docs/FIREBASE_OPERATIONS.md','docs/MONITORING.md'])assert.ok(!files.includes(internal),'never publish internal file '+internal);
+ assert.ok(files.every(file=>!/\.prompt\.txt$/.test(file)&&!file.startsWith('docs/design')),'never publish image prompts or design strategy');
+ for(const [name] of hashes(first).filter(([name])=>/\.(md|html|js|txt|json)$/.test(name)))assert.ok(!/\/Users\/|lorrainewong\.dev/.test(readFileSync(path.join(first,name),'utf8')),'no local paths or personal domains in '+name);
  assert.ok(files.every(file=>!file.startsWith('site/')&&!file.startsWith('tests/')&&!file.startsWith('firebase/')&&!file.includes('.git/')),'exclude maintenance internals');
  assert.throws(()=>prepareSite(path.join(os.tmpdir(),'unrelated-owner-folder')),/Output must/,'protect unrelated output directories');
  console.log('Publication: deterministic static files, nine stable guide URLs, preserved maintenance URLs and no private/developer deployment inputs.');

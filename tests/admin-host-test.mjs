@@ -8,10 +8,14 @@ assert.equal((await worker.fetch(new Request(host+'/'),{...env,AVALON_MONITOR_PA
 for(const path of ['/unknown','/_/../private','/_/not-a-console.js'])assert.equal((await worker.fetch(new Request(host+path),env)).status,404);
 const robots=await worker.fetch(new Request(host+'/robots.txt'),env);assert.match(await robots.text(),/Disallow: \//);
 await worker.fetch(new Request('https://playavalonnow.com/'),env);assert.equal(calls.at(-1),'https://playavalonnow.com/');
+// The operator UI must never be served from a public host, whatever its path.
+for(const url of ['https://playavalonnow.com/ops-'+'a'.repeat(32)+'/','https://playavalonnow.com/ops-'+'a'.repeat(32)+'/_/console.js','https://avalon.example.workers.dev/ops-anything']){const before=calls.length;const r=await worker.fetch(new Request(url),env);assert.equal(r.status,404,url);assert.equal(calls.length,before,'no asset fetch for '+url);assert.match(r.headers.get('x-robots-tag'),/noindex/);}
+assert.ok(config0().assets.run_worker_first.includes('/ops-*'),'operator prefix routes through the Worker');
 console.log('Admin hostname: internal root/assets mapping, unchanged browser URL, no private path redirect, fail closed, robots and main-site isolation.');
 
 const upgrade=await worker.fetch(new Request('http://maskman.playavalonnow.com/?lang=zh'),env);assert.equal(upgrade.status,308);assert.equal(upgrade.headers.get('location'),'https://maskman.playavalonnow.com/?lang=zh');
 
+function config0(){return JSON.parse(readFileSync(new URL('../config/wrangler.jsonc',import.meta.url),'utf8'));}
 // Deployment config must preserve both production hosts when updating the API.
 const config=JSON.parse(readFileSync(new URL('../config/wrangler.jsonc',import.meta.url),'utf8'));
 assert.ok(config.routes.some(r=>r.pattern==='playavalonnow.com/*'&&r.zone_name==='playavalonnow.com'));

@@ -29,7 +29,7 @@ Firebase Realtime Database
 | `site/assets/js/project.js`                                      | every page                                                                                                        | Nine-language project story, contact links and optional external support URL; no payment SDK or donor storage.                                |
 | `site/assets/css/landing.css`, `site/assets/js/public-ui.js`     | guide pages (`en/`, `zh-cn/`, `zh-tw/`, `ru/`, `es/`, `pt/`, `vi/`), `privacy/`, `unofficial-notice/`, `support/` | Styles, navigation, and language preference for the static content pages.                                                                      |
 | `site/pwa/service-worker.js`                                     | game                                                                                                              | Offline shell cache for the installable web app.                                                                                               |
-| `firebase/database.rules.json`                                   | Firebase                                                                                                          | Realtime Database security rules. `emergency-deny-all.rules.json` is the standby file described in [EMERGENCY.md](../operations/EMERGENCY.md). |
+| `firebase/database.rules.json`                                   | Firebase                                                                                                          | Realtime Database security rules. `emergency-deny-all.rules.json` is a standby file that blocks all client access during an incident. |
 | `site/vendor/`                                                   | game                                                                                                              | Firebase compat SDK and QRCode.js.                                                                                                             |
 
 `site/language/game-base.js` supplies the unchanged English/Chinese message and role dictionaries before the game loads. `site/assets/js/app.js` is organised in banner-commented sections, in this order: i18n, Rules, Utils, Crypto, Identity, Network, App state, Boot, Room actions, Host engine, Rendering, Overlays, Events.
@@ -127,8 +127,7 @@ The private operator route is supplied at packaging time via ignored local
 configuration or `AVALON_MONITOR_PATH`. Its page and assets are omitted when the
 path is unset. The service worker never embeds or caches this route. Synthetic
 mode is restricted to loopback hosts. History is paginated with explicit
-coverage. See the [monitoring operations guide](../operations/MONITORING.md) for
-enablement, trust, metric definitions, retention and local checks.
+coverage. Operator enablement and access setup are maintained privately.
 
 Public page/click statistics use `traffic.js`, shared public Firebase identifiers
 in `site/config/firebase.js`, and owner-restricted `monitor/traffic` records.
@@ -136,7 +135,7 @@ The collector binds to the game's existing anonymous connection or initializes
 the same default app on canonical public content pages, after App Check. It
 excludes private/dev/redirect routes and respects DNT/GPC. Session-level counters
 are allowlisted and never include raw page URLs, referrers or player input.
-See the monitoring guide for session and metric definitions.
+See [analytics](ANALYTICS.md) for what is collected.
 
 The optional `worker/index.mjs` endpoint `/api/region` reads only Cloudflare's
 `request.cf.country`, normalizes it to ISO alpha-2 (or `ZZ`), and returns no-store

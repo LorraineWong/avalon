@@ -49,7 +49,7 @@ python3 -m http.server 4173 --directory dist
 
 ## 專案與授權
 
-程式碼與文件採用 [MIT](../../LICENSE)；圖片[不在該授權範圍內](../../site/assets/LICENSE.md)，詳見 [NOTICE](../../NOTICE)。原作權利與第三方授權分別處理。
+程式碼與文件採用 [AGPL-3.0](../../LICENSE)；圖片[不在該授權範圍內](../../site/assets/LICENSE.md)，詳見 [NOTICE](../../NOTICE)。原作權利與第三方授權分別處理。
 
 原作桌遊《The Resistance: Avalon》由 Don Eskridge 設計，Indie Boards & Cards 出版。 [正版桌遊官網](https://indieboardsandcards.com/our-games/the-resistance-avalon/)。
 

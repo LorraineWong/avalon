@@ -17,7 +17,7 @@ assert.equal(r.unlinked,3,'fixture lobbies carry no game id');assert.equal(r.unt
 const linked=report({x:{code:'KLMNO',gid:'GAME0009',started:p.start+5000,ended:0,status:'end',winner:'good',players:6,version:'0'},y:{code:'KLMNO',gid:'GAME0010',started:p.start+9000,ended:p.start+609000,status:'end',players:5,version:'56'}},{l:{code:'KLMNO',created:p.start-86400000,gid:'GAME0010',started:p.start+9000,ended:p.start+609000}},p);
 assert.equal(linked.unlinked,1,'a lobby created before the period still links its game');assert.equal(linked.recovered,1);assert.equal(linked.untimed,1);assert.equal(linked.median,10);
 assert.equal(report({}, {},p).median,null);assert.equal(report({}, {},p).completion,null);
-for(const bad of ['admin','../private','a/b','a'.repeat(65),'A'.repeat(24)])assert.throws(()=>validateMonitorPath(bad));
+for(const bad of ['admin','../private','a/b','a'.repeat(65),'A'.repeat(24),'x'.repeat(32),'ops-'+'a'.repeat(61)])assert.throws(()=>validateMonitorPath(bad));
 assert.equal(validateMonitorPath('ops-'+'a'.repeat(32)),'ops-'+'a'.repeat(32));
 console.log('Reporting: Malaysia day boundaries, cohorts, missing durations, median, rematch linkage, sample denominators and safe private path.');
 

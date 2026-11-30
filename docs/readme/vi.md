@@ -49,7 +49,7 @@ Hoan nghênh báo lỗi có thể tái hiện, PR có phạm vi rõ ràng và c�
 
 ## Dự án và giấy phép
 
-Mã nguồn và tài liệu: [MIT](../../LICENSE). Hình ảnh [không thuộc giấy phép này](../../site/assets/LICENSE.md); xem [NOTICE](../../NOTICE). Quyền đối với trò chơi gốc và giấy phép bên thứ ba được xử lý riêng.
+Mã nguồn và tài liệu: [AGPL-3.0](../../LICENSE). Hình ảnh [không thuộc giấy phép này](../../site/assets/LICENSE.md); xem [NOTICE](../../NOTICE). Quyền đối với trò chơi gốc và giấy phép bên thứ ba được xử lý riêng.
 
 Trò chơi bàn gốc The Resistance: Avalon do Don Eskridge thiết kế và Indie Boards & Cards phát hành. [Trò chơi bàn chính thức](https://indieboardsandcards.com/our-games/the-resistance-avalon/).
 
