@@ -486,3 +486,26 @@ remove-player confirmation shows the avatar and name without a background box.
 Game rules, engine, Firebase rules,
 analytics event names and URLs are unchanged. Not deployed. Runtime/cache
 version is v65.
+
+## v66 operator dashboard: tables by room
+
+The private dashboard groups games into tables by room (rematches together) with a
+per-table time axis, game list and on-demand phase timelines. The overview leads
+with tables played, players, visitors and seated visits, each with a trend line, a
+per-room funnel and plain-language observations. Visits merge rotated anonymous IDs
+within one tab; sources show joins; create/join paths are shown step by step.
+Owner rooms are excluded from live counts and alerts, and quiet rooms are labelled
+broken up, empty or possibly interrupted. Historical game details use participant
+records. Phone layout: pinned section tabs, compact date controls, bottom-sheet
+details. A time-zone choice (Malaysia or this device) moves dates and reporting
+days; tables and live rooms are paged. A stylesheet comment that disabled several dashboard styles is fixed. New
+labels in all nine languages.
+Lobbies now expire by tier: 6 hours while only the host has been there (refreshed
+while the host is present), 24 hours once someone joined or after a rematch; games in
+progress keep 72 hours and finished games 24 hours. The privacy policy in all nine
+languages states the tiers (last updated 30 November 2026). Firebase rules, reporters
+and URLs are unchanged. The dashboard's minute refresh reads only the last day of
+records and does a full reload every 30 minutes. Browser checks run with Playwright
+outside the checkout: admin (36 cases), layout (126 cases), forms, traffic and the
+five-browser multiplayer flow, which now also asserts the 6-hour and 24-hour lobby
+tiers. Runtime/cache version is v66.

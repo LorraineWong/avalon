@@ -9,7 +9,7 @@ function context(extra={}){
  const c={window:{},URL,location:{href:'https://playavalonnow.com/?lang=en#SECRET'},LANG:'en',
  S:{code:null,game:null,seats:{},ui:{nick:'Alex',busy:false,myActs:{}}},ME:{pid:'host',pub:{}},
  LS:{get:k=>store.get(k),set:(k,v)=>store.set(k,v)},render(){},toast:m=>messages.push(m),t:k=>k,
- validSeatNick:seat=>!!seat.nick,cleanNick:()=> 'Alex',randCode:()=> 'ABCDE',DEFAULT_SETTINGS:{},ROOM_TTL_MS:1000,
+ validSeatNick:seat=>!!seat.nick,cleanNick:()=> 'Alex',randCode:()=> 'ABCDE',DEFAULT_SETTINGS:{},ROOM_TTL_MS:1000,LOBBY_SOLO_TTL_MS:1000,
  recordEvent(){},...extra};
  vm.createContext(c);return {c,store,messages};
 }

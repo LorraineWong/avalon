@@ -73,6 +73,9 @@ const mock = `(()=>{let connected=true;window.auditConnected=v=>connected=v;cons
   await pages[0].locator('[data-a=create]').click();
   await pages[0].waitForFunction(() => S.game?.status === 'lobby' && S.seats[ME.pid]);
   const code = await pages[0].evaluate(() => S.code);
+  // A lobby only the host has joined starts on the six-hour expiry tier.
+  const solo = await pages[0].evaluate(() => S.game.expires - Date.now());
+  assert.ok(solo > 5.9 * 3600000 && solo <= 6 * 3600000, 'solo lobby expires in six hours');
   for (let i = 1; i < 5; i++) {
     await pages[i].locator('[data-a=homeJoin]').click();
     await pages[i].locator('#joinCode').fill(code);
@@ -80,6 +83,8 @@ const mock = `(()=>{let connected=true;window.auditConnected=v=>connected=v;cons
     await pages[i].waitForFunction(() => S.seats[ME.pid]);
   }
   await pages[0].waitForFunction(() => Object.keys(S.seats).length === 5);
+  // Once others have joined, the host moves the lobby to the 24-hour tier.
+  for (const p of pages) await p.waitForFunction(() => S.game?.joined === 1 && S.game.expires - Date.now() > 23.9 * 3600000, null, { timeout: 70000 });
   await pages[0].locator('[data-a=start]').click();
   for (const p of pages) await p.waitForFunction(() => S.mine?.role && S.game?.status === 'play');
   assert.equal(events.filter((e) => e.name === 'room_created').length, 1);

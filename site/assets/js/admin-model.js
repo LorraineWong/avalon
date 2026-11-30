@@ -1,23 +1,73 @@
 /* Pure reporting calculations, shared by the dashboard and offline tests. */
 window.AvalonAdminModel = (() => {
-  const ZONE='Asia/Kuala_Lumpur',DAY=86400000;
+  const HOME='Asia/Kuala_Lumpur',DAY=86400000;
   const moduleNames=new Set(['merlin','percival','morgana','mordred','oberon','lancelot','lancelotSwitch','lunatic','brute','revealer','cleric','trickster','troublemaker','untrustworthy','lady','excalibur']);
-  const dayFormat=new Intl.DateTimeFormat('en-CA',{timeZone:ZONE,year:'numeric',month:'2-digit',day:'2-digit'});
-  const day=at=>dayFormat.format(at);
-  function range(days,now=Date.now()){
-    const key=day(now),start=Date.parse(key+'T00:00:00+08:00')-(days-1)*DAY;
-    return {start,end:now,days};
+  // Reporting days follow one IANA time zone: Malaysia by default, or the viewer's own.
+  let ZONE=HOME,dayFormat,hourFormat,partFormat;
+  function setZone(zone){
+    try{new Intl.DateTimeFormat('en-US',{timeZone:zone}).format(0);}catch{zone=HOME;}
+    ZONE=zone||HOME;
+    dayFormat=new Intl.DateTimeFormat('en-CA',{timeZone:ZONE,year:'numeric',month:'2-digit',day:'2-digit'});
+    hourFormat=new Intl.DateTimeFormat('en-GB',{timeZone:ZONE,hour:'2-digit',hourCycle:'h23'});
+    partFormat=new Intl.DateTimeFormat('en-US',{timeZone:ZONE,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    return ZONE;
   }
+  setZone(HOME);
+  const day=at=>dayFormat.format(at);
+  // Milliseconds the zone is ahead of UTC at a moment (daylight saving included).
+  function offset(at){const p=Object.fromEntries(partFormat.formatToParts(at).map(x=>[x.type,x.value]));return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-Math.floor(at/1000)*1000;}
+  const shift=(key,n)=>{const [y,m,d]=key.split('-').map(Number);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10);};
+  function startOf(key){const [y,m,d]=key.split('-').map(Number),guess=Date.UTC(y,m-1,d);return guess-offset(guess-offset(guess));}
+  const keys=period=>Array.from({length:period.days},(_,i)=>shift(day(period.start),i));
+  function range(days,now=Date.now()){return {start:startOf(shift(day(now),-(days-1))),end:now,days};}
   function between(start,end,now=Date.now()){
     if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(start)||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(end))throw Error('dateInvalid');
-    const a=Date.parse(start+'T00:00:00+08:00'),b=Date.parse(end+'T00:00:00+08:00');
+    const a=startOf(start),b=startOf(end);
     if(!Number.isFinite(a)||!Number.isFinite(b)||day(a)!==start||day(b)!==end||a>b||b>now)throw Error('dateInvalid');
-    const days=Math.round((b-a)/DAY)+1;if(days>3660)throw Error('dateTooLong');
-    return {start:a,end:Math.min(now,b+DAY-1),days};
+    const days=Math.round((Date.parse(end)-Date.parse(start))/DAY)+1;if(days>3660)throw Error('dateTooLong');
+    return {start:a,end:Math.min(now,startOf(shift(end,1))-1),days};
   }
   // The comparison window: the same number of days immediately before the period.
-  function previous(period){return {start:period.start-period.days*DAY,end:period.start-1,days:period.days};}
-  function report(games,lobbies,period,now=Date.now()){
+  function previous(period){return {start:startOf(shift(day(period.start),-period.days)),end:period.start-1,days:period.days};}
+  // "UTC+8", "UTC-4:30": the zone's current offset, for labels.
+  function utcLabel(at=Date.now()){const m=Math.round(offset(at)/60000),h=Math.trunc(Math.abs(m)/60),r=Math.abs(m)%60;return 'UTC'+(m<0?'-':'+')+h+(r?':'+String(r).padStart(2,'0'):'');}
+  const middle=list=>{if(!list.length)return null;const s=[...list].sort((a,b)=>a-b);return (s[Math.floor((s.length-1)/2)]+s[Math.floor(s.length/2)])/2;};
+  const timed=g=>g.started>0&&g.ended>0&&g.ended>=g.started;
+  const order=[...moduleNames];
+  // One rule set per game, in a stable order, so identical set-ups group together.
+  const combo=g=>[...new Set((g.modules||'').split(',').filter(name=>moduleNames.has(name)))].sort((a,b)=>order.indexOf(a)-order.indexOf(b)).join(',');
+  // Latest participant record per game and anonymous player.
+  function seatsByGame(participants){
+    const map=new Map();
+    for(const p of Object.values(participants||{})){if(!p?.uid)continue;const key=p.code+'_'+p.gid,rows=map.get(key)||new Map(),old=rows.get(p.uid);if(!old||(old.updatedAt||0)<(p.updatedAt||0))rows.set(p.uid,p);map.set(key,rows);}
+    return map;
+  }
+  // A table is one room's run of games: the same room code and room creation time.
+  // Rematches stay in the same room, so they belong to the same table.
+  function tables(games,participants={}){
+    const seats=seatsByGame(participants),groups=new Map();
+    for(const g of games){const key=g.code+'_'+(g.created||0),row=groups.get(key)||{key,code:g.code,created:g.created||0,games:[]};row.games.push(g);groups.set(key,row);}
+    return [...groups.values()].map(row=>{
+      const list=row.games.sort((a,b)=>a.started-b.started),done=list.filter(g=>g.status==='end'),durations=list.filter(timed).map(g=>(g.ended-g.started)/60000);
+      const people=new Map();for(const g of list)for(const [uid,p]of seats.get(g.code+'_'+g.gid)||[])if(!people.has(uid)||normalize(people.get(uid))==='ZZ')people.set(uid,p.country);
+      const players=Math.max(0,...list.map(g=>Number(g.players)||0)),countries={};
+      for(const c of people.values()){const k=normalize(c);countries[k]=(countries[k]||0)+1;}
+      if(players>people.size)countries.ZZ=(countries.ZZ||0)+players-people.size;
+      const gaps=[];for(let i=1;i<list.length;i++){const a=list[i-1],b=list[i];if(timed(a)&&b.started>=a.ended)gaps.push((b.started-a.ended)/60000);}
+      const play=durations.reduce((a,b)=>a+b,0);
+      return {...row,games:list,first:list[0].started,last:Math.max(...list.map(g=>timed(g)?g.ended:(g.progressedAt||g.started))),players,people:Math.max(players,people.size),known:people.size,uids:[...people.keys()],countries,
+        done:done.length,good:done.filter(g=>g.winner==='good').length,evil:done.filter(g=>g.winner==='evil').length,play,avg:durations.length?play/durations.length:null,timed:durations.length,
+        gaps,gapMedian:middle(gaps),recovered:list.some(g=>g.version==='0'),seats:list.reduce((n,g)=>n+(Number(g.players)||0),0),combos:[...new Set(list.map(combo))]};
+    }).sort((a,b)=>b.first-a.first);
+  }
+  // Each room counts once, however many lobbies its rematches opened.
+  function roomFunnel(lobbies){
+    const rooms=new Map();
+    for(const l of lobbies){const r=rooms.get(l.code)||{peak:0,ready:false,starts:0,ended:false};r.peak=Math.max(r.peak,Number(l.peak)||(l.readyAt>0?5:1));r.ready=r.ready||l.readyAt>0;if(l.started>0)r.starts++;r.ended=r.ended||l.ended>0;rooms.set(l.code,r);}
+    const all=[...rooms.values()];
+    return [all.length,all.filter(r=>r.peak>=2||r.ready||r.starts).length,all.filter(r=>r.peak>=5||r.ready||r.starts).length,all.filter(r=>r.starts>0).length,all.filter(r=>r.ended).length,all.filter(r=>r.starts>=2).length];
+  }
+  function report(games,lobbies,period,now=Date.now(),participants={}){
     // Games and lobbies hosted from the owner's marked browser are excluded from every figure.
     const inGames=Object.values(games).filter(g=>g.started>=period.start&&g.started<=period.end),gs=inGames.filter(g=>g.internal!==true);
     const ls=Object.values(lobbies).filter(l=>l.created>=period.start&&l.created<=period.end&&l.internal!==true);
@@ -27,14 +77,19 @@ window.AvalonAdminModel = (() => {
     const distribution={},modules={},hours=Array(24).fill(0),versions=Object.create(null);
     for(const g of gs){
       distribution[g.players]=(distribution[g.players]||0)+1;
-      const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:ZONE,hour:'2-digit',hour12:false}).format(g.started));hours[hour]++;
+      const hour=Number(hourFormat.format(g.started))%24;hours[hour]++;
       versions[g.version||'unknown']=(versions[g.version||'unknown']||0)+1;
       for(const name of new Set((g.modules||'').split(',').filter(name=>moduleNames.has(name)))){
         const item=modules[name]||{games:0,done:0,good:0};item.games++;if(g.status==='end'){item.done++;if(g.winner==='good')item.good++;}modules[name]=item;
       }
     }
-    const days=Array.from({length:period.days},(_,i)=>({day:day(period.start+i*DAY),starts:0,ends:0}));
-    for(const g of gs){const row=days.find(d=>d.day===day(g.started));if(row){row.starts++;if(g.status==='end')row.ends++;}}
+    const days=keys(period).map(key=>({day:key,starts:0,ends:0,tables:0,seats:0}));
+    for(const g of gs){const row=days.find(d=>d.day===day(g.started));if(row){row.starts++;row.seats+=Number(g.players)||0;if(g.status==='end')row.ends++;}}
+    const runs=tables(gs,participants),played=runs.filter(r=>r.done>0);
+    for(const r of played){const row=days.find(d=>d.day===day(r.first));if(row)row.tables++;}
+    // Distinct reported players, plus seats nobody reported (each table's shortfall counts once).
+    const ids=new Set(runs.flatMap(r=>r.uids)),unreported=runs.reduce((n,r)=>n+r.people-r.known,0);
+    const combos={};for(const g of gs){const key=combo(g)||'none',item=combos[key]||(combos[key]={games:0,done:0,good:0});item.games++;if(g.status==='end'){item.done++;if(g.winner==='good')item.good++;}}
     // Rematch denominator: ended games in this cohort, linked by an observed successor lobby.
     const followed=new Set(Object.values(lobbies).filter(l=>l.previousGid).map(l=>l.code+'_'+l.previousGid));
     // Games whose lobby was never observed (recovered snapshots, legacy clients) sit outside the funnel.
@@ -43,6 +98,8 @@ window.AvalonAdminModel = (() => {
       good:done.filter(g=>g.winner==='good').length,completion:gs.length?done.length/gs.length:null,
       rematches:done.filter(g=>followed.has(g.code+'_'+g.gid)).length,
       funnel:[ls.length,ls.filter(l=>l.readyAt>0).length,ls.filter(l=>l.started>0).length,ls.filter(l=>l.ended>0).length],
+      tables:runs,played:played.length,perTable:played.length?played.reduce((n,r)=>n+r.done,0)/played.length:null,mostGames:Math.max(0,...played.map(r=>r.done)),
+      people:ids.size+unreported,knownPeople:ids.size,seats:gs.reduce((n,g)=>n+(Number(g.players)||0),0),rooms:roomFunnel(ls),combos,
       own:inGames.length-gs.length,
       // Lobbies quiet for 30 minutes without a start, grouped by their peak seated count (5 = five or more).
       unfilled:ls.filter(l=>!(l.started>0)&&(l.updatedAt||l.created)<now-1800000).reduce((bag,l)=>{const k=Math.max(1,Math.min(5,Number(l.peak)||1));bag[k]=(bag[k]||0)+1;return bag;},{}),
@@ -51,31 +108,43 @@ window.AvalonAdminModel = (() => {
       unlinked:gs.filter(g=>!lobbyGames.has(g.code+'_'+g.gid)).length,recovered:gs.filter(g=>g.version==='0').length,untimed:done.length-durations.length,
       distribution,modules,hours,versions,days};
   }
+  // Visit records are stored per Malaysia day; in another zone each one moves to the day of its first activity.
+  const visitDay=r=>ZONE===HOME||!(r.firstAt>0)?r.day:day(r.firstAt);
   function traffic(records,period){
-    const rows=Object.values(records).filter(r=>r.day>=day(period.start)&&r.day<=day(period.end));
+    const rows=Object.values(records).map(r=>visitDay(r)===r.day?r:{...r,day:visitDay(r)}).filter(r=>r.day>=day(period.start)&&r.day<=day(period.end));
     const sessions=new Map(),pages={},clicks={},events={},sources={},screens={},languages={},countries={};
-    const days=Array.from({length:period.days},(_,i)=>({day:day(period.start+i*DAY),views:0,clicks:0}));
+    const days=keys(period).map(key=>({day:key,views:0,clicks:0,sessions:new Set(),seated:new Set()}));
+    // Anonymous sign-in can rotate inside one tab; browsers sharing a tab session are one browser.
+    const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);while(parent.get(x)!==x){parent.set(x,parent.get(parent.get(x)));x=parent.get(x);}return x;};
+    const owner=new Map();for(const r of rows){find(r.uid);if(r.sid){if(owner.has(r.sid)){const a=find(r.uid),b=find(owner.get(r.sid));if(a!==b)parent.set(a,b);}else owner.set(r.sid,r.uid);}}
     let views=0,totalClicks=0;const browserDays=new Map();
     for(const r of rows){
-      if(!browserDays.has(r.uid))browserDays.set(r.uid,new Set());browserDays.get(r.uid).add(r.day);
-      const id=r.uid+'_'+r.sid,s=sessions.get(id)||{firstAt:Infinity,home:0,created:0,clicks:0};
+      const browser=find(r.uid);if(!browserDays.has(browser))browserDays.set(browser,new Set());browserDays.get(browser).add(r.day);
+      const id=r.sid?'s:'+r.sid:'u:'+r.uid,s=sessions.get(id)||{firstAt:Infinity,home:0,created:0,joined:0,clicks:0,steps:{}};
       if(r.firstAt<s.firstAt)Object.assign(s,{firstAt:r.firstAt,source:r.source,screen:r.screen,language:r.language});
       const code=normalize(r.country);if(code!=='ZZ'&&(!s.countryAt||r.firstAt<s.countryAt)){s.country=code;s.countryAt=r.firstAt;}
       s.views=(s.views||0)+Object.values(r.views||{}).reduce((sum,n)=>sum+n,0);
-      const d=days.find(d=>d.day===r.day);
+      const d=days.find(d=>d.day===r.day);if(d)d.sessions.add(id);
       for(const [name,n]of Object.entries(r.views||{})){const item=pages[name]||(pages[name]={count:0,sessions:new Set()});item.count+=n;if(n>0)item.sessions.add(id);views+=n;if(d)d.views+=n;}
-      for(const [name,n]of Object.entries(r.clicks||{})){const item=clicks[name]||(clicks[name]={count:0,sessions:new Set()});item.count+=n;if(n>0)item.sessions.add(id);totalClicks+=n;s.clicks+=n;if(d)d.clicks+=n;}
-      for(const [name,n]of Object.entries(r.events||{}))events[name]=(events[name]||0)+n;
-      s.home+=r.views?.home||0;s.created+=r.events?.room_created||0;sessions.set(id,s);
+      for(const [name,n]of Object.entries(r.clicks||{})){const item=clicks[name]||(clicks[name]={count:0,sessions:new Set()});item.count+=n;if(n>0)item.sessions.add(id);totalClicks+=n;s.clicks+=n;if(d)d.clicks+=n;if(n>0)s.steps[name]=(s.steps[name]||0)+n;}
+      for(const [name,n]of Object.entries(r.events||{})){events[name]=(events[name]||0)+n;if(n>0)s.steps[name]=(s.steps[name]||0)+n;}
+      s.home+=r.views?.home||0;s.created+=r.events?.room_created||0;s.joined+=r.events?.room_joined||0;sessions.set(id,s);
+      if(d&&((r.events?.room_created||0)+(r.events?.room_joined||0))>0)d.seated.add(id);
     }
-    for(const s of sessions.values())for(const [bag,key]of [[sources,s.source],[screens,s.screen],[languages,s.language]])bag[key||'unknown']=(bag[key||'unknown']||0)+1;
-    // Sessions per first-touch source that went on to create a room (same session only).
-    const sourceRooms={};for(const s of sessions.values())if(s.created>0)sourceRooms[s.source||'unknown']=(sourceRooms[s.source||'unknown']||0)+1;
-    for(const s of sessions.values()){const code=normalize(s.country),group=countries[code]||(countries[code]={sessions:0,views:0,clicks:0});group.sessions++;group.views+=s.views||0;group.clicks+=s.clicks||0;}
-    const home=[...sessions.values()].filter(s=>s.home>0);
-    return {views,clicks:totalClicks,sessions:sessions.size,browsers:browserDays.size,returning:[...browserDays.values()].filter(d=>d.size>1).length,engaged:[...sessions.values()].filter(s=>s.clicks>0).length,homeSessions:home.length,createdSessions:home.filter(s=>s.created>0).length,
+    const all=[...sessions.values()];
+    for(const s of all)for(const [bag,key]of [[sources,s.source],[screens,s.screen],[languages,s.language]])bag[key||'unknown']=(bag[key||'unknown']||0)+1;
+    // Sessions per first-touch source that went on to create or join a room (same session only).
+    const sourceRooms={},sourceJoined={};for(const s of all){const key=s.source||'unknown';if(s.created>0)sourceRooms[key]=(sourceRooms[key]||0)+1;if(s.joined>0)sourceJoined[key]=(sourceJoined[key]||0)+1;}
+    for(const s of all){const code=normalize(s.country),group=countries[code]||(countries[code]={sessions:0,views:0,clicks:0});group.sessions++;group.views+=s.views||0;group.clicks+=s.clicks||0;}
+    const home=all.filter(s=>s.home>0),reach=steps=>steps.map(name=>all.filter(s=>s.steps[name]>0).length);
+    return {views,clicks:totalClicks,sessions:sessions.size,browsers:browserDays.size,returning:[...browserDays.values()].filter(d=>d.size>1).length,engaged:all.filter(s=>s.clicks>0).length,homeSessions:home.length,createdSessions:home.filter(s=>s.created>0).length,
+      seated:all.filter(s=>s.created>0||s.joined>0).length,
+      // Sessions reaching each step; invite arrivals can join without the first two steps.
+      createFlow:reach(['create_tab','create_submit','room_created']),joinFlow:reach(['join_tab','join_submit','room_joined']),
+      joinTries:clicks.join_submit?.count||0,joinTried:all.filter(s=>s.steps.join_submit>0).length,joinTriedOk:all.filter(s=>s.steps.join_submit>0&&s.joined>0).length,
       pages:Object.entries(pages).filter(([,r])=>r.count>0).map(([name,r])=>({name,count:r.count,sessions:r.sessions.size})).sort((a,b)=>b.count-a.count),
-      buttons:Object.entries(clicks).filter(([,r])=>r.count>0).map(([name,r])=>({name,count:r.count,sessions:r.sessions.size})).sort((a,b)=>b.count-a.count),events,sources,sourceRooms,screens,languages,countries,days};
+      buttons:Object.entries(clicks).filter(([,r])=>r.count>0).map(([name,r])=>({name,count:r.count,sessions:r.sessions.size})).sort((a,b)=>b.count-a.count),events,sources,sourceRooms,sourceJoined,screens,languages,countries,
+      days:days.map(d=>({day:d.day,views:d.views,clicks:d.clicks,sessions:d.sessions.size,seated:d.seated.size}))};
   }
   function normalize(value){return window.AvalonCountries?window.AvalonCountries.normalize(value):'ZZ';}
   function audience(people,expected=0,ids=null){
@@ -97,5 +166,5 @@ window.AvalonAdminModel = (() => {
     for(const r of rows){const key=r.version+'|'+r.kind+'|'+r.screen,n=Number(r.count)||0,g=groups[key]||(groups[key]={version:r.version,kind:r.kind,screen:r.screen,count:0,last:0});g.count+=n;g.last=Math.max(g.last,r.updatedAt||0);total+=n;}
     return {total,groups:Object.values(groups).sort((a,b)=>b.count-a.count)};
   }
-  return {day,range,between,previous,report,traffic,errors,audience,origins};
+  return {day,range,between,previous,setZone,zone:()=>ZONE,home:HOME,utcLabel,visitDay,report,traffic,errors,audience,origins,tables,roomFunnel,combo};
 })();

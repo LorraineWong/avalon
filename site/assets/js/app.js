@@ -238,8 +238,14 @@ const FIREBASE_CONFIG = (typeof window!=='undefined' && window.AVALON_FIREBASE) 
   appId:'1:282689238789:web:44b4f71ad48559c88d296c'
 };
 // Support and contact links are maintained in assets/js/project.js.
+// Room expiry markers: a game in progress keeps 72 hours, a finished game 24 hours.
+// A lobby nobody else has joined expires 6 hours after the host was last there;
+// once a second player has joined (or after a rematch) a lobby keeps 24 hours.
 const ROOM_TTL_MS = 72 * 60 * 60 * 1000;
 const END_TTL_MS = 24 * 60 * 60 * 1000;
+const LOBBY_SOLO_TTL_MS = 6 * 60 * 60 * 1000;
+const LOBBY_TTL_MS = 24 * 60 * 60 * 1000;
+const LOBBY_REFRESH_MS = 15 * 60 * 1000;
 const Net = {
   db:null, auth:null, ref:null, onlineRef:null, reactionTimer:null, draftWrite:Promise.resolve(), code:null, loaded:false, conn:false, everConnected:false, authFailed:false,
   raw:new Map(), parsed:new Map(), revs:new Map(), online:new Set(), capabilityWrite:false,
@@ -429,7 +435,7 @@ function sync(){
     }
     if(S.game && S.game.status==='lobby' && S.autoSeat && !S.seats[ME.pid] && Net.loaded){ S.autoSeat=false; takeSeat(); }
     if(S.game && S.game.step!==S.ui.pickStep){ S.ui.pick=[]; S.ui.excalibur=null; S.ui.questConfirm=null; S.ui.pickStep=S.game.step; }
-    decryptSecrets().then(()=>{ detect(); render(); hostTick(); });
+    decryptSecrets().then(()=>{ detect(); render(); hostTick(); lobbyExpiry(); });
   }
   render();
 }
@@ -518,7 +524,7 @@ async function createRoom(){
     let code, game;
     for(let attempt=0;attempt<5;attempt++){
       code=randCode(5);
-      game={code,host:ME.pid,hostPub:ME.pub,status:'lobby',created:Date.now(),expires:Date.now()+ROOM_TTL_MS,settings:Object.assign({},DEFAULT_SETTINGS),gid:''};
+      game={code,host:ME.pid,hostPub:ME.pub,status:'lobby',created:Date.now(),expires:Date.now()+LOBBY_SOLO_TTL_MS,settings:Object.assign({},DEFAULT_SETTINGS),gid:''};
       const result=await Net.db.ref('rooms/'+code+'/game').transaction(current=>current?undefined:{host:ME.pid,j:JSON.stringify(game)});
       if(!result || result.committed) break;
       code=null;
@@ -688,7 +694,7 @@ async function playAgain(){
   const g=S.game; if(!isHost() || g.status!=='end' || S.ui.busy) return;
   S.ui.busy=true; render();
   try{
-    const next={code:g.code,host:ME.pid,hostPub:ME.pub,status:'lobby',created:g.created||Date.now(),lobbyStarted:Date.now(),previousGid:g.gid,expires:Date.now()+ROOM_TTL_MS,settings:g.settings||DEFAULT_SETTINGS,gid:''};
+    const next={code:g.code,host:ME.pid,hostPub:ME.pub,status:'lobby',created:g.created||Date.now(),lobbyStarted:Date.now(),previousGid:g.gid,expires:Date.now()+LOBBY_TTL_MS,joined:1,settings:g.settings||DEFAULT_SETTINGS,gid:''};
     const updates={game:{host:ME.pid,j:JSON.stringify(next)}};
     for(const id of Object.keys(S.secrets)) updates['sec/'+id]=null;
     await Net.ref.update(updates).catch(e=>{Net.monitor?.('write');throw e;});
@@ -737,6 +743,27 @@ async function submit(v){
   finally{ S.ui.busy=false; render(); }
 }
 function acted(pid){ const s=S.seats[pid], g=S.game; return !!(s && s.act && g && s.act.k===g.step); }
+
+/* ================= Lobby expiry ================= */
+// The host keeps a lobby's expiry marker on its tier: 6 hours while only the host
+// has ever been seated, 24 hours once anyone else has joined. Rewrites happen only
+// when the marker drifts 15 minutes from its tier, at most once a minute.
+let lobbyExpiryAt=0;
+function lobbyExpiryTarget(g, seats, host, now=Date.now()){
+  const joined=!!(g.joined || Object.keys(seats||{}).some(pid=>pid!==host));
+  return {joined, expires:now+(joined?LOBBY_TTL_MS:LOBBY_SOLO_TTL_MS)};
+}
+async function lobbyExpiry(){
+  const g=S.game;
+  if(!g || g.status!=='lobby' || !isHost() || !Net.loaded || !Net.connected()) return;
+  const now=Date.now(), target=lobbyExpiryTarget(g, S.seats, ME.pid, now);
+  if(Math.abs((Number(g.expires)||0)-target.expires)<LOBBY_REFRESH_MS && !!g.joined===target.joined) return;
+  if(now-lobbyExpiryAt<60000) return;
+  lobbyExpiryAt=now;
+  const v0=Net.ver('game');
+  if(Net.ver('game')!==v0 || S.game!==g) return;
+  await Net.pub('game', Object.assign({}, g, {expires:target.expires, joined:target.joined?1:0}));
+}
 
 /* ================= Host engine ================= */
 const PRIVATE_UPDATES=Symbol('private updates');
@@ -1002,7 +1029,7 @@ function topBar(){
   const conn=Net.connected();
   const st = !Net.everConnected ? t('connecting') : (conn ? t('online') : t('offline'));
   if(!S.code && typeof AvalonShell!=='undefined') return AvalonShell.header(LANG,'./','home','<span class="av-status '+(conn?'is-online':Net.everConnected?'is-offline':'is-connecting')+'" role="status" aria-label="'+esc(st)+'" title="'+esc(st)+'"><span class="status-dot" aria-hidden="true"></span>'+st+'</span>')+((Net.authFailed || (!Net.everConnected && S.bootAt && Date.now()-S.bootAt>15000))?'<div class="banner-off">'+t('noNet')+'</div>':'');
-  return '<div class="top"><button class="brand av-brand" data-a="home" aria-label="'+t('home')+'"><span class="av-mark"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=65" data-brand-mark="assets/" alt="'+brandAlt()+'" width="40" height="40"></span><span><b>AVALON</b><small>'+t('sub')+'</small></span></button>'
+  return '<div class="top"><button class="brand av-brand" data-a="home" aria-label="'+t('home')+'"><span class="av-mark"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=66" data-brand-mark="assets/" alt="'+brandAlt()+'" width="40" height="40"></span><span><b>AVALON</b><small>'+t('sub')+'</small></span></button>'
     +(!S.code?'<nav class="site-navigation" aria-label="Main navigation"><button data-a="home" aria-current="page">'+t('home')+'</button><a href="'+guideRoute()+'">'+t('guide')+'</a><a href="privacy/">'+t('privacy')+'</a><a href="unofficial-notice/">'+t('legal')+'</a></nav>':'')
     +'<div class="top-r">'+(S.code&&S.game?((S.game.status!=='lobby'?'<button class="chip btn privacy-cover-btn" data-a="privacyCover" aria-label="'+t('privacyCover')+'">'+ic('eyeoff')+'<span>'+t('privacyCover')+'</span></button>':'')+(S.game.status==='lobby'?'<button class="chip btn rules-access" data-a="rules" aria-label="'+t('rulesAnytime')+'">'+ic('book')+'<span>'+t('rulesAnytime')+'</span></button>':'')+'<span class="chip room-chip"><span class="dot '+(conn?'on':'')+'"></span><b style="letter-spacing:2px">'+esc(S.code)+'</b></span>'):'<span class="chip"><span class="dot '+(conn?'on':'')+'"></span>'+st+'</span>')
     +(typeof AvalonShell!=='undefined'?AvalonShell.themeControl(LANG)+AvalonShell.languageControl(LANG,'siteLanguage')+AvalonShell.menuControl(LANG,'./','',Boolean(S.code)):'')+'</div></div>'
@@ -1150,7 +1177,7 @@ function renderConfirmModal(){
 }
 function privacyCoverHtml(){
   if(!S.ui.privacyCover) return '';
-  return '<div class="privacy-cover" role="dialog" aria-modal="true"><div class="privacy-cover-crest"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=65" data-brand-mark="assets/" alt="'+brandAlt()+'" width="78" height="78"></div><h2>'+t('coveredTitle')+'</h2><p>'+t('coveredHint')+'</p><button class="btn pri big" data-a="privacyCover">'+t('revealScreen')+'</button></div>';
+  return '<div class="privacy-cover" role="dialog" aria-modal="true"><div class="privacy-cover-crest"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=66" data-brand-mark="assets/" alt="'+brandAlt()+'" width="78" height="78"></div><h2>'+t('coveredTitle')+'</h2><p>'+t('coveredHint')+'</p><button class="btn pri big" data-a="privacyCover">'+t('revealScreen')+'</button></div>';
 }
 function setHomeMode(mode){
   if(S.code || S.ui.busy || !['create','join'].includes(mode)) return;
@@ -1475,7 +1502,7 @@ function roleBar(){
   // Who am I at this table: portrait, seat number and name, with rename one tap away.
   const id='<button class="me-id" data-a="editName" aria-label="'+t('editName')+'"><i class="player-avatar" style="'+avStyle(me)+'"></i><span class="me-text"><small>'+t('youAre')+' · '+t('seatNo', g.order.indexOf(me)+1)+'</small><b><span>'+esc(nickOf(me))+'</span><em>'+ic('pencil')+'</em></b></span></button>';
   const role=!S.mine ? '<span class="me-role muted small">'+t('loadingRole')+'</span>'
-    : '<button class="me-role '+(S.peek?s:'')+'" data-a="peek" aria-expanded="'+!!S.peek+'"><span class="rb-ic">'+(S.peek?roleArt(S.mine.role,'rolebar-art'):'<span class="card-seal"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=65" data-brand-mark="assets/" alt="'+brandAlt()+'" width="32" height="32"></span>')+'</span><span class="me-text"><small>'+t('myRole')+'</small><b>'+(S.peek?rName(S.mine.role):t('tapReveal'))+'</b></span></button>';
+    : '<button class="me-role '+(S.peek?s:'')+'" data-a="peek" aria-expanded="'+!!S.peek+'"><span class="rb-ic">'+(S.peek?roleArt(S.mine.role,'rolebar-art'):'<span class="card-seal"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=66" data-brand-mark="assets/" alt="'+brandAlt()+'" width="32" height="32"></span>')+'</span><span class="me-text"><small>'+t('myRole')+'</small><b>'+(S.peek?rName(S.mine.role):t('tapReveal'))+'</b></span></button>';
   return '<div class="glass card mebar">'+id+role+'</div>'
     +(S.peek&&S.mine?'<button class="sheet-backdrop" data-a="peek" aria-label="'+t('hideRole')+'"></button><div class="glass card know-card sheet"><div class="sheet-head"><b class="'+(s==='good'?'res-s':'res-f')+'">'+roleIcon(S.mine.role)+' '+rName(S.mine.role)+' · '+t(s)+'</b><button class="btn ghost sm sheet-close" data-a="peek">'+ic('eyeoff')+t('hideRole')+'</button></div><div class="identity-detail"><div class="identity-portrait '+s+'">'+roleArt(S.mine.role,'identity-art')+'<span>'+t(s)+'</span></div><div class="identity-knowledge">'+knowBlock()+'</div></div></div>':'');
 }
@@ -1525,7 +1552,7 @@ function renderOverlay(){
     const m=S.mine; if(!m){ S.ov.shift(); return renderOverlay(); }
     const s=m.allegiance||side(m.role);
     h='<h2>'+ic('moon')+' '+t('nightTitle')+'</h2><p class="lead">'+t('nightLead')+'</p>'
-      +'<button type="button" class="rolecard '+(o.flipped?'flip':'')+'" data-a="flipcard" aria-label="'+(o.flipped?rName(m.role):t('flip'))+'"><span class="in"><span class="face back"><span class="card-orbit" aria-hidden="true"></span><span class="card-seal large"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=65" data-brand-mark="assets/" alt="'+brandAlt()+'" width="72" height="72"></span><span class="card-wordmark">AVALON</span><span class="card-secret">'+ic('lock')+extra('secretIdentity')+'</span></span>'
+      +'<button type="button" class="rolecard '+(o.flipped?'flip':'')+'" data-a="flipcard" aria-label="'+(o.flipped?rName(m.role):t('flip'))+'"><span class="in"><span class="face back"><span class="card-orbit" aria-hidden="true"></span><span class="card-seal large"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=66" data-brand-mark="assets/" alt="'+brandAlt()+'" width="72" height="72"></span><span class="card-wordmark">AVALON</span><span class="card-secret">'+ic('lock')+extra('secretIdentity')+'</span></span>'
       +'<span class="face front '+s+'">'+roleArt(m.role,'rolecard-art')+'<span class="rolecard-caption"><span class="rs">'+ic(s==='good'?'shield':'sword')+t(s)+'</span><span class="rn">'+rName(m.role)+'</span></span></span></span></button>'
       +(o.flipped?knowBlock()+'<button class="btn pri big" style="width:100%" data-a="ovnext">'+t('gotIt')+'</button>':'<button class="btn pri big" style="width:100%" data-a="flipcard">'+t('flip')+'</button>');
   } else if(o.type==='vote'){
