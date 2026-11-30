@@ -1217,7 +1217,7 @@ function viewLobby(){
       +(host && !mine ? '<button class="x" title="kick" aria-label="kick" data-kick="'+esc(p)+'">'+ic('x')+'</button>' : '')+'</div>';
   }).join('');
   for(let i=n;i<Math.max(5,Math.min(10,n+1));i++) seats+='<div class="seatcard empty tiny">'+t('emptySeat')+'</div>';
-  const tile=(k,role,name,desc,cls)=>'<button class="rt '+cls+(st[k]?' on':'')+'" '+(host?'data-set="'+k+'" '+(S.ui.busy?'disabled':''):'disabled')+'>'+roleArt(role,'tile-art')+'<span><b>'+name+'</b><span>'+desc+'</span></span></button>';
+  const tile=(k,role,name,desc,cls)=>'<button class="rt '+cls+(st[k]?' on':'')+'" title="'+String(desc).replace(/"/g,'&quot;')+'" '+(host?'data-set="'+k+'" '+(S.ui.busy?'disabled':''):'disabled')+'>'+roleArt(role,'tile-art')+'<span><b>'+name+'</b><span>'+desc+'</span></span></button>';
   const lineupSide=(s,label,count)=>'<section class="lineup-side '+s+'"><h3><span>'+(s==='good'?ic('shield'):ic('sword'))+' '+label+'</span><b>'+count+'</b></h3><div class="lineup-roles">'+pv.roles.filter(r=>side(r)===s).map(r=>'<span class="lineup-character">'+roleArt(r,'lineup-art')+'<span>'+rName(r)+'</span></span>').join('')+'</div></section>';
   const compHtml = pv.err ? '<p class="warn small">'+esc(pv.err)+'</p>' :
     '<div class="lineup-title">'+(n<5?t('lineupPreviewTitle',5):t('currentLineup')+' · '+n)+'</div><div class="lineup">'+lineupSide('good',t('goodCamp'),pv.gd)+lineupSide('evil',t('evilCamp'),pv.ev)+'</div>'
@@ -1236,8 +1236,8 @@ function viewLobby(){
   const modules=tile('merlin','merlin',t('optMerlin'),t('optMerlinD'),'neutral')
     +tile('lancelot','lancelotGood',t('optLancelot'),t('optLancelotD'),'neutral')
     +tile('lancelotSwitch','lancelotEvil',t('optLancelotSwitch'),t('optLancelotSwitchD'),'neutral')
-    +'<button class="rt neutral'+(st.lady?' on':'')+'" '+(host?'data-set="lady" '+(S.ui.busy?'disabled':''):'disabled')+'>'+moduleArt('lady-of-the-lake',t('optLady'))+'<span><b>'+t('optLady')+'</b><span>'+t('optLadyD')+'</span></span></button>'
-    +'<button class="rt neutral'+(st.excalibur?' on':'')+'" '+(host?'data-set="excalibur" '+(S.ui.busy?'disabled':''):'disabled')+'>'+moduleArt('excalibur',t('optExcalibur'))+'<span><b>'+t('optExcalibur')+'</b><span>'+t('optExcaliburD')+'</span></span></button>';
+    +'<button class="rt neutral'+(st.lady?' on':'')+'" title="'+t('optLadyD').replace(/"/g,'&quot;')+'" '+(host?'data-set="lady" '+(S.ui.busy?'disabled':''):'disabled')+'>'+moduleArt('lady-of-the-lake',t('optLady'))+'<span><b>'+t('optLady')+'</b><span>'+t('optLadyD')+'</span></span></button>'
+    +'<button class="rt neutral'+(st.excalibur?' on':'')+'" title="'+t('optExcaliburD').replace(/"/g,'&quot;')+'" '+(host?'data-set="excalibur" '+(S.ui.busy?'disabled':''):'disabled')+'>'+moduleArt('excalibur',t('optExcalibur'))+'<span><b>'+t('optExcalibur')+'</b><span>'+t('optExcaliburD')+'</span></span></button>';
   const need=Math.max(0,5-n), away=need?[]:offlineSeated();
   const awayNote=away.length?'<span class="lobby-offline">'+(away.length===1?extra('lobbyOfflineOne'):extra('lobbyOfflineMany').replace('{0}',away.length))+'</span>':'';
   const status='<div class="lobby-status'+(need?'':away.length?' ready has-offline':' ready')+'"><b>'+(need?(need===1?t('lobbyNeedOne'):t('lobbyNeed',need)):t(host?'lobbyReadyHost':'lobbyReady'))+'</b>'+awayNote+'<span>'+t('lobbySteps')+'</span></div>';
