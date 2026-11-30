@@ -833,3 +833,5 @@ button.me-id:hover,button.me-role:hover,button.me-id:focus-visible,button.me-rol
 .qr-modal .qr-close{min-width:44px;min-height:44px}
 /* Module illustrations are centred on the object rather than a face. */
 .module-tile-art{object-position:50% 40%}
+/* Tile illustrations keep one 3:4 card proportion instead of stretching to the text height. */
+.rt .tile-art{align-self:flex-start;height:auto;aspect-ratio:3/4}
