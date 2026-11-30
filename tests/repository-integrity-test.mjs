@@ -25,6 +25,8 @@ function inspect(root,markdownOnly=false){
    if(entry.isDirectory()){walk(path);continue;}
    if(!entry.isFile()||!(markdownOnly?/\.md$/:/\.(html|css|md)$/).test(path))continue;
    files++;const text=readFileSync(path,'utf8');let base=pathToFileURL(path);
+   // Language homepages are served at the site root (/?lang=<id>), so their links resolve from there.
+   if(path.startsWith(resolve(root,'_home')+'/'))base=pathToFileURL(resolve(root,'index.html'));
    if(path.endsWith('.html')){const declared=elements(text,'base')[0]?.href;if(declared)base=new URL(declared,base);}
    if(/\.(html|md)$/.test(path))for(const[tag]of markup(text).matchAll(/<(?:a|link|script|img|source|video)\b[^>]*>/gi)){
     const attrs=attributes(tag);for(const key of ['href','src','poster'])if(attrs[key])check(path,base,attrs[key]);

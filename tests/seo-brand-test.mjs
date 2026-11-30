@@ -8,7 +8,8 @@ const origin='https://playavalonnow.com/',out=mkdtempSync(path.join(os.tmpdir(),
 try{
   prepareSite(out);
   const read=route=>readFileSync(path.join(out,route));
-  const html=route=>read(route+'index.html').toString();
+  const homes={zh:'zh-cn','zh-TW':'zh-tw',ru:'ru',es:'es',pt:'pt',vi:'vi',ja:'ja',ko:'ko'};
+  const html=route=>read(route.startsWith('?lang=')?'_home/'+homes[route.slice(6)]+'/index.html':route+'index.html').toString();
   const version=read('service-worker.js').toString().match(/avalon-shell-v(\d+)/)[1];
   const home=html(''),title='Play Avalon Online with Friends | PlayAvalonNow';
   for(const file of readdirSync(path.join(out,'dev')).filter(name=>name.endsWith('.html'))){
@@ -58,7 +59,7 @@ try{
   for(const route of routes){
     const source=html(route),links=elements(source,'link'),meta=elements(source,'meta');
     assert.ok(!meta.some(tag=>tag.name==='robots'&&/noindex/i.test(tag.content)),'public canonical page remains indexable: '+route);
-    if(route){
+    if(route&&!route.startsWith('?')){
       const [family,language]=route.split('/'),id=({'zh-cn':'zh','zh-tw':'zh-TW'}[language]||language),expected=copy[id][kinds[family]];
       assert.ok(source.includes('<title>'+escape(expected.title+' | PlayAvalonNow')+'</title>'),route+' authored title');
       for(const field of ['og:title','twitter:title'])assert.equal(meta.find(m=>m.name===field||m.property===field)?.content,escape(expected.title+' | PlayAvalonNow'),route+' '+field);
@@ -86,7 +87,8 @@ try{
         assert.equal(elements(html(target),'html')[0].lang,alternate.hreflang,'language: '+route);
         assert.ok(targetLinks.some(link=>link.hreflang&&link.href===origin+route),'reciprocal: '+route);
       }
-      if(route)assert.equal(target.split('/')[0],route.split('/')[0],'alternate must describe the same content');
+      const family=r=>r.startsWith('?lang=')?'':r.split('/')[0];
+      assert.equal(family(target),family(route),'alternate must describe the same content: '+route);
     }
   }
   const png=read('assets/social-preview.png');assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);
