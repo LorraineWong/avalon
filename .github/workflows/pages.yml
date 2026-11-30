@@ -50,7 +50,7 @@ jobs:
     name: Verify published public site
     needs: deploy
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 14
     permissions:
       contents: read
     steps:
@@ -61,4 +61,7 @@ jobs:
         with:
           node-version: '24'
       - name: Check public pages and assets with retries
+        env:
+          # Production is the Cloudflare build, which finishes after this deploy; wait for its version first.
+          PUBLIC_CHECK_WAIT_MS: '360000'
         run: node scripts/check-public-site.mjs

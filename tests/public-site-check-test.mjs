@@ -3,7 +3,7 @@ import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {prepareSite} from '../scripts/prepare-site.mjs';
-import {checkPublicSite,publicRoutes} from '../scripts/check-public-site.mjs';
+import {checkPublicSite,publicRoutes,waitForVersion} from '../scripts/check-public-site.mjs';
 
 const out=mkdtempSync(path.join(os.tmpdir(),'avalon-site-monitor-'));
 const origin='https://playavalonnow.com';
@@ -67,5 +67,13 @@ try{
     return fixture(url,options);
   }});
   assert.equal(failed.failed,1);assert.equal(calls,3);assert.match(failed.results.find(r=>!r.ok).error,/503/);
+  // After a merge the check waits for production to serve this commit's version, then gives up at the deadline.
+  const current=readFileSync(new URL('../site/pwa/service-worker.js',import.meta.url),'utf8').match(/avalon-shell-v(\d+)/)[1];
+  let clock=0,served=['1','1',current],pauses=0;
+  const rolled=await waitForVersion({timeoutMs:60000,intervalMs:15000,now:()=>clock,sleep:async ms=>{pauses++;clock+=ms;},fetcher:async()=>new Response("const CACHE = 'avalon-shell-v"+served.shift()+"';")});
+  assert.equal(rolled.ok,true);assert.equal(pauses,2,'two waits before the new version appears');
+  clock=0;
+  const stuck=await waitForVersion({timeoutMs:30000,intervalMs:15000,now:()=>clock,sleep:async ms=>{clock+=ms;},fetcher:async()=>new Response("const CACHE = 'avalon-shell-v1';")});
+  assert.equal(stuck.ok,false);assert.equal(stuck.seen,'1');assert.equal(clock,30000,'stops at the deadline');
   console.log('Public monitor: '+good.total+' passing fixtures; language, indexing, sitemap, redirect, asset, content-type failures; transient retry recovery and permanent failure; no live requests.');
 }finally{rmSync(out,{recursive:true,force:true});}

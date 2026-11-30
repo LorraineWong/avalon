@@ -47,6 +47,19 @@ function pageCheck(route,html,headers,version){
   }
 }
 
+// After a merge, the Cloudflare build finishes about a minute after GitHub's own deploy. Wait until production
+// serves this commit's service-worker version before checking, so a slow rollout is not reported as a mismatch.
+export async function waitForVersion({fetcher=fetch,timeoutMs=360000,intervalMs=15000,sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),now=()=>Date.now()}={}){
+  const version=source('site/pwa/service-worker.js').toString().match(/avalon-shell-v(\d+)/)[1],deadline=now()+timeoutMs;let seen='';
+  for(;;){
+    try{const response=await fetcher(origin+'service-worker.js?healthcheck='+now(),{method:'GET',credentials:'omit',signal:AbortSignal.timeout(15000),headers:{'User-Agent':'PlayAvalonNow-Public-Healthcheck/1.0','Cache-Control':'no-cache'}});
+      seen=((await response.text()).match(/avalon-shell-v(\d+)/)||[])[1]||'';}catch{seen='';}
+    if(seen===version)return {ok:true,version,seen};
+    if(now()>=deadline)return {ok:false,version,seen};
+    await sleep(intervalMs);
+  }
+}
+
 export async function checkPublicSite({fetcher=fetch,attempts=3,retryMs=5000,sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),concurrency=4}={}){
   const version=source('site/pwa/service-worker.js').toString().match(/avalon-shell-v(\d+)/)[1];
   const checks=[];
@@ -112,6 +125,8 @@ export async function checkPublicSite({fetcher=fetch,attempts=3,retryMs=5000,sle
 }
 
 if(process.argv[1]===fileURLToPath(import.meta.url)){
+  const wait=Number(process.env.PUBLIC_CHECK_WAIT_MS)||0;
+  if(wait>0){const live=await waitForVersion({timeoutMs:wait});console.log(live.ok?'Production serves v'+live.version+'.':'Production still serves v'+(live.seen||'?')+' after '+Math.round(wait/1000)+' s; checking anyway.');}
   const report=await checkPublicSite();
   const json=JSON.stringify(report,null,2)+'\n';
   if(process.env.PUBLIC_CHECK_REPORT)writeFileSync(process.env.PUBLIC_CHECK_REPORT,json);
