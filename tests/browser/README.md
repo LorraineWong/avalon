@@ -35,7 +35,7 @@ These tests do not emulate a real iOS/Android software keyboard or the operating
 system share sheet. Use physical devices for final native keyboard/share review.
 
 - `admin.cjs`: 36 language/theme/phone/desktop cases for the synthetic monitoring
-  preview, four navigation panes, mobile room cards, filtering, details/Escape,
+  preview, room tables with table detail, phase rows and paging, recent-window auto-refresh, four navigation panes, mobile room cards, filtering, details/Escape,
   Firebase isolation, mocked administrator claims, 501-record pagination with
   timestamp ties, empty data, escaping and permission-error cleanup. Private URL
   comes from `AVALON_MONITOR_PATH` or ignored `.local/monitor-path.json`; demo

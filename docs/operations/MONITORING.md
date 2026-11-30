@@ -381,3 +381,81 @@ it again. Existing records from before the mark are not changed.
   unavailable instead of failing.
 - Live rooms hide the date controls, and alerts are merged per room. Ratios over
   fewer than ten items are dimmed and labelled as a small sample.
+
+
+## v66 tables by room and decision views
+
+The operator dashboard now reads the existing records differently; no reporter,
+Firebase rule or stored field changed.
+
+- **Tables.** Games with the same room code and room creation time form one
+  table, so rematches stay together. A table shows its games, distinct players,
+  play time, average game, the break between games, good/evil results as a dot
+  strip and its rule set. Opening it shows a time axis of every game and a row per
+  game (start, duration, quests reached, result, break); each row can load that
+  game's public phase timeline once. Table origins count distinct players from
+  `monitor/participants`; seats nobody reported stay unknown. A historical game's
+  detail now uses its participant records instead of the room's current audience.
+- **Overview.** Figures are tables played (with games per table), players (distinct
+  reported anonymous IDs plus each table's unreported seats) and seats, visitors,
+  and the share of visits that created or joined a room. Each figure has a
+  seven-day line. When the previous window has no data the card says so instead of
+  "previous 0".
+- **Room funnel.** Each room code in the period counts once: created, a second
+  player joined (peak ≥ 2), five seated, started, finished, played twice or more.
+  Rematch lobbies no longer count as new rooms. Lobbies without a recorded peak are
+  treated as one player unless they reached five.
+- **Worth noticing.** Short sentences built only from loaded figures: rooms where
+  the host stayed alone, games per table, invites shared and invite-link joins,
+  join submissions and seated visits, and hosts reconnecting five or more times per
+  hour of play (health counts are cumulative per room, divided by the table's span).
+- **Visits.** A tab session (`sid`) counts once even when its anonymous ID rotated,
+  and browsers sharing a tab session count as one browser. Sources show joins as
+  well as room creations. Create and join paths show visits reaching each step;
+  invite links can join without the first two steps.
+- **Live rooms and alerts.** Rooms from the owner's marked browser are hidden from
+  live counts, the room list (with a note of how many) and alerts. A quiet lobby
+  after finished games is "Table broke up", a quiet lobby that never had a second
+  player is "Empty room", and only an unfinished game nobody is connected to stays
+  "Possibly interrupted". Alerts list possible interruptions, hosts offline, stalled
+  phases and lobbies where players left before starting.
+- **Layout.** Date fields appear only for a custom range; the toolbar states that
+  times are Malaysia time (UTC+8). On phones the section tabs stay pinned while
+  scrolling and details open as a bottom sheet. A broken stylesheet comment that had
+  disabled the country-label, origin-badge and party-size styles is fixed.
+
+- **Time zone.** A toolbar choice switches dates, times and reporting days between
+  Malaysia time (default) and this device's zone; the choice is kept in
+  `localStorage` (`lwav.opsZone`). Games and lobbies use their exact timestamps.
+  Visit records are stored per Malaysia day, so in another zone each record moves to
+  the day of its `firstAt` (its first activity that Malaysia day) and the query reads
+  one extra day either side. Page-error counts keep their Malaysia day. Daylight
+  saving and half-hour offsets are handled; an unknown zone falls back to Malaysia.
+- **Live rooms in use.** The live list shows waiting, playing, possibly interrupted
+  and left-before-starting rooms by default; broken-up tables and empty rooms fold into
+  one line with a "Show all" action, and stay reachable under All rooms until their
+  expiry marker passes. Each row
+  shows when the room expires. The game itself does not delete rooms on a schedule:
+  an expired room is removed when its host opens it again, or by maintenance.
+- **Lobby expiry tiers (game change).** A new room's lobby expires 6 hours after its
+  host was last there; the host client slides the marker while it is open and rewrites
+  it only when it drifts 15 minutes from its tier, at most once a minute. Once anyone
+  else sits down (or after a rematch) the lobby carries `joined: 1` and 24 hours. A
+  started game keeps 72 hours and a finished game 24 hours. Lobbies opened by older
+  clients keep 72 hours until a current host returns. Rules are unchanged; deletion
+  still happens when the host reopens an expired room, or by maintenance.
+- **Lighter automatic refresh.** The minute refresh no longer re-downloads every loaded
+  page. Within the same reporting days it re-reads only records from the last day (two
+  days for day-keyed visit and error records), capped at 500 per collection, and merges
+  them into what is loaded. A full reload still runs every 30 minutes, when the day
+  changes, on Refresh, or when the range or time zone changes. Hidden tabs do not
+  refresh. Records deleted by maintenance disappear at the next full reload.
+- **Paging.** Tables show 12 per page and live rooms 20 per page, with previous/next
+  controls; filters return to the first page. Loading older history beyond 500
+  records per collection still uses "Load more history".
+- **Detail polish.** Long labels wrap inside cards in all nine languages, table cards
+  put games and players first with play time below, and on phones a table's game
+  list becomes labelled cards.
+
+Owner visits recorded before a browser was marked with `?internal=on` remain in the
+history; they cannot be identified afterwards and still count as visitors.

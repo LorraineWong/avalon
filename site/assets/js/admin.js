@@ -6,7 +6,12 @@
   const languageFlags={en:'🇬🇧',zh:'🇨🇳','zh-TW':'🇹🇼',ru:'🇷🇺',es:'🇪🇸',pt:'🇵🇹',vi:'🇻🇳',ja:'🇯🇵',ko:'🇰🇷'},C=window.AvalonCountries;
   const demo=params.get('demo')==='1'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   let lang=Object.hasOwn(copy,params.get('lang'))?params.get('lang'):'zh',pane='overview',rooms={},health={},presence=new Map(),stops=[],roomStops=new Map();
-  let auth=null,db=null,connected=false,loaded=false,epoch=0,historyEpoch=0,updated=0,busy=false,dialogStop=null,dialogEpoch=0,messageKey='';
+  let auth=null,db=null,connected=false,loaded=false,epoch=0,historyEpoch=0,updated=0,busy=false,dialogStop=null,dialogEpoch=0,messageKey='',lastReport=null,pages={tables:1,rooms:1},fullAt=0;
+  // Time zone for dates and reporting days: Malaysia (the project's home) or this device.
+  const deviceZone=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||M.home;}catch{return M.home;}})();
+  const homeDay=new Intl.DateTimeFormat('en-CA',{timeZone:M.home,year:'numeric',month:'2-digit',day:'2-digit'});
+  let zoneChoice='home';try{zoneChoice=localStorage.getItem('lwav.opsZone')==='device'?'device':'home';}catch{}
+  M.setZone(zoneChoice==='device'?deviceZone:M.home);
   let period=M.range(7),history={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState(),errors:pageState()};
   function pageState(){return {items:{},cursor:null,more:false,pages:0};}
   const paths={
@@ -34,7 +39,7 @@
   const num=n=>new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(n);
   const minutes=n=>n==null?'—':new Intl.NumberFormat(lang,{style:'unit',unit:'minute',unitDisplay:'short',maximumFractionDigits:1}).format(n);
   const percent=(a,b)=>b?new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(a/b)+' · '+num(a)+' / '+num(b):'— · 0 / 0';
-  const date=at=>at?new Intl.DateTimeFormat(lang,{timeZone:'Asia/Kuala_Lumpur',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(at):'—';
+  const date=at=>at?new Intl.DateTimeFormat(lang,{timeZone:M.zone(),month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(at):'—';
   const phase=r=>copy[lang]['phase_'+r.phase]||t('unknown');
   const empty=()=>'<p class="empty">'+esc(t('empty'))+'</p>';
   const rendered=new Map();
@@ -45,11 +50,19 @@
     node.hidden=!key;const text=key?t(key):'';if(node.textContent!==text)node.textContent=text;
     node.dataset.tone=['loading','historyLoading','authLoading'].includes(key)?'loading':key==='refreshFailed'?'warning':'error';
   }
-  function table(heads,rows){return rows.length?'<div class="table-wrap"><table><thead><tr>'+heads.map(k=>'<th scope="col">'+esc(t(k))+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':empty();}
-  function metric(label,value,note='',cls=''){const glyph=({pageViews:'eye',sessions:'users',clicks:'cursor',startedStage:'play',endedStage:'check',median:'clock',completion:'check',goodRate:'analysis',rematch:'refresh',engagement:'cursor',createConversion:'rooms',readErrors:'warn',writeErrors:'warn',reconnects:'refresh',sample:'users',reportingRooms:'rooms'})[label]||'analysis';return '<article class="metric'+(cls?' '+cls:'')+'"><div class="metric-heading"><span class="metric-icon">'+icon(glyph)+'</span><span>'+esc(t(label))+'</span></div><b>'+esc(value)+'</b><small>'+esc(note)+'</small></article>';}
+  // Each cell carries its column name so narrow screens can stack rows as labelled cards.
+  function table(heads,rows){return rows.length?'<div class="table-wrap"><table><thead><tr>'+heads.map(k=>'<th scope="col">'+esc(t(k))+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((cell,i)=>'<td data-label="'+esc(t(heads[i]))+'">'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':empty();}
+  // A small trend line under a figure; days without data sit on the baseline.
+  function spark(values){
+    if(!values||values.length<2)return '';
+    const max=Math.max(1,...values),w=120,h=28,step=w/(values.length-1),points=values.map((v,i)=>[i*step,h-2-v/max*(h-6)]);
+    const last=points[points.length-1];
+    return '<svg class="spark" viewBox="-2 0 '+(w+4)+' '+h+'" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="'+points.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'"/><circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="2.5"/></svg>';
+  }
+  function metric(label,value,note='',cls='',series=null){const glyph=({pageViews:'eye',sessions:'users',clicks:'cursor',startedStage:'play',endedStage:'check',median:'clock',completion:'check',goodRate:'analysis',rematch:'refresh',engagement:'cursor',createConversion:'rooms',readErrors:'warn',writeErrors:'warn',reconnects:'refresh',sample:'users',reportingRooms:'rooms',tablesPlayed:'rooms',uniquePlayers:'users',visitors:'eye',seatedRate:'play',perTable:'refresh'})[label]||'analysis';return '<article class="metric'+(cls?' '+cls:'')+'"><div class="metric-heading"><span class="metric-icon">'+icon(glyph)+'</span><span>'+esc(t(label))+'</span></div><b>'+esc(value)+'</b><small>'+esc(note)+'</small>'+spark(series)+'</article>';}
   // Ratios over fewer than ten items are dimmed and labelled, so a single game never reads as a trend.
-  function ratioMetric(label,a,b,note=''){const low=b>0&&b<10;return metric(label,b?new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(a/b):'—',num(a)+' / '+num(b)+(note?' · '+note:'')+(low?' · '+t('lowSample'):''),low?'low-sample':'');}
-  function change(current,before){if(before==null)return '';if(!before)return current?t('previousZero'):'';const d=(current-before)/before;return t('vsPrevious').replace('{0}',(d>0?'+':'')+new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(d));}
+  function ratioMetric(label,a,b,note='',series=null){const low=b>0&&b<10;return metric(label,b?new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(a/b):'—',num(a)+' / '+num(b)+(note?' · '+note:'')+(low?' · '+t('lowSample'):''),low?'low-sample':'',series);}
+  function change(current,before){if(before==null)return '';if(!before)return current?t('noBaseline'):'';const d=(current-before)/before;return t('vsPrevious').replace('{0}',(d>0?'+':'')+new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(d));}
   function joined(...parts){return parts.filter(Boolean).join(' · ');}
   function gameDuration(g){return g.ended>0&&g.ended>=g.started?minutes((g.ended-g.started)/60000):g.status==='end'?t('untimed'):'—';}
   function phaseDuration(r){return minutes(r.progressedAt?(Date.now()-r.progressedAt)/60000:null);}
@@ -90,8 +103,16 @@
   function onlineOrigins(code){const state=presence.get(code);return M.audience(state?.audience||{},state?.uids.size||0,state?.uids||new Set());}
   function originBadges(code){const data=onlineOrigins(code);return Object.entries(data.counts).sort(([,a],[,b])=>b-a).map(([country,n])=>'<span class="origin-badge">'+countryLabel(country)+' <b>'+num(n)+'</b></span>').join('')||'—';}
   function action(r){return '<button class="row-action" data-room="'+esc(r.code)+'" data-gid="'+esc(r.gid||'')+'">'+esc(t('details'))+'</button>';}
-  function roomPill(r){const s=suspected(r);return '<span class="pill '+(s?'suspected':esc(r.status))+'">'+esc(t(s?'suspected':r.status))+'</span>';}
-  function suspected(r){const p=presence.get(r.code);return r.status!=='end'&&p?.ready&&!p.uids.size&&Date.now()-r.updatedAt>1800000;}
+  // A quiet room nobody is connected to: an unfinished game is possibly interrupted, while a lobby
+  // after finished games is a table that broke up, and a lobby that never had a second player is empty.
+  function roomState(r){
+    const p=presence.get(r.code),quiet=r.status!=='end'&&p?.ready&&!p.uids.size&&Date.now()-r.updatedAt>1800000;
+    if(!quiet)return r.status;if(r.status==='play')return 'suspected';
+    if(r.previousGid||Object.values(history.games.items).some(g=>g.code===r.code&&g.created===r.created))return 'state_closed';
+    return (Number(r.players)||0)<=1?'state_empty':'state_unfilled';
+  }
+  function roomPill(r){const s=roomState(r);return '<span class="pill '+esc(s.replace('state_',''))+'">'+esc(t(s))+'</span>';}
+  function suspected(r){return roomState(r)==='suspected';}
   function render(){
     document.documentElement.lang=lang==='zh'?'zh-CN':lang;
     document.querySelectorAll('[data-copy]').forEach(el=>el.textContent=t(el.dataset.copy));
@@ -108,76 +129,170 @@
     document.querySelectorAll('[data-panel]').forEach(el=>el.hidden=el.dataset.panel!==pane);
     // Live rooms ignore the date range, so the date controls are hidden there.
     $('toolbar').hidden=pane==='rooms';$('coverage-row').hidden=pane==='rooms';
+    // Date fields appear only for a custom range; presets need one control.
+    $('toolbar').classList.toggle('custom',$('range').value==='custom');
+    const zoneName=z=>z===M.home?t('zoneMalaysia'):z.replace(/_/g,' ');
+    html('zone','<option value="home">'+esc(t('zoneMalaysia')+' · '+utcFor(M.home))+'</option><option value="device">'+esc(t('zoneDevice')+' · '+zoneName(deviceZone)+' · '+utcFor(deviceZone))+'</option>');if($('zone').value!==zoneChoice)$('zone').value=zoneChoice;$('zone').disabled=busy;
+    $('zone-note').textContent=t('zoneNote').replace('{0}',zoneName(M.zone())+' ('+M.utcLabel()+')')+(M.zone()===M.home?'':' · '+t('zoneVisitsNote'));
     $('date-start').max=M.day(Date.now());$('date-end').max=M.day(Date.now());
     $('date-pending').hidden=$('date-start').value===M.day(period.start)&&$('date-end').value===M.day(period.end);
     $('apply-dates').disabled=busy;
     $('refresh').disabled=busy;$('more').disabled=busy;$('range').disabled=busy;
     if(!loaded)return;
     $('updated').textContent=t('lastUpdate')+' · '+date(updated)+' · '+t('autoRefresh');
-    const more=Object.values(history).some(p=>p.more),gs=history.games.items,ls=history.lobbies.items,tr=history.traffic.items;
-    const report=M.report(gs,ls,period),visits=M.traffic(tr,period),live=Object.values(rooms).filter(r=>r.expires>Date.now()).sort((a,b)=>b.updatedAt-a.updatedAt);
+    const more=Object.values(history).some(p=>p.more),gs=history.games.items,ls=history.lobbies.items,tr=history.traffic.items,seats=history.participants.items;
+    const report=M.report(gs,ls,period,Date.now(),seats),visits=M.traffic(tr,period);
+    // The owner's own rooms never count as live activity or alerts.
+    const everyLive=Object.values(rooms).filter(r=>r.expires>Date.now()).sort((a,b)=>b.updatedAt-a.updatedAt),live=everyLive.filter(r=>r.internal!==true);
     // The previous window is loaded with the period; it is compared only when nothing is left unloaded.
-    const before=more?null:M.previous(period),pastReport=before&&M.report(gs,ls,before),pastVisits=before&&M.traffic(tr,before);
-    const trafficInPeriod=Object.values(tr).filter(r=>r.day>=M.day(period.start)&&r.day<=M.day(period.end)).length;
-    $('coverage').textContent=joined(t(more?'partial':'complete'),t('totalGames')+' '+num(report.started),t('trafficRecords')+' '+num(trafficInPeriod),t('countriesRecorded')+' '+num(Object.keys(history.participants.items).length),report.own?t('ownHosted').replace('{0}',num(report.own)):'');
+    const before=more?null:M.previous(period),pastReport=before&&M.report(gs,ls,before,Date.now(),seats),pastVisits=before&&M.traffic(tr,before);
+    const trafficInPeriod=Object.values(tr).filter(r=>M.visitDay(r)>=M.day(period.start)&&M.visitDay(r)<=M.day(period.end)).length;
+    $('coverage').textContent=joined(t(more?'partial':'complete'),t('totalGames')+' '+num(report.started),t('trafficRecords')+' '+num(trafficInPeriod),t('countriesRecorded')+' '+num(Object.keys(seats).length),report.own?t('ownHosted').replace('{0}',num(report.own)):'');
     $('coverage').classList.toggle('partial',more);$('more').hidden=!more;
     const identities=new Set(live.flatMap(r=>[...(presence.get(r.code)?.uids||[])])),ready=live.every(r=>presence.get(r.code)?.ready);
-    html('metrics',metric('pageViews',num(visits.views),joined('PV',change(visits.views,pastVisits?.views)))+metric('sessions',num(visits.sessions),change(visits.sessions,pastVisits?.sessions))+metric('clicks',num(visits.clicks),change(visits.clicks,pastVisits?.clicks))+metric('startedStage',num(report.started),change(report.started,pastReport?.started)));
+    html('metrics',
+      metric('tablesPlayed',num(report.played),joined(t('tablesNote').replace('{0}',num(report.done)).replace('{1}',report.perTable==null?'—':num(report.perTable)),change(report.played,pastReport?.played)),'',report.days.map(d=>d.tables))
+      +metric('uniquePlayers',num(report.people),joined(t('playersNote').replace('{0}',num(report.seats)),change(report.people,pastReport?.people)),'',report.days.map(d=>d.seats))
+      +metric('visitors',num(visits.browsers),joined(t('visitorsNote').replace('{0}',num(visits.sessions)).replace('{1}',num(visits.views)),change(visits.browsers,pastVisits?.browsers)),'',visits.days.map(d=>d.sessions))
+      +ratioMetric('seatedRate',visits.seated,visits.sessions,'',visits.days.map(d=>d.sessions?d.seated/d.sessions:0)));
     html('live-strip','<span class="live-label">'+icon('health')+esc(t('liveNow'))+'</span><span>'+esc(t('online'))+' <b>'+esc(ready?num(identities.size):'…')+'</b></span><span>'+esc(t('active'))+' <b>'+esc(ready?num(live.filter(r=>presence.get(r.code)?.uids.size>0).length):'…')+'</b></span>');
     const trafficRows=visits.days.map(d=>({label:d.day.slice(5),a:d.views,b:d.clicks}));
-    html('overview-traffic',bars(trafficRows,'trafficTrend',true,['pageViews','clicks']));
+    html('overview-traffic',bars(visits.days.map(d=>({label:d.day.slice(5),a:d.sessions})),'trafficTrend',false,['sessions']));
     html('traffic-trend',bars(trafficRows,'trafficTrend',true,['pageViews','clicks']));
-    html('traffic-metrics',metric('pageViews',num(visits.views),joined('PV',change(visits.views,pastVisits?.views)))+metric('sessions',num(visits.sessions),change(visits.sessions,pastVisits?.sessions))+ratioMetric('engagement',visits.engaged,visits.sessions)+ratioMetric('createConversion',visits.createdSessions,visits.homeSessions,t('homeCohort')));
+    html('traffic-metrics',metric('visitors',num(visits.browsers),change(visits.browsers,pastVisits?.browsers),'',visits.days.map(d=>d.sessions))+metric('sessions',num(visits.sessions),change(visits.sessions,pastVisits?.sessions))+metric('pageViews',num(visits.views),joined('PV',change(visits.views,pastVisits?.views)),'',visits.days.map(d=>d.views))+ratioMetric('seatedRate',visits.seated,visits.sessions,'',visits.days.map(d=>d.sessions?d.seated/d.sessions:0)));
     html('page-ranking',table(['pageRanking','pageViews','sessions'],visits.pages.map(r=>[rank(t(r.name),r.count,visits.pages[0]?.count),num(r.count),num(r.sessions)])));
     html('click-ranking',table(['buttonLabel','clicks','countSessions','shareOfSessions'],visits.buttons.map(r=>[rank(t('click_'+r.name),r.count,visits.buttons[0]?.count),num(r.count),num(r.sessions),esc(percent(r.sessions,visits.sessions))])));
-    html('sources',Object.keys(visits.sources).length?table(['sources','sessions','createConversion'],Object.entries(visits.sources).sort(([,a],[,b])=>b-a).map(([key,n])=>[rank(t(key),n,Math.max(...Object.values(visits.sources))),num(n),esc(percent(visits.sourceRooms?.[key]||0,n))])):empty());
+    html('sources',Object.keys(visits.sources).length?table(['sources','sessions','joinedConversion','createConversion'],Object.entries(visits.sources).sort(([,a],[,b])=>b-a).map(([key,n])=>[rank(t(key),n,Math.max(...Object.values(visits.sources))),num(n),esc(percent(visits.sourceJoined?.[key]||0,n)),esc(percent(visits.sourceRooms?.[key]||0,n))])):empty());
     html('screens',breakdown(Object.fromEntries(Object.entries(visits.screens).map(([key,n])=>[t(key),n]))));
     html('returning',visits.browsers?breakdown({[t('uniqueBrowsers')]:visits.browsers,[t('returning')]:visits.returning})+'<p class="note">'+esc(t('returning')+' · '+percent(visits.returning,visits.browsers))+'</p>':empty());
     html('languages',breakdown(Object.fromEntries(Object.entries(visits.languages).sort(([,a],[,b])=>b-a).map(([key,n])=>[languages[key]||t('unknown'),n]))));
-    html('event-results',table(['eventsLabel','number'],Object.entries(visits.events).filter(([,n])=>n>0).map(([key,n])=>[esc(t('click_'+key)),num(n)])));
+    html('event-results',visits.sessions?flow('flowCreate',['create_tab','create_submit','room_created'],visits.createFlow)+flow('flowJoin',['join_tab','join_submit','room_joined'],visits.joinFlow)
+      +table(['eventsLabel','number'],Object.entries(visits.events).filter(([,n])=>n>0).map(([key,n])=>[esc(t('click_'+key)),num(n)])):empty());
     html('trend',bars(report.days.map(d=>({label:d.day.slice(5),a:d.starts,b:d.ends})),'trend',true));
-    const stages=['createdStage','readyStage','startedStage','endedStage'],base=report.funnel[0];
-    html('funnel',stages.map((k,i)=>'<div class="funnel-row"><span>'+esc(t(k))+'</span><b>'+esc(num(report.funnel[i]))+' <small>'+esc(base?new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(report.funnel[i]/base):'—')+'</small></b><i aria-hidden="true"><span style="width:'+(base?report.funnel[i]/base*100:0)+'%"></span></i></div>').join('')+(report.unlinked?'<p class="note funnel-gap">'+esc(t('funnelUnlinked').replace('{0}',num(report.unlinked)))+'</p>':''));
-    // One line per room; "possibly interrupted" already implies a stale summary.
+    // Each room once: created, joined by someone else, five seated, started, finished, played again.
+    const stages=['stage_created','stage_joined','stage_ready','stage_started','stage_finished','stage_rematch'],base=report.rooms[0];
+    html('funnel',stages.map((k,i)=>{const n=report.rooms[i],lost=i?report.rooms[i-1]-n:0;return '<div class="funnel-row"><span>'+esc(t(k))+'</span><b>'+esc(num(n))+' <small>'+esc(base?new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(n/base):'—')+'</small></b><i aria-hidden="true"><span style="width:'+(base?n/base*100:0)+'%"></span></i>'+(lost>0?'<em class="drop">'+esc(t('dropLabel').replace('{0}',num(lost)))+'</em>':'')+'</div>';}).join('')+(report.unlinked?'<p class="note funnel-gap">'+esc(t('funnelUnlinked').replace('{0}',num(report.unlinked)))+'</p>':''));
+    html('insights',insights(report,visits));
+    const n=$('game-players').value,shown=report.tables.filter(r=>!n||String(r.players)===n);
+    html('recent-tables',report.tables.length?'<div class="table-cards">'+report.tables.slice(0,3).map(tableCard).join('')+'</div>':empty());
+    const tablePage=paged('tables',shown);
+    html('tables',shown.length?'<div class="table-cards" data-games="'+shown.reduce((n,r)=>n+r.games.length,0)+'" data-tables="'+shown.length+'">'+tablePage.slice.map(tableCard).join('')+'</div>'+tablePage.nav:empty());
     const alerts=[];
-    for(const r of live){const p=presence.get(r.code),keys=[];
-      if(suspected(r))keys.push('suspected');
+    for(const r of live){const p=presence.get(r.code),state=roomState(r),keys=[];
+      if(state==='suspected')keys.push('suspected');
+      else if(state==='state_unfilled')keys.push('state_unfilled');
       else if(r.status==='play'&&p?.ready&&p.hostReady&&!p.uids.has(p.host))keys.push('hostOffline');
       if(r.status==='play'&&Date.now()-r.progressedAt>1200000)keys.push('stalled');
-      if(!keys.includes('suspected')&&r.status!=='end'&&Date.now()-r.updatedAt>1800000)keys.push('stale');
       if(keys.length)alerts.push([r,keys]);
     }
-    html('alerts',alerts.length?alerts.map(([r,keys])=>'<div class="alert"><code>'+esc(r.code)+'</code> · '+esc(keys.map(t).join(' · '))+' '+action(r)+'</div>').join(''):'<p class="empty">'+esc(t('noAlerts'))+'</p>');
-    const filter=$('filter').value.trim().toUpperCase(),state=$('room-state').value;
-    const selected=live.filter(r=>r.code.includes(filter)&&(!state||(state==='suspected'?suspected(r):r.status===state)));
-    html('rooms','<div class="room-table">'+table(['room','status','phase','players','roomOrigins','time','details'],selected.map(r=>['<code>'+esc(r.code)+'</code>',''+roomPill(r)+'',esc(phase(r)+' · '+phaseDuration(r)),esc((presence.get(r.code)?.ready?presence.get(r.code).uids.size:'…')+' / '+r.players),originBadges(r.code),esc(date(r.started||r.lobbyStarted||r.created)),action(r)]))+'</div><div class="room-cards">'+(selected.length?selected.map(r=>'<article class="room-card"><div><code>'+esc(r.code)+'</code>'+roomPill(r)+'</div><p>'+esc(phase(r)+' · '+phaseDuration(r))+' · '+esc(t('players'))+' '+esc((presence.get(r.code)?.ready?presence.get(r.code).uids.size:'…')+' / '+r.players)+'</p><div class="room-origin-badges">'+originBadges(r.code)+'</div><p>'+esc(date(r.started||r.created))+'</p>'+action(r)+'</article>').join(''):empty())+'</div>');
+    html('alerts',alerts.length?alerts.map(([r,keys])=>'<div class="alert"><code>'+esc(r.code)+'</code> · '+esc(keys.map(t).join(' · '))+' · '+esc(phase(r)+' · '+t('players')+' '+(Number(r.players)||0))+' '+action(r)+'</div>').join(''):'<p class="empty">'+esc(t('noAlerts'))+'</p>');
+    const filter=$('filter').value.trim().toUpperCase(),state=$('room-state').value,hidden=everyLive.length-live.length;
+    // By default only rooms in use are listed; broken-up tables and empty rooms fold into one line.
+    const resting=r=>['state_closed','state_empty'].includes(roomState(r));
+    const byCode=live.filter(r=>r.code.includes(filter)),folded=state?0:byCode.filter(resting).length;
+    const matching=byCode.filter(r=>state==='all'||(state?roomState(r)===state:!resting(r))),roomPage=paged('rooms',matching),selected=roomPage.slice;
+    html('rooms','<div class="room-table">'+table(['room','status','phase','players','roomOrigins','time','expiresLabel','details'],selected.map(r=>['<code>'+esc(r.code)+'</code>',''+roomPill(r)+'',esc(phase(r)+(r.status==='end'?'':' · '+phaseDuration(r))),esc((presence.get(r.code)?.ready?presence.get(r.code).uids.size:'…')+' / '+r.players),originBadges(r.code),esc(date(r.started||r.lobbyStarted||r.created)),expiry(r),action(r)]))+'</div><div class="room-cards">'+(selected.length?selected.map(r=>'<article class="room-card"><div><code>'+esc(r.code)+'</code>'+roomPill(r)+'</div><p>'+esc(phase(r)+(r.status==='end'?'':' · '+phaseDuration(r)))+' · '+esc(t('players'))+' '+esc((presence.get(r.code)?.ready?presence.get(r.code).uids.size:'…')+' / '+r.players)+'</p><div class="room-origin-badges">'+originBadges(r.code)+'</div><p>'+esc(date(r.started||r.created))+' · '+esc(t('expiresLabel'))+' '+expiry(r)+'</p>'+action(r)+'</article>').join(''):empty())+'</div>'+roomPage.nav+(folded?'<p class="folded-rooms">'+esc(t('foldedRooms').replace('{0}',num(folded)))+' <button class="text-action" data-show-all>'+esc(t('showFolded'))+'</button></p>':'')+(hidden?'<p class="note">'+esc(t('hiddenOwn').replace('{0}',num(hidden)))+'</p>':''));
     const known=report.games.filter(g=>g.status==='end'&&['good','evil'].includes(g.winner));
-    html('quality',ratioMetric('completion',report.done,report.started)+metric('median',minutes(report.median),report.untimed?t('untimedNote').replace('{0}',num(report.untimed)):'')+ratioMetric('goodRate',report.good,known.length)+ratioMetric('rematch',report.rematches,report.done));
-    html('distribution','<div class="party-sizes">'+[5,6,7,8,9,10].map(n=>{const count=report.distribution[n]||0;return '<div class="party-size"><b>'+esc(t('sizeGame').replace('{0}',n))+'</b><span>'+esc(t('gameCountValue').replace('{0}',num(count)))+'</span><i aria-hidden="true"><em style="width:'+(report.started?count/report.started*100:0)+'%"></em></i><small>'+esc(percent(count,report.started))+'</small></div>';}).join('')+'</div><p class="note">'+esc(t('waitMedian'))+' · '+esc(minutes(report.waitMedian))+'</p>');
+    html('quality',ratioMetric('completion',report.done,report.started)+metric('median',minutes(report.median),report.untimed?t('untimedNote').replace('{0}',num(report.untimed)):'')+ratioMetric('goodRate',report.good,known.length)+metric('perTable',report.perTable==null?'—':num(report.perTable),report.played?t('mostGamesNote').replace('{0}',num(report.mostGames)):''));
+    const sizes=[5,6,7,8,9,10].filter(k=>report.distribution[k]);
+    html('distribution',sizes.length?'<div class="party-sizes">'+sizes.map(k=>{const count=report.distribution[k];return '<div class="party-size"><b>'+esc(t('sizeGame').replace('{0}',k))+'</b><span>'+esc(t('gameCountValue').replace('{0}',num(count)))+'</span><i aria-hidden="true"><em style="width:'+(report.started?count/report.started*100:0)+'%"></em></i><small>'+esc(percent(count,report.started))+'</small></div>';}).join('')+'</div><p class="note">'+esc(t('waitMedian'))+' · '+esc(minutes(report.waitMedian))+'</p>':empty());
     html('lobby-fill',breakdown(Object.fromEntries([1,2,3,4,5].filter(k=>report.unfilled[k]).map(k=>[t(k===5?'seatsFive':'seatsValue').replace('{0}',k),report.unfilled[k]]))));
     html('stalled',breakdown(Object.fromEntries(Object.entries(report.stalled).sort(([,a],[,b])=>b-a).map(([key,n])=>[copy[lang]['phase_'+key]||t('unknown'),n]))));
     html('hours',bars(report.hours.map((a,h)=>({label:String(h).padStart(2,'0'),a})),'hours'));
-    html('modules',table(['moduleLabel','sample','goodRate'],Object.entries(report.modules).map(([key,row])=>[esc(copy[lang]['module_'+key]||key),num(row.games),esc(percent(row.good,row.done))])));
-    const n=$('game-players').value;
-    html('games',table(['room','players','status','time','result','details'],report.games.filter(g=>!n||String(g.players)===n).sort((a,b)=>b.started-a.started).map(g=>['<code>'+esc(g.code)+'</code>',num(g.players),esc(t(g.status)),esc(date(g.started)+' / '+gameDuration(g))+(g.version==='0'?' <span class="pill recovered">'+esc(t('recovered'))+'</span>':''),esc(g.winner?t(g.winner):'—'),action(g)])));
+    html('modules',table(['moduleCombo','sample','goodRate'],Object.entries(report.combos).sort(([,a],[,b])=>b.games-a.games).map(([key,row])=>[esc(comboLabel(key)),num(row.games),esc(percent(row.good,row.done))])));
     const countries=Object.entries(visits.countries).sort(([a,x],[b,y])=>a==='ZZ'?1:b==='ZZ'?-1:y.sessions-x.sessions);
     const knownCountries=visits.sessions-(visits.countries.ZZ?.sessions||0);
     html('visit-origins',visits.sessions?'<p class="note">'+esc(t('knownCoverage'))+' · '+esc(percent(knownCountries,visits.sessions))+'</p>'+table(['country','sessions','pageViews','clicks'],countries.map(([code,r])=>[countryLabel(code),num(r.sessions),num(r.views),num(r.clicks)]))+(knownCountries===0?'<p class="note">'+esc(t('countryEmpty'))+'</p>':''):empty());
-    html('game-origins',countryList(M.origins(report.games,history.participants.items),'gameSeats'));
+    html('game-origins',countryList(M.origins(report.games,seats),'gameSeats'));
     const people={};for(const state of presence.values())for(const uid of state.uids){const value=state.audience?.[uid]||{country:'ZZ',updatedAt:0};if(!people[uid]||people[uid].updatedAt<value.updatedAt)people[uid]=value;}
     html('live-origins',countryList(M.audience(people,Object.keys(people).length),'online'));
     const errors=Object.values(health),totals=kind=>errors.length?num(errors.reduce((sum,h)=>sum+(h[kind]||0),0)):'—';
     html('health-metrics',metric('readErrors',totals('read'))+metric('writeErrors',totals('write'))+metric('reconnects',totals('reconnect'))+metric('reportingRooms',num(errors.length)));
     const clientErrors=M.errors(history.errors.items,period);
     html('client-errors',history.errors.unavailable?'<p class="empty">'+esc(t('errorsUnavailable'))+'</p>':clientErrors.total?'<p class="note">'+esc(t('clientErrors')+' · '+num(clientErrors.total))+'</p>'+table(['versionLabel','errorKind','screenLabel','number','lastSeen'],clientErrors.groups.map(g=>['<code>'+esc(g.version)+'</code>',esc(t('error_'+g.kind)),esc(t(g.screen)),num(g.count),esc(date(g.last))])):empty());
-    html('health',table(['room','readErrors','writeErrors','reconnects','time'],errors.sort((a,b)=>b.updatedAt-a.updatedAt).map(h=>['<code>'+esc(h.code)+'</code>',num(h.read),num(h.write),num(h.reconnect),esc(date(h.updatedAt))])));
+    html('health',table(['room','readErrors','writeErrors','reconnects','perHour','time'],errors.sort((a,b)=>b.updatedAt-a.updatedAt).map(h=>{const rate=reconnectRate(h,report.tables);return ['<code>'+esc(h.code)+'</code>',num(h.read),num(h.write),num(h.reconnect),rate==null?'—':num(rate),esc(date(h.updatedAt))];})));
+    lastReport=report;
+  }
+  // Reconnects per hour of play at the table that reported them (the report is cumulative per room).
+  function reconnectRate(h,tables){const r=tables.find(r=>r.code===h.code&&r.last>r.first);if(!r||!h.reconnect)return null;return h.reconnect/Math.max(.25,(r.last-r.first)/3600000);}
+  function comboLabel(key){return key==='none'?t('unknown'):key.split(',').map(name=>copy[lang]['module_'+name]||name).join(' + ');}
+  // Sessions reaching each step of the create or join path, with the share kept from the first step.
+  function flow(title,steps,counts){
+    const base=counts[0]||0;
+    return '<div class="flow"><h3>'+esc(t(title))+'</h3><ol>'+steps.map((name,i)=>'<li><span>'+esc(t('click_'+name))+'</span><b>'+esc(num(counts[i]))+'</b>'+(i&&base?'<small>'+esc(new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(counts[i]/base))+'</small>':'')+'</li>').join('')+'</ol></div>';
+  }
+  // Plain-language observations drawn only from the loaded figures.
+  function insights(report,visits){
+    const items=[],lonely=report.rooms[0]-report.rooms[1];
+    if(lonely>0)items.push(['warn',t('insight_lonely').replace('{0}',num(lonely)).replace('{1}',num(report.rooms[0]))]);
+    if(report.played)items.push(['refresh',t('insight_rematch').replace('{0}',num(report.perTable)).replace('{1}',num(report.mostGames))]);
+    const invited=visits.sources.invite||0;
+    if(visits.events.invite_shared)items.push(['users',t('insight_invite').replace('{0}',num(visits.events.invite_shared||0)).replace('{1}',num(invited)).replace('{2}',num(visits.sourceJoined.invite||0))]);
+    if(visits.joinTried)items.push(['cursor',t('insight_join').replace('{0}',num(visits.joinTries)).replace('{1}',num(visits.joinTried)).replace('{2}',num(visits.joinTriedOk))]);
+    for(const h of Object.values(health)){const rate=reconnectRate(h,report.tables);if(rate!=null&&rate>=5)items.push(['health',t('insight_reconnect').replace('{0}',h.code).replace('{1}',num(Math.round(rate)))]);}
+    return items.length?'<ul class="insights">'+items.map(([glyph,text])=>'<li>'+icon(glyph)+'<span>'+esc(text)+'</span></li>').join('')+'</ul>':'<p class="empty">'+esc(t('insight_none'))+'</p>';
+  }
+  function winStrip(games){return '<span class="win-strip" aria-hidden="true">'+games.map(g=>'<i class="'+(g.status!=='end'?'open':g.winner==='good'?'good':g.winner==='evil'?'evil':'open')+'"></i>').join('')+'</span>';}
+  function span(r){const a=date(r.first),b=new Intl.DateTimeFormat(lang,{timeZone:M.zone(),hour:'2-digit',minute:'2-digit',hour12:false}).format(r.last);return a+' – '+b;}
+  function tableCard(r){
+    return '<button class="table-card" data-table="'+esc(r.key)+'" data-players="'+esc(r.players)+'"><span class="table-head"><code>'+esc(r.code)+'</code><span>'+esc(span(r))+'</span>'+(r.recovered?'<span class="pill recovered">'+esc(t('recovered'))+'</span>':'')+'</span>'
+      +'<span class="table-stats"><span><b>'+esc(num(r.games.length))+'</b> '+esc(t('gamesLabel'))+'</span><span><b>'+esc(num(r.people))+'</b> '+esc(t('peopleLabel'))+'</span></span>'
+      +'<span class="table-times"><span>'+esc(t('totalPlay'))+' <b>'+esc(r.timed?minutes(r.play):'—')+'</b></span><span>'+esc(t('avgGame'))+' <b>'+esc(minutes(r.avg))+'</b></span></span>'
+      +'<span class="table-result">'+winStrip(r.games)+'<span>'+esc(t('good')+' '+num(r.good)+' · '+t('evil')+' '+num(r.evil))+'</span></span></button>';
+  }
+  // Start-to-end bars for each game at a table, on one time axis.
+  function gantt(r){
+    const start=r.first,end=Math.max(r.last,start+60000),w=600,row=30,top=8,height=top+r.games.length*row+24,x=v=>40+(v-start)/(end-start)*(w-50);
+    const clock=at=>new Intl.DateTimeFormat(lang,{timeZone:M.zone(),hour:'2-digit',minute:'2-digit',hour12:false}).format(at);
+    const bars=r.games.map((g,i)=>{const a=x(g.started),b=g.ended>=g.started&&g.ended>0?x(g.ended):x(g.progressedAt||g.started)+3,y=top+i*row,tip=t('gameNumber').replace('{0}',i+1)+' · '+clock(g.started)+' · '+gameDuration(g)+' · '+(g.winner?t(g.winner):t(g.status));
+      return '<g data-tip="'+esc(tip)+'" tabindex="'+(i?'-1':'0')+'" role="img" aria-label="'+esc(tip)+'"><text x="30" y="'+(y+20)+'" text-anchor="end">'+(i+1)+'</text><rect class="chart-hit" x="0" y="'+y+'" width="'+w+'" height="'+row+'" fill="transparent"/><rect class="gantt-'+(g.winner||'open')+'" x="'+a.toFixed(1)+'" y="'+(y+4)+'" width="'+Math.max(3,b-a).toFixed(1)+'" height="'+(row-12)+'" rx="3"/></g>';}).join('');
+    const ticks=[start,(start+end)/2,end].map(v=>'<text x="'+x(v).toFixed(1)+'" y="'+(height-6)+'" text-anchor="middle">'+esc(clock(v))+'</text>').join('');
+    return '<svg class="chart gantt" viewBox="0 0 '+w+' '+height+'" role="group" aria-label="'+esc(t('timelineChart')+' · '+t('chartKeyboard'))+'">'+bars+ticks+'</svg><div class="legend gantt-legend"><span class="good">'+esc(t('good'))+'</span><span class="evil">'+esc(t('evil'))+'</span></div>';
+  }
+  function showTable(key){
+    const r=(lastReport?.tables||[]).find(r=>r.key===key);if(!r)return;
+    closeDetail();$('room-dialog').dataset.mode='table';
+    $('detail-title').textContent=t('tableDetail').replace('{0}',r.code);
+    const h=health[r.code],rate=h?reconnectRate(h,[r]):null,fields=[['startTime',span(r)],['peopleLabel',num(r.people)],['gamesLabel',num(r.done)+' / '+num(r.games.length)],['totalPlay',r.timed?minutes(r.play):t('untimed')],['avgGame',minutes(r.avg)],['gapMedian',minutes(r.gapMedian)],['result',t('good')+' '+num(r.good)+' · '+t('evil')+' '+num(r.evil)],['reconnects',h?num(h.reconnect)+(rate!=null?' · '+t('perHour')+' '+num(Math.round(rate)):''):'—'],['rulesLabel',r.combos.map(comboLabel).join(' / ')||'—']];
+    html('detail-summary','<div class="detail-grid">'+fields.map(([k,v])=>'<div><small>'+esc(t(k))+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>');
+    html('table-gantt',gantt(r));
+    html('table-games',table(['gameNumberLabel','startTime','durationLabel','questsLabel','result','gapLabel','timeline'],r.games.map((g,i)=>{const prev=r.games[i-1],gap=prev&&prev.ended>0&&g.started>=prev.ended?minutes((g.started-prev.ended)/60000):'—';
+      return [esc(t('gameNumber').replace('{0}',num(i+1))),esc(date(g.started))+(g.version==='0'?' <span class="pill recovered">'+esc(t('recovered'))+'</span>':''),esc(gameDuration(g)),esc(g.quest>=0?t('questsValue').replace('{0}',num((Number(g.quest)||0)+1)):'—'),'<span class="result '+esc(g.winner||'open')+'">'+esc(g.winner?t(g.winner):t(g.status))+'</span>',esc(gap),'<button class="row-action" data-phases="'+esc(g.code+'|'+g.gid)+'" aria-expanded="false">'+esc(t('phasesShow'))+'</button>'];}))+'<div id="phase-detail" class="phase-detail" aria-live="polite"></div>');
+    html('detail-countries',countryList({counts:r.countries,total:r.people,known:r.people-(r.countries.ZZ||0)},'peopleLabel'));
+    if(!$('room-dialog').open)$('room-dialog').showModal();
+  }
+  async function showPhases(button){
+    const [code,gid]=button.dataset.phases.split('|');if(!/^[A-Z0-9]{4,8}$/.test(code)||!/^[A-Z0-9]{8}$/.test(gid))return;
+    const target=$('phase-detail'),open=button.getAttribute('aria-expanded')==='true',generation=dialogEpoch;
+    document.querySelectorAll('[data-phases]').forEach(b=>{b.setAttribute('aria-expanded','false');b.textContent=t('phasesShow');});
+    if(open){target.replaceChildren();return;}
+    button.setAttribute('aria-expanded','true');button.textContent=t('phasesHide');
+    const index=[...document.querySelectorAll('[data-phases]')].indexOf(button)+1,head='<h3>'+esc(t('gameNumber').replace('{0}',index))+' · '+esc(t('timeline'))+'</h3>';
+    if(demo){target.innerHTML=head+timelineHTML([{phase:'propose',at:Date.now()-900000,quest:0,attempt:1},{phase:'end',at:Date.now()-600000,quest:2,attempt:1}]);return;}
+    target.innerHTML=head+'<p class="empty">'+esc(t('loading'))+'</p>';
+    try{const snap=await db.ref('monitor/timeline/'+code+'/'+gid).orderByChild('at').limitToLast(200).once('value');if(generation===dialogEpoch&&button.getAttribute('aria-expanded')==='true')target.innerHTML=head+timelineHTML(snap.val());}
+    catch{if(generation===dialogEpoch)target.innerHTML=head+'<p class="empty">'+esc(t('timelineError'))+'</p>';}
+  }
+  // One page of a long list, with previous/next controls; the page is clamped when the list shrinks.
+  const pageSize={tables:12,rooms:20};
+  function paged(name,items){
+    const size=pageSize[name],count=Math.max(1,Math.ceil(items.length/size));pages[name]=Math.min(Math.max(1,pages[name]),count);
+    const page=pages[name],slice=items.slice((page-1)*size,page*size);
+    const nav=count>1?'<nav class="pager" aria-label="'+esc(t('pageStatus').replace('{0}',page).replace('{1}',count).replace('{2}',num(items.length)))+'"><button data-page="'+name+'" data-step="-1"'+(page===1?' disabled':'')+'>'+esc(t('pagePrev'))+'</button><span>'+esc(t('pageStatus').replace('{0}',num(page)).replace('{1}',num(count)).replace('{2}',num(items.length)))+'</span><button data-page="'+name+'" data-step="1"'+(page===count?' disabled':'')+'>'+esc(t('pageNext'))+'</button></nav>':'';
+    return {slice,nav};
+  }
+  // When a room's expiry marker runs out, relative to now ("in 5 hours").
+  function expiry(r){
+    const left=r.expires-Date.now(),rtf=new Intl.RelativeTimeFormat(lang,{numeric:'auto'});
+    const text=left<3600000?rtf.format(Math.max(1,Math.round(left/60000)),'minute'):left<172800000?rtf.format(Math.round(left/3600000),'hour'):rtf.format(Math.round(left/86400000),'day');
+    return '<span class="expiry" title="'+esc(date(r.expires))+'">'+esc(text)+'</span>';
   }
   function closeDetail(){++dialogEpoch;if(dialogStop){dialogStop();dialogStop=null;}}
   function stop(){
     rendered.clear();++epoch;++historyEpoch;stops.splice(0).forEach(off=>off());roomStops.forEach(off=>off());roomStops.clear();presence.clear();closeDetail();if($('room-dialog').open)$('room-dialog').close();
     rooms={};health={};history={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState(),errors:pageState()};loaded=false;busy=false;connected=false;updated=0;
     $('dashboard').hidden=true;$('navigation').hidden=true;$('gate').hidden=false;
-    for(const id of ['rooms','games','metrics','alerts','quality','trend','funnel','health','health-metrics','modules','timeline','detail-summary','hours','distribution','coverage','live-strip','overview-traffic','traffic-trend','traffic-metrics','page-ranking','click-ranking','sources','screens','event-results','visit-origins','live-origins','game-origins','detail-countries','returning','languages','lobby-fill','stalled','client-errors'])$(id).replaceChildren();
+    for(const id of ['rooms','tables','recent-tables','insights','table-gantt','table-games','metrics','alerts','quality','trend','funnel','health','health-metrics','modules','timeline','detail-summary','hours','distribution','coverage','live-strip','overview-traffic','traffic-trend','traffic-metrics','page-ranking','click-ranking','sources','screens','event-results','visit-origins','live-origins','game-origins','detail-countries','returning','languages','lobby-fill','stalled','client-errors'])$(id).replaceChildren();
   }
   function failed(){stop();message('failure');}
   function watchPresence(){
@@ -197,13 +312,23 @@
   }
   async function loadPage(name,generation,state=history[name],selected=period){
     const byDay=name==='traffic'||name==='errors',order=byDay?'day':name==='lobbies'?'created':'started',from=M.previous(selected).start;
-    let query=db.ref('monitor/'+name).orderByChild(order).startAt(byDay?M.day(from):from);
-    query=state.cursor?query.endAt(state.cursor.value,state.cursor.key):query.endAt(byDay?M.day(selected.end):selected.end);
+    // Day-keyed records use Malaysia days; another zone can reach one day either side.
+    const pad=M.zone()===M.home?0:86400000;
+    let query=db.ref('monitor/'+name).orderByChild(order).startAt(byDay?homeDay.format(from-pad):from);
+    query=state.cursor?query.endAt(state.cursor.value,state.cursor.key):query.endAt(byDay?homeDay.format(selected.end+pad):selected.end);
     const snap=await query.limitToLast(500).once('value');if(generation!==historyEpoch)return;
     const rows=Object.entries(snap.val()||{}).sort(([a,x],[b,y])=>(x[order]<y[order]?-1:x[order]>y[order]?1:0)||(a<b?-1:a>b?1:0));
     for(const [id,row] of rows)state.items[id]=row;
     state.pages++;const first=rows[0];state.more=rows.length===500&&(!state.cursor||first?.[0]!==state.cursor.key);
     state.cursor=first?{value:first[1][order],key:first[0]}:state.cursor;
+  }
+  // The last day of records (two days for day-keyed ones), newest first, capped like any page.
+  async function loadRecent(name,generation,selected){
+    const byDay=name==='traffic'||name==='errors',order=byDay?'day':name==='lobbies'?'created':'started',pad=M.zone()===M.home?0:86400000;
+    const from=Math.max(M.previous(selected).start,Date.now()-86400000-(byDay?86400000:0));
+    const query=db.ref('monitor/'+name).orderByChild(order).startAt(byDay?homeDay.format(from-pad):from).endAt(byDay?homeDay.format(selected.end+pad):selected.end);
+    const snap=await query.limitToLast(500).once('value');if(generation!==historyEpoch)return [];
+    return Object.entries(snap.val()||{});
   }
   // Error counts are optional: before their rules are published, reading them must not break the dashboard.
   function optional(name,work,state){return name==='errors'?work.catch(()=>{state.unavailable=true;state.more=false;}):work;}
@@ -215,7 +340,7 @@
     try{
       if(!demo)await Promise.all(['games','lobbies','traffic','participants','errors'].filter(name=>reset||history[name].more).map(name=>optional(name,loadPage(name,generation),history[name])));
       if(session!==epoch||generation!==historyEpoch)return;
-      loaded=true;updated=Date.now();message('');
+      loaded=true;updated=fullAt=Date.now();message('');
     }catch{if(session===epoch)failed();}
     finally{if(session===epoch){busy=false;render();}}
   }
@@ -227,6 +352,20 @@
     busy=true;const session=epoch,generation=++historyEpoch;
     const draftStart=$('date-start').value,draftEnd=$('date-end').value;
     const selected=$('range').value==='custom'?period:M.range(Number($('range').value));
+    // Within the same reporting days, only recent records can still change: re-read that
+    // window and merge it, instead of downloading every loaded page each minute.
+    // A full reload still runs every 30 minutes, after a day boundary or on demand.
+    if(Date.now()-fullAt<1800000&&M.day(selected.start)===M.day(period.start)&&selected.days===period.days&&!Object.values(history).some(p=>p.more)){
+      try{
+        const recent=await Promise.all(Object.keys(history).map(name=>optional(name,loadRecent(name,generation,selected),{}).then(rows=>[name,rows||[]])));
+        if(session!==epoch||generation!==historyEpoch)return;
+        if($('date-start').value!==draftStart||$('date-end').value!==draftEnd)return;
+        const next={};for(const [name,rows] of recent){next[name]={...history[name],items:{...history[name].items}};for(const [id,row] of rows)next[name].items[id]=row;}
+        history=next;period=selected;updated=Date.now();message('');
+      }catch(error){if(session===epoch){if(/permission.denied/i.test(error?.code||''))failed();else message('refreshFailed');}}
+      finally{if(session===epoch){busy=false;render();}}
+      return;
+    }
     const next={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState(),errors:pageState()};
     try{
       await Promise.all(Object.keys(next).map(async name=>{
@@ -237,7 +376,7 @@
       }));
       if(session!==epoch||generation!==historyEpoch)return;
       if($('date-start').value!==draftStart||$('date-end').value!==draftEnd)return;
-      history=next;period=selected;updated=Date.now();
+      history=next;period=selected;updated=fullAt=Date.now();
       if($('range').value!=='custom')presetDates();
       message('');
     }catch(error){if(session===epoch){if(/permission.denied/i.test(error?.code||''))failed();else message('refreshFailed');}}
@@ -264,16 +403,18 @@
   }
   function showDetail(code,gid){
     if(!/^[A-Z0-9]{4,8}$/.test(code)||gid&&!/^[A-Z0-9]{8}$/.test(gid))return;
-    closeDetail();const generation=dialogEpoch;
+    closeDetail();const generation=dialogEpoch;$('room-dialog').dataset.mode='room';
     const r=gid?(rooms[code]?.gid===gid?rooms[code]:Object.values(history.games.items).find(g=>g.code===code&&g.gid===gid)):rooms[code];if(!r)return;
     $('detail-title').textContent=code+' · '+t('details');
-    const p=presence.get(code),current=!gid||rooms[code]?.gid===gid,fields=[['status',t(current&&suspected(r)?'suspected':r.status)],['phase',phase(r)],['players',current&&p?.ready?p.uids.size+' / '+r.players:r.players],['phaseDuration',phaseDuration(r)],['summaryUpdated',date(r.updatedAt)],['hostStatus',rooms[code]?.gid===r.gid&&p?.ready&&p.hostReady?t(p.uids.has(p.host)?'hostOnline':'hostOffline'):t('unknown')],['startTime',date(r.started||r.lobbyStarted||r.created)],['durationLabel',gameDuration(r)]];
+    const p=presence.get(code),current=!gid||rooms[code]?.gid===gid,fields=[['status',t(current&&suspected(r)?'suspected':r.status)],['phase',phase(r)],['players',current&&p?.ready?p.uids.size+' / '+r.players:r.players],['phaseDuration',r.status==='end'?'—':phaseDuration(r)],['summaryUpdated',date(r.updatedAt)],['hostStatus',rooms[code]?.gid===r.gid&&p?.ready&&p.hostReady?t(p.uids.has(p.host)?'hostOnline':'hostOffline'):t('unknown')],['startTime',date(r.started||r.lobbyStarted||r.created)],['durationLabel',gameDuration(r)]];
     html('detail-summary','<div class="detail-grid">'+fields.map(([key,value])=>'<div><small>'+esc(t(key))+'</small><b>'+esc(value)+'</b></div>').join('')+'</div>');
     html('timeline',empty());if(!$('room-dialog').open)$('room-dialog').showModal();
     const scope=gid||'lobby-'+(r.lobbyStarted||r.created);
-    const renderOrigin=people=>{if(generation!==dialogEpoch)return;const current=!gid&&presence.get(code);const result=current?M.audience(people,current.uids.size,current.uids):M.audience(people,r.players||0);html('detail-countries',countryList(result,current?'online':'gameSeats'));};
-    renderOrigin((!gid||rooms[code]?.gid===gid?presence.get(code)?.audience:null)||Object.fromEntries(Object.values(history.participants.items).filter(p=>p.code===code&&p.gid===gid).map(p=>[p.uid,p])));
-    if(!demo){const originRef=db.ref('monitor/audience/'+code+'/'+scope).limitToLast(10),onOrigin=s=>renderOrigin(s.val()||{});originRef.on('value',onOrigin,()=>renderOrigin({}));dialogStop=()=>originRef.off('value',onOrigin);}
+    // A game's origins come from its own participant records; only a lobby uses who is connected now.
+    const seated=gid?Object.fromEntries(Object.values(history.participants.items).filter(p=>p.code===code&&p.gid===gid).map(p=>[p.uid,p])):null;
+    const renderOrigin=people=>{if(generation!==dialogEpoch)return;const now=!gid&&presence.get(code);const result=now?M.audience(people,now.uids.size,now.uids):M.audience(people,r.players||0);html('detail-countries',countryList(result,now?'online':'gameSeats'));};
+    renderOrigin(gid?seated:presence.get(code)?.audience||{});
+    if(!demo&&!gid){const originRef=db.ref('monitor/audience/'+code+'/'+scope).limitToLast(10),onOrigin=s=>renderOrigin(s.val()||{});originRef.on('value',onOrigin,()=>renderOrigin({}));dialogStop=()=>originRef.off('value',onOrigin);}
     if(!gid){$('timeline').innerHTML='<p class="empty">'+esc(t('noTimeline'))+'</p>';return;}
     if(demo){$('timeline').innerHTML=timelineHTML([{phase:'propose',at:r.started||Date.now()-900000,quest:0,attempt:1},{phase:r.phase||'end',at:Date.now()-600000,quest:0,attempt:1}]);return;}
     $('timeline').textContent=t('loading');
@@ -286,7 +427,11 @@
   function historyURL(){window.history.replaceState(null,'','?'+params);}
   $('theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('lwav.theme',JSON.stringify(document.documentElement.dataset.theme));}catch{}render();};
   try{const stored=JSON.parse(localStorage.getItem('lwav.theme'));document.documentElement.dataset.theme=['light','dark'].includes(stored)?stored:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}catch{}
-  $('filter').oninput=render;$('room-state').onchange=render;$('game-players').onchange=render;
+  $('filter').oninput=()=>{pages.rooms=1;render();};$('room-state').onchange=()=>{pages.rooms=1;render();};$('game-players').onchange=()=>{pages.tables=1;render();};
+  function utcFor(zone){const current=M.zone();M.setZone(zone);const label=M.utcLabel();M.setZone(current);return label;}
+  $('zone').onchange=()=>{zoneChoice=$('zone').value==='device'?'device':'home';try{localStorage.setItem('lwav.opsZone',zoneChoice);}catch{}
+    M.setZone(zoneChoice==='device'?deviceZone:M.home);if($('room-dialog').open)$('room-dialog').close();
+    if($('range').value==='custom')loadHistory(true);else{presetDates();loadHistory(true);}};
   function presetDates(){const selected=M.range(Number($('range').value));$('date-start').value=M.day(selected.start);$('date-end').value=M.day(selected.end);}
   presetDates();
   $('range').onchange=()=>{if($('range').value==='custom'){render();return;}presetDates();loadHistory(true);};
@@ -294,8 +439,12 @@
   $('apply-dates').onclick=()=>loadHistory(true);
   $('refresh').onclick=()=>{const applied=$('date-start').value===M.day(period.start)&&$('date-end').value===M.day(period.end);if(applied&&$('range').value!=='custom'){presetDates();loadHistory(true);}else loadHistory(true,false);};$('more').onclick=()=>loadHistory();
   document.addEventListener('click',event=>{
-    const tab=event.target.closest('[data-pane],[data-go]');if(tab){pane=tab.dataset.pane||tab.dataset.go;render();$('page-title').focus();}
+    const tab=event.target.closest('[data-pane],[data-go]');if(tab){pane=tab.dataset.pane||tab.dataset.go;render();$('page-title').focus({preventScroll:true});document.querySelector('[data-pane="'+pane+'"]')?.scrollIntoView?.({block:'nearest',inline:'center'});if(tab.dataset.go)scrollTo(0,0);}
     const detail=event.target.closest('[data-room]');if(detail)showDetail(detail.dataset.room,detail.dataset.gid);
+    const run=event.target.closest('[data-table]');if(run)showTable(run.dataset.table);
+    const phases=event.target.closest('[data-phases]');if(phases)showPhases(phases);
+    if(event.target.closest('[data-show-all]')){$('room-state').value='all';pages.rooms=1;render();}
+    const turn=event.target.closest('[data-page]');if(turn&&!turn.disabled){pages[turn.dataset.page]+=Number(turn.dataset.step);render();(turn.dataset.page==='tables'?$('tables'):$('rooms')).closest('.panel').scrollIntoView({block:'start'});}
   });
   function tip(target,event){
     const node=target.closest?.('[data-tip]'),el=$('chart-tooltip');
@@ -323,13 +472,17 @@
     $('gate').hidden=true;$('dashboard').hidden=false;$('navigation').hidden=false;
     const now=Date.now();
     rooms={DEMO:{code:'DEMO',gid:'DEMO1234',status:'play',phase:'vote',players:7,created:now-3600000,started:now-1800000,updatedAt:now,progressedAt:now-1800000,expires:now+3600000,version:'55'},TEST:{code:'TEST',gid:'',status:'lobby',phase:'lobby',players:3,created:now-600000,updatedAt:now,progressedAt:now,expires:now+3600000,version:'49'}};
-    for(let i=0;i<42;i++){
-      const started=period.start+(i%7)*86400000+3600000*(10+i%12),ended=started+1800000+(i%4)*600000;
-      if(started>now)continue;
-      const code=i%2?'DEMO':'TEST',gid='DEMO'+String(i).padStart(4,'0'),finished=i%6!==0;
-      history.games.items[code+'_'+gid]={code,gid,status:finished?'end':'play',phase:finished?'end':['quest','vote','assassin'][i%3],progressedAt:started+600000,players:5+i%6,started,ended:finished&&i!==1?ended:0,winner:finished?(i%3?'good':'evil'):'',modules:i%2?'merlin,percival,morgana,lady':'merlin,percival,morgana,excalibur',version:i===1?'0':'56'}; // i=1: a recovered record without an end time
-      for(let seat=0;seat<5;seat++)history.participants.items[code+'_'+gid+'_'+seat]={code,gid,uid:'sample'+seat,started,country:['MY','CN','SG','GB','ZZ'][(i+seat)%5],updatedAt:started};
-      if(i!==1)history.lobbies.items['sample'+i]={code,gid,created:started-600000,readyAt:started-300000,started,ended:finished?ended:0,previousGid:i>1?'DEMO'+String(i-2).padStart(4,'0'):''};
+    // Fourteen synthetic tables: rematches share a room code and creation time.
+    let i=0;
+    for(let n=0;n<14;n++){
+      const code=['DEMO','TEST','KQ7RD','M4XPA','ZW2NE','HB9TC','PL5UV','QA3MN','RT8VX','SB2KL','UC6PW','VD4JH','WE9FG','XF7TY'][n],created=period.start+(n%7)*86400000+3600000*(n<7?19+n%3:13+n%3);let at=created+300000,previousGid='';
+      for(let k=0;k<[5,1,3,2,4,1,2,1,2,3,1,2,1,2][n];k++,i++){
+        const started=at,finished=n!==1,ended=started+(12+(i*7)%15)*60000,gid='DEMO'+String(i).padStart(4,'0');if(started>now)break;
+        history.games.items[code+'_'+gid]={code,gid,created,status:finished?'end':'play',phase:finished?'end':['quest','vote','assassin'][i%3],progressedAt:started+600000,players:5+n%4,started,ended:finished&&i!==2?ended:0,winner:finished?(i%3?'good':'evil'):'',quest:2+i%3,modules:n%2?'merlin,percival,morgana,lady':'merlin,percival,morgana',version:i===2?'0':'66'}; // i=2: a recovered record without an end time
+        for(let seat=0;seat<5;seat++)history.participants.items[code+'_'+gid+'_'+seat]={code,gid,uid:code+'seat'+seat,started,country:['MY','CN','SG','GB','ZZ'][(n+seat)%5],updatedAt:started};
+        if(i!==2)history.lobbies.items['sample'+i]={code,gid,created:k?at-60000:created,readyAt:started-60000,started,ended:finished?ended:0,peak:5+n%4,previousGid};
+        previousGid=gid;at=ended+(2+i%4)*60000;
+      }
     }
     for(let i=0;i<40;i++){const at=period.start-period.days*86400000+(i%7)*86400000+3600000*(8+i%12);history.traffic.items['before'+i]={uid:'earlier'+i,sid:'old'+i,day:M.day(at),firstAt:at,country:'MY',source:'direct',screen:'large',language:'zh',views:{home:2},clicks:{create_tab:1},events:{}};}
     for(let i=0;i<56;i++){
@@ -340,6 +493,10 @@
     history.lobbies.items.waiting={code:'TEST',created:now-600000,updatedAt:now,readyAt:0,started:0,ended:0,peak:3};
     for(let i=0;i<14;i++){const at=period.start+(i%7)*86400000+3600000*(9+i);if(at<now-1800000)history.lobbies.items['empty'+i]={code:'IDLE',created:at,updatedAt:at+60000,readyAt:0,started:0,ended:0,peak:[1,1,1,2,2,3,4][i%7]};}
     for(let i=0;i<9;i++){const day=M.day(period.start+(i%7)*86400000);history.errors.items['sample'+i]={uid:'synthetic'+i,day,version:i%3?'56':'55',kind:i%4?'script':'promise',screen:i%2?'small':'large',count:1+i%3,updatedAt:period.start+(i%7)*86400000+3600000};}
+    // A table that broke up and a room nobody joined: folded out of the default live list.
+    rooms.ZW2NE={code:'ZW2NE',gid:'',status:'lobby',phase:'lobby',players:5,created:now-7200000,lobbyStarted:now-5400000,previousGid:'DEMO0009',updatedAt:now-5400000,progressedAt:now-5400000,expires:now+66*3600000,version:'66'};
+    rooms.ALONE={code:'ALONE',gid:'',status:'lobby',phase:'lobby',players:1,created:now-18000000,updatedAt:now-18000000,progressedAt:now-18000000,expires:now+67*3600000,version:'66'};
+    for(const code of ['ZW2NE','ALONE'])presence.set(code,{uids:new Set(),host:null,ready:true,hostReady:true,audience:{}});
     presence.set('DEMO',{uids:new Set(['a','b','c','d','e','f']),host:'absent',ready:true,hostReady:true,audience:{a:{country:'MY'},b:{country:'MY'},c:{country:'CN'},d:{country:'SG'},e:{country:'SG'}}});presence.set('TEST',{uids:new Set(['g','h','i']),host:'g',ready:true,hostReady:true,audience:{g:{country:'MY'},h:{country:'JP'}}});
     health={DEMO:{code:'DEMO',version:'55',read:1,write:0,reconnect:3,updatedAt:now}};loaded=true;updated=now;render();
   }else{
