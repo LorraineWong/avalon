@@ -126,27 +126,27 @@
   },
   "pt": {
     "home": {
-      "description": "Joga Avalon com 5–10 pessoas à mesma mesa ou na vossa própria chamada. Os telemóveis distribuem os papéis secretos e conduzem votações e missões. Grátis, sem registo nem downloads."
+      "description": "Jogue Avalon com 5–10 pessoas na mesma mesa ou na sua própria chamada. Os celulares distribuem os papéis secretos e cuidam das votações e missões. Grátis, sem cadastro nem downloads."
     },
     "guide": {
       "title": "Como jogar Avalon: regras, papéis e 5–10 jogadores",
-      "description": "Aprende as regras de Avalon: formar equipas, votar, cumprir missões e assassinar Merlin. Consulta os papéis e as configurações para 5–10 jogadores e cria uma sala grátis, sem registo.",
+      "description": "Aprenda as regras de Avalon: formar equipes, votar, cumprir missões e assassinar Merlin. Veja os papéis e as configurações para 5–10 jogadores e crie uma sala grátis, sem cadastro.",
       "faqPlayers": {
-        "question": "Quantos jogadores são precisos para jogar Avalon?",
-        "answer": "Avalon joga-se com 5 a 10 pessoas, contando com o anfitrião. O mínimo são cinco e o máximo dez. A tabela de configuração acima indica quantos jogadores são do bem e do mal e quantos vão em cada missão."
+        "question": "Quantos jogadores são necessários para jogar Avalon?",
+        "answer": "Avalon é jogado por 5 a 10 pessoas, contando com o anfitrião. O mínimo é cinco e o máximo é dez. A tabela de configuração acima mostra quantos jogadores ficam do lado do Bem e do Mal e quantos vão em cada missão."
       }
     },
     "support": {
       "title": "Sobre este Avalon online gratuito",
-      "description": "Conhece a história do PlayAvalonNow, um Avalon gratuito para jogar com amigos no navegador. Descobre quem o criou, consulta os créditos e envia sugestões."
+      "description": "Conheça a história do PlayAvalonNow, um Avalon gratuito para jogar com amigos no navegador. Descubra quem o criou, veja os créditos e envie sugestões."
     },
     "privacy": {
       "title": "Política de privacidade",
-      "description": "Saiba como o PlayAvalonNow utiliza o acesso anónimo, os dados das salas, o armazenamento do navegador e serviços externos para disponibilizar Avalon online."
+      "description": "Saiba como o PlayAvalonNow usa o acesso anônimo, os dados das salas, o armazenamento do navegador e serviços externos para oferecer Avalon online."
     },
     "legal": {
-      "title": "Termos de utilização e aviso de projeto de fãs",
-      "description": "Consulta os termos do PlayAvalonNow: regras de conduta, disponibilidade do serviço, natureza não oficial do projeto e direitos sobre o código e as imagens."
+      "title": "Termos de uso e aviso de projeto de fãs",
+      "description": "Veja os termos do PlayAvalonNow: regras de conduta, disponibilidade do serviço, natureza não oficial do projeto e direitos sobre o código e as imagens."
     }
   },
   "vi": {

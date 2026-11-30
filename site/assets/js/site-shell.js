@@ -14,7 +14,7 @@ window.AvalonShell = (() => {
     const dark=theme()==='dark';
     document.documentElement.dataset.theme=theme();
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#18212b':'#f6f3eb');
-    document.querySelectorAll('img[data-brand-mark]').forEach(image=>image.setAttribute('src',image.getAttribute('data-brand-mark')+'brand-mark-'+logoVariant()+'.svg?v=74'));
+    document.querySelectorAll('img[data-brand-mark]').forEach(image=>image.setAttribute('src',image.getAttribute('data-brand-mark')+'brand-mark-'+logoVariant()+'.svg?v=75'));
     document.querySelectorAll('[data-theme-toggle]').forEach(button=>{
       const lang=currentLanguage();
       button.setAttribute('aria-pressed',String(dark));
@@ -40,7 +40,7 @@ window.AvalonShell = (() => {
     if(opener) openMenu(opener);
   });
   const languages=registry?.languages || [{id:'zh',label:'简中',name:'简体中文',tag:'zh-CN'},{id:'en',label:'EN',name:'English',tag:'en'}];
-  const languageFlags={en:'🇬🇧',zh:'🇨🇳','zh-TW':'🇹🇼',ru:'🇷🇺',es:'🇪🇸',pt:'🇵🇹',vi:'🇻🇳',ja:'🇯🇵',ko:'🇰🇷'};
+  const languageFlags={en:'🇬🇧',zh:'🇨🇳','zh-TW':'🇹🇼',ru:'🇷🇺',es:'🇪🇸',pt:'🇧🇷',vi:'🇻🇳',ja:'🇯🇵',ko:'🇰🇷'};
   function languageControl(lang,id=''){
     const label=pack(lang)?.extra.language || 'Language / 语言';
     return '<label class="language-picker compact-language" title="'+label+'"><select '+(id?'id="'+id+'"':'data-site-language')+' aria-label="'+label+'">'+languages.map(x=>'<option value="'+x.id+'" aria-label="'+x.name+'" lang="'+x.tag+'"'+(lang===x.id?' selected':'')+'>'+languageFlags[x.id]+' '+(lang===x.id?x.label:x.name)+'</option>').join('')+'</select></label>';
@@ -52,7 +52,7 @@ window.AvalonShell = (() => {
     'zh-TW':['選單','關閉選單','外觀','製作說明','連結會在新分頁開啟，保留目前房間。'],
     ru:['Меню','Закрыть меню','Оформление','О проекте','Ссылки открываются в новой вкладке; комната останется открытой.'],
     es:['Menú','Cerrar menú','Apariencia','Créditos','Los enlaces se abren en otra pestaña para mantener tu sala abierta.'],
-    pt:['Menu','Fechar menu','Aparência','Créditos','Os links abrem noutra aba para manter a sala aberta.'],
+    pt:['Menu','Fechar menu','Aparência','Créditos','Os links abrem em outra aba para manter a sala aberta.'],
     vi:['Trình đơn','Đóng trình đơn','Giao diện','Thông tin dự án','Liên kết mở trong thẻ mới để giữ phòng hiện tại.'],
     ja:['メニュー','メニューを閉じる','表示テーマ','制作について','現在の部屋を保つため、リンクは新しいタブで開きます。'],
     ko:['메뉴','메뉴 닫기','화면 테마','제작 정보','현재 방을 유지하도록 링크가 새 탭에서 열립니다.']
@@ -109,7 +109,7 @@ window.AvalonShell = (() => {
   // Localized strings come from locales.js; English is the fallback for every page.
   const extraText=(lang,key)=>pack(lang)?.extra[key] || pack('en')?.extra[key] || '';
   const brandAlt=lang=>escapeText(extraText(lang,'brandAlt') || 'PlayAvalonNow logo');
-  function header(lang,base,current,status=''){const w=pack(lang)?.shell || words[lang]||words.en;return '<header class="av-header"><a class="av-brand" href="'+base+'"><span class="av-mark"><img src="'+base+'assets/brand-mark-'+logoVariant()+'.svg?v=74" data-brand-mark="'+base+'assets/" alt="'+brandAlt(lang)+'" width="40" height="40"></span><span><b>AVALON</b><small>'+w[4]+'</small></span></a><nav class="av-nav" aria-label="Main navigation">'+links(lang,base,current)+'</nav><div class="av-controls">'+status+themeControl(lang)+languageControl(lang)+menuControl(lang,base,current)+'</div></header>';}
+  function header(lang,base,current,status=''){const w=pack(lang)?.shell || words[lang]||words.en;return '<header class="av-header"><a class="av-brand" href="'+base+'"><span class="av-mark"><img src="'+base+'assets/brand-mark-'+logoVariant()+'.svg?v=75" data-brand-mark="'+base+'assets/" alt="'+brandAlt(lang)+'" width="40" height="40"></span><span><b>AVALON</b><small>'+w[4]+'</small></span></a><nav class="av-nav" aria-label="Main navigation">'+links(lang,base,current)+'</nav><div class="av-controls">'+status+themeControl(lang)+languageControl(lang)+menuControl(lang,base,current)+'</div></header>';}
   function socialIcon(name){
     const paths={external:'<path d="M15 3h6v6m0-6L10 14"/><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',github:'<path d="M9 19c-4.3 1.3-4.3-2-6-2m12 5v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.2-1.5 6.2-6.9a5.4 5.4 0 0 0-1.5-3.7 5 5 0 0 0-.1-3.7S17.5.8 15 2.5a13 13 0 0 0-7 0C5.5.8 4.3 1.1 4.3 1.1a5 5 0 0 0-.1 3.7A5.4 5.4 0 0 0 2.7 8.5c0 5.4 3.2 6.6 6.2 6.9a3.4 3.4 0 0 0-.9 2.7V22"/>',linkedin:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>'};
     return '<svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.heart)+'</svg>';
