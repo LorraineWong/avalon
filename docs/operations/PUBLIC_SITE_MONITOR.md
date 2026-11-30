@@ -35,3 +35,5 @@ GitHub定时任务可能延迟或漏调度；公开仓库长期无活动时定�
 `node tests/run-all.mjs` 默认完全离线，包括模拟71项请求、临时故障重试恢复、持续失败、错误语言/noindex/跳转/资源等负向测试。
 
 `node scripts/check-public-site.mjs` 才会读取真实公开网站，要求线上与当前checkout版本一致；可用环境变量 `PUBLIC_CHECK_REPORT` 指定本地JSON报告文件。不把该命令加进离线测试，也不把本机证据或临时报告发布到网站。
+
+合并后的 `Verify published public site` 会设置 `PUBLIC_CHECK_WAIT_MS=360000`：先最多等 6 分钟，直到线上 `service-worker.js` 换成当前提交的版本，再跑完整检查，避免 Cloudflare 部署比 GitHub 的部署晚约一分钟而误报。每日巡检不等待。
