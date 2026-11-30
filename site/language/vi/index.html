@@ -15,16 +15,16 @@
     <meta property="og:description" content="Tìm hiểu cách chọn đội, biểu quyết, làm nhiệm vụ và ám sát Merlin trong Avalon. Xem vai trò và đội hình cho 5–10 người, rồi tạo phòng miễn phí, không cần đăng ký." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://playavalonnow.com/how-to-play/vi/" />
-    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=73" />
-    <link rel="stylesheet" href="../assets/css/landing.css?v=73" />
-    <link rel="stylesheet" href="../assets/css/site-shell.css?v=73" />
-    <link rel="stylesheet" href="../assets/css/theme.css?v=73" />
-    <script src="../assets/js/locales.js?v=73"></script>
-    <script src="../assets/js/project-copy.js?v=73"></script>
-    <script src="../assets/js/policy-copy.js?v=73"></script>
-    <script src="../assets/js/policy-pages.js?v=73"></script>
-    <script src="../assets/js/project.js?v=73"></script>
-    <script src="../assets/js/site-shell.js?v=73"></script>
+    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=74" />
+    <link rel="stylesheet" href="../assets/css/landing.css?v=74" />
+    <link rel="stylesheet" href="../assets/css/site-shell.css?v=74" />
+    <link rel="stylesheet" href="../assets/css/theme.css?v=74" />
+    <script src="../assets/js/locales.js?v=74"></script>
+    <script src="../assets/js/project-copy.js?v=74"></script>
+    <script src="../assets/js/policy-copy.js?v=74"></script>
+    <script src="../assets/js/policy-pages.js?v=74"></script>
+    <script src="../assets/js/project.js?v=74"></script>
+    <script src="../assets/js/site-shell.js?v=74"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,7 +38,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:image"
-      content="https://playavalonnow.com/assets/social-preview.png?v=73"
+      content="https://playavalonnow.com/assets/social-preview.png?v=74"
     />
     <link rel="alternate" hreflang="en" href="https://playavalonnow.com/how-to-play/en/" />
     <link rel="alternate" hreflang="zh-CN" href="https://playavalonnow.com/how-to-play/zh-cn/" />
@@ -144,7 +144,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr id="players-5">
                 <th scope="row">5</th>
                 <td class="good-text">3</td>
                 <td class="evil-text">2</td>
@@ -155,7 +155,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-6">
                 <th scope="row">6</th>
                 <td class="good-text">4</td>
                 <td class="evil-text">2</td>
@@ -166,7 +166,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-7">
                 <th scope="row">7</th>
                 <td class="good-text">4</td>
                 <td class="evil-text">3</td>
@@ -177,7 +177,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-8">
                 <th scope="row">8</th>
                 <td class="good-text">5</td>
                 <td class="evil-text">3</td>
@@ -188,7 +188,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-9">
                 <th scope="row">9</th>
                 <td class="good-text">6</td>
                 <td class="evil-text">3</td>
@@ -199,7 +199,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-10">
                 <th scope="row">10</th>
                 <td class="good-text">6</td>
                 <td class="evil-text">4</td>
@@ -257,7 +257,7 @@
             >Nhân vật tốt
           </h3>
           <div class="role-list">
-            <article class="character-card good">
+            <article class="character-card good" id="role-merlin">
               <img
                 src="../assets/roles/merlin.webp"
                 alt="Hình minh họa nhân vật Merlin"
@@ -279,7 +279,7 @@
                 </p>
               </div>
             </article>
-            <article class="character-card good">
+            <article class="character-card good" id="role-percival">
               <img
                 src="../assets/roles/percival.webp"
                 alt="Hình minh họa nhân vật Percival"
@@ -298,7 +298,7 @@
                 <p>Bạn thấy Merlin và Morgana nhưng không biết ai là ai. Hãy bảo vệ Merlin thật.</p>
               </div>
             </article>
-            <article class="character-card good">
+            <article class="character-card good" id="role-servant">
               <img
                 src="../assets/roles/servant.webp"
                 alt="Hình minh họa nhân vật Người đầy tớ trung thành"
@@ -331,7 +331,7 @@
             >Nhân vật ác
           </h3>
           <div class="role-list">
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-assassin">
               <img
                 src="../assets/roles/assassin.webp"
                 alt="Hình minh họa nhân vật Sát thủ"
@@ -353,7 +353,7 @@
                 </p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-morgana">
               <img
                 src="../assets/roles/morgana.webp"
                 alt="Hình minh họa nhân vật Morgana"
@@ -372,7 +372,7 @@
                 <p>Trong mắt Percival, bạn có thể là Merlin.</p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-mordred">
               <img
                 src="../assets/roles/mordred.webp"
                 alt="Hình minh họa nhân vật Mordred"
@@ -391,7 +391,7 @@
                 <p>Merlin không thấy bạn thuộc phe Ác.</p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-oberon">
               <img
                 src="../assets/roles/oberon.webp"
                 alt="Hình minh họa nhân vật Oberon"
@@ -413,7 +413,7 @@
                 </p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-minion">
               <img
                 src="../assets/roles/minion.webp"
                 alt="Hình minh họa nhân vật Tay sai của Mordred"
@@ -435,7 +435,7 @@
 
           </div>
         </section>
-        <details class="guide-optional"><summary><!-- guide:optional-title --></summary><div class="role-list"><article class="character-card good">
+        <details class="guide-optional"><summary><!-- guide:optional-title --></summary><div class="role-list"><article class="character-card good" id="role-lancelot-good">
               <img
                 src="../assets/roles/lancelot-good.webp"
                 alt="Hình minh họa nhân vật Lancelot Thiện"
@@ -453,7 +453,7 @@
                 <h3>Lancelot Thiện</h3>
                 <p>Bạn thuộc phe Thiện. Theo luật Lancelot cơ bản, bạn và Lancelot Ác biết nhau.</p>
               </div>
-            </article><article class="character-card good">
+            </article><article class="character-card good" id="role-cleric">
               <img
                 src="../assets/roles/cleric.webp"
                 alt="Hình minh họa nhân vật Giáo sĩ"
@@ -471,7 +471,7 @@
                 <h3>Giáo sĩ</h3>
                 <p>Đầu ván, bạn biết đội trưởng đầu tiên thuộc phe Thiện hay phe Ác.</p>
               </div>
-            </article><article class="character-card good">
+            </article><article class="character-card good" id="role-troublemaker">
               <img
                 src="../assets/roles/troublemaker.webp"
                 alt="Hình minh họa nhân vật Kẻ gây rắc rối"
@@ -491,7 +491,7 @@
                   Bạn thuộc phe Thiện nhưng phải hiển thị phe Ác khi bị kiểm tra lòng trung thành.
                 </p>
               </div>
-            </article><article class="character-card good">
+            </article><article class="character-card good" id="role-untrustworthy">
               <img
                 src="../assets/roles/untrustworthy.webp"
                 alt="Hình minh họa nhân vật Người hầu không đáng tin cậy"
@@ -512,7 +512,7 @@
                   vụ thành công, Sát thủ sẽ thử chiêu mộ bạn trước.
                 </p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-lancelot-evil">
               <img
                 src="../assets/roles/lancelot-evil.webp"
                 alt="Hình minh họa nhân vật Lancelot Ác"
@@ -530,7 +530,7 @@
                 <h3>Lancelot Ác</h3>
                 <p>Bạn thuộc phe Ác. Theo luật Lancelot cơ bản, bạn và Lancelot Thiện biết nhau.</p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-lunatic">
               <img
                 src="../assets/roles/lunatic.webp"
                 alt="Hình minh họa nhân vật Kẻ điên"
@@ -550,7 +550,7 @@
                   Bạn thuộc phe Ác và bắt buộc phải chọn Thất bại trong mọi nhiệm vụ mình tham gia.
                 </p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-brute">
               <img
                 src="../assets/roles/brute.webp"
                 alt="Hình minh họa nhân vật Kẻ thô bạo"
@@ -568,7 +568,7 @@
                 <h3>Kẻ thô bạo</h3>
                 <p>Bạn thuộc phe Ác nhưng chỉ được chọn Thất bại trong ba nhiệm vụ đầu tiên.</p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-revealer">
               <img
                 src="../assets/roles/revealer.webp"
                 alt="Hình minh họa nhân vật Người tiết lộ"
@@ -586,7 +586,7 @@
                 <h3>Người tiết lộ</h3>
                 <p>Bạn thuộc phe Ác và phải công khai thân phận sau nhiệm vụ thất bại thứ hai.</p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-trickster">
               <img
                 src="../assets/roles/trickster.webp"
                 alt="Hình minh họa nhân vật Kẻ lừa đảo"
@@ -613,6 +613,7 @@
       <section id="faq" class="faq">
         <div class="kicker">Câu hỏi thường gặp</div>
         <h2>Câu hỏi thường gặp</h2>
+        <!-- guide:faq-players -->
         <details>
           <summary>Chúng ta có cần một ứng dụng hoặc một tài khoản?</summary>
           <p>Không. Mọi người mở liên kết phòng trong trình duyệt hiện tại và nhập tên trò chơi.</p>
@@ -652,11 +653,11 @@
         </div>
       </div>
     </footer>
-    <script src="../assets/js/country-codes.js?v=73"></script>
-    <script src="../config/region.js?v=73"></script>
-    <script src="../assets/js/region.js?v=73"></script>
-    <script src="../config/firebase.js?v=73"></script>
-    <script src="../assets/js/traffic.js?v=73"></script>
-    <script src="../assets/js/public-ui.js?v=73"></script>
+    <script src="../assets/js/country-codes.js?v=74"></script>
+    <script src="../config/region.js?v=74"></script>
+    <script src="../assets/js/region.js?v=74"></script>
+    <script src="../config/firebase.js?v=74"></script>
+    <script src="../assets/js/traffic.js?v=74"></script>
+    <script src="../assets/js/public-ui.js?v=74"></script>
   </body>
 </html>

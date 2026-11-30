@@ -15,16 +15,16 @@
     <meta property="og:description" content="Разберитесь в правилах «Авалона»: выбор команды, голосование, миссии и покушение на Мерлина. Изучите роли и состав на 5–10 игроков, затем создайте бесплатную комнату без регистрации." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://playavalonnow.com/how-to-play/ru/" />
-    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=73" />
-    <link rel="stylesheet" href="../assets/css/landing.css?v=73" />
-    <link rel="stylesheet" href="../assets/css/site-shell.css?v=73" />
-    <link rel="stylesheet" href="../assets/css/theme.css?v=73" />
-    <script src="../assets/js/locales.js?v=73"></script>
-    <script src="../assets/js/project-copy.js?v=73"></script>
-    <script src="../assets/js/policy-copy.js?v=73"></script>
-    <script src="../assets/js/policy-pages.js?v=73"></script>
-    <script src="../assets/js/project.js?v=73"></script>
-    <script src="../assets/js/site-shell.js?v=73"></script>
+    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=74" />
+    <link rel="stylesheet" href="../assets/css/landing.css?v=74" />
+    <link rel="stylesheet" href="../assets/css/site-shell.css?v=74" />
+    <link rel="stylesheet" href="../assets/css/theme.css?v=74" />
+    <script src="../assets/js/locales.js?v=74"></script>
+    <script src="../assets/js/project-copy.js?v=74"></script>
+    <script src="../assets/js/policy-copy.js?v=74"></script>
+    <script src="../assets/js/policy-pages.js?v=74"></script>
+    <script src="../assets/js/project.js?v=74"></script>
+    <script src="../assets/js/site-shell.js?v=74"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,7 +38,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:image"
-      content="https://playavalonnow.com/assets/social-preview.png?v=73"
+      content="https://playavalonnow.com/assets/social-preview.png?v=74"
     />
     <link rel="alternate" hreflang="en" href="https://playavalonnow.com/how-to-play/en/" />
     <link rel="alternate" hreflang="zh-CN" href="https://playavalonnow.com/how-to-play/zh-cn/" />
@@ -146,7 +146,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr id="players-5">
                 <th scope="row">5</th>
                 <td class="good-text">3</td>
                 <td class="evil-text">2</td>
@@ -157,7 +157,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-6">
                 <th scope="row">6</th>
                 <td class="good-text">4</td>
                 <td class="evil-text">2</td>
@@ -168,7 +168,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-7">
                 <th scope="row">7</th>
                 <td class="good-text">4</td>
                 <td class="evil-text">3</td>
@@ -179,7 +179,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-8">
                 <th scope="row">8</th>
                 <td class="good-text">5</td>
                 <td class="evil-text">3</td>
@@ -190,7 +190,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-9">
                 <th scope="row">9</th>
                 <td class="good-text">6</td>
                 <td class="evil-text">3</td>
@@ -201,7 +201,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-10">
                 <th scope="row">10</th>
                 <td class="good-text">6</td>
                 <td class="evil-text">4</td>
@@ -259,7 +259,7 @@
             >Хорошие персонажи
           </h3>
           <div class="role-list">
-            <article class="character-card good">
+            <article class="character-card good" id="role-merlin">
               <img
                 src="../assets/roles/merlin.webp"
                 alt="Иллюстрация персонажа: Мерлин"
@@ -281,7 +281,7 @@
                 </p>
               </div>
             </article>
-            <article class="character-card good">
+            <article class="character-card good" id="role-percival">
               <img
                 src="../assets/roles/percival.webp"
                 alt="Иллюстрация персонажа: Персиваль"
@@ -303,7 +303,7 @@
                 </p>
               </div>
             </article>
-            <article class="character-card good">
+            <article class="character-card good" id="role-servant">
               <img
                 src="../assets/roles/servant.webp"
                 alt="Иллюстрация персонажа: Верный слуга"
@@ -333,7 +333,7 @@
             >Злые персонажи
           </h3>
           <div class="role-list">
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-assassin">
               <img
                 src="../assets/roles/assassin.webp"
                 alt="Иллюстрация персонажа: Убийца"
@@ -355,7 +355,7 @@
                 </p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-morgana">
               <img
                 src="../assets/roles/morgana.webp"
                 alt="Иллюстрация персонажа: Моргана"
@@ -374,7 +374,7 @@
                 <p>Для Персиваля вы выглядите как Мерлин.</p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-mordred">
               <img
                 src="../assets/roles/mordred.webp"
                 alt="Иллюстрация персонажа: Мордред"
@@ -393,7 +393,7 @@
                 <p>Мерлин не видит, что вы на стороне Зла.</p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-oberon">
               <img
                 src="../assets/roles/oberon.webp"
                 alt="Иллюстрация персонажа: Оберон"
@@ -412,7 +412,7 @@
                 <p>Вы и остальные игроки Зла не знаете друг друга. Мерлин видит вас.</p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-minion">
               <img
                 src="../assets/roles/minion.webp"
                 alt="Иллюстрация персонажа: Миньон Мордреда"
@@ -434,7 +434,7 @@
 
           </div>
         </section>
-        <details class="guide-optional"><summary><!-- guide:optional-title --></summary><div class="role-list"><article class="character-card good">
+        <details class="guide-optional"><summary><!-- guide:optional-title --></summary><div class="role-list"><article class="character-card good" id="role-lancelot-good">
               <img
                 src="../assets/roles/lancelot-good.webp"
                 alt="Иллюстрация персонажа: Добрый Ланселот"
@@ -455,7 +455,7 @@
                   друга.
                 </p>
               </div>
-            </article><article class="character-card good">
+            </article><article class="character-card good" id="role-cleric">
               <img
                 src="../assets/roles/cleric.webp"
                 alt="Иллюстрация персонажа: Священник"
@@ -473,7 +473,7 @@
                 <h3>Священник</h3>
                 <p>В начале игры вы узнаёте, на чьей стороне первый Лидер: Добра или Зла.</p>
               </div>
-            </article><article class="character-card good">
+            </article><article class="character-card good" id="role-troublemaker">
               <img
                 src="../assets/roles/troublemaker.webp"
                 alt="Иллюстрация персонажа: Смутьян"
@@ -491,7 +491,7 @@
                 <h3>Смутьян</h3>
                 <p>Вы на стороне Добра, но при проверке верности обязаны показать Зло.</p>
               </div>
-            </article><article class="character-card good">
+            </article><article class="character-card good" id="role-untrustworthy">
               <img
                 src="../assets/roles/untrustworthy.webp"
                 alt="Иллюстрация персонажа: Ненадежный слуга"
@@ -512,7 +512,7 @@
                   трёх успешных заданий Убийца сначала пытается завербовать вас.
                 </p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-lancelot-evil">
               <img
                 src="../assets/roles/lancelot-evil.webp"
                 alt="Иллюстрация персонажа: Злой Ланселот"
@@ -533,7 +533,7 @@
                   друга.
                 </p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-lunatic">
               <img
                 src="../assets/roles/lunatic.webp"
                 alt="Иллюстрация персонажа: Сумасшедший"
@@ -554,7 +554,7 @@
                   участвуете.
                 </p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-brute">
               <img
                 src="../assets/roles/brute.webp"
                 alt="Иллюстрация персонажа: Громила"
@@ -572,7 +572,7 @@
                 <h3>Громила</h3>
                 <p>Вы на стороне Зла, но можете выбирать «Провал» только в первых трёх заданиях.</p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-revealer">
               <img
                 src="../assets/roles/revealer.webp"
                 alt="Иллюстрация персонажа: Разоблачитель"
@@ -592,7 +592,7 @@
                   Вы на стороне Зла и обязаны раскрыть свою роль после второго проваленного задания.
                 </p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-trickster">
               <img
                 src="../assets/roles/trickster.webp"
                 alt="Иллюстрация персонажа: Трикстер"
@@ -616,6 +616,7 @@
       <section id="faq" class="faq">
         <div class="kicker">Часто задаваемые вопросы</div>
         <h2>Общие вопросы</h2>
+        <!-- guide:faq-players -->
         <details>
           <summary>Нам нужно приложение или учетная запись?</summary>
           <p>Нет. Каждый открывает ссылку на комнату в текущем браузере и вводит название игры.</p>
@@ -655,11 +656,11 @@
         </div>
       </div>
     </footer>
-    <script src="../assets/js/country-codes.js?v=73"></script>
-    <script src="../config/region.js?v=73"></script>
-    <script src="../assets/js/region.js?v=73"></script>
-    <script src="../config/firebase.js?v=73"></script>
-    <script src="../assets/js/traffic.js?v=73"></script>
-    <script src="../assets/js/public-ui.js?v=73"></script>
+    <script src="../assets/js/country-codes.js?v=74"></script>
+    <script src="../config/region.js?v=74"></script>
+    <script src="../assets/js/region.js?v=74"></script>
+    <script src="../config/firebase.js?v=74"></script>
+    <script src="../assets/js/traffic.js?v=74"></script>
+    <script src="../assets/js/public-ui.js?v=74"></script>
   </body>
 </html>

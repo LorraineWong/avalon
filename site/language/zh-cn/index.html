@@ -15,16 +15,16 @@
     <meta property="og:description" content="了解阿瓦隆的组队、投票、任务与刺杀规则，查看角色能力和 5–10 人阵容配置。读完即可在 PlayAvalonNow 免费创建好友房，无需注册或下载。" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://playavalonnow.com/how-to-play/zh-cn/" />
-    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=73" />
-    <link rel="stylesheet" href="../assets/css/landing.css?v=73" />
-    <link rel="stylesheet" href="../assets/css/site-shell.css?v=73" />
-    <link rel="stylesheet" href="../assets/css/theme.css?v=73" />
-    <script src="../assets/js/locales.js?v=73"></script>
-    <script src="../assets/js/project-copy.js?v=73"></script>
-    <script src="../assets/js/policy-copy.js?v=73"></script>
-    <script src="../assets/js/policy-pages.js?v=73"></script>
-    <script src="../assets/js/project.js?v=73"></script>
-    <script src="../assets/js/site-shell.js?v=73"></script>
+    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=74" />
+    <link rel="stylesheet" href="../assets/css/landing.css?v=74" />
+    <link rel="stylesheet" href="../assets/css/site-shell.css?v=74" />
+    <link rel="stylesheet" href="../assets/css/theme.css?v=74" />
+    <script src="../assets/js/locales.js?v=74"></script>
+    <script src="../assets/js/project-copy.js?v=74"></script>
+    <script src="../assets/js/policy-copy.js?v=74"></script>
+    <script src="../assets/js/policy-pages.js?v=74"></script>
+    <script src="../assets/js/project.js?v=74"></script>
+    <script src="../assets/js/site-shell.js?v=74"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,7 +38,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:image"
-      content="https://playavalonnow.com/assets/social-preview.png?v=73"
+      content="https://playavalonnow.com/assets/social-preview.png?v=74"
     />
     <link rel="alternate" hreflang="en" href="https://playavalonnow.com/how-to-play/en/" />
     <link rel="alternate" hreflang="zh-CN" href="https://playavalonnow.com/how-to-play/zh-cn/" />
@@ -132,7 +132,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr id="players-5">
                 <th scope="row">5</th>
                 <td class="good-text">3</td>
                 <td class="evil-text">2</td>
@@ -143,7 +143,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-6">
                 <th scope="row">6</th>
                 <td class="good-text">4</td>
                 <td class="evil-text">2</td>
@@ -154,7 +154,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-7">
                 <th scope="row">7</th>
                 <td class="good-text">4</td>
                 <td class="evil-text">3</td>
@@ -165,7 +165,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-8">
                 <th scope="row">8</th>
                 <td class="good-text">5</td>
                 <td class="evil-text">3</td>
@@ -176,7 +176,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-9">
                 <th scope="row">9</th>
                 <td class="good-text">6</td>
                 <td class="evil-text">3</td>
@@ -187,7 +187,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-10">
                 <th scope="row">10</th>
                 <td class="good-text">6</td>
                 <td class="evil-text">4</td>
@@ -240,7 +240,7 @@
         <section class="guide-camp">
           <h3>好人阵营</h3>
           <div class="role-list">
-            <article class="character-card good">
+            <article class="character-card good" id="role-merlin">
               <img
                 src="../assets/roles/merlin.webp"
                 alt="梅林角色插画"
@@ -259,7 +259,7 @@
                 <p>你知道谁是坏人（莫德雷德除外）。别暴露自己，否则好人赢了也会被刺客翻盘。</p>
               </div>
             </article>
-            <article class="character-card good">
+            <article class="character-card good" id="role-percival">
               <img
                 src="../assets/roles/percival.webp"
                 alt="派西维尔角色插画"
@@ -278,7 +278,7 @@
                 <p>你能看到梅林和莫甘娜，但分不清谁是谁。保护真正的梅林。</p>
               </div>
             </article>
-            <article class="character-card good">
+            <article class="character-card good" id="role-servant">
               <img
                 src="../assets/roles/servant.webp"
                 alt="亚瑟的忠臣角色插画"
@@ -303,7 +303,7 @@
         <section class="guide-camp">
           <h3>坏人阵营</h3>
           <div class="role-list">
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-assassin">
               <img
                 src="../assets/roles/assassin.webp"
                 alt="刺客角色插画"
@@ -322,7 +322,7 @@
                 <p>好人完成 3 个任务后，由你刺杀一名玩家：刺中梅林，坏人翻盘。</p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-morgana">
               <img
                 src="../assets/roles/morgana.webp"
                 alt="莫甘娜角色插画"
@@ -341,7 +341,7 @@
                 <p>在派西维尔眼中，你看起来和梅林一样。</p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-mordred">
               <img
                 src="../assets/roles/mordred.webp"
                 alt="莫德雷德角色插画"
@@ -360,7 +360,7 @@
                 <p>梅林看不到你是坏人。</p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-oberon">
               <img
                 src="../assets/roles/oberon.webp"
                 alt="奥伯伦角色插画"
@@ -379,7 +379,7 @@
                 <p>你不认识其他坏人，他们也不认识你（但梅林能看到你）。</p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-minion">
               <img
                 src="../assets/roles/minion.webp"
                 alt="莫德雷德的爪牙角色插画"
@@ -401,7 +401,7 @@
 
           </div>
         </section>
-        <details class="guide-optional"><summary><!-- guide:optional-title --></summary><div class="role-list"><article class="character-card good">
+        <details class="guide-optional"><summary><!-- guide:optional-title --></summary><div class="role-list"><article class="character-card good" id="role-lancelot-good">
               <img
                 src="../assets/roles/lancelot-good.webp"
                 alt="善良兰斯洛特角色插画"
@@ -419,7 +419,7 @@
                 <h3>善良兰斯洛特</h3>
                 <p>你属于好人阵营。基础玩法中你与邪恶兰斯洛特互相认识。</p>
               </div>
-            </article><article class="character-card good">
+            </article><article class="character-card good" id="role-cleric">
               <img
                 src="../assets/roles/cleric.webp"
                 alt="牧师角色插画"
@@ -437,7 +437,7 @@
                 <h3>牧师</h3>
                 <p>开局时你会得知初始队长属于好人还是坏人。</p>
               </div>
-            </article><article class="character-card good">
+            </article><article class="character-card good" id="role-troublemaker">
               <img
                 src="../assets/roles/troublemaker.webp"
                 alt="捣乱者角色插画"
@@ -455,7 +455,7 @@
                 <h3>捣乱者</h3>
                 <p>你属于好人；阵营被查验时必须显示为坏人。</p>
               </div>
-            </article><article class="character-card good">
+            </article><article class="character-card good" id="role-untrustworthy">
               <img
                 src="../assets/roles/untrustworthy.webp"
                 alt="不可信的仆人角色插画"
@@ -475,7 +475,7 @@
                   你属于好人并认识刺客，但梅林把你看成坏人。三次任务成功后，刺客会先尝试招募你。
                 </p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-lancelot-evil">
               <img
                 src="../assets/roles/lancelot-evil.webp"
                 alt="邪恶兰斯洛特角色插画"
@@ -493,7 +493,7 @@
                 <h3>邪恶兰斯洛特</h3>
                 <p>你属于坏人阵营。基础玩法中你与善良兰斯洛特互相认识。</p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-lunatic">
               <img
                 src="../assets/roles/lunatic.webp"
                 alt="疯子角色插画"
@@ -511,7 +511,7 @@
                 <h3>疯子</h3>
                 <p>你属于坏人；只要参加任务就必须出“失败”。</p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-brute">
               <img
                 src="../assets/roles/brute.webp"
                 alt="蛮兵角色插画"
@@ -529,7 +529,7 @@
                 <h3>蛮兵</h3>
                 <p>你属于坏人；只有前三个任务可以出“失败”。</p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-revealer">
               <img
                 src="../assets/roles/revealer.webp"
                 alt="揭示者角色插画"
@@ -547,7 +547,7 @@
                 <h3>揭示者</h3>
                 <p>你属于坏人；第二个失败任务结算后必须公开身份。</p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-trickster">
               <img
                 src="../assets/roles/trickster.webp"
                 alt="骗术师角色插画"
@@ -571,6 +571,7 @@
       <section id="faq" class="faq">
         <div class="kicker">问与答</div>
         <h2>常见问题</h2>
+        <!-- guide:faq-players -->
         <details>
           <summary>需要下载或注册账号吗？</summary>
           <p>不需要。所有人用现代浏览器打开房间链接，输入昵称即可加入。</p>
@@ -599,11 +600,11 @@
         </div>
       </div>
     </footer>
-    <script src="../assets/js/country-codes.js?v=73"></script>
-    <script src="../config/region.js?v=73"></script>
-    <script src="../assets/js/region.js?v=73"></script>
-    <script src="../config/firebase.js?v=73"></script>
-    <script src="../assets/js/traffic.js?v=73"></script>
-    <script src="../assets/js/public-ui.js?v=73"></script>
+    <script src="../assets/js/country-codes.js?v=74"></script>
+    <script src="../config/region.js?v=74"></script>
+    <script src="../assets/js/region.js?v=74"></script>
+    <script src="../config/firebase.js?v=74"></script>
+    <script src="../assets/js/traffic.js?v=74"></script>
+    <script src="../assets/js/public-ui.js?v=74"></script>
   </body>
 </html>

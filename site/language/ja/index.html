@@ -15,16 +15,16 @@
     <meta property="og:description" content="アヴァロンのチーム編成、投票、クエスト、マーリンの暗殺ルールを解説。役職と5〜10人の構成を確認し、友だちと無料のオンライン部屋で遊べます。登録・ダウンロード不要。" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://playavalonnow.com/how-to-play/ja/" />
-    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=73" />
-    <link rel="stylesheet" href="../assets/css/landing.css?v=73" />
-    <link rel="stylesheet" href="../assets/css/site-shell.css?v=73" />
-    <link rel="stylesheet" href="../assets/css/theme.css?v=73" />
-    <script src="../assets/js/locales.js?v=73"></script>
-    <script src="../assets/js/project-copy.js?v=73"></script>
-    <script src="../assets/js/policy-copy.js?v=73"></script>
-    <script src="../assets/js/policy-pages.js?v=73"></script>
-    <script src="../assets/js/project.js?v=73"></script>
-    <script src="../assets/js/site-shell.js?v=73"></script>
+    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=74" />
+    <link rel="stylesheet" href="../assets/css/landing.css?v=74" />
+    <link rel="stylesheet" href="../assets/css/site-shell.css?v=74" />
+    <link rel="stylesheet" href="../assets/css/theme.css?v=74" />
+    <script src="../assets/js/locales.js?v=74"></script>
+    <script src="../assets/js/project-copy.js?v=74"></script>
+    <script src="../assets/js/policy-copy.js?v=74"></script>
+    <script src="../assets/js/policy-pages.js?v=74"></script>
+    <script src="../assets/js/project.js?v=74"></script>
+    <script src="../assets/js/site-shell.js?v=74"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,7 +38,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:image"
-      content="https://playavalonnow.com/assets/social-preview.png?v=73"
+      content="https://playavalonnow.com/assets/social-preview.png?v=74"
     />
   <link rel="alternate" hreflang="en" href="https://playavalonnow.com/how-to-play/en/" />
 <link rel="alternate" hreflang="zh-CN" href="https://playavalonnow.com/how-to-play/zh-cn/" />
@@ -126,7 +126,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr id="players-5">
                 <th scope="row">5</th>
                 <td class="good-text">3</td>
                 <td class="evil-text">2</td>
@@ -137,7 +137,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-6">
                 <th scope="row">6</th>
                 <td class="good-text">4</td>
                 <td class="evil-text">2</td>
@@ -148,7 +148,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-7">
                 <th scope="row">7</th>
                 <td class="good-text">4</td>
                 <td class="evil-text">3</td>
@@ -159,7 +159,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-8">
                 <th scope="row">8</th>
                 <td class="good-text">5</td>
                 <td class="evil-text">3</td>
@@ -170,7 +170,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-9">
                 <th scope="row">9</th>
                 <td class="good-text">6</td>
                 <td class="evil-text">3</td>
@@ -181,7 +181,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-10">
                 <th scope="row">10</th>
                 <td class="good-text">6</td>
                 <td class="evil-text">4</td>
@@ -238,7 +238,7 @@
               <path d="m8.5 11 2.5 3 4.5-5" /></svg
             >善の役職</h3>
           <div class="role-list">
-            <article class="character-card good">
+            <article class="character-card good" id="role-merlin">
               <img
                 src="../assets/roles/merlin.webp"
                 alt="マーリンのキャラクターイラスト"
@@ -257,7 +257,7 @@
                 <p>悪のプレイヤーがわかります（モードレッドを除く）。暗殺者に見つかると悪が勝つため、正体を隠しましょう。</p>
               </div>
             </article>
-            <article class="character-card good">
+            <article class="character-card good" id="role-percival">
               <img
                 src="../assets/roles/percival.webp"
                 alt="パーシヴァルのキャラクターイラスト"
@@ -276,7 +276,7 @@
                 <p>マーリンとモルガナが見えますが、区別はできません。本物のマーリンを守りましょう。</p>
               </div>
             </article>
-            <article class="character-card good">
+            <article class="character-card good" id="role-servant">
               <img
                 src="../assets/roles/servant.webp"
                 alt="忠実な従者のキャラクターイラスト"
@@ -305,7 +305,7 @@
               <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
             >悪の役職</h3>
           <div class="role-list">
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-assassin">
               <img
                 src="../assets/roles/assassin.webp"
                 alt="暗殺者のキャラクターイラスト"
@@ -324,7 +324,7 @@
                 <p>善がクエストを3回成功させたら1人を暗殺します。マーリンを当てれば悪の勝利です。</p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-morgana">
               <img
                 src="../assets/roles/morgana.webp"
                 alt="モルガナのキャラクターイラスト"
@@ -343,7 +343,7 @@
                 <p>パーシヴァルにはマーリンの候補として見えます。</p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-mordred">
               <img
                 src="../assets/roles/mordred.webp"
                 alt="モードレッドのキャラクターイラスト"
@@ -362,7 +362,7 @@
                 <p>マーリンには悪として見えません。</p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-oberon">
               <img
                 src="../assets/roles/oberon.webp"
                 alt="オベロンのキャラクターイラスト"
@@ -381,7 +381,7 @@
                 <p>他の悪とは互いを知りません。マーリンからは見えます。</p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-minion">
               <img
                 src="../assets/roles/minion.webp"
                 alt="モードレッドの手下のキャラクターイラスト"
@@ -403,7 +403,7 @@
 
           </div>
         </section>
-        <details class="guide-optional"><summary><!-- guide:optional-title --></summary><div class="role-list"><article class="character-card good">
+        <details class="guide-optional"><summary><!-- guide:optional-title --></summary><div class="role-list"><article class="character-card good" id="role-lancelot-good">
               <img
                 src="../assets/roles/lancelot-good.webp"
                 alt="善のランスロットのキャラクターイラスト"
@@ -421,7 +421,7 @@
                 <h3>善のランスロット</h3>
                 <p>善の陣営です。基本ルールでは悪のランスロットと互いを知っています。</p>
               </div>
-            </article><article class="character-card good">
+            </article><article class="character-card good" id="role-cleric">
               <img
                 src="../assets/roles/cleric.webp"
                 alt="聖職者のキャラクターイラスト"
@@ -439,7 +439,7 @@
                 <h3>聖職者</h3>
                 <p>ゲーム開始時、最初の隊長が善か悪かを知ることができます。</p>
               </div>
-            </article><article class="character-card good">
+            </article><article class="character-card good" id="role-troublemaker">
               <img
                 src="../assets/roles/troublemaker.webp"
                 alt="トラブルメーカーのキャラクターイラスト"
@@ -457,7 +457,7 @@
                 <h3>トラブルメーカー</h3>
                 <p>善の陣営ですが、陣営を確認されると必ず悪と表示されます。</p>
               </div>
-            </article><article class="character-card good">
+            </article><article class="character-card good" id="role-untrustworthy">
               <img
                 src="../assets/roles/untrustworthy.webp"
                 alt="不実な従者のキャラクターイラスト"
@@ -475,7 +475,7 @@
                 <h3>不実な従者</h3>
                 <p>善の陣営で暗殺者を知っていますが、マーリンには悪に見えます。クエスト3回成功後、暗殺者は先にあなたの勧誘を試みます。</p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-lancelot-evil">
               <img
                 src="../assets/roles/lancelot-evil.webp"
                 alt="悪のランスロットのキャラクターイラスト"
@@ -493,7 +493,7 @@
                 <h3>悪のランスロット</h3>
                 <p>悪の陣営です。基本ルールでは善のランスロットと互いを知っています。</p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-lunatic">
               <img
                 src="../assets/roles/lunatic.webp"
                 alt="狂人のキャラクターイラスト"
@@ -511,7 +511,7 @@
                 <h3>狂人</h3>
                 <p>悪の陣営です。参加するクエストでは必ず失敗を出します。</p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-brute">
               <img
                 src="../assets/roles/brute.webp"
                 alt="粗暴者のキャラクターイラスト"
@@ -529,7 +529,7 @@
                 <h3>粗暴者</h3>
                 <p>悪の陣営ですが、失敗を出せるのは第1～3クエストだけです。</p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-revealer">
               <img
                 src="../assets/roles/revealer.webp"
                 alt="暴露者のキャラクターイラスト"
@@ -547,7 +547,7 @@
                 <h3>暴露者</h3>
                 <p>悪の陣営です。クエストが2回失敗した後、正体が公開されます。</p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-trickster">
               <img
                 src="../assets/roles/trickster.webp"
                 alt="トリックスターのキャラクターイラスト"
@@ -571,6 +571,7 @@
       <section id="faq" class="faq">
         <div class="kicker">よくある質問</div>
         <h2>よくある質問</h2>
+        <!-- guide:faq-players -->
         <details>
           <summary>アプリやアカウントは必要ですか？</summary>
           <p>不要です。現在のブラウザで部屋のリンクを開き、ゲーム名を入力するだけです。</p>
@@ -595,11 +596,11 @@
         </div>
       </div>
     </footer>
-    <script src="../assets/js/country-codes.js?v=73"></script>
-    <script src="../config/region.js?v=73"></script>
-    <script src="../assets/js/region.js?v=73"></script>
-    <script src="../config/firebase.js?v=73"></script>
-    <script src="../assets/js/traffic.js?v=73"></script>
-    <script src="../assets/js/public-ui.js?v=73"></script>
+    <script src="../assets/js/country-codes.js?v=74"></script>
+    <script src="../config/region.js?v=74"></script>
+    <script src="../assets/js/region.js?v=74"></script>
+    <script src="../config/firebase.js?v=74"></script>
+    <script src="../assets/js/traffic.js?v=74"></script>
+    <script src="../assets/js/public-ui.js?v=74"></script>
   </body>
 </html>
