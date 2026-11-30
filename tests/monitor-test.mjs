@@ -14,6 +14,12 @@ const room=g=>({game:{host:'host',j:JSON.stringify(g)},seats:{private:{j:'SECRET
 const report=summary('ABCDE',room(game));
 assert.doesNotMatch(JSON.stringify(report),/SECRET|merlin|host|private/);
 assert.equal(summary('../bad',room(game)),null);
+// Resolved quests only, in order, with public fail-card counts; team seats and the unresolved quest stay out.
+const played=summary('ABCDE',room({...game,quests:[{r:'S',fails:0,team:['private']},{r:'F',fails:2,team:['private']},{r:'F',fails:12},{size:3},{r:'S'}]}));
+assert.equal(played.results,'SFF');assert.equal(played.fails,'029','fail counts are clamped to one digit');
+assert.doesNotMatch(JSON.stringify(played),/private|team/);
+assert.equal('results' in summary('ABCDE',room({...game,quests:[{size:2}]})),false,'no field before the first result');
+assert.equal('results' in summary('ABCDE',room({...game,quests:'bad'})),false);
 observe(db,'ABCDE',room(game),'guest');assert.equal(callbacks.length,0,'only host reports');
 observe(db,'ABCDE',room(game),'host');await drain();
 assert.equal(data.get('monitor/games/ABCDE_GAME1234').status,'play');

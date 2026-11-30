@@ -28,6 +28,9 @@ const {ref,set,get,query,orderByChild,limitToLast,runTransaction}=require(deps+'
   await assertSucceeds(get(query(ref(admin,'monitor/games'),orderByChild('started'),limitToLast(500))));
   await assertFails(set(ref(host,room),{...value,nickname:'SECRET'}));
   await assertFails(set(ref(host,room),{...value,players:20}));
+  // Public quest results: S/F per resolved quest with a matching fail-card count; nothing else.
+  await assertSucceeds(set(ref(host,room),{...value,results:'SFS',fails:'010'}));
+  for(const bad of [{results:'SFSFSF',fails:'000000'},{results:'SX',fails:'00'},{results:'SF',fails:'0'},{fails:'01'},{results:'S',fails:'a'},{results:'',fails:''}])await assertFails(set(ref(host,room),{...value,...bad}));
   await assertFails(set(ref(host,room),{...value,code:'OTHER'}));
   await assertFails(set(ref(admin,room),value));
   await assertFails(set(ref(host,'monitor/games/WRONG'),value));
