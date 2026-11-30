@@ -6,7 +6,10 @@ import {createHash} from 'node:crypto';
 const origin='https://playavalonnow.com/';
 const languages=[['en','en'],['zh-cn','zh-CN'],['zh-tw','zh-TW'],['ru','ru'],['es','es'],['pt','pt'],['vi','vi'],['ja','ja'],['ko','ko']];
 const families=['how-to-play','about','privacy-policy','terms'];
-export const publicRoutes=['',...families.flatMap(f=>languages.map(([route])=>f+'/'+route+'/'))];
+// Each non-English homepage is the game page at /?lang=<id>, with its own canonical.
+const homes=[['zh','zh-CN'],['zh-TW','zh-TW'],['ru','ru'],['es','es'],['pt','pt'],['vi','vi'],['ja','ja'],['ko','ko']];
+const homeAlternates=[['en',origin],...homes.map(([id,tag])=>[tag,origin+'?lang='+id]),['x-default',origin]];
+export const publicRoutes=['',...homes.map(([id])=>'?lang='+id),...families.flatMap(f=>languages.map(([route])=>f+'/'+route+'/'))];
 const source=file=>readFileSync(new URL('../'+file,import.meta.url));
 const requireCheck=(ok,message)=>{if(!ok)throw Error(message);};
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -27,9 +30,10 @@ function pageCheck(route,html,headers,version){
   requireCheck(get('og:url')===origin+route&&get('og:site_name')==='PlayAvalonNow','social URL/brand differs');
   for(const key of ['og:image','twitter:image'])requireCheck(get(key)===origin+'assets/social-preview.png?v='+version,'social image differs');
   requireCheck(get('twitter:card')==='summary_large_image'&&get('og:image:width')==='1200'&&get('og:image:height')==='630','social card dimensions/type differ');
-  const family=route.split('/')[0],lang=route?languages.find(([id])=>id===route.split('/')[1])?.[1]:'en';
+  const home=!route||route.startsWith('?lang='),family=route.split('/')[0];
+  const lang=home?(route?homes.find(([id])=>route==='?lang='+id)?.[1]:'en'):languages.find(([id])=>id===route.split('/')[1])?.[1];
   requireCheck(tags(html,'html')[0]?.lang===lang,'HTML language differs');
-  const expected=route?[...languages.map(([id,tag])=>[tag,origin+family+'/'+id+'/']),['x-default',origin+family+'/en/']]:[['en',origin],['x-default',origin]];
+  const expected=home?homeAlternates:[...languages.map(([id,tag])=>[tag,origin+family+'/'+id+'/']),['x-default',origin+family+'/en/']];
   const actual=links.filter(l=>l.rel==='alternate'&&l.hreflang);
   requireCheck(actual.length===expected.length&&expected.every(([tag,url])=>actual.filter(l=>l.hreflang===tag&&l.href===url).length===1),'language alternates differ');
   const versions=[...html.matchAll(/\?v=(\d+)/g)].map(m=>m[1]);
@@ -67,7 +71,7 @@ export async function checkPublicSite({fetcher=fetch,attempts=3,retryMs=5000,sle
   function add(url,validate,status=200,extensionless=false){checks.push({url,validate,status,extensionless});}
   function html(route){add(origin+route,async r=>{requireCheck(/text\/html/i.test(r.headers.get('content-type')||''),'HTML content type differs');pageCheck(route,await r.text(),r.headers,version);});}
   publicRoutes.forEach(html);
-  add(origin+'?lang=zh&utm_source=healthcheck',async r=>pageCheck('',await r.text(),r.headers,version));
+  add(origin+'?lang=zh&utm_source=healthcheck',async r=>pageCheck('?lang=zh',await r.text(),r.headers,version));
   add(origin+'robots.txt',async r=>{const text=await r.text();requireCheck(/^User-agent:\s*\*/mi.test(text)&&/^Sitemap:\s*https:\/\/playavalonnow.com\/sitemap.xml\s*$/mi.test(text),'robots sitemap/agent differs');requireCheck(!/^Disallow:\s*\/\s*$/mi.test(text),'robots blocks root');});
   add(origin+'sitemap.xml',async r=>{const urls=[...((await r.text()).matchAll(/<loc>([^<]+)<\/loc>/g))].map(m=>m[1]);requireCheck(urls.length===publicRoutes.length&&new Set(urls).size===urls.length&&publicRoutes.every(route=>urls.includes(origin+route)),'sitemap URL set differs');});
   for(const file of ['ui-preview.html','social-preview.html','render-stability.html'])add(origin+'dev/'+file,async r=>{requireCheck(tags(await r.text(),'meta').some(m=>m.name==='robots'&&/\bnoindex\b/i.test(m.content)),'developer page lacks noindex');},200,true);

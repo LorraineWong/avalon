@@ -1,5 +1,6 @@
 /* Country-only metadata endpoint. Does not read/log IPs or persist requests. */
 import '../site/assets/js/country-codes.js';
+const homeRoutes={zh:'zh-cn','zh-TW':'zh-tw',ru:'ru',es:'es',pt:'pt',vi:'vi',ja:'ja',ko:'ko'};
 export default {
   async fetch(request,env){
     const url=new URL(request.url);
@@ -19,6 +20,15 @@ export default {
     }
     // The operator UI is reachable only through its own host.
     if(/^\/ops-/.test(url.pathname))return new Response('Not found',{status:404,headers:{'content-type':'text/plain; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex'}});
+    // Per-language homepages are build outputs addressed only as /?lang=<id>, never by their own path.
+    if(url.pathname==='/_home'||url.pathname.startsWith('/_home/'))return new Response('Not found',{status:404,headers:{'content-type':'text/plain; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex'}});
+    if((url.pathname==='/'||url.pathname==='/index.html')&&['GET','HEAD'].includes(request.method)){
+      const route=homeRoutes[url.searchParams.get('lang')];
+      if(route){
+        const asset=await env.ASSETS.fetch(new Request(new URL('/_home/'+route+'/',url),request));
+        if(asset.ok||asset.status===304)return asset;
+      }
+    }
     if(url.pathname!=='/api/region')return env.ASSETS.fetch(request);
     const headers={'content-type':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'};
     if(!['GET','HEAD'].includes(request.method))return new Response(JSON.stringify({error:'method_not_allowed'}),{status:405,headers:{...headers,allow:'GET, HEAD'}});
