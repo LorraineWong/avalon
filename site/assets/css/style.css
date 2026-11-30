@@ -831,3 +831,5 @@ button.me-id:hover,button.me-role:hover,button.me-id:focus-visible,button.me-rol
 .qr-modal .qr-sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain}
 .qr-modal .qr-close{position:sticky;top:0;align-self:flex-end;margin-top:-12px;margin-bottom:-22px;z-index:1;background:var(--surface)}
 .qr-modal .qr-close{min-width:44px;min-height:44px}
+/* Module illustrations are centred on the object rather than a face. */
+.module-tile-art{object-position:50% 40%}

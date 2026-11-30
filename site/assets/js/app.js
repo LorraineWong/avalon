@@ -51,6 +51,8 @@ const side = r => ROLE_META[r] ? ROLE_META[r].side : null;
 // Image descriptions only; these helpers do not affect role assignment or game state.
 const artAlt = (key, name) => esc((LOCALES ? extra(key) : '{name}').replace('{name}', name));
 const brandAlt = () => esc(LOCALES ? extra('brandAlt') : 'PlayAvalonNow logo');
+// Module tiles use the same illustrations as the guide's module cards.
+const moduleArt = (name, label) => '<img class="tile-art module-tile-art" src="assets/modules/'+name+'.webp" alt="'+artAlt('artAlt', label)+'" loading="lazy">';
 const roleArt = (r, cls='role-art') => '<img class="'+cls+'" src="'+ROLE_META[r].art+'" alt="'+artAlt('roleArtAlt', rName(r))+'" loading="lazy">';
 
 /* ================= Rules ================= */
@@ -1234,8 +1236,8 @@ function viewLobby(){
   const modules=tile('merlin','merlin',t('optMerlin'),t('optMerlinD'),'neutral')
     +tile('lancelot','lancelotGood',t('optLancelot'),t('optLancelotD'),'neutral')
     +tile('lancelotSwitch','lancelotEvil',t('optLancelotSwitch'),t('optLancelotSwitchD'),'neutral')
-    +'<button class="rt neutral'+(st.lady?' on':'')+'" '+(host?'data-set="lady" '+(S.ui.busy?'disabled':''):'disabled')+'><span class="lady-art">'+ic('droplet')+'</span><span><b>'+t('optLady')+'</b><span>'+t('optLadyD')+'</span></span></button>'
-    +'<button class="rt neutral'+(st.excalibur?' on':'')+'" '+(host?'data-set="excalibur" '+(S.ui.busy?'disabled':''):'disabled')+'><span class="lady-art">'+ic('sword')+'</span><span><b>'+t('optExcalibur')+'</b><span>'+t('optExcaliburD')+'</span></span></button>';
+    +'<button class="rt neutral'+(st.lady?' on':'')+'" '+(host?'data-set="lady" '+(S.ui.busy?'disabled':''):'disabled')+'>'+moduleArt('lady-of-the-lake',t('optLady'))+'<span><b>'+t('optLady')+'</b><span>'+t('optLadyD')+'</span></span></button>'
+    +'<button class="rt neutral'+(st.excalibur?' on':'')+'" '+(host?'data-set="excalibur" '+(S.ui.busy?'disabled':''):'disabled')+'>'+moduleArt('excalibur',t('optExcalibur'))+'<span><b>'+t('optExcalibur')+'</b><span>'+t('optExcaliburD')+'</span></span></button>';
   const need=Math.max(0,5-n), away=need?[]:offlineSeated();
   const awayNote=away.length?'<span class="lobby-offline">'+(away.length===1?extra('lobbyOfflineOne'):extra('lobbyOfflineMany').replace('{0}',away.length))+'</span>':'';
   const status='<div class="lobby-status'+(need?'':away.length?' ready has-offline':' ready')+'"><b>'+(need?(need===1?t('lobbyNeedOne'):t('lobbyNeed',need)):t(host?'lobbyReadyHost':'lobbyReady'))+'</b>'+awayNote+'<span>'+t('lobbySteps')+'</span></div>';
