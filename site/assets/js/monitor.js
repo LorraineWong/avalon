@@ -20,7 +20,8 @@ window.AvalonMonitor = (() => {
       // Rebuild through the public-field allowlist; never restore a raw room snapshot.
       const settings=Object.fromEntries(String(v.modules||'').split(',').map(k=>[k,true]));
       const seats=Object.fromEntries(Array.from({length:v.players},(_,i)=>[i,{}]));
-      const value=summary(code,{game:{j:JSON.stringify({...v,n:v.players,q:v.quest,att:v.attempt,settings})},seats});
+      const quests=/^[SF]{1,5}$/.test(v.results||'')?[...v.results].map((r,i)=>({r,fails:Number(String(v.fails||'')[i])||0})):[];
+      const value=summary(code,{game:{j:JSON.stringify({...v,n:v.players,q:v.quest,att:v.attempt,settings,quests})},seats});
       if(!value)continue;
       const work={db,code,pid,value,at:item.at,id:code+':'+JSON.stringify(value)};
       if(!outbox.has(work.id)){outbox.set(work.id,work);milestones.push(work);}
@@ -29,6 +30,13 @@ window.AvalonMonitor = (() => {
   }
   // Rooms hosted from the owner's marked browser (?internal=on) are flagged so the dashboard can leave them out.
   function internalHost(){try{return localStorage.getItem('lwav.internal')==='1';}catch{return false;}}
+  // Resolved quests in order: 'S'/'F' per quest and the public fail-card count (0–9) per quest.
+  // Stops at the first unresolved quest; team members and every other quest detail stay out.
+  function questResults(g){
+    let results='',fails='';
+    for(const x of (Array.isArray(g.quests)?g.quests:[]).slice(0,5)){if(x?.r!=='S'&&x?.r!=='F')break;results+=x.r;fails+=String(Math.max(0,Math.min(9,Math.trunc(Number(x.fails))||0)));}
+    return results?{results,fails}:{};
+  }
   function summary(code,room){
     let g;try{g=JSON.parse(room.game.j);}catch{return null;}
     if(!valid(code)||!['lobby','play','end'].includes(g.status))return null;
@@ -38,7 +46,7 @@ window.AvalonMonitor = (() => {
       created:Number(g.created)||Date.now(),lobbyStarted,previousGid:/^[A-Z0-9]{8}$/.test(g.previousGid||'')?g.previousGid:'',
       started:Number(g.started)||0,ended:Number(g.ended)||0,expires:Number(g.expires)||Date.now(),
       step:String(g.step||'lobby').replace(/[^A-Za-z0-9:_-]/g,'').slice(0,128),winner:['good','evil'].includes(g.winner)?g.winner:'',
-      modules:modules.filter(k=>g.settings?.[k]).join(','),version:VERSION,quest:Math.max(0,Math.min(4,Number(g.q)||0)),attempt:Math.max(0,Math.min(5,Number(g.att)||0)),...(internalHost()?{internal:true}:{})};
+      modules:modules.filter(k=>g.settings?.[k]).join(','),version:VERSION,quest:Math.max(0,Math.min(4,Number(g.q)||0)),attempt:Math.max(0,Math.min(5,Number(g.att)||0)),...questResults(g),...(internalHost()?{internal:true}:{})};
   }
   function schedule(){if((pending||milestones.length||healthPending.size)&&!timer&&!busy)timer=setTimeout(flush,Math.max(1000,retryAt-Date.now()));}
   async function writeHealth(){

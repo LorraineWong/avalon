@@ -229,3 +229,9 @@ html.is-scrolling:has(>body.operator),.operator .is-scrolling,.operator *:hover{
 /* v68: the hovered phase is outlined rather than backed by a band that hides pale segments. */
 .operator .phase-track [data-tip]:hover .chart-hit,.operator .phase-track [data-tip]:focus-visible .chart-hit{fill:transparent;stroke:none}
 .operator .phase-track [data-tip]:hover .seg,.operator .phase-track [data-tip]:focus-visible .seg{stroke:var(--accent);stroke-width:1.5}
+/* v69: quest results as ✓/✗ marks and a per-quest failure rate. */
+.operator .quest-marks{display:inline-flex;gap:4px;vertical-align:middle}
+.operator .quest-marks i{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;font:600 12px/1 var(--av-font);font-style:normal}
+.operator .quest-marks i.ok{color:var(--good-ink);background:color-mix(in srgb,var(--good-ink) 16%,transparent)}
+.operator .quest-marks i.fail{color:var(--evil-ink);background:color-mix(in srgb,var(--evil-ink) 16%,transparent)}
+.operator .cohort-cell.fail-rate{background:color-mix(in srgb,var(--evil-ink) calc(var(--level,0) * 45%),var(--surface-inset))}

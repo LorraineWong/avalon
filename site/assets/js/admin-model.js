@@ -99,7 +99,10 @@ window.AvalonAdminModel = (() => {
     const lobbyGames=new Set(Object.values(lobbies).filter(l=>l.gid).map(l=>l.code+'_'+l.gid));
     // First lobbies only: a rematch lobby is already full, so it would hide how long a new room waits.
     const fresh=ls.filter(l=>!l.previousGid),readyWaits=fresh.filter(l=>l.readyAt>=l.created&&l.readyAt>0).map(l=>(l.readyAt-l.created)/60000),startWaits=fresh.filter(l=>l.started>=l.created&&l.started>0).map(l=>(l.started-l.created)/60000);
-    return {waits:{ready:quantiles(readyWaits),start:quantiles(startWaits)},games:gs,lobbies:ls,started:gs.length,done:done.length,median,waitMedian:waiting.length?(waiting[Math.floor((waiting.length-1)/2)]+waiting[Math.floor(waiting.length/2)])/2:null,
+    // Quest outcomes from games that reported them: per quest, how many were played, failed and the fail cards.
+    const resulted=gs.filter(g=>typeof g.results==='string'&&/^[SF]{1,5}$/.test(g.results));
+    const questStats=[0,1,2,3,4].map(i=>{const rows=resulted.filter(g=>g.results.length>i),failed=rows.filter(g=>g.results[i]==='F');return {played:rows.length,failed:failed.length,cards:failed.reduce((n,g)=>n+(Number(String(g.fails||'')[i])||0),0)};});
+    return {questStats,waits:{ready:quantiles(readyWaits),start:quantiles(startWaits)},games:gs,lobbies:ls,started:gs.length,done:done.length,median,waitMedian:waiting.length?(waiting[Math.floor((waiting.length-1)/2)]+waiting[Math.floor(waiting.length/2)])/2:null,
       good:done.filter(g=>g.winner==='good').length,completion:gs.length?done.length/gs.length:null,
       rematches:done.filter(g=>followed.has(g.code+'_'+g.gid)).length,
       funnel:[ls.length,ls.filter(l=>l.readyAt>0).length,ls.filter(l=>l.started>0).length,ls.filter(l=>l.ended>0).length],

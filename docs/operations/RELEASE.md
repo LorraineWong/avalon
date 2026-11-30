@@ -536,3 +536,16 @@ hovered. Every quest in the phase track gets a boundary line, with its label
 shortened to the bare number when quests sit close together. Proposal segments use
 a colour distinct from the background in both themes, and the hovered phase is
 outlined. Runtime/cache version is v68.
+
+## v69 quest results
+
+The host's public game summary now carries `results` (one `S`/`F` per resolved
+quest, in order, at most five) and `fails` (the public fail-card count per resolved
+quest, one digit each) on `monitor/rooms` and `monitor/games`. Team members and
+every other quest detail stay out. The rules accept both fields only as optional,
+well-formed strings of equal length, so older clients keep working. **Deploy the
+rules before the client**: the previous rules reject unknown fields, and a client
+that sends them would have every summary write refused. The dashboard shows ✓/✗
+per quest in the game list and phase timeline and a per-quest fail rate under
+game analysis. Only games started after release have results. Runtime/cache
+version is v69.
