@@ -1,6 +1,6 @@
 # Privacy Notice
 
-Last updated: 14 November 2026
+Last updated: 30 November 2026
 
 Avalon Online is a free, unofficial fan project. It does not require an email address or a registered player account.
 
@@ -15,7 +15,7 @@ The site uses Firebase Anonymous Authentication and Realtime Database. It proces
 
 The browser stores the player's role-decryption private key, nickname, language preference, last room code, and private deduction notes in `localStorage`. Private notes are not uploaded to Firebase or shared with the host or other players. Anyone with access to the same device and browser may still see them. Players can clear notes for the current game from the notes panel or remove the site's browser data. Do not put sensitive information in notes or use it as a nickname.
 
-Rooms created by current versions carry a 72-hour expiry marker. Completed games use a 24-hour marker. When the host reconnects to an expired room, the host client removes the room data. Old data may also be deleted during maintenance; expiry is not a guaranteed archival or deletion service.
+A room nobody else has joined expires 6 hours after its host was last there; a lobby someone has joined, or one opened for a rematch, expires after 24 hours; a game in progress uses a 72-hour marker and a completed game a 24-hour marker. When the host reconnects to an expired room, the host client removes the room data. Old data may also be deleted during maintenance; expiry is not a guaranteed archival or deletion service.
 
 The site does not contain advertising trackers and does not sell player data. Firebase and the web-font provider may process necessary network information, such as IP addresses, under their own privacy policies.
 
@@ -37,7 +37,7 @@ This policy may be updated; the last-updated date reflects changes. For private 
 
 # 隐私说明
 
-最后更新：2026 年 11 月 14 日
+最后更新：2026 年 11 月 30 日
 
 Avalon Online 是免费的非官方粉丝作品，不要求邮箱或正式注册账号。
 
@@ -45,7 +45,7 @@ Avalon Online 是免费的非官方粉丝作品，不要求邮箱或正式注册
 
 浏览器会在 `localStorage` 中保存身份解密私钥、昵称、语言偏好、上次房间号和私人推理笔记。私人笔记不会上传 Firebase，也不会分享给房主或其他玩家；但能使用同一设备和浏览器的人仍可能看到它们。玩家可以在笔记面板清空本局笔记，或清除网站的浏览器资料。请不要在昵称或笔记中填写敏感资料。
 
-当前版本创建的房间带有 72 小时有效期标记；已结束的游戏使用 24 小时标记。房主再次连接到过期房间时，房主客户端会删除房间资料。维护期间也可能删除旧资料；有效期不构成保证归档或准时删除的服务。
+只有房主一人、无人加入的房间在房主最后一次在场 6 小时后过期；有人加入过或再来一局的大厅为 24 小时；进行中的游戏使用 72 小时标记，已结束的游戏使用 24 小时标记。房主再次连接到过期房间时，房主客户端会删除房间资料。维护期间也可能删除旧资料；有效期不构成保证归档或准时删除的服务。
 
 网站不包含广告追踪器，也不会出售玩家资料。Firebase 与网页字体服务可能根据各自政策处理 IP 地址等必要网络资料。
 

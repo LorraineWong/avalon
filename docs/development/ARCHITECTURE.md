@@ -59,7 +59,10 @@ Fields in `game.j` that matter most:
 - `order`, `pubs`, `nicks`, `n` — seating, public keys, and names frozen at game start.
 - `q`, `att`, `leader`, `team`, `quests`, `rounds` — quest index, proposal attempt, and history.
 - `settings`, `lady`, `lancelot`, `excaliburHolder`, `revealed`, `events` — optional modules and public events. `lancelot` contains drawn cards only; the future deck and its history offset live in the encrypted host master payload.
-- `expires` — expiry marker: 72 hours for a room, 24 hours after a game ends.
+- `expires` — expiry marker: 6 hours for a lobby only its host has joined (refreshed while
+  the host is there), 24 hours once anyone else joined or after a rematch, 72 hours for a
+  game in progress and 24 hours after a game ends. `joined: 1` records that a second
+  player sat down in this lobby.
 - `roles`, `winner`, `reason` — filled in only when the game ends.
 
 ### Phases

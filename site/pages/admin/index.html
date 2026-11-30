@@ -9,20 +9,20 @@
   <title>Avalon · Operations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site-shell.css?v=65">
-  <link rel="stylesheet" href="../assets/css/theme.css?v=65">
-  <link rel="stylesheet" href="./_/style.css?v=65">
+  <link rel="stylesheet" href="../assets/css/site-shell.css?v=66">
+  <link rel="stylesheet" href="../assets/css/theme.css?v=66">
+  <link rel="stylesheet" href="./_/style.css?v=66">
   <script defer src="../vendor/firebase-app-compat.js"></script>
   <script defer src="../vendor/firebase-auth-compat.js"></script>
   <script defer src="../vendor/firebase-database-compat.js"></script>
   <script defer src="../vendor/firebase-app-check-compat.js"></script>
-  <script defer src="../config/app-check.js?v=65"></script>
-  <script defer src="../assets/js/app-check.js?v=65"></script>
-  <script defer src="./_/config.js?v=65"></script>
-  <script defer src="./_/copy.js?v=65"></script>
-  <script defer src="../assets/js/country-codes.js?v=65"></script>
-  <script defer src="./_/model.js?v=65"></script>
-  <script defer src="./_/console.js?v=65"></script>
+  <script defer src="../config/app-check.js?v=66"></script>
+  <script defer src="../assets/js/app-check.js?v=66"></script>
+  <script defer src="./_/config.js?v=66"></script>
+  <script defer src="./_/copy.js?v=66"></script>
+  <script defer src="../assets/js/country-codes.js?v=66"></script>
+  <script defer src="./_/model.js?v=66"></script>
+  <script defer src="./_/console.js?v=66"></script>
 </head>
 <body class="operator">
   <header class="operator-header"><a href="https://playavalonnow.com/" class="av-brand"><img src="../assets/brand-mark-dark.svg" id="mark" alt="" width="36" height="40"><span><b>AVALON</b><small data-copy="readOnly"></small></span></a><div class="tools"><select id="language" aria-label="Language"></select><button id="theme" class="icon-button" aria-label="Theme"><span data-icon="sun"></span></button><button id="logout" class="icon-button" hidden><span data-icon="logout"></span></button></div></header>
@@ -49,14 +49,16 @@
               <button id="apply-dates" class="primary" data-copy="apply"></button>
             </div>
             <button id="refresh" class="refresh-button"><span data-icon="refresh"></span><span data-copy="refresh"></span></button>
+            <label class="filter-field zone-field" for="zone"><span data-copy="zoneLabel"></span><select id="zone"></select></label>
           </div>
-          <div class="toolbar-meta"><span id="date-pending" class="note" hidden data-copy="pendingFilter"></span><span id="updated" class="note"></span></div>
+          <div class="toolbar-meta"><span id="date-pending" class="note" hidden data-copy="pendingFilter"></span><span class="note" id="zone-note"></span><span id="updated" class="note"></span></div>
         </div>
         <div class="coverage-row" id="coverage-row"><div id="coverage" class="coverage" role="status"></div><button id="more" data-copy="more" hidden></button><details class="data-notes"><summary><span data-icon="info"></span><span data-copy="coverage"></span></summary><div><p data-copy="scopeV2"></p><p data-copy="trafficHint"></p><p data-copy="pvDefinition"></p><p data-copy="sessionDefinition"></p><p data-copy="clickDefinition"></p></div></details></div>
         <section data-panel="overview">
           <div id="metrics" class="metrics"></div><div id="live-strip" class="live-strip"></div>
-          <section class="panel traffic-feature"><div class="section-head"><h2 data-copy="trafficTrend"></h2><button class="text-action" data-go="traffic"><span data-copy="traffic"></span><span data-icon="arrow"></span></button></div><div id="overview-traffic"></div></section>
-          <div class="two-column"><section class="panel"><h2 data-copy="trend"></h2><div id="trend"></div></section><section class="panel"><h2 data-copy="funnel"></h2><div id="funnel"></div><p class="note" data-copy="countsHint"></p></section></div>
+          <div class="two-column equal"><section class="panel"><h2 data-copy="insightsTitle"></h2><div id="insights"></div></section><section class="panel"><h2 data-copy="roomFunnel"></h2><div id="funnel"></div><p class="note" data-copy="funnelHint"></p></section></div>
+          <section class="panel"><div class="section-head"><h2 data-copy="recentTables"></h2><button class="text-action" data-go="analysis"><span data-copy="analysis"></span><span data-icon="arrow"></span></button></div><div id="recent-tables"></div></section>
+          <div class="two-column equal"><section class="panel traffic-feature"><div class="section-head"><h2 data-copy="sessionTrend"></h2><button class="text-action" data-go="traffic"><span data-copy="traffic"></span><span data-icon="arrow"></span></button></div><div id="overview-traffic"></div></section><section class="panel"><h2 data-copy="trend"></h2><div id="trend"></div></section></div>
           <section class="panel"><h2 data-copy="alerts"></h2><p class="note" data-copy="alertHint"></p><div id="alerts"></div></section>
         </section>
         <section data-panel="traffic" hidden>
@@ -64,7 +66,7 @@
           <section class="panel"><h2 data-copy="trafficTrend"></h2><div id="traffic-trend"></div></section>
           <div class="two-column equal"><section class="panel"><h2 data-copy="pageRanking"></h2><div id="page-ranking"></div></section><section class="panel"><h2 data-copy="sources"></h2><div id="sources"></div></section></div>
           <section class="panel"><h2 data-copy="clickRanking"></h2><div id="click-ranking"></div></section>
-          <div class="two-column equal"><section class="panel"><h2 data-copy="eventResults"></h2><div id="event-results"></div></section><section class="panel"><h2 data-copy="screens"></h2><div id="screens"></div></section></div>
+          <div class="two-column equal"><section class="panel"><h2 data-copy="flowsTitle"></h2><p class="note" data-copy="flowHint"></p><div id="event-results"></div></section><section class="panel"><h2 data-copy="screens"></h2><div id="screens"></div></section></div>
           <div class="two-column equal"><section class="panel"><h2 data-copy="returningTitle"></h2><p class="note" data-copy="returningHint"></p><div id="returning"></div></section><section class="panel"><h2 data-copy="languagesTitle"></h2><div id="languages"></div></section></div>
           <section class="panel internal-device"><h2 data-copy="internalTitle"></h2><p class="note" data-copy="internalHint"></p><div class="internal-links"><a class="text-action" href="https://playavalonnow.com/?internal=on" target="_blank" rel="noopener" data-copy="internalOn"></a><a class="text-action" href="https://playavalonnow.com/?internal=off" target="_blank" rel="noopener" data-copy="internalOff"></a></div></section>
         </section>
@@ -74,14 +76,14 @@
           <div class="two-column equal"><section class="panel"><h2 data-copy="liveOrigins"></h2><div id="live-origins"></div></section><section class="panel"><h2 data-copy="gameOrigins"></h2><p class="note" data-copy="gameCountryHint"></p><div id="game-origins"></div></section></div>
         </section>
         <section data-panel="rooms" hidden>
-          <section class="panel"><div class="section-head"><h2 data-copy="rooms"></h2><div class="filters"><label><span data-copy="filter"></span><input id="filter" maxlength="8" placeholder="ABCD" autocomplete="off"></label><select id="room-state" aria-label="State"><option value="" data-copy="allStates"></option><option value="lobby" data-copy="lobby"></option><option value="play" data-copy="play"></option><option value="end" data-copy="end"></option><option value="suspected" data-copy="suspected"></option></select></div></div><p class="note" data-copy="staleHint"></p><div id="rooms"></div></section>
+          <section class="panel"><div class="section-head"><h2 data-copy="rooms"></h2><div class="filters"><label><span data-copy="filter"></span><input id="filter" maxlength="8" placeholder="ABCD" autocomplete="off"></label><select id="room-state" aria-label="State"><option value="" data-copy="activeRooms"></option><option value="all" data-copy="allStates"></option><option value="lobby" data-copy="lobby"></option><option value="play" data-copy="play"></option><option value="end" data-copy="end"></option><option value="suspected" data-copy="suspected"></option><option value="state_unfilled" data-copy="state_unfilled"></option><option value="state_closed" data-copy="state_closed"></option><option value="state_empty" data-copy="state_empty"></option></select></div></div><p class="note" data-copy="staleHint"></p><div id="rooms"></div></section>
         </section>
         <section data-panel="analysis" hidden>
           <div id="quality" class="metrics"></div>
+          <section class="panel"><div class="section-head"><h2 data-copy="tablesTitle"></h2><select id="game-players" aria-label="Players"><option value="" data-copy="allPlayers"></option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div><p class="note" data-copy="tablesHint"></p><div id="tables"></div></section>
           <div class="two-column"><section class="panel"><h2 data-copy="partySize"></h2><p class="note" data-copy="sizeHint"></p><div id="distribution"></div></section><section class="panel"><h2 data-copy="hours"></h2><div id="hours"></div></section></div>
           <div class="two-column equal"><section class="panel"><h2 data-copy="lobbyFillTitle"></h2><p class="note" data-copy="lobbyFillHint"></p><div id="lobby-fill"></div></section><section class="panel"><h2 data-copy="stalledTitle"></h2><p class="note" data-copy="stalledHint"></p><div id="stalled"></div></section></div>
           <section class="panel"><h2 data-copy="moduleUse"></h2><div id="modules"></div></section>
-          <section class="panel"><div class="section-head"><h2 data-copy="games"></h2><select id="game-players" aria-label="Players"><option value="" data-copy="allPlayers"></option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div><div id="games"></div></section>
         </section>
         <section data-panel="health" hidden>
           <div id="health-metrics" class="metrics"></div><p class="note" data-copy="healthScope"></p>
@@ -92,7 +94,7 @@
       </div>
     </main>
   </div>
-  <dialog id="room-dialog" aria-labelledby="detail-title"><div class="dialog-head"><h2 id="detail-title"></h2><button id="close-dialog" class="icon-button" aria-label="Close"><span data-icon="close"></span></button></div><div id="detail-summary"></div><h3 data-copy="peopleOrigin"></h3><div id="detail-countries"></div><h3 data-copy="timeline"></h3><p class="note" data-copy="timelineHint"></p><div id="timeline" aria-live="polite"></div></dialog>
+  <dialog id="room-dialog" aria-labelledby="detail-title"><div class="dialog-head"><h2 id="detail-title"></h2><button id="close-dialog" class="icon-button" aria-label="Close"><span data-icon="close"></span></button></div><div id="detail-summary"></div><div class="table-only"><h3 data-copy="timelineChart"></h3><div id="table-gantt"></div><h3 data-copy="gamesLabel"></h3><div id="table-games"></div></div><h3 data-copy="peopleOrigin"></h3><div id="detail-countries"></div><div class="room-only"><h3 data-copy="timeline"></h3><p class="note" data-copy="timelineHint"></p><div id="timeline" aria-live="polite"></div></div></dialog>
   <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
 </body>
 </html>
