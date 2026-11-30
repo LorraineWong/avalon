@@ -7,14 +7,14 @@
 | `site/language/`                                                        | All nine guide languages, base game dictionaries, supplemental locale data, project copy and shared privacy additions |
 | `site/pages/`                                                           | Privacy, unofficial notice and support page source                                                                     |
 | `site/assets/js/`, `site/assets/css/`                                   | First-party runtime behavior and ordered styles                                                                        |
-| `site/assets/roles/`, other image files                                 | Illustrations and brand assets, excluded from MIT                                                                      |
+| `site/assets/roles/`, other image files                                 | Illustrations and brand assets, excluded from AGPL                                                                    |
 | `site/vendor/`                                                          | Unmodified upstream Firebase and QRCode libraries                                                                      |
 | `site/config/`                                                          | Public browser configuration, including the App Check site key; never credentials or debug tokens                      |
 | `site/pwa/`                                                             | Service worker and web manifest                                                                                        |
 | `site/meta/`                                                            | Sitemap, robots and confirmed domain metadata                                                                          |
 | `scripts/`                                                              | Dependency-free static publication mapping and packaging                                                               |
 | `config/`                                                               | Deployment/tool configuration; Cloudflare's assets path points to generated `dist/`                                    |
-| `docs/development/`, `docs/game/`, `docs/operations/`, `docs/policies/` | Maintainer documentation grouped by purpose                                                                            |
+| `docs/development/`, `docs/game/`, `docs/policies/` | Maintainer documentation grouped by purpose                                                                            |
 | `firebase/`                                                             | Normal and standby emergency database rules                                                                            |
 | `tests/`, `dev/`                                                        | Offline regressions and fake-backend UI preview                                                                        |
 | `.github/`                                                              | CI, Pages publication, issue/PR templates, sponsorship and private security reporting                                  |
@@ -44,7 +44,7 @@ python3 -m http.server 4173 --directory dist
 | `site/language/locales.js`       | `/assets/js/locales.js` |
 | `site/pages/support/index.html`  | `/support/`             |
 | `site/pwa/service-worker.js`     | `/service-worker.js`    |
-| `docs/operations/RELEASE.md`     | `/docs/RELEASE.md`      |
+| `docs/development/RELEASE.md`    | `/docs/RELEASE.md`      |
 
 This preserves existing bookmarks while keeping the source tree compact.
 HTML references use the public layout, so open the packaged site, not a source
@@ -75,7 +75,7 @@ entries and deterministic output separately.
 - Current cloud configuration must be observed separately; source files alone
   are not proof that a provider is registered, enforced or receiving traffic.
 
-Code/docs remain MIT. Image exclusions in
+Code/docs are AGPL-3.0-or-later (MIT before 30 November 2026). Image exclusions in
 [the image licence](../../site/assets/LICENSE.md), [NOTICE](../../NOTICE) and
 [third-party notices](../policies/THIRD_PARTY_NOTICES.md) are unchanged.
 

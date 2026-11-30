@@ -14,8 +14,8 @@ export const entries=[
  ['site/pwa/service-worker.js','service-worker.js'],['site/pwa/manifest.webmanifest','manifest.webmanifest'],
  ['site/meta/robots.txt','robots.txt'],['site/meta/sitemap.xml','sitemap.xml'],['dev','dev'],
  ['docs/README.md','docs/README.md'],['docs/licenses','docs/licenses'],['docs/screenshots','docs/screenshots'],
- ...['development','game','operations','policies'].flatMap(group=>readdirSync(path.join(repositoryRoot,'docs',group)).filter(name=>name.endsWith('.md')).map(name=>['docs/'+group+'/'+name,'docs/'+name])),
- ...[...readmes,'CONTRIBUTING.md','AGENTS.md','CLAUDE.md','LICENSE','NOTICE'].map(name=>[name,name]),
+ ...['development','game','policies'].flatMap(group=>readdirSync(path.join(repositoryRoot,'docs',group)).filter(name=>name.endsWith('.md')).map(name=>['docs/'+group+'/'+name,'docs/'+name])),
+ ...[...readmes,'CONTRIBUTING.md','LICENSE','NOTICE'].map(name=>[name,name]),
  // Keep the previously published Chinese README URL without a root source file.
  ['docs/readme/zh-CN.md','README.zh-CN.md']
 ];

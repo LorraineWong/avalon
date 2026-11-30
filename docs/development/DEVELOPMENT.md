@@ -48,8 +48,8 @@ For UI changes, check both themes and languages at desktop and mobile widths, in
 GitHub Pages publishes the `dist/` artifact from `main` through the pinned Pages workflow. The preparation step copies static sources without compilation or dependency installation. Versioned shell assets and the service-worker cache identifier must change together when shipping UI updates.
 
 Submit changes through a pull request, wait for `Offline tests`, then squash
-merge. See the [release checklist](../operations/RELEASE.md) for deployment verification,
-rollback and the remaining launch limitations. Documentation-only and CI-only
+merge. See the [release checklist](RELEASE.md) for deployment verification,
+publication and rollback. Documentation-only and CI-only
 changes do not require a shell asset version bump.
 
 ## File organisation

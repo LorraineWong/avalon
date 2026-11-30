@@ -49,7 +49,7 @@ Se agradecen informes reproducibles, PR de alcance concreto y mejoras de traducc
 
 ## Proyecto y licencias
 
-Código y documentación: [MIT](../../LICENSE). Las imágenes [quedan excluidas](../../site/assets/LICENSE.md); consulta [NOTICE](../../NOTICE). Los derechos del juego original y las licencias de terceros se tratan por separado.
+Código y documentación: [AGPL-3.0](../../LICENSE). Las imágenes [quedan excluidas](../../site/assets/LICENSE.md); consulta [NOTICE](../../NOTICE). Los derechos del juego original y las licencias de terceros se tratan por separado.
 
 El juego de mesa original The Resistance: Avalon fue diseñado por Don Eskridge y publicado por Indie Boards & Cards. [Juego de mesa oficial](https://indieboardsandcards.com/our-games/the-resistance-avalon/).
 
