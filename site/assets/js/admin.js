@@ -41,6 +41,9 @@
   const minutes=n=>n==null?'—':new Intl.NumberFormat(lang,{style:'unit',unit:'minute',unitDisplay:'short',maximumFractionDigits:1}).format(n);
   const percent=(a,b)=>b?new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(a/b)+' · '+num(a)+' / '+num(b):'— · 0 / 0';
   const pct=x=>new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(x);
+  const validResults=g=>typeof g?.results==='string'&&/^[SF]{1,5}$/.test(g.results);
+  // One mark per resolved quest: ✓ success, ✗ failure, with the fail-card count in the label.
+  function questMarks(g){if(!validResults(g))return '';return '<span class="quest-marks" role="img" aria-label="'+esc([...g.results].map((r,i)=>t('questShort').replace('{0}',i+1)+' '+t(r==='S'?'questSuccess':'questFail')).join(' · '))+'">'+[...g.results].map((r,i)=>'<i class="'+(r==='S'?'ok':'fail')+'" title="'+esc(t('questShort').replace('{0}',i+1)+' · '+t(r==='S'?'questSuccess':'questFail')+(r==='F'?' · '+t('failCards').replace('{0}',num(Number(String(g.fails||'')[i])||0)):''))+'">'+(r==='S'?'✓':'✗')+'</i>').join('')+'</span>';}
   const date=at=>at?new Intl.DateTimeFormat(lang,{timeZone:M.zone(),month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(at):'—';
   const phase=r=>copy[lang]['phase_'+r.phase]||t('unknown');
   const empty=()=>'<p class="empty">'+esc(t('empty'))+'</p>';
@@ -200,6 +203,8 @@
     html('quality',ratioMetric('completion',report.done,report.started)+metric('median',minutes(report.median),report.untimed?t('untimedNote').replace('{0}',num(report.untimed)):'')+ratioMetric('goodRate',report.good,known.length)+metric('perTable',report.perTable==null?'—':num(report.perTable),report.played?t('mostGamesNote').replace('{0}',num(report.mostGames)):''));
     const sizes=[5,6,7,8,9,10].filter(k=>report.distribution[k]);
     html('distribution',sizes.length?'<div class="party-sizes">'+sizes.map(k=>{const count=report.distribution[k];return '<div class="party-size"><b>'+esc(t('sizeGame').replace('{0}',k))+'</b><span>'+esc(t('gameCountValue').replace('{0}',num(count)))+'</span><i aria-hidden="true"><em style="width:'+(report.started?count/report.started*100:0)+'%"></em></i><small>'+esc(percent(count,report.started))+'</small></div>';}).join('')+'</div><p class="note">'+esc(t('waitMedian'))+' · '+esc(minutes(report.waitMedian))+'</p>':empty());
+    const recorded=report.games.filter(validResults).length;
+    html('quest-results',recorded?'<p class="note">'+esc(t('questRecorded').replace('{0}',num(recorded)).replace('{1}',num(report.games.length)))+'</p>'+table(['quest','sample','questFailRate','failCardsAvg'],report.questStats.filter(q=>q.played).map((q,i)=>[esc(t('questShort').replace('{0}',num(i+1))),num(q.played),'<span class="cohort-cell fail-rate" style="--level:'+(q.failed/q.played).toFixed(2)+'">'+esc(percent(q.failed,q.played))+'</span>',esc(q.failed?num(Math.round(q.cards/q.failed*10)/10):'—')])):'<p class="empty">'+esc(t('questNone'))+'</p>');
     html('lobby-fill',breakdown(Object.fromEntries([1,2,3,4,5].filter(k=>report.unfilled[k]).map(k=>[t(k===5?'seatsFive':'seatsValue').replace('{0}',k),report.unfilled[k]]))));
     html('stalled',breakdown(Object.fromEntries(Object.entries(report.stalled).sort(([,a],[,b])=>b-a).map(([key,n])=>[copy[lang]['phase_'+key]||t('unknown'),n]))));
     html('hours',bars(report.hours.map((a,h)=>({label:String(h).padStart(2,'0'),a})),'hours'));
@@ -300,7 +305,7 @@
     html('detail-summary','<div class="detail-grid">'+fields.map(([k,v])=>'<div><small>'+esc(t(k))+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>');
     html('table-gantt',gantt(r));
     html('table-games',table(['gameNumberLabel','startTime','durationLabel','questsLabel','result','gapLabel','timeline'],r.games.map((g,i)=>{const prev=r.games[i-1],gap=prev&&prev.ended>0&&g.started>=prev.ended?minutes((g.started-prev.ended)/60000):'—';
-      return [esc(t('gameNumber').replace('{0}',num(i+1))),esc(date(g.started))+(g.version==='0'?' <span class="pill recovered">'+esc(t('recovered'))+'</span>':''),esc(gameDuration(g)),esc(g.quest>=0?t('questsValue').replace('{0}',num((Number(g.quest)||0)+1)):'—'),'<span class="result '+esc(g.winner||'open')+'">'+esc(g.winner?t(g.winner):t(g.status))+'</span>',esc(gap),'<button class="row-action" data-phases="'+esc(g.code+'|'+g.gid)+'" aria-expanded="false">'+esc(t('phasesShow'))+'</button>'];}))+'<div id="phase-detail" class="phase-detail" aria-live="polite"></div>');
+      return [esc(t('gameNumber').replace('{0}',num(i+1))),esc(date(g.started))+(g.version==='0'?' <span class="pill recovered">'+esc(t('recovered'))+'</span>':''),esc(gameDuration(g)),(validResults(g)?questMarks(g):esc(g.quest>=0?t('questsValue').replace('{0}',num((Number(g.quest)||0)+1)):'—')),'<span class="result '+esc(g.winner||'open')+'">'+esc(g.winner?t(g.winner):t(g.status))+'</span>',esc(gap),'<button class="row-action" data-phases="'+esc(g.code+'|'+g.gid)+'" aria-expanded="false">'+esc(t('phasesShow'))+'</button>'];}))+'<div id="phase-detail" class="phase-detail" aria-live="polite"></div>');
     html('detail-countries',countryList({counts:r.countries,total:r.people,known:r.people-(r.countries.ZZ||0)},'peopleLabel'));
     if(!$('room-dialog').open)$('room-dialog').showModal();
   }
@@ -312,9 +317,9 @@
     button.setAttribute('aria-expanded','true');button.textContent=t('phasesHide');
     const index=[...document.querySelectorAll('[data-phases]')].indexOf(button)+1,head='<h3>'+esc(t('gameNumber').replace('{0}',index))+' · '+esc(t('timeline'))+'</h3>';
     const game=history.games.items[code+'_'+gid],until=game?.ended>0?game.ended:(game?.progressedAt||0);
-    if(demo){target.innerHTML=head+timelineHTML(demoTimeline(game?.started||Date.now()-1500000),until);return;}
+    if(demo){target.innerHTML=head+timelineHTML(demoTimeline(game?.started||Date.now()-1500000),until,game);return;}
     target.innerHTML=head+'<p class="empty">'+esc(t('loading'))+'</p>';
-    try{const snap=await db.ref('monitor/timeline/'+code+'/'+gid).orderByChild('at').limitToLast(200).once('value');if(generation===dialogEpoch&&button.getAttribute('aria-expanded')==='true')target.innerHTML=head+timelineHTML(snap.val(),until);}
+    try{const snap=await db.ref('monitor/timeline/'+code+'/'+gid).orderByChild('at').limitToLast(200).once('value');if(generation===dialogEpoch&&button.getAttribute('aria-expanded')==='true')target.innerHTML=head+timelineHTML(snap.val(),until,game);}
     catch{if(generation===dialogEpoch)target.innerHTML=head+'<p class="empty">'+esc(t('timelineError'))+'</p>';}
   }
   // One page of a long list, with previous/next controls; the page is clamped when the list shrinks.
@@ -336,7 +341,7 @@
     rendered.clear();++epoch;++historyEpoch;stops.splice(0).forEach(off=>off());roomStops.forEach(off=>off());roomStops.clear();presence.clear();closeDetail();if($('room-dialog').open)$('room-dialog').close();
     rooms={};health={};history={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState(),errors:pageState()};loaded=false;busy=false;connected=false;updated=0;
     $('dashboard').hidden=true;$('navigation').hidden=true;$('gate').hidden=false;
-    for(const id of ['rooms','tables','recent-tables','insights','table-gantt','table-games','metrics','alerts','quality','trend','funnel','health','health-metrics','modules','timeline','detail-summary','hours','distribution','coverage','live-strip','overview-traffic','traffic-trend','traffic-metrics','page-ranking','click-ranking','sources','screens','event-results','visit-origins','live-origins','game-origins','detail-countries','returning','languages','lobby-fill','stalled','client-errors','growth-metrics','journey','cohorts','waits','channels','heatmap'])$(id).replaceChildren();
+    for(const id of ['rooms','tables','recent-tables','insights','table-gantt','table-games','metrics','alerts','quality','trend','funnel','health','health-metrics','modules','timeline','detail-summary','hours','distribution','coverage','live-strip','overview-traffic','traffic-trend','traffic-metrics','page-ranking','click-ranking','sources','screens','event-results','visit-origins','live-origins','game-origins','detail-countries','returning','languages','lobby-fill','stalled','client-errors','growth-metrics','journey','cohorts','waits','channels','heatmap','quest-results'])$(id).replaceChildren();
   }
   function failed(){stop();message('failure');}
   function watchPresence(){
@@ -444,7 +449,7 @@
   // A game's public phases on one time axis: colour shows the phase, dots mark rejected proposals,
   // and a per-quest table gives proposals and time. The raw records stay available below.
   const phaseGroup=p=>['propose','vote','quest','assassin'].includes(p)?p:'other';
-  function timelineHTML(events,until=Date.now()){
+  function timelineHTML(events,until=Date.now(),game=null){
     const rows=Object.values(events||{}).filter(e=>e&&e.at>0).sort((a,b)=>a.at-b.at);
     if(!rows.length)return '<p class="empty">'+esc(t('noTimeline'))+'</p>';
     const list='<ol class="timeline">'+rows.map(e=>'<li><b>'+esc(phase(e))+'</b><time>'+esc(date(e.at))+'</time><small>'+esc(t('quest')+' '+(e.quest+1)+' · '+t('attempt')+' '+e.attempt)+'</small></li>').join('')+'</ol>';
@@ -466,7 +471,8 @@
     const legend='<div class="legend phase-legend">'+['propose','vote','quest','assassin','other'].filter(k=>segs.some(e=>phaseGroup(e.phase)===k)).map(k=>'<span class="'+k+'">'+esc(k==='other'?t('phaseOther'):t('phase_'+k))+'</span>').join('')+(rejected?'<span class="reject">'+esc(t('rejectMark'))+'</span>':'')+'</div>';
     const summary='<p class="timeline-summary">'+esc(joined(t('timelineTotal').replace('{0}',minutes(total/60000)),t('timelineRejected').replace('{0}',num(rejected)),t('timelineSlowest').replace('{0}',label(slow)+' · '+minutes((slow.to-slow.from)/60000))))+'</p>';
     const dots=n=>'<span class="attempt-dots" aria-hidden="true">'+Array.from({length:n},(_,i)=>'<i'+(i<n-1?' class="reject"':'')+'></i>').join('')+'</span>';
-    const perQuest=table(['quest','attemptsLabel','durationLabel','shareLabel'],[...quests.values()].sort((a,b)=>a.from-b.from).map(q=>[esc(rowName(q.key)),q.attempts?dots(q.attempts)+esc(num(q.attempts)):'—',esc(minutes(q.time/60000)),esc(pct(q.time/total))]));
+    const outcome=key=>{if(key==='assassin'||!validResults(game)||!game.results[key])return '—';const ok=game.results[key]==='S';return '<span class="result '+(ok?'good':'evil')+'">'+(ok?'✓ ':'✗ ')+esc(t(ok?'questSuccess':'questFail'))+(ok?'':' · '+esc(t('failCards').replace('{0}',num(Number(String(game.fails||'')[key])||0))))+'</span>';};
+    const perQuest=table(['quest','result','attemptsLabel','durationLabel','shareLabel'],[...quests.values()].sort((a,b)=>a.from-b.from).map(q=>[esc(rowName(q.key)),outcome(q.key),q.attempts?dots(q.attempts)+esc(num(q.attempts)):'—',esc(minutes(q.time/60000)),esc(pct(q.time/total))]));
     return summary+'<svg class="chart phase-track" viewBox="0 0 '+w+' 66" role="group" aria-label="'+esc(t('timeline')+' · '+t('chartKeyboard'))+'">'+bars+marks+'</svg>'+legend+perQuest+'<details class="chart-table"><summary>'+esc(t('timelineRaw'))+'</summary>'+list+'</details>';
   }
   // Synthetic phases for the loopback preview: one rejected proposal on the second quest.
@@ -492,7 +498,7 @@
     if(demo){$('timeline').innerHTML=timelineHTML(demoTimeline(Date.now()-1080000).filter(e=>e.at<=Date.now()).slice(0,7));return;}
     $('timeline').textContent=t('loading');
     const query=db.ref('monitor/timeline/'+code+'/'+gid).orderByChild('at').limitToLast(200);
-    const fn=s=>{if(generation===dialogEpoch)$('timeline').innerHTML=timelineHTML(s.val());};
+    const fn=s=>{if(generation===dialogEpoch)$('timeline').innerHTML=timelineHTML(s.val(),Date.now(),r);};
     const previousStop=dialogStop;dialogStop=()=>{previousStop?.();query.off('value',fn);};query.on('value',fn,()=>{if(generation===dialogEpoch)$('timeline').textContent=t('timelineError');});
   }
   $('language').innerHTML=Object.entries(languages).map(([id,label])=>'<option value="'+id+'" aria-label="'+label+'">'+languageFlags[id]+' '+label+'</option>').join('');$('language').value=lang;
@@ -553,7 +559,7 @@
       const code=['DEMO','TEST','KQ7RD','M4XPA','ZW2NE','HB9TC','PL5UV','QA3MN','RT8VX','SB2KL','UC6PW','VD4JH','WE9FG','XF7TY'][n],created=period.start+(n%7)*86400000+3600000*(n<7?19+n%3:13+n%3);let at=created+300000,previousGid='';
       for(let k=0;k<[5,1,3,2,4,1,2,1,2,3,1,2,1,2][n];k++,i++){
         const started=at,finished=n!==1,ended=started+(12+(i*7)%15)*60000,gid='DEMO'+String(i).padStart(4,'0');if(started>now)break;
-        history.games.items[code+'_'+gid]={code,gid,created,status:finished?'end':'play',phase:finished?'end':['quest','vote','assassin'][i%3],progressedAt:started+600000,players:5+n%4,started,ended:finished&&i!==2?ended:0,winner:finished?(i%3?'good':'evil'):'',quest:2+i%3,modules:n%2?'merlin,percival,morgana,lady':'merlin,percival,morgana',version:i===2?'0':'66'}; // i=2: a recovered record without an end time
+        history.games.items[code+'_'+gid]={code,gid,created,status:finished?'end':'play',phase:finished?'end':['quest','vote','assassin'][i%3],progressedAt:started+600000,players:5+n%4,started,ended:finished&&i!==2?ended:0,winner:finished?(i%3?'good':'evil'):'',...(finished?(()=>{const results=(i%3?['SSS','SFSS','FSSFS']:['FFF','SFFF','FSFSF'])[i%3===0?0:(i%5)%3];return {results,fails:[...results].map((r,j)=>r==='F'?String(1+(i+j)%2):'0').join('')};})():{}),quest:2+i%3,modules:n%2?'merlin,percival,morgana,lady':'merlin,percival,morgana',version:i===2?'0':'66'}; // i=2: a recovered record without an end time
         for(let seat=0;seat<5;seat++)history.participants.items[code+'_'+gid+'_'+seat]={code,gid,uid:seat<2?'regular'+((n*2+seat)%9):seat===2?'fresh'+(n%4):code+'seat'+seat,started,country:['MY','CN','SG','GB','ZZ'][(n+seat)%5],updatedAt:started};
         if(i!==2)history.lobbies.items['sample'+i]={code,gid,created:k?at-60000:created,readyAt:started-60000,started,ended:finished?ended:0,peak:5+n%4,previousGid};
         previousGid=gid;at=ended+(2+i%4)*60000;

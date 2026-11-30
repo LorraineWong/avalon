@@ -126,6 +126,8 @@ is introduced. The service worker only handles known public navigation/assets;
 the private page and its assets bypass it. Monitoring data is not written to
 localStorage; only the existing theme preference is stored there.
 
+Game summaries also carry `results` (`S`/`F` per resolved quest) and `fails` (public fail-card counts, one digit per quest) from v69; both are optional in the rules and must have equal length.
+
 Run `node tests/run-all.mjs` for dependency-free offline tests. Optional browser
 checks use `tests/browser/admin.cjs` with the configured local path and Playwright;
 see the browser test README. Real database rules checks use
