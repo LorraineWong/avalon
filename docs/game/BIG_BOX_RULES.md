@@ -1,11 +1,10 @@
 # Avalon Big Box Rules Coverage
 
-This unofficial fan adaptation implements selected roles and modules from the printed **Avalon Big Box Edition Rulebook**. It is not an authorised digital edition; the references below document rules provenance, not permission to use the original game. The publisher's sell sheet is used only to confirm the product contents; when marketing copy and the printed rules differ, the printed rulebook wins.
+This unofficial fan adaptation implements selected roles and modules from the printed **Avalon Big Box Edition Rulebook** (consult your own copy). It is not an authorised digital edition; the references below document rules provenance, not permission to use the original game. The publisher's sell sheet is used only to confirm the product contents; when marketing copy and the printed rules differ, the printed rulebook wins.
 
 Primary references:
 
 - [Avalon Big Box — official publisher product page](https://indieboardsandcards.com/our-games/avalon-big-box/)
-- [Avalon Big Box Edition Rulebook (scanned printed rulebook)](https://tesera.ru/images/items/2179119/Avalon%20Big%20Box%20Edition%20Rules.pdf)
 - [Indie Boards & Cards sell sheet](https://acd-distribution-llc-1-b2b.mybigcommerce.com/content/sell_sheets/IBCAVABB1_Sell_Sheet.pdf)
 
 ## Implemented characters
@@ -68,4 +67,4 @@ budgets; selecting the Lancelot pair does not increase the player count.
 The seven static guides distinguish supported options from unavailable
 extensions and provide separate module references and player-count guidance.
 Original Lady/Excalibur guide illustrations live in `site/assets/modules/` and
-are covered by the image exclusion in `site/assets/LICENSE.md`, not MIT.
+are covered by the image exclusion in `site/assets/LICENSE.md`, not the code licence.

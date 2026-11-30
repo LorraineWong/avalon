@@ -49,7 +49,7 @@ python3 -m http.server 4173 --directory dist
 
 ## 프로젝트와 라이선스
 
-코드와 문서는 [MIT](../../LICENSE)입니다. 이미지는 [해당 라이선스에서 제외](../../site/assets/LICENSE.md)되며 [NOTICE](../../NOTICE)를 참고하세요. 원작의 권리와 외부 라이브러리 라이선스는 별도로 적용됩니다.
+코드와 문서는 [AGPL-3.0](../../LICENSE)입니다. 이미지는 [해당 라이선스에서 제외](../../site/assets/LICENSE.md)되며 [NOTICE](../../NOTICE)를 참고하세요. 원작의 권리와 외부 라이브러리 라이선스는 별도로 적용됩니다.
 
 원작 보드게임 The Resistance: Avalon은 Don Eskridge가 디자인하고 Indie Boards & Cards가 출판했습니다. [원작 보드게임 공식 사이트](https://indieboardsandcards.com/our-games/the-resistance-avalon/).
 

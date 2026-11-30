@@ -76,7 +76,7 @@ all four content-page types in each of the nine language IDs. It is build-only:
 no extra translation payload is loaded by the browser. The publisher refuses
 missing copy rather than silently publishing an English fallback. Keep the
 source guide title/social metadata aligned so legacy guides stay consistent.
-The [search-copy review](../operations/SEO_COPY_REVIEW_V32.md) lists all 36 pages.
+The search-copy source is `site/language/seo-copy.json`; tests check all 36 pages.
 
 The static HTML supplies each page's title, description and matching OG/Twitter
 metadata. `public-ui.js` preserves that title after rendering. Changing language

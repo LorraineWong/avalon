@@ -49,7 +49,7 @@ São bem-vindos relatos reproduzíveis, PR com âmbito definido e melhorias de t
 
 ## Projeto e licenças
 
-Código e documentação: [MIT](../../LICENSE). As imagens [estão excluídas dessa licença](../../site/assets/LICENSE.md); consulta [NOTICE](../../NOTICE). Os direitos do jogo original e as licenças de terceiros são tratados separadamente.
+Código e documentação: [AGPL-3.0](../../LICENSE). As imagens [estão excluídas dessa licença](../../site/assets/LICENSE.md); consulta [NOTICE](../../NOTICE). Os direitos do jogo original e as licenças de terceiros são tratados separadamente.
 
 O jogo de tabuleiro original The Resistance: Avalon foi criado por Don Eskridge e publicado pela Indie Boards & Cards. [Jogo de tabuleiro oficial](https://indieboardsandcards.com/our-games/the-resistance-avalon/).
 

@@ -10,11 +10,15 @@ Firebase Anonymous Authentication identifies clients. Database rules restrict ho
 
 ## Configuration
 
-The Firebase web API key is a public client identifier, not an authorization secret. Authentication and database rules enforce access. Restrict keys to required Firebase APIs and deployment origins. Review App Check before enforcement. Cloud Console restrictions and production configuration must be verified by the maintainer; repository text is not evidence of current deployed settings.
+The Firebase web API key and reCAPTCHA site key are public client identifiers, not authorization secrets. Authentication and database rules enforce access. Production configuration is maintained and verified by the maintainer; repository text is not evidence of current deployed settings.
 
 ## Incident response
 
-Keep [the emergency shutdown guide](../docs/operations/EMERGENCY.md) and `firebase/emergency-deny-all.rules.json` available offline. Publishing the emergency file stops all client database access without deleting rooms. Normal operation uses `firebase/database.rules.json`; never deploy permissive test rules. The project remains on Spark. New domains must be explicitly added after purchase and verified before use.
+The maintainer keeps a private incident procedure. `firebase/emergency-deny-all.rules.json` is a standby file that stops all client database access without deleting rooms; normal operation uses `firebase/database.rules.json`.
+
+## Scope
+
+In scope: database-rule bypasses, reading another player's role or actions, cross-site scripting, and leaks of private data. Out of scope: a modified host client seeing the table it hosts, volumetric denial of service, and automated scanner reports without a demonstrated impact.
 
 ## Checks
 
@@ -34,11 +38,15 @@ Firebase 匿名认证识别客户端，数据库规则限制房主写入及玩�
 
 ## 配置
 
-Firebase 网页 API Key 是公开项目标识，不是授权秘密。权限由认证与数据库规则控制。应限制 Key 的 API 与部署来源，并在强制启用前评估 App Check。云控制台限制与生产配置需维护者实际核验，仓库文字不证明当前线上设置。
+Firebase 网页 API Key 与 reCAPTCHA site key 是公开标识，不是授权秘密。权限由认证与数据库规则控制。生产配置由维护者管理和核验，仓库文字不证明当前线上设置。
 
 ## 应急处理
 
-请把[紧急关闭说明](../docs/operations/EMERGENCY.md)和 `firebase/emergency-deny-all.rules.json` 保存到手机。发布关闭规则会停止所有客户端的数据库访问，但不删除房间。正常运行使用 `firebase/database.rules.json`，不要发布全公开测试规则。保持 Spark；新域名购入后明确加入白名单并验证。
+维护者保留私下的应急流程。`firebase/emergency-deny-all.rules.json` 是备用文件，发布后会停止所有客户端的数据库访问但不删除房间；正常运行使用 `firebase/database.rules.json`。
+
+## 范围
+
+属于范围：绕过数据库规则、读取他人身份或行动、跨站脚本、私人资料泄露。不属于范围：被修改的房主客户端看到自己主持的牌桌、流量型拒绝服务、没有实际影响的自动扫描报告。
 
 ## 检查
 

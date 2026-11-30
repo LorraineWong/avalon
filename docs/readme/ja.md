@@ -49,7 +49,7 @@ UI、遊び方、READMEは上部リンクの9言語に対応しています。�
 
 ## プロジェクトとライセンス
 
-コードと文書は[MIT](../../LICENSE)です。画像は[このライセンスの対象外](../../site/assets/LICENSE.md)で、詳細は[NOTICE](../../NOTICE)を参照してください。原作の権利と外部ライブラリのライセンスは別扱いです。
+コードと文書は[AGPL-3.0](../../LICENSE)です。画像は[このライセンスの対象外](../../site/assets/LICENSE.md)で、詳細は[NOTICE](../../NOTICE)を参照してください。原作の権利と外部ライブラリのライセンスは別扱いです。
 
 原作ボードゲーム「The Resistance: Avalon」はDon Eskridgeがデザインし、Indie Boards & Cardsが出版しています。 [原作ボードゲームの公式サイト](https://indieboardsandcards.com/our-games/the-resistance-avalon/)。
 

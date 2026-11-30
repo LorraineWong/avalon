@@ -26,7 +26,8 @@ jobs:
         run: node tests/run-all.mjs
       - name: Prepare static publication
         env:
-          AVALON_MONITOR_PATH: ${{ secrets.AVALON_MONITOR_PATH }}
+          # Pages is a legacy redirect host; the operator UI ships only to Cloudflare.
+          AVALON_MONITOR_PATH: 'off'
         run: node scripts/prepare-site.mjs
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4

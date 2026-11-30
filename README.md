@@ -49,7 +49,7 @@ Bug reports, focused pull requests and translation improvements are welcome. Inc
 
 ## Project and licensing
 
-Code and documentation: [MIT](LICENSE). Images are [excluded from that licence](site/assets/LICENSE.md); see [NOTICE](NOTICE). Original game rights and third-party licences remain separate.
+Code and documentation: [AGPL-3.0](LICENSE). Images are [excluded from that licence](site/assets/LICENSE.md); see [NOTICE](NOTICE). Original game rights and third-party licences remain separate.
 
 Original board game: The Resistance: Avalon, designed by Don Eskridge and published by Indie Boards & Cards. [Official board game](https://indieboardsandcards.com/our-games/the-resistance-avalon/).
 

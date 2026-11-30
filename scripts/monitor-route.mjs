@@ -1,7 +1,8 @@
 /* The operator path is supplied at packaging time, never checked into source. */
 import {existsSync,readFileSync} from 'node:fs';
 export function validateMonitorPath(value){
- if(!/^[a-z][a-z0-9-]{23,63}$/.test(value||'') || ['admin','assets','dev','config'].includes(value))throw Error('Monitoring path must be one lowercase segment of 24–64 characters.');
+ // The ops- prefix lets the Worker refuse this route on every public host.
+ if(!/^ops-[a-z0-9-]{20,60}$/.test(value||''))throw Error('Monitoring path must be one lowercase ops- segment of 24–64 characters.');
  return value;
 }
 export function monitorPath(){
