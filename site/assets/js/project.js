@@ -25,7 +25,7 @@ window.AvalonProject = (() => {
     const linkedin=externalURL(config.linkedin,['www.linkedin.com','linkedin.com']);
     const support=externalURL(config.support);
     const email=/^[a-z0-9.]+@playavalonnow\.com$/.test(config.email||'')?config.email:'';
-    return '<header class="document-header project-intro"><p class="document-eyebrow">PlayAvalonNow</p><h1>'+escape(c.title)+'</h1><p class="document-lead">'+escape(c.story)+'</p></header>'+
+    return '<header class="document-header project-intro"><h1>'+escape(c.title)+'</h1><p class="document-lead">'+escape(c.story)+'</p></header>'+
       '<div class="about-grid"><div class="about-main">'+
       '<aside class="project-status"><p>'+escape(c.status)+'</p></aside>'+
       '<p class="project-original">'+escape(c.original)+' '+link('https://indieboardsandcards.com/our-games/the-resistance-avalon/',c.originalLink,'text-action')+'</p>'+
