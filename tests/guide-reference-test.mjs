@@ -6,7 +6,7 @@ import {elements} from './helpers/html.mjs';
 const source=readGameSource();
 const state={};
 vm.runInNewContext(source.match(/const EVIL_N = .*?;/)[0]+source.match(/const SIZES\s*= .*?;/)[0]+'globalThis.rules={EVIL_N,SIZES}',state);
-const rows=html=>[...html.replace(/\s+>/g,'>').replace(/>\s+</g,'><').matchAll(/<tr><th scope="row">(\d+)<\/th><td class="good-text">(\d+)<\/td><td class="evil-text">(\d+)<\/td><td><div class="quest-sizes">(.*?)<\/div><\/td><\/tr>/g)];
+const rows=html=>[...html.replace(/\s+>/g,'>').replace(/>\s+</g,'><').matchAll(/<tr id="players-\d+"><th scope="row">(\d+)<\/th><td class="good-text">(\d+)<\/td><td class="evil-text">(\d+)<\/td><td><div class="quest-sizes">(.*?)<\/div><\/td><\/tr>/g)];
 const registry={window:{}};
 vm.runInNewContext(readPublic('assets/js/locales.js'),registry);
 vm.runInNewContext(readPublic('assets/js/guide.js'),registry);

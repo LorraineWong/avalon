@@ -15,16 +15,16 @@
     <meta property="og:description" content="Learn Avalon’s team proposals, voting, quests and assassination rules. Explore roles and setups for 5–10 players, then create a free private room. No signup or download." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://playavalonnow.com/how-to-play/en/" />
-    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=73" />
-    <link rel="stylesheet" href="../assets/css/landing.css?v=73" />
-    <link rel="stylesheet" href="../assets/css/site-shell.css?v=73" />
-    <link rel="stylesheet" href="../assets/css/theme.css?v=73" />
-    <script src="../assets/js/locales.js?v=73"></script>
-    <script src="../assets/js/project-copy.js?v=73"></script>
-    <script src="../assets/js/policy-copy.js?v=73"></script>
-    <script src="../assets/js/policy-pages.js?v=73"></script>
-    <script src="../assets/js/project.js?v=73"></script>
-    <script src="../assets/js/site-shell.js?v=73"></script>
+    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=74" />
+    <link rel="stylesheet" href="../assets/css/landing.css?v=74" />
+    <link rel="stylesheet" href="../assets/css/site-shell.css?v=74" />
+    <link rel="stylesheet" href="../assets/css/theme.css?v=74" />
+    <script src="../assets/js/locales.js?v=74"></script>
+    <script src="../assets/js/project-copy.js?v=74"></script>
+    <script src="../assets/js/policy-copy.js?v=74"></script>
+    <script src="../assets/js/policy-pages.js?v=74"></script>
+    <script src="../assets/js/project.js?v=74"></script>
+    <script src="../assets/js/site-shell.js?v=74"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,7 +38,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:image"
-      content="https://playavalonnow.com/assets/social-preview.png?v=73"
+      content="https://playavalonnow.com/assets/social-preview.png?v=74"
     />
     <link rel="alternate" hreflang="en" href="https://playavalonnow.com/how-to-play/en/" />
     <link rel="alternate" hreflang="zh-CN" href="https://playavalonnow.com/how-to-play/zh-cn/" />
@@ -82,7 +82,7 @@
       </nav>
       <section id="rules">
         <div class="kicker">HOW TO PLAY</div>
-        <h2>The four parts of every game</h2>
+        <h2>The rules in four parts</h2>
         <p class="lead">
           Good needs three successful Quests and must then survive the Assassin. Evil wins with
           three failed Quests or five rejected proposals in a row.
@@ -145,7 +145,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr id="players-5">
                 <th scope="row">5</th>
                 <td class="good-text">3</td>
                 <td class="evil-text">2</td>
@@ -156,7 +156,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-6">
                 <th scope="row">6</th>
                 <td class="good-text">4</td>
                 <td class="evil-text">2</td>
@@ -167,7 +167,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-7">
                 <th scope="row">7</th>
                 <td class="good-text">4</td>
                 <td class="evil-text">3</td>
@@ -178,7 +178,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-8">
                 <th scope="row">8</th>
                 <td class="good-text">5</td>
                 <td class="evil-text">3</td>
@@ -189,7 +189,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-9">
                 <th scope="row">9</th>
                 <td class="good-text">6</td>
                 <td class="evil-text">3</td>
@@ -200,7 +200,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr id="players-10">
                 <th scope="row">10</th>
                 <td class="good-text">6</td>
                 <td class="evil-text">4</td>
@@ -258,7 +258,7 @@
             >Good characters
           </h3>
           <div class="role-list">
-            <article class="character-card good">
+            <article class="character-card good" id="role-merlin">
               <img
                 src="../assets/roles/merlin.webp"
                 alt="Merlin character illustration"
@@ -280,7 +280,7 @@
                 </p>
               </div>
             </article>
-            <article class="character-card good">
+            <article class="character-card good" id="role-percival">
               <img
                 src="../assets/roles/percival.webp"
                 alt="Percival character illustration"
@@ -302,7 +302,7 @@
                 </p>
               </div>
             </article>
-            <article class="character-card good">
+            <article class="character-card good" id="role-servant">
               <img
                 src="../assets/roles/servant.webp"
                 alt="Loyal Servant character illustration"
@@ -332,7 +332,7 @@
             >Evil characters
           </h3>
           <div class="role-list">
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-assassin">
               <img
                 src="../assets/roles/assassin.webp"
                 alt="Assassin character illustration"
@@ -354,7 +354,7 @@
                 </p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-morgana">
               <img
                 src="../assets/roles/morgana.webp"
                 alt="Morgana character illustration"
@@ -373,7 +373,7 @@
                 <p>You appear as Merlin to Percival.</p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-mordred">
               <img
                 src="../assets/roles/mordred.webp"
                 alt="Mordred character illustration"
@@ -392,7 +392,7 @@
                 <p>Merlin cannot see you as evil.</p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-oberon">
               <img
                 src="../assets/roles/oberon.webp"
                 alt="Oberon character illustration"
@@ -414,7 +414,7 @@
                 </p>
               </div>
             </article>
-            <article class="character-card evil">
+            <article class="character-card evil" id="role-minion">
               <img
                 src="../assets/roles/minion.webp"
                 alt="Minion of Mordred character illustration"
@@ -436,7 +436,7 @@
 
           </div>
         </section>
-        <details class="guide-optional"><summary><!-- guide:optional-title --></summary><div class="role-list"><article class="character-card good">
+        <details class="guide-optional"><summary><!-- guide:optional-title --></summary><div class="role-list"><article class="character-card good" id="role-lancelot-good">
               <img
                 src="../assets/roles/lancelot-good.webp"
                 alt="Good Lancelot character illustration"
@@ -456,7 +456,7 @@
                   You are Good. In the base Lancelot rules, you and Evil Lancelot know each other.
                 </p>
               </div>
-            </article><article class="character-card good">
+            </article><article class="character-card good" id="role-cleric">
               <img
                 src="../assets/roles/cleric.webp"
                 alt="Cleric character illustration"
@@ -476,7 +476,7 @@
                   At the start of the game, you learn whether the initial Leader is Good or Evil.
                 </p>
               </div>
-            </article><article class="character-card good">
+            </article><article class="character-card good" id="role-troublemaker">
               <img
                 src="../assets/roles/troublemaker.webp"
                 alt="Troublemaker character illustration"
@@ -494,7 +494,7 @@
                 <h3>Troublemaker</h3>
                 <p>You are Good but must show Evil whenever your loyalty is checked.</p>
               </div>
-            </article><article class="character-card good">
+            </article><article class="character-card good" id="role-untrustworthy">
               <img
                 src="../assets/roles/untrustworthy.webp"
                 alt="Untrustworthy Servant character illustration"
@@ -515,7 +515,7 @@
                   successful Quests, the Assassin first tries to recruit you.
                 </p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-lancelot-evil">
               <img
                 src="../assets/roles/lancelot-evil.webp"
                 alt="Evil Lancelot character illustration"
@@ -535,7 +535,7 @@
                   You are Evil. In the base Lancelot rules, you and Good Lancelot know each other.
                 </p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-lunatic">
               <img
                 src="../assets/roles/lunatic.webp"
                 alt="Lunatic character illustration"
@@ -553,7 +553,7 @@
                 <h3>Lunatic</h3>
                 <p>You are Evil and must play Fail on every Quest you join.</p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-brute">
               <img
                 src="../assets/roles/brute.webp"
                 alt="Brute character illustration"
@@ -571,7 +571,7 @@
                 <h3>Brute</h3>
                 <p>You are Evil but may play Fail only on the first three Quests.</p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-revealer">
               <img
                 src="../assets/roles/revealer.webp"
                 alt="Revealer character illustration"
@@ -589,7 +589,7 @@
                 <h3>Revealer</h3>
                 <p>You are Evil and must expose your identity after the second failed Quest.</p>
               </div>
-            </article><article class="character-card evil">
+            </article><article class="character-card evil" id="role-trickster">
               <img
                 src="../assets/roles/trickster.webp"
                 alt="Trickster character illustration"
@@ -613,6 +613,7 @@
       <section id="faq" class="faq">
         <div class="kicker">FAQ</div>
         <h2>Common questions</h2>
+        <!-- guide:faq-players -->
         <details>
           <summary>Do we need an app or an account?</summary>
           <p>No. Everyone opens the room link in a current browser and enters a nickname.</p>
@@ -647,11 +648,11 @@
         </div>
       </div>
     </footer>
-    <script src="../assets/js/country-codes.js?v=73"></script>
-    <script src="../config/region.js?v=73"></script>
-    <script src="../assets/js/region.js?v=73"></script>
-    <script src="../config/firebase.js?v=73"></script>
-    <script src="../assets/js/traffic.js?v=73"></script>
-    <script src="../assets/js/public-ui.js?v=73"></script>
+    <script src="../assets/js/country-codes.js?v=74"></script>
+    <script src="../config/region.js?v=74"></script>
+    <script src="../assets/js/region.js?v=74"></script>
+    <script src="../config/firebase.js?v=74"></script>
+    <script src="../assets/js/traffic.js?v=74"></script>
+    <script src="../assets/js/public-ui.js?v=74"></script>
   </body>
 </html>

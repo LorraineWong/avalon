@@ -40,6 +40,8 @@ export function writeContentPages(root,out){
         html=html.replace('<!-- guide:modules -->',guide.modules(id));
         html=html.replace('<!-- guide:players -->',guide.players(id));
         html=html.replace('<!-- guide:player-note -->',guide.copy(id).hint);
+        const faq=copy.faqPlayers;if(!faq?.question?.trim()||!faq?.answer?.trim())throw Error('Missing player-count FAQ: '+id);
+        html=html.replace('<!-- guide:faq-players -->','<details id="faq-players"><summary>'+escape(faq.question)+'</summary><p>'+escape(faq.answer)+'</p></details>');
         // First-game tips render as cards, like the four rule steps above them.
         html=html.replace('<!-- guide:tips -->','<section id="tips"><div class="kicker">'+escape(extra.tipsKicker)+'</div><h2>'+escape(extra.tipsTitle)+'</h2><div class="grid">'+extra.tips.map(([title,text])=>'<article class="card"><strong>'+escape(title)+'</strong><p>'+escape(text)+'</p></article>').join('')+'</div></section>');
         // Legacy guides remain readable without JS as well as redirect-compatible.

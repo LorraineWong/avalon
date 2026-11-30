@@ -5,7 +5,11 @@
     },
     "guide": {
       "title": "How to Play Avalon: Rules, Roles & 5–10 Players",
-      "description": "Learn Avalon’s team proposals, voting, quests and assassination rules. Explore roles and setups for 5–10 players, then create a free private room. No signup or download."
+      "description": "Learn Avalon’s team proposals, voting, quests and assassination rules. Explore roles and setups for 5–10 players, then create a free private room. No signup or download.",
+      "faqPlayers": {
+        "question": "How many players do you need for Avalon?",
+        "answer": "Avalon is played with 5 to 10 players, and the host counts as one of them. Five is the minimum and ten the maximum. The player setup table above shows the Good and Evil split and the Quest team sizes for every count."
+      }
     },
     "support": {
       "title": "About This Free Online Avalon Game",
@@ -26,7 +30,11 @@
     },
     "guide": {
       "title": "阿瓦隆玩法指南：规则、角色与 5–10 人配置",
-      "description": "了解阿瓦隆的组队、投票、任务与刺杀规则，查看角色能力和 5–10 人阵容配置。读完即可在 PlayAvalonNow 免费创建好友房，无需注册或下载。"
+      "description": "了解阿瓦隆的组队、投票、任务与刺杀规则，查看角色能力和 5–10 人阵容配置。读完即可在 PlayAvalonNow 免费创建好友房，无需注册或下载。",
+      "faqPlayers": {
+        "question": "阿瓦隆需要几个人玩？",
+        "answer": "阿瓦隆需要 5 到 10 人，房主也算一个。最少 5 人，最多 10 人。上方的人数配置表列出了每种人数下好人与坏人的数量，以及每轮任务的队伍人数。"
+      }
     },
     "support": {
       "title": "关于这款免费在线阿瓦隆",
@@ -47,7 +55,11 @@
     },
     "guide": {
       "title": "阿瓦隆玩法指南：規則、角色與 5–10 人配置",
-      "description": "了解阿瓦隆的組隊、投票、任務與刺殺規則，查看角色能力和 5–10 人陣容配置。讀完即可在 PlayAvalonNow 免費建立好友房，無需註冊或下載。"
+      "description": "了解阿瓦隆的組隊、投票、任務與刺殺規則，查看角色能力和 5–10 人陣容配置。讀完即可在 PlayAvalonNow 免費建立好友房，無需註冊或下載。",
+      "faqPlayers": {
+        "question": "阿瓦隆需要幾個人玩？",
+        "answer": "阿瓦隆需要 5 到 10 人，房主也算一個。最少 5 人，最多 10 人。上方的人數配置表列出了每種人數下好人與壞人的數量，以及每輪任務的隊伍人數。"
+      }
     },
     "support": {
       "title": "關於這款免費線上阿瓦隆",
@@ -68,7 +80,11 @@
     },
     "guide": {
       "title": "Как играть в «Авалон»: правила, роли и состав на 5–10 игроков",
-      "description": "Разберитесь в правилах «Авалона»: выбор команды, голосование, миссии и покушение на Мерлина. Изучите роли и состав на 5–10 игроков, затем создайте бесплатную комнату без регистрации."
+      "description": "Разберитесь в правилах «Авалона»: выбор команды, голосование, миссии и покушение на Мерлина. Изучите роли и состав на 5–10 игроков, затем создайте бесплатную комнату без регистрации.",
+      "faqPlayers": {
+        "question": "Сколько игроков нужно для «Авалона»?",
+        "answer": "В «Авалон» играют от 5 до 10 человек, включая хоста. Минимум — пять, максимум — десять. В таблице состава выше указано, сколько игроков на стороне добра и зла и сколько участников в команде каждого квеста."
+      }
     },
     "support": {
       "title": "Об онлайн-игре «Авалон»",
@@ -88,8 +104,12 @@
       "description": "Juega a Avalon con 5–10 personas en la misma mesa o en vuestra propia llamada. Los móviles reparten los roles secretos y llevan las votaciones y misiones. Gratis, sin registro ni descargas."
     },
     "guide": {
-      "title": "Cómo jugar a Avalon: reglas, roles y 5–10 jugadores",
-      "description": "Aprende las reglas de Avalon: formar equipos, votar, realizar misiones y asesinar a Merlín. Consulta roles y partidas para 5–10 jugadores y crea una sala gratis, sin registrarte."
+      "title": "Cómo jugar a Avalon (juego de mesa): reglas, roles y 5–10 jugadores",
+      "description": "Aprende las reglas de Avalon: formar equipos, votar, realizar misiones y asesinar a Merlín. Consulta roles y partidas para 5–10 jugadores y crea una sala gratis, sin registrarte.",
+      "faqPlayers": {
+        "question": "¿Cuántos jugadores hacen falta para jugar a Avalon?",
+        "answer": "Avalon se juega con 5 a 10 personas, contando al anfitrión. El mínimo es cinco y el máximo diez. La tabla de configuración de arriba indica cuántos jugadores son del bien y del mal y cuántos van en cada misión."
+      }
     },
     "support": {
       "title": "Acerca de este Avalon online gratuito",
@@ -110,7 +130,11 @@
     },
     "guide": {
       "title": "Como jogar Avalon: regras, papéis e 5–10 jogadores",
-      "description": "Aprende as regras de Avalon: formar equipas, votar, cumprir missões e assassinar Merlin. Consulta os papéis e as configurações para 5–10 jogadores e cria uma sala grátis, sem registo."
+      "description": "Aprende as regras de Avalon: formar equipas, votar, cumprir missões e assassinar Merlin. Consulta os papéis e as configurações para 5–10 jogadores e cria uma sala grátis, sem registo.",
+      "faqPlayers": {
+        "question": "Quantos jogadores são precisos para jogar Avalon?",
+        "answer": "Avalon joga-se com 5 a 10 pessoas, contando com o anfitrião. O mínimo são cinco e o máximo dez. A tabela de configuração acima indica quantos jogadores são do bem e do mal e quantos vão em cada missão."
+      }
     },
     "support": {
       "title": "Sobre este Avalon online gratuito",
@@ -131,7 +155,11 @@
     },
     "guide": {
       "title": "Cách chơi Avalon: luật, vai trò và đội hình 5–10 người",
-      "description": "Tìm hiểu cách chọn đội, biểu quyết, làm nhiệm vụ và ám sát Merlin trong Avalon. Xem vai trò và đội hình cho 5–10 người, rồi tạo phòng miễn phí, không cần đăng ký."
+      "description": "Tìm hiểu cách chọn đội, biểu quyết, làm nhiệm vụ và ám sát Merlin trong Avalon. Xem vai trò và đội hình cho 5–10 người, rồi tạo phòng miễn phí, không cần đăng ký.",
+      "faqPlayers": {
+        "question": "Avalon cần bao nhiêu người chơi?",
+        "answer": "Avalon chơi với 5 đến 10 người, tính cả chủ phòng. Tối thiểu 5 người, tối đa 10 người. Bảng số người chơi ở trên cho biết số người phe Tốt, phe Ác và số thành viên của mỗi đội nhiệm vụ."
+      }
     },
     "support": {
       "title": "Giới thiệu trò chơi Avalon trực tuyến miễn phí",
@@ -152,7 +180,11 @@
     },
     "guide": {
       "title": "アヴァロンの遊び方｜ルール・役職・5〜10人の構成",
-      "description": "アヴァロンのチーム編成、投票、クエスト、マーリンの暗殺ルールを解説。役職と5〜10人の構成を確認し、友だちと無料のオンライン部屋で遊べます。登録・ダウンロード不要。"
+      "description": "アヴァロンのチーム編成、投票、クエスト、マーリンの暗殺ルールを解説。役職と5〜10人の構成を確認し、友だちと無料のオンライン部屋で遊べます。登録・ダウンロード不要。",
+      "faqPlayers": {
+        "question": "アヴァロンは何人で遊べますか？",
+        "answer": "5〜10人で遊べます。ホストも1人に数えます。最少5人、最大10人です。上の人数構成の表で、人数ごとの善と悪の人数と、各クエストの隊員数を確認できます。"
+      }
     },
     "support": {
       "title": "無料オンライン・アヴァロンについて",
@@ -173,7 +205,11 @@
     },
     "guide": {
       "title": "아발론 게임 방법｜규칙·역할·5–10인 구성",
-      "description": "아발론의 팀 구성, 투표, 퀘스트과 멀린 암살 규칙을 알아보세요. 역할과 5–10인 구성을 확인하고 친구들과 무료 비공개 방에서 플레이할 수 있습니다. 가입이나 다운로드가 필요 없습니다."
+      "description": "아발론의 팀 구성, 투표, 퀘스트과 멀린 암살 규칙을 알아보세요. 역할과 5–10인 구성을 확인하고 친구들과 무료 비공개 방에서 플레이할 수 있습니다. 가입이나 다운로드가 필요 없습니다.",
+      "faqPlayers": {
+        "question": "아발론은 몇 명이 필요한가요?",
+        "answer": "아발론은 방장을 포함해 5–10명이 플레이합니다. 최소 5명, 최대 10명입니다. 위의 인원 구성 표에서 인원별 선·악 인원과 퀘스트별 팀원 수를 확인할 수 있습니다."
+      }
     },
     "support": {
       "title": "무료 온라인 아발론 소개",
