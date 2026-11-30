@@ -5,8 +5,9 @@ export async function checkOperations({fetcher=fetch,attempts=3,sleep=ms=>new Pr
   const assert=(ok,message)=>{if(!ok)throw Error(message);};
   const probes=[
     ['game',main+'/',async r=>{assert(r.status===200,'HTTP '+r.status);assert((r.headers.get('content-type')||'').includes('text/html'),'expected HTML');assert((await r.text()).includes('PlayAvalonNow'),'missing game document');}],
-    ['operator',operator+'/',async r=>{assert(r.status===200,'HTTP '+r.status);assert(/noindex/i.test(r.headers.get('x-robots-tag')||''),'missing noindex');assert(/no-store/i.test(r.headers.get('cache-control')||''),'missing no-store');assert((await r.text()).includes('id="login"'),'missing administrator entry');}],
-    ['operator assets',operator+'/_/console.js',async r=>{assert(r.status===200,'HTTP '+r.status);assert(/javascript/i.test(r.headers.get('content-type')||''),'expected JavaScript');}],
+    // The operator host sits behind Cloudflare Access: anonymous requests must be sent to its login, never served.
+    ['operator',operator+'/',async r=>{assert(r.status===302,'expected Access login redirect, got HTTP '+r.status);assert(/\.cloudflareaccess\.com$/.test(new URL(r.headers.get('location')||'http://x').hostname),'redirect is not to Cloudflare Access');}],
+    ['operator assets',operator+'/_/console.js',async r=>{assert(r.status===302,'expected Access login redirect, got HTTP '+r.status);assert(/\.cloudflareaccess\.com$/.test(new URL(r.headers.get('location')||'http://x').hostname),'redirect is not to Cloudflare Access');}],
     ['www', 'https://www.playavalonnow.com/how-to-play/zh-cn/?probe=health',async r=>{assert(r.status===308,'HTTP '+r.status);assert(r.headers.get('location')===main+'/how-to-play/zh-cn/?probe=health','redirect lost path/query or has wrong host');}],
     ['country',main+'/api/region',async r=>{assert(r.status===200,'HTTP '+r.status);const j=await r.json();assert(Object.keys(j).sort().join(',')==='country,source','unexpected metadata');assert(/^[A-Z]{2}$/.test(j.country)&&['cloudflare','unknown'].includes(j.source),'invalid country response');assert(/no-store/i.test(r.headers.get('cache-control')||''),'missing no-store');}]
   ];
