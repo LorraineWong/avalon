@@ -527,3 +527,12 @@ Public runtime: the country lookup waits 3 seconds instead of 1.5, and a failed 
 unknown result is retried after 30 seconds instead of being reused for five minutes.
 Collection scope, DNT/GPC handling and Firebase rules are unchanged. Browser checks
 with Playwright were not run in this checkout. Runtime/cache version is v67.
+
+## v68 dashboard chart fixes
+
+Chart tooltips inside the table/room detail dialog now appear above it instead of
+behind the modal layer. Table time-axis row numbers stay visible while a row is
+hovered. Every quest in the phase track gets a boundary line, with its label
+shortened to the bare number when quests sit close together. Proposal segments use
+a colour distinct from the background in both themes, and the hovered phase is
+outlined. Runtime/cache version is v68.

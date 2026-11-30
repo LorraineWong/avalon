@@ -288,7 +288,7 @@
     const start=r.first,end=Math.max(r.last,start+60000),w=600,row=30,top=8,height=top+r.games.length*row+24,x=v=>40+(v-start)/(end-start)*(w-50);
     const clock=at=>new Intl.DateTimeFormat(lang,{timeZone:M.zone(),hour:'2-digit',minute:'2-digit',hour12:false}).format(at);
     const bars=r.games.map((g,i)=>{const a=x(g.started),b=g.ended>=g.started&&g.ended>0?x(g.ended):x(g.progressedAt||g.started)+3,y=top+i*row,tip=t('gameNumber').replace('{0}',i+1)+' · '+clock(g.started)+' · '+gameDuration(g)+' · '+(g.winner?t(g.winner):t(g.status));
-      return '<g data-tip="'+esc(tip)+'" tabindex="'+(i?'-1':'0')+'" role="img" aria-label="'+esc(tip)+'"><text x="30" y="'+(y+20)+'" text-anchor="end">'+(i+1)+'</text><rect class="chart-hit" x="0" y="'+y+'" width="'+w+'" height="'+row+'" fill="transparent"/><rect class="gantt-'+(g.winner||'open')+'" x="'+a.toFixed(1)+'" y="'+(y+4)+'" width="'+Math.max(3,b-a).toFixed(1)+'" height="'+(row-12)+'" rx="3"/></g>';}).join('');
+      return '<g data-tip="'+esc(tip)+'" tabindex="'+(i?'-1':'0')+'" role="img" aria-label="'+esc(tip)+'"><rect class="chart-hit" x="0" y="'+y+'" width="'+w+'" height="'+row+'" fill="transparent"/><text x="30" y="'+(y+20)+'" text-anchor="end">'+(i+1)+'</text><rect class="gantt-'+(g.winner||'open')+'" x="'+a.toFixed(1)+'" y="'+(y+4)+'" width="'+Math.max(3,b-a).toFixed(1)+'" height="'+(row-12)+'" rx="3"/></g>';}).join('');
     const ticks=[start,(start+end)/2,end].map(v=>'<text x="'+x(v).toFixed(1)+'" y="'+(height-6)+'" text-anchor="middle">'+esc(clock(v))+'</text>').join('');
     return '<svg class="chart gantt" viewBox="0 0 '+w+' '+height+'" role="group" aria-label="'+esc(t('timelineChart')+' · '+t('chartKeyboard'))+'">'+bars+ticks+'</svg><div class="legend gantt-legend"><span class="good">'+esc(t('good'))+'</span><span class="evil">'+esc(t('evil'))+'</span></div>';
   }
@@ -460,7 +460,9 @@
     const bars=segs.map((e,i)=>{const tip=label(e)+' · '+minutes((e.to-e.from)/60000)+' · '+clock(e.from);
       return '<g data-tip="'+esc(tip)+'" tabindex="'+(i?'-1':'0')+'" role="img" aria-label="'+esc(tip)+'"><rect class="chart-hit" x="'+x(e.from).toFixed(1)+'" y="0" width="'+Math.max(2,x(e.to)-x(e.from)).toFixed(1)+'" height="46" fill="transparent"/><rect class="seg seg-'+phaseGroup(e.phase)+'" x="'+x(e.from).toFixed(1)+'" y="16" width="'+Math.max(2,x(e.to)-x(e.from)-1).toFixed(1)+'" height="22" rx="2"/>'+(e.phase==='propose'&&Number(e.attempt)>1?'<circle class="reject" cx="'+(x(e.from)+1).toFixed(1)+'" cy="7" r="4"/>':'')+'</g>';}).join('');
     let lastLabel=-Infinity;
-    const marks=[...quests.values()].sort((a,b)=>a.from-b.from).map(q=>{const at=x(q.from);if(at-lastLabel<80)return '';lastLabel=at;return '<line class="quest-mark" x1="'+at.toFixed(1)+'" x2="'+at.toFixed(1)+'" y1="14" y2="42"/><text x="'+(at+2).toFixed(1)+'" y="60">'+esc(rowName(q.key))+'</text>';}).join('');
+    // Every quest gets a boundary line; its label shortens to the bare number when quests sit close together.
+    const ordered=[...quests.values()].sort((a,b)=>a.from-b.from),marks=ordered.map((q,i)=>{const at=x(q.from),next=i<ordered.length-1?x(ordered[i+1].from):w,room=Math.min(next-at,w-at),line='<line class="quest-mark" x1="'+at.toFixed(1)+'" x2="'+at.toFixed(1)+'" y1="14" y2="42"/>';
+      if(at-lastLabel<(q.key==='assassin'?40:18))return line;const text=q.key==='assassin'||room>=80&&at-lastLabel>=80?rowName(q.key):num(q.key+1);lastLabel=at;return line+'<text x="'+(at+2).toFixed(1)+'" y="60">'+esc(text)+'</text>';}).join('');
     const legend='<div class="legend phase-legend">'+['propose','vote','quest','assassin','other'].filter(k=>segs.some(e=>phaseGroup(e.phase)===k)).map(k=>'<span class="'+k+'">'+esc(k==='other'?t('phaseOther'):t('phase_'+k))+'</span>').join('')+(rejected?'<span class="reject">'+esc(t('rejectMark'))+'</span>':'')+'</div>';
     const summary='<p class="timeline-summary">'+esc(joined(t('timelineTotal').replace('{0}',minutes(total/60000)),t('timelineRejected').replace('{0}',num(rejected)),t('timelineSlowest').replace('{0}',label(slow)+' · '+minutes((slow.to-slow.from)/60000))))+'</p>';
     const dots=n=>'<span class="attempt-dots" aria-hidden="true">'+Array.from({length:n},(_,i)=>'<i'+(i<n-1?' class="reject"':'')+'></i>').join('')+'</span>';
@@ -520,6 +522,8 @@
   function tip(target,event){
     const node=target.closest?.('[data-tip]'),el=$('chart-tooltip');
     if(!node){el.hidden=true;return;}
+    // An open modal dialog sits above the whole page, so a chart inside it needs the tooltip inside it too.
+    const host=node.closest('dialog[open]')||document.body;if(el.parentElement!==host)host.append(el);
     el.textContent=node.dataset.tip;el.hidden=false;
     const rect=node.getBoundingClientRect(),left=event?.clientX??rect.left+rect.width/2,top=event?.clientY??rect.top;
     el.style.left=Math.max(8,Math.min(innerWidth-el.offsetWidth-8,left+12))+'px';el.style.top=Math.max(8,Math.min(innerHeight-el.offsetHeight-8,top-el.offsetHeight-12))+'px';
