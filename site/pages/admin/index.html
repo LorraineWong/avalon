@@ -9,23 +9,23 @@
   <title>Avalon · Operations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site-shell.css?v=70">
-  <link rel="stylesheet" href="../assets/css/theme.css?v=70">
-  <link rel="stylesheet" href="./_/style.css?v=70">
+  <link rel="stylesheet" href="../assets/css/site-shell.css?v=71">
+  <link rel="stylesheet" href="../assets/css/theme.css?v=71">
+  <link rel="stylesheet" href="./_/style.css?v=71">
   <script defer src="../vendor/firebase-app-compat.js"></script>
   <script defer src="../vendor/firebase-auth-compat.js"></script>
   <script defer src="../vendor/firebase-database-compat.js"></script>
   <script defer src="../vendor/firebase-app-check-compat.js"></script>
-  <script defer src="../config/app-check.js?v=70"></script>
-  <script defer src="../assets/js/app-check.js?v=70"></script>
-  <script defer src="./_/config.js?v=70"></script>
-  <script defer src="./_/copy.js?v=70"></script>
-  <script defer src="../assets/js/country-codes.js?v=70"></script>
-  <script defer src="./_/model.js?v=70"></script>
-  <script defer src="./_/console.js?v=70"></script>
+  <script defer src="../config/app-check.js?v=71"></script>
+  <script defer src="../assets/js/app-check.js?v=71"></script>
+  <script defer src="./_/config.js?v=71"></script>
+  <script defer src="./_/copy.js?v=71"></script>
+  <script defer src="../assets/js/country-codes.js?v=71"></script>
+  <script defer src="./_/model.js?v=71"></script>
+  <script defer src="./_/console.js?v=71"></script>
 </head>
 <body class="operator">
-  <header class="operator-header"><a href="https://playavalonnow.com/" class="av-brand"><img src="../assets/brand-mark-dark.svg" id="mark" alt="" width="36" height="40"><span><b>AVALON</b><small data-copy="readOnly"></small></span></a><div class="tools"><select id="language" aria-label="Language"></select><button id="theme" class="icon-button" aria-label="Theme"><span data-icon="sun"></span></button><button id="logout" class="icon-button" hidden><span data-icon="logout"></span></button></div></header>
+  <header class="operator-header"><a href="https://playavalonnow.com/" class="av-brand"><img src="../assets/brand-mark-dark.svg" id="mark" alt="" width="36" height="40"><span><b>AVALON</b><small data-copy="readOnly"></small></span></a><div class="tools"><button id="refresh" class="refresh-button" hidden><span data-icon="refresh"></span><span data-copy="refresh"></span></button><select id="language" aria-label="Language"></select><button id="theme" class="icon-button" aria-label="Theme"><span data-icon="sun"></span></button><button id="logout" class="icon-button" hidden><span data-icon="logout"></span></button></div></header>
   <div class="operator-layout">
     <nav id="navigation" aria-label="Operations" hidden>
       <span class="eyebrow">OPERATIONS</span>
@@ -49,7 +49,6 @@
               <label class="filter-field" for="date-end"><span data-copy="endDate"></span><input type="date" id="date-end" required></label>
               <button id="apply-dates" class="primary" data-copy="apply"></button>
             </div>
-            <button id="refresh" class="refresh-button"><span data-icon="refresh"></span><span data-copy="refresh"></span></button>
             <label class="filter-field zone-field" for="zone"><span data-copy="zoneLabel"></span><select id="zone"></select></label>
           </div>
           <div class="toolbar-meta"><span id="date-pending" class="note" hidden data-copy="pendingFilter"></span><span class="note" id="zone-note"></span><span id="updated" class="note"></span></div>

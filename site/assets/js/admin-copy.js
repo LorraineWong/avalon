@@ -2664,3 +2664,19 @@ for(const [language,text]of Object.entries({"zh": "正在验证管理员身份�
   };
   for (const [lang, values] of Object.entries(add)) Object.assign(window.AvalonAdminCopy[lang], values);
 })();
+
+// v71: one refresh in the header; the owner's own rooms are listed with a label instead of hidden.
+(() => {
+  const add = {
+    en:{refresh:"Refresh",refreshTitle:"Reload history and recheck who is online. Live rooms update on their own.",ownRoom:"Yours",ownRoomsNote:"{0} rooms opened from your marked browser are labelled “Yours”; they never count in figures or alerts."},
+    zh:{refresh:"刷新",refreshTitle:"重新读取历史记录并重查在线人数；实时房间本身会自动更新。",ownRoom:"自己的",ownRoomsNote:"有 {0} 个房间来自你已标记的浏览器，标为「自己的」，不计入任何统计和提醒。"},
+    "zh-TW":{refresh:"重新整理",refreshTitle:"重新讀取歷史紀錄並重查在線人數；即時房間本身會自動更新。",ownRoom:"自己的",ownRoomsNote:"有 {0} 個房間來自你已標記的瀏覽器，標為「自己的」，不計入任何統計和提醒。"},
+    ja:{refresh:"更新",refreshTitle:"履歴を再読み込みし、オンライン状況を再確認します。ライブのルームは自動で更新されます。",ownRoom:"自分",ownRoomsNote:"マーク済みブラウザで作ったルーム {0} 件に「自分」と表示しています。集計やアラートには含まれません。"},
+    ko:{refresh:"새로고침",refreshTitle:"기록을 다시 불러오고 접속 상태를 다시 확인합니다. 실시간 방은 자동으로 갱신됩니다.",ownRoom:"내 방",ownRoomsNote:"표시한 브라우저에서 만든 방 {0}개에 ‘내 방’ 표시를 했습니다. 통계와 알림에는 포함되지 않습니다."},
+    es:{refresh:"Actualizar",refreshTitle:"Vuelve a cargar el historial y comprueba quién está conectado. Las salas en vivo se actualizan solas.",ownRoom:"Tuya",ownRoomsNote:"{0} salas abiertas desde tu navegador marcado llevan la etiqueta «Tuya»; nunca cuentan en cifras ni alertas."},
+    pt:{refresh:"Atualizar",refreshTitle:"Volta a carregar o histórico e verifica quem está ligado. As salas ao vivo atualizam-se sozinhas.",ownRoom:"Sua",ownRoomsNote:"{0} salas abertas no seu navegador marcado têm a etiqueta «Sua»; nunca contam nos números nem nos alertas."},
+    ru:{refresh:"Обновить",refreshTitle:"Заново загрузить историю и проверить, кто в сети. Живые комнаты обновляются сами.",ownRoom:"Ваша",ownRoomsNote:"Комнат из вашего отмеченного браузера: {0}. Они помечены «Ваша» и не учитываются в цифрах и оповещениях."},
+    vi:{refresh:"Làm mới",refreshTitle:"Tải lại lịch sử và kiểm tra lại ai đang trực tuyến. Phòng trực tiếp tự cập nhật.",ownRoom:"Của bạn",ownRoomsNote:"{0} phòng mở từ trình duyệt đã đánh dấu của bạn được gắn nhãn “Của bạn”; không tính vào số liệu hay cảnh báo."}
+  };
+  for (const [lang, values] of Object.entries(add)) Object.assign(window.AvalonAdminCopy[lang], values);
+})();

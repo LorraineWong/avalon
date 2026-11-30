@@ -116,7 +116,7 @@
     if(r.previousGid||Object.values(history.games.items).some(g=>g.code===r.code&&g.created===r.created))return 'state_closed';
     return (Number(r.players)||0)<=1?'state_empty':'state_unfilled';
   }
-  function roomPill(r){const s=roomState(r);return '<span class="pill '+esc(s.replace('state_',''))+'">'+esc(t(s))+'</span>';}
+  function roomPill(r){const s=roomState(r);return '<span class="pill '+esc(s.replace('state_',''))+'">'+esc(t(s))+'</span>'+(r.internal===true?'<span class="pill own">'+esc(t('ownRoom'))+'</span>':'');}
   function suspected(r){return roomState(r)==='suspected';}
   function render(){
     document.documentElement.lang=lang==='zh'?'zh-CN':lang;
@@ -142,7 +142,7 @@
     $('date-start').max=M.day(Date.now());$('date-end').max=M.day(Date.now());
     $('date-pending').hidden=$('date-start').value===M.day(period.start)&&$('date-end').value===M.day(period.end);
     $('apply-dates').disabled=busy;
-    $('refresh').disabled=busy;$('more').disabled=busy;$('range').disabled=busy;
+    $('refresh').disabled=busy;$('refresh').hidden=$('dashboard').hidden;$('refresh').title=t('refreshTitle');$('more').disabled=busy;$('range').disabled=busy;
     if(!loaded)return;
     $('updated').textContent=t('lastUpdate')+' · '+date(updated)+' · '+t('autoRefresh');
     const more=Object.values(history).some(p=>p.more),gs=history.games.items,ls=history.lobbies.items,tr=history.traffic.items,seats=history.participants.items;
@@ -193,12 +193,13 @@
       if(keys.length)alerts.push([r,keys]);
     }
     html('alerts',alerts.length?alerts.map(([r,keys])=>'<div class="alert"><code>'+esc(r.code)+'</code> · '+esc(keys.map(t).join(' · '))+' · '+esc(phase(r)+' · '+t('players')+' '+(Number(r.players)||0))+' '+action(r)+'</div>').join(''):'<p class="empty">'+esc(t('noAlerts'))+'</p>');
-    const filter=$('filter').value.trim().toUpperCase(),state=$('room-state').value,hidden=everyLive.length-live.length;
+    const filter=$('filter').value.trim().toUpperCase(),state=$('room-state').value,own=everyLive.length-live.length;
     // By default only rooms in use are listed; broken-up tables and empty rooms fold into one line.
     const resting=r=>['state_closed','state_empty'].includes(roomState(r));
-    const byCode=live.filter(r=>r.code.includes(filter)),folded=state?0:byCode.filter(resting).length;
+    // The owner's own rooms are listed and labelled, but stay out of every figure and alert.
+    const byCode=everyLive.filter(r=>r.code.includes(filter)),folded=state?0:byCode.filter(resting).length;
     const matching=byCode.filter(r=>state==='all'||(state?roomState(r)===state:!resting(r))),roomPage=paged('rooms',matching),selected=roomPage.slice;
-    html('rooms','<div class="room-table">'+table(['room','status','phase','players','roomOrigins','time','expiresLabel','details'],selected.map(r=>['<code>'+esc(r.code)+'</code>',''+roomPill(r)+'',esc(phase(r)+(r.status==='end'?'':' · '+phaseDuration(r))),esc((presence.get(r.code)?.ready?presence.get(r.code).uids.size:'…')+' / '+r.players),originBadges(r.code),esc(date(r.started||r.lobbyStarted||r.created)),expiry(r),action(r)]))+'</div><div class="room-cards">'+(selected.length?selected.map(r=>'<article class="room-card"><div><code>'+esc(r.code)+'</code>'+roomPill(r)+'</div><p>'+esc(phase(r)+(r.status==='end'?'':' · '+phaseDuration(r)))+' · '+esc(t('players'))+' '+esc((presence.get(r.code)?.ready?presence.get(r.code).uids.size:'…')+' / '+r.players)+'</p><div class="room-origin-badges">'+originBadges(r.code)+'</div><p>'+esc(date(r.started||r.created))+' · '+esc(t('expiresLabel'))+' '+expiry(r)+'</p>'+action(r)+'</article>').join(''):empty())+'</div>'+roomPage.nav+(folded?'<p class="folded-rooms">'+esc(t('foldedRooms').replace('{0}',num(folded)))+' <button class="text-action" data-show-all>'+esc(t('showFolded'))+'</button></p>':'')+(hidden?'<p class="note">'+esc(t('hiddenOwn').replace('{0}',num(hidden)))+'</p>':''));
+    html('rooms','<div class="room-table">'+table(['room','status','phase','players','roomOrigins','time','expiresLabel','details'],selected.map(r=>['<code>'+esc(r.code)+'</code>',''+roomPill(r)+'',esc(phase(r)+(r.status==='end'?'':' · '+phaseDuration(r))),esc((presence.get(r.code)?.ready?presence.get(r.code).uids.size:'…')+' / '+r.players),originBadges(r.code),esc(date(r.started||r.lobbyStarted||r.created)),expiry(r),action(r)]))+'</div><div class="room-cards">'+(selected.length?selected.map(r=>'<article class="room-card"><div><code>'+esc(r.code)+'</code>'+roomPill(r)+'</div><p>'+esc(phase(r)+(r.status==='end'?'':' · '+phaseDuration(r)))+' · '+esc(t('players'))+' '+esc((presence.get(r.code)?.ready?presence.get(r.code).uids.size:'…')+' / '+r.players)+'</p><div class="room-origin-badges">'+originBadges(r.code)+'</div><p>'+esc(date(r.started||r.created))+' · '+esc(t('expiresLabel'))+' '+expiry(r)+'</p>'+action(r)+'</article>').join(''):empty())+'</div>'+roomPage.nav+(folded?'<p class="folded-rooms">'+esc(t('foldedRooms').replace('{0}',num(folded)))+' <button class="text-action" data-show-all>'+esc(t('showFolded'))+'</button></p>':'')+(own?'<p class="note">'+esc(t('ownRoomsNote').replace('{0}',num(own)))+'</p>':''));
     const known=report.games.filter(g=>g.status==='end'&&['good','evil'].includes(g.winner));
     html('quality',ratioMetric('completion',report.done,report.started)+metric('median',minutes(report.median),report.untimed?t('untimedNote').replace('{0}',num(report.untimed)):'')+ratioMetric('goodRate',report.good,known.length)+metric('perTable',report.perTable==null?'—':num(report.perTable),report.played?t('mostGamesNote').replace('{0}',num(report.mostGames)):''));
     const sizes=[5,6,7,8,9,10].filter(k=>report.distribution[k]);
@@ -516,7 +517,7 @@
   $('range').onchange=()=>{if($('range').value==='custom'){render();return;}presetDates();loadHistory(true);};
   for(const id of ['date-start','date-end'])$(id).oninput=()=>{$('range').value='custom';render();};
   $('apply-dates').onclick=()=>loadHistory(true);
-  $('refresh').onclick=()=>{const applied=$('date-start').value===M.day(period.start)&&$('date-end').value===M.day(period.end);if(applied&&$('range').value!=='custom'){presetDates();loadHistory(true);}else loadHistory(true,false);};$('more').onclick=()=>loadHistory();
+  $('refresh').onclick=()=>{if(!demo&&db&&loaded)watchPresence();const applied=$('date-start').value===M.day(period.start)&&$('date-end').value===M.day(period.end);if(applied&&$('range').value!=='custom'){presetDates();loadHistory(true);}else loadHistory(true,false);};$('more').onclick=()=>loadHistory();
   document.addEventListener('click',event=>{
     const tab=event.target.closest('[data-pane],[data-go]');if(tab){pane=tab.dataset.pane||tab.dataset.go;render();$('page-title').focus({preventScroll:true});document.querySelector('[data-pane="'+pane+'"]')?.scrollIntoView?.({block:'nearest',inline:'center'});if(tab.dataset.go)scrollTo(0,0);}
     const detail=event.target.closest('[data-room]');if(detail)showDetail(detail.dataset.room,detail.dataset.gid);
@@ -579,6 +580,8 @@
     // A table that broke up and a room nobody joined: folded out of the default live list.
     rooms.ZW2NE={code:'ZW2NE',gid:'',status:'lobby',phase:'lobby',players:5,created:now-7200000,lobbyStarted:now-5400000,previousGid:'DEMO0009',updatedAt:now-5400000,progressedAt:now-5400000,expires:now+66*3600000,version:'66'};
     rooms.ALONE={code:'ALONE',gid:'',status:'lobby',phase:'lobby',players:1,created:now-18000000,updatedAt:now-18000000,progressedAt:now-18000000,expires:now+67*3600000,version:'66'};
+    // A lobby opened from the owner's marked browser: listed with a label, never counted.
+    rooms.MINE={code:'MINE',gid:'',status:'lobby',phase:'lobby',players:2,created:now-300000,updatedAt:now,progressedAt:now,expires:now+6*3600000,version:'66',internal:true};presence.set('MINE',{uids:new Set(['own1','own2']),host:'own1',ready:true,hostReady:true,audience:{own1:{country:'MY'}}});
     for(const code of ['ZW2NE','ALONE'])presence.set(code,{uids:new Set(),host:null,ready:true,hostReady:true,audience:{}});
     presence.set('DEMO',{uids:new Set(['a','b','c','d','e','f']),host:'absent',ready:true,hostReady:true,audience:{a:{country:'MY'},b:{country:'MY'},c:{country:'CN'},d:{country:'SG'},e:{country:'SG'}}});presence.set('TEST',{uids:new Set(['g','h','i']),host:'g',ready:true,hostReady:true,audience:{g:{country:'MY'},h:{country:'JP'}}});
     health={DEMO:{code:'DEMO',version:'55',read:1,write:0,reconnect:3,updatedAt:now}};loaded=true;updated=now;render();
