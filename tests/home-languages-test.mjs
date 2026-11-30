@@ -34,6 +34,12 @@ try{
     if(id!=='en')assert.ok(html.includes('href="./?lang='+id+'"'),id+' static navigation keeps the language');
   }
   assert.ok(read('index.html').includes('href="./"'),'English home link has no ?lang=en duplicate');
+  // Guides: stable role and player-count anchors and the player-count question in every language.
+  for(const {id,route} of registry.languages){
+    const guide=read('how-to-play/'+route+'/index.html');
+    for(const anchor of ['role-merlin','role-assassin','role-oberon','players-5','players-9','players-10','faq-players'])assert.equal(guide.split('id="'+anchor+'"').length,2,route+' '+anchor);
+    assert.ok(guide.includes('<summary>'+copy[id].guide.faqPlayers.question+'</summary>'),route+' player-count FAQ');
+  }
   const sitemap=read('sitemap.xml');
   for(const {id} of registry.languages)assert.ok(sitemap.includes('<loc>'+urlFor(id)+'</loc>'),id+' homepage in sitemap');
 }finally{rmSync(out,{recursive:true,force:true});}
@@ -52,4 +58,4 @@ for(const url of [origin+'_home/ja/',origin+'_home/ja/index.html',origin+'_home'
 const fallback={ASSETS:{fetch:async r=>{calls.push(new URL(r.url).pathname);return new Response('',{status:new URL(r.url).pathname.startsWith('/_home/')?404:200});}}};
 await worker.fetch(new Request(origin+'?lang=ko'),fallback);assert.equal(calls.at(-1),'/','missing language document falls back to the base page');
 assert.ok(JSON.parse(readFileSync(new URL('../config/wrangler.jsonc',import.meta.url),'utf8')).assets.run_worker_first.includes('/_home/*'),'build path routes through the Worker');
-console.log('Home languages: nine homepages with own lang, title, description and canonical, reciprocal hreflang, sitemap entries and Worker routing.');
+console.log('Home languages: nine homepages with own lang, title, description and canonical, reciprocal hreflang, sitemap entries, guide anchors and Worker routing.');
