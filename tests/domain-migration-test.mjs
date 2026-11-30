@@ -14,7 +14,7 @@ try{
   assert.equal(read('CNAME').trim(),'playavalonnow.com');
   assert.ok(read('robots.txt').includes('Sitemap: '+origin+'/sitemap.xml'));
   const locations=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(locations.length,37);assert.equal(new Set(locations).size,37);
+  assert.equal(locations.length,45);assert.equal(new Set(locations).size,45);
   assert.ok(locations.every(url=>new URL(url).origin===origin));
   const routes=['',...['how-to-play','privacy-policy','terms','about'].flatMap(kind=>languages.map(lang=>kind+'/'+lang+'/'))];
   for(const route of routes){
@@ -37,5 +37,5 @@ try{
   assert.ok(app.includes("authDomain:'lw-avalon.firebaseapp.com'"));
   assert.ok(app.includes("databaseURL:'https://lw-avalon-default-rtdb.asia-southeast1.firebasedatabase.app'"));
   assert.ok(app.includes("projectId:'lw-avalon'"));
-  console.log('Domain migration: 37 canonical/social/sitemap URLs, nine languages, precise origin and unchanged Firebase backend.');
+  console.log('Domain migration: 45 canonical/social/sitemap URLs, nine languages, precise origin and unchanged Firebase backend.');
 }finally{rmSync(out,{recursive:true,force:true});}

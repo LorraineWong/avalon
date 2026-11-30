@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://playavalonnow.com/</loc></url>
+  <url><loc>https://playavalonnow.com/?lang=zh</loc></url>
+  <url><loc>https://playavalonnow.com/?lang=zh-TW</loc></url>
+  <url><loc>https://playavalonnow.com/?lang=ru</loc></url>
+  <url><loc>https://playavalonnow.com/?lang=es</loc></url>
+  <url><loc>https://playavalonnow.com/?lang=pt</loc></url>
+  <url><loc>https://playavalonnow.com/?lang=vi</loc></url>
+  <url><loc>https://playavalonnow.com/?lang=ja</loc></url>
+  <url><loc>https://playavalonnow.com/?lang=ko</loc></url>
   <url><loc>https://playavalonnow.com/how-to-play/en/</loc></url>
   <url><loc>https://playavalonnow.com/privacy-policy/en/</loc></url>
   <url><loc>https://playavalonnow.com/terms/en/</loc></url>

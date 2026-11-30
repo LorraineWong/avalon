@@ -3,6 +3,7 @@ import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {prepareSite} from '../scripts/prepare-site.mjs';
+import worker from '../worker/index.mjs';
 import {checkPublicSite,publicRoutes,waitForVersion} from '../scripts/check-public-site.mjs';
 
 const out=mkdtempSync(path.join(os.tmpdir(),'avalon-site-monitor-'));
@@ -17,6 +18,10 @@ function fixture(url,options){
     const route=parsed.hostname==='lorrainewong.github.io'?parsed.pathname.replace(/^\/avalon/,''):parsed.pathname;
     return new Response(null,{status:parsed.hostname==='www.playavalonnow.com'?308:301,headers:{location:origin+route+parsed.search}});
   }
+  // Production routing: the Worker serves /?lang=<id> from its language document.
+  return worker.fetch(new Request(url),{ASSETS:{fetch:async request=>serve(new URL(request.url))}});
+}
+function serve(parsed){
   let file=parsed.pathname;if(file.endsWith('/'))file+='index.html';
   let body;try{body=readFileSync(path.join(out,file));}catch{return new Response('Not found',{status:404});}
   const type=({'.html':'text/html; charset=utf-8','.xml':'application/xml','.txt':'text/plain','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.ico':'image/vnd.microsoft.icon','.webmanifest':'application/manifest+json'})[path.extname(file)];
@@ -27,7 +32,7 @@ try{
   prepareSite(out);
   const good=await run(fixture);
   assert.equal(good.failed,0,JSON.stringify(good.results.filter(r=>!r.ok)));
-  assert.equal(publicRoutes.length,37);assert.ok(good.total>=70);
+  assert.equal(publicRoutes.length,45);assert.ok(good.total>=70);
   for(const [target,change,message] of [
     ['/how-to-play/ja/',r=>new Response(r.body,{headers:{...Object.fromEntries(r.headers),'x-robots-tag':'noindex'}}),'noindex'],
     ['/',async r=>new Response((await r.text()).replace('href="https://playavalonnow.com/" />','href="https://example.invalid/" />'),{headers:r.headers}),'alternates'],
@@ -42,7 +47,7 @@ try{
     ['/assets/social-preview.png',r=>new Response('not an image',{headers:r.headers}),'asset differs'],
     ['/favicon.ico',r=>new Response(r.body,{headers:{'content-type':'text/html'}}),'content type']
   ]){
-    const result=await run(async(url,options)=>{const r=fixture(url,options);return new URL(url).origin===origin&&new URL(url).pathname===target?change(r):r;});
+    const result=await run(async(url,options)=>{const r=await fixture(url,options);return new URL(url).origin===origin&&new URL(url).pathname===target?change(r):r;});
     assert.ok(!result.ok&&result.results.some(r=>!r.ok&&r.error.includes(message)),target+' detects '+message);
   }
   const brokenRedirect=await run((url,options)=>url.startsWith('https://www.')?new Response(null,{status:308,headers:{location:origin+'/'}}):fixture(url,options));

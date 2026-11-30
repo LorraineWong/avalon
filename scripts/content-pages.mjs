@@ -66,7 +66,7 @@ export function writeContentPages(root,out){
       // All source documents live one directory below root; named pages live two below.
       html=html.replace(/((?:href|src)=")\.\.\//g,'$1../../');
       // Static play links keep the current language, even without JavaScript.
-      html=html.replace(/href="\.\.\/\.\.\/"/g,'href="../../?lang='+id+'"');
+      if(id!=='en')html=html.replace(/href="\.\.\/\.\.\/"/g,'href="../../?lang='+id+'"');
       html=html.replace(/<body>\s*<nav\b[\s\S]*?<\/nav>/,'<body>'+shell.header(id,'../../',kind));
       html=html.replace(/<footer>[\s\S]*?<\/footer>/,shell.footer(id,'../../'));
       const target=path.join(out,dest,'index.html');mkdirSync(path.dirname(target),{recursive:true});writeFileSync(target,html);items.push(dest);
@@ -79,6 +79,23 @@ export function writeContentPages(root,out){
   // Theme, language and menu controls need JavaScript, so the static header keeps the brand and links only.
   const staticHeader=shell.header('en','./','home').replace(/<div class="av-controls">[\s\S]*?<\/div><\/header>$/,'</header>');
   writeFileSync(homeFile,home.replace('<!-- home:header -->',staticHeader).replace('<!-- home:footer -->',shell.footer('en','./')));
+  // Each other language gets its own homepage document, served by the Worker at /?lang=<id>.
+  // It is the same game page with that language's head, canonical and static header/footer.
+  const locales={en:'en_US','zh-CN':'zh_CN','zh-TW':'zh_TW',ru:'ru_RU',es:'es_ES',pt:'pt_PT',vi:'vi_VN',ja:'ja_JP',ko:'ko_KR'};
+  for(const language of registry.languages){
+    const {id,tag,route}=language;if(id==='en')continue;
+    const extra=registry.packs[id].extra,description=searchCopy[id]?.home?.description;
+    if(!extra.pageTitle?.trim()||!description?.trim())throw Error('Missing homepage search copy: '+id);
+    const title=escape(extra.pageTitle+' | PlayAvalonNow'),url=origin+'?lang='+id;
+    let html=home.replace(/<html lang="[^"]*"/,'<html lang="'+tag+'"');
+    html=html.replace(/<title>[\s\S]*?<\/title>/,'<title>'+title+'</title>');
+    html=html.replace(/<link rel="canonical"[^>]*>/,'<link rel="canonical" href="'+url+'" />');
+    html=html.replace(/\s*<meta property="og:locale:alternate"[^>]*>/g,'');
+    for(const [attribute,name,value] of [['name','description',escape(description)],['property','og:title',title],['property','og:description',escape(description)],['property','og:locale',locales[tag]],['property','og:url',url],['name','twitter:title',title],['name','twitter:description',escape(description)]])html=setMetadata(html,attribute,name,value);
+    const header=shell.header(id,'./','home').replace(/<div class="av-controls">[\s\S]*?<\/div><\/header>$/,'</header>');
+    html=html.replace('<!-- home:header -->',header).replace('<!-- home:footer -->',shell.footer(id,'./'));
+    const target=path.join(out,'_home',route,'index.html');mkdirSync(path.dirname(target),{recursive:true});writeFileSync(target,html);
+  }
   // Page-name roots have a useful default even when typed without a language.
   for(const name of Object.values(names)){
     const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlayAvalonNow</title><link rel="canonical" href="'+origin+name+'/en/"><meta http-equiv="refresh" content="0;url=en/"></head><body><p><a href="en/">Continue to Avalon Online</a></p><p>'+escape(registry.packs.en.extra.credits)+'</p></body></html>';
@@ -99,7 +116,8 @@ export function writeContentPages(root,out){
     for(const suffix of ['', '/', '/index.html']) redirects.push('/'+legacy+suffix+' /'+name+'/en/ 301');
   }
   writeFileSync(path.join(out,'_redirects'),redirects.join('\n')+'\n');
-  const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['',...items].map(dest=>'  <url><loc>'+origin+dest+'</loc></url>').join('\n')+'\n</urlset>\n';
+  const homes=registry.languages.filter(l=>l.id!=='en').map(l=>'?lang='+l.id);
+  const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['',...homes,...items].map(dest=>'  <url><loc>'+origin+dest+'</loc></url>').join('\n')+'\n</urlset>\n';
   writeFileSync(path.join(out,'sitemap.xml'),xml);
   return items.length+Object.keys(names).length+1;
 }

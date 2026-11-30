@@ -63,7 +63,7 @@ try{
   assert.ok(!root.includes('<script>'),'fallback has a single deterministic language target');
   assert.equal(elements(root,'link').find(x=>x.rel==='canonical').href,'https://playavalonnow.com/'+page+'/en/');
  }
- const xml=readFileSync(path.join(out,'sitemap.xml'),'utf8');assert.equal((xml.match(/<loc>/g)||[]).length,1+languages.length*4);
+ const xml=readFileSync(path.join(out,'sitemap.xml'),'utf8');assert.equal((xml.match(/<loc>/g)||[]).length,languages.length*5);
  assert.equal(xml,readFileSync(new URL('../site/meta/sitemap.xml',import.meta.url),'utf8'),'source and output sitemap agree');
- console.log('Content routing: 36 localized static pages, reciprocal alternates, named navigation, 37 sitemap entries and legacy route preservation.');
+ console.log('Content routing: 36 localized static pages, reciprocal alternates, named navigation, 45 sitemap entries and legacy route preservation.');
 }finally{rmSync(out,{recursive:true,force:true});}

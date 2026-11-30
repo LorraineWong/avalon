@@ -1,5 +1,8 @@
 {
   "en": {
+    "home": {
+      "description": "Play Avalon with 5–10 players at one table or on your own voice call. Phones deal hidden roles and run votes and Quests. Free, no signup or download."
+    },
     "guide": {
       "title": "How to Play Avalon: Rules, Roles & 5–10 Players",
       "description": "Learn Avalon’s team proposals, voting, quests and assassination rules. Explore roles and setups for 5–10 players, then create a free private room. No signup or download."
@@ -18,6 +21,9 @@
     }
   },
   "zh": {
+    "home": {
+      "description": "和 5–10 位朋友玩阿瓦隆，可以同桌面对面，也可以在你们自己的语音通话里玩。手机发放秘密身份，负责投票和任务。免费，无需注册或下载。"
+    },
     "guide": {
       "title": "阿瓦隆玩法指南：规则、角色与 5–10 人配置",
       "description": "了解阿瓦隆的组队、投票、任务与刺杀规则，查看角色能力和 5–10 人阵容配置。读完即可在 PlayAvalonNow 免费创建好友房，无需注册或下载。"
@@ -36,6 +42,9 @@
     }
   },
   "zh-TW": {
+    "home": {
+      "description": "和 5–10 位朋友玩阿瓦隆，可以同桌面對面，也可以在你們自己的語音通話裡玩。手機發放秘密身分，負責投票和任務。免費，無需註冊或下載。"
+    },
     "guide": {
       "title": "阿瓦隆玩法指南：規則、角色與 5–10 人配置",
       "description": "了解阿瓦隆的組隊、投票、任務與刺殺規則，查看角色能力和 5–10 人陣容配置。讀完即可在 PlayAvalonNow 免費建立好友房，無需註冊或下載。"
@@ -54,6 +63,9 @@
     }
   },
   "ru": {
+    "home": {
+      "description": "Играйте в «Авалон» компанией из 5–10 человек за одним столом или в своём голосовом звонке. Телефоны раздают тайные роли, проводят голосования и миссии. Бесплатно, без регистрации и загрузки."
+    },
     "guide": {
       "title": "Как играть в «Авалон»: правила, роли и состав на 5–10 игроков",
       "description": "Разберитесь в правилах «Авалона»: выбор команды, голосование, миссии и покушение на Мерлина. Изучите роли и состав на 5–10 игроков, затем создайте бесплатную комнату без регистрации."
@@ -72,6 +84,9 @@
     }
   },
   "es": {
+    "home": {
+      "description": "Juega a Avalon con 5–10 personas en la misma mesa o en vuestra propia llamada. Los móviles reparten los roles secretos y llevan las votaciones y misiones. Gratis, sin registro ni descargas."
+    },
     "guide": {
       "title": "Cómo jugar a Avalon: reglas, roles y 5–10 jugadores",
       "description": "Aprende las reglas de Avalon: formar equipos, votar, realizar misiones y asesinar a Merlín. Consulta roles y partidas para 5–10 jugadores y crea una sala gratis, sin registrarte."
@@ -90,6 +105,9 @@
     }
   },
   "pt": {
+    "home": {
+      "description": "Joga Avalon com 5–10 pessoas à mesma mesa ou na vossa própria chamada. Os telemóveis distribuem os papéis secretos e conduzem votações e missões. Grátis, sem registo nem downloads."
+    },
     "guide": {
       "title": "Como jogar Avalon: regras, papéis e 5–10 jogadores",
       "description": "Aprende as regras de Avalon: formar equipas, votar, cumprir missões e assassinar Merlin. Consulta os papéis e as configurações para 5–10 jogadores e cria uma sala grátis, sem registo."
@@ -108,6 +126,9 @@
     }
   },
   "vi": {
+    "home": {
+      "description": "Chơi Avalon cùng 5–10 người tại cùng một bàn hoặc qua cuộc gọi thoại của nhóm. Điện thoại chia vai bí mật, điều khiển bỏ phiếu và nhiệm vụ. Miễn phí, không cần đăng ký hay tải về."
+    },
     "guide": {
       "title": "Cách chơi Avalon: luật, vai trò và đội hình 5–10 người",
       "description": "Tìm hiểu cách chọn đội, biểu quyết, làm nhiệm vụ và ám sát Merlin trong Avalon. Xem vai trò và đội hình cho 5–10 người, rồi tạo phòng miễn phí, không cần đăng ký."
@@ -126,6 +147,9 @@
     }
   },
   "ja": {
+    "home": {
+      "description": "5〜10人でアヴァロンを遊べます。同じテーブルでも、いつもの通話でもOK。役職の配布、投票、クエストはスマホで進行します。無料、登録もダウンロードも不要です。"
+    },
     "guide": {
       "title": "アヴァロンの遊び方｜ルール・役職・5〜10人の構成",
       "description": "アヴァロンのチーム編成、投票、クエスト、マーリンの暗殺ルールを解説。役職と5〜10人の構成を確認し、友だちと無料のオンライン部屋で遊べます。登録・ダウンロード不要。"
@@ -144,6 +168,9 @@
     }
   },
   "ko": {
+    "home": {
+      "description": "5–10명이 한자리에서, 또는 각자의 음성 통화로 아발론을 즐기세요. 비밀 역할 배정과 투표, 원정은 휴대폰이 진행합니다. 무료이며 가입이나 다운로드가 필요 없습니다."
+    },
     "guide": {
       "title": "아발론 게임 방법｜규칙·역할·5–10인 구성",
       "description": "아발론의 팀 구성, 투표, 퀘스트과 멀린 암살 규칙을 알아보세요. 역할과 5–10인 구성을 확인하고 친구들과 무료 비공개 방에서 플레이할 수 있습니다. 가입이나 다운로드가 필요 없습니다."

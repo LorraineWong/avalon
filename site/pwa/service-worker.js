@@ -1,15 +1,15 @@
-const CACHE = 'avalon-shell-v72';
+const CACHE = 'avalon-shell-v73';
 const SHELL = [
-  './assets/brand-mark-light.svg?v=72', './assets/brand-mark-dark.svg?v=72',
+  './assets/brand-mark-light.svg?v=73', './assets/brand-mark-dark.svg?v=73',
   './assets/favicon-96.png', './favicon.ico', './assets/favicon-48.png', './assets/apple-touch-icon.png',
   './assets/pwa-192.png', './assets/pwa-512.png', './assets/pwa-maskable-512.png',
   './about/ja/', './about/ko/',
-  './assets/js/country-codes.js?v=72', './config/region.js?v=72', './assets/js/region.js?v=72', './assets/js/traffic.js?v=72', './config/firebase.js?v=72', './assets/js/monitor.js?v=72', './assets/js/guide.js?v=72',
-  './config/app-check.js?v=72', './assets/js/app-check.js?v=72', './vendor/firebase-app-check-compat.js',
-  './assets/js/policy-copy.js?v=72', './assets/js/policy-pages.js?v=72', './assets/js/locales.js?v=72', './assets/js/game-base.js?v=72', './assets/js/project-copy.js?v=72', './assets/js/project.js?v=72',
+  './assets/js/country-codes.js?v=73', './config/region.js?v=73', './assets/js/region.js?v=73', './assets/js/traffic.js?v=73', './config/firebase.js?v=73', './assets/js/monitor.js?v=73', './assets/js/guide.js?v=73',
+  './config/app-check.js?v=73', './assets/js/app-check.js?v=73', './vendor/firebase-app-check-compat.js',
+  './assets/js/policy-copy.js?v=73', './assets/js/policy-pages.js?v=73', './assets/js/locales.js?v=73', './assets/js/game-base.js?v=73', './assets/js/project-copy.js?v=73', './assets/js/project.js?v=73',
   './about/en/', './about/zh-cn/', './about/zh-tw/', './about/ru/', './about/es/', './about/pt/', './about/vi/',
-  './support/', './support/index.html', './assets/js/public-ui.js?v=72', './assets/css/landing.css?v=72', './assets/css/public-pages.css?v=72',
-  './assets/brand-mark.svg', './assets/css/theme.css?v=72', './assets/js/site-shell.js?v=72', './assets/css/site-shell.css?v=72', './assets/css/style.css?v=72', './assets/js/app.js?v=72',
+  './support/', './support/index.html', './assets/js/public-ui.js?v=73', './assets/css/landing.css?v=73', './assets/css/public-pages.css?v=73',
+  './assets/brand-mark.svg', './assets/css/theme.css?v=73', './assets/js/site-shell.js?v=73', './assets/css/site-shell.css?v=73', './assets/css/style.css?v=73', './assets/js/app.js?v=73',
   './', './index.html', './assets/css/style.css', './assets/js/app.js', './manifest.webmanifest', './assets/app-icon.svg', './assets/player-avatars.webp',
   './vendor/firebase-app-compat.js', './vendor/firebase-auth-compat.js', './vendor/firebase-database-compat.js', './vendor/qrcode.min.js',
   './assets/roles/merlin.webp', './assets/roles/morgana.webp'
