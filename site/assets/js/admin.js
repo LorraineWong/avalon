@@ -118,6 +118,7 @@
   }
   function roomPill(r){const s=roomState(r);return '<span class="pill '+esc(s.replace('state_',''))+'">'+esc(t(s))+'</span>'+(r.internal===true?'<span class="pill own">'+esc(t('ownRoom'))+'</span>':'');}
   function suspected(r){return roomState(r)==='suspected';}
+  function gone(r){const p=presence.get(r.code);return !!p?.hostReady&&p.host==null;}
   function render(){
     document.documentElement.lang=lang==='zh'?'zh-CN':lang;
     document.querySelectorAll('[data-copy]').forEach(el=>el.textContent=t(el.dataset.copy));
@@ -148,7 +149,9 @@
     const more=Object.values(history).some(p=>p.more),gs=history.games.items,ls=history.lobbies.items,tr=history.traffic.items,seats=history.participants.items;
     const report=M.report(gs,ls,period,Date.now(),seats),visits=M.traffic(tr,period);
     // The owner's own rooms never count as live activity or alerts.
-    const everyLive=Object.values(rooms).filter(r=>r.expires>Date.now()).sort((a,b)=>b.updatedAt-a.updatedAt),live=everyLive.filter(r=>r.internal!==true);
+    // A summary outlives its room when the host leaves an empty lobby or the room is cleaned up:
+    // once the room's game record is confirmed gone, the room no longer exists and is not listed.
+    const everyLive=Object.values(rooms).filter(r=>r.expires>Date.now()&&!gone(r)).sort((a,b)=>b.updatedAt-a.updatedAt),live=everyLive.filter(r=>r.internal!==true);
     // The previous window is loaded with the period; it is compared only when nothing is left unloaded.
     const before=more?null:M.previous(period),pastReport=before&&M.report(gs,ls,before,Date.now(),seats),pastVisits=before&&M.traffic(tr,before);
     const trafficInPeriod=Object.values(tr).filter(r=>M.visitDay(r)>=M.day(period.start)&&M.visitDay(r)<=M.day(period.end)).length;
@@ -486,7 +489,7 @@
     closeDetail();const generation=dialogEpoch;$('room-dialog').dataset.mode='room';
     const r=gid?(rooms[code]?.gid===gid?rooms[code]:Object.values(history.games.items).find(g=>g.code===code&&g.gid===gid)):rooms[code];if(!r)return;
     $('detail-title').textContent=code+' · '+t('details');
-    const p=presence.get(code),current=!gid||rooms[code]?.gid===gid,fields=[['status',t(current&&suspected(r)?'suspected':r.status)],['phase',phase(r)],['players',current&&p?.ready?p.uids.size+' / '+r.players:r.players],['phaseDuration',r.status==='end'?'—':phaseDuration(r)],['summaryUpdated',date(r.updatedAt)],['hostStatus',rooms[code]?.gid===r.gid&&p?.ready&&p.hostReady?t(p.uids.has(p.host)?'hostOnline':'hostOffline'):t('unknown')],['startTime',date(r.started||r.lobbyStarted||r.created)],['durationLabel',gameDuration(r)]];
+    const p=presence.get(code),current=!gid||rooms[code]?.gid===gid,fields=[['status',t(current?roomState(r):r.status)],['phase',phase(r)],['players',current&&p?.ready?p.uids.size+' / '+r.players:r.players],['phaseDuration',r.status==='end'?'—':phaseDuration(r)],['summaryUpdated',date(r.updatedAt)],['hostStatus',rooms[code]?.gid===r.gid&&p?.ready&&p.hostReady?t(p.uids.has(p.host)?'hostOnline':'hostOffline'):t('unknown')],['startTime',date(r.started||r.lobbyStarted||r.created)],['durationLabel',gameDuration(r)]];
     html('detail-summary','<div class="detail-grid">'+fields.map(([key,value])=>'<div><small>'+esc(t(key))+'</small><b>'+esc(value)+'</b></div>').join('')+'</div>');
     html('timeline',empty());if(!$('room-dialog').open)$('room-dialog').showModal();
     const scope=gid||'lobby-'+(r.lobbyStarted||r.created);
@@ -580,9 +583,11 @@
     // A table that broke up and a room nobody joined: folded out of the default live list.
     rooms.ZW2NE={code:'ZW2NE',gid:'',status:'lobby',phase:'lobby',players:5,created:now-7200000,lobbyStarted:now-5400000,previousGid:'DEMO0009',updatedAt:now-5400000,progressedAt:now-5400000,expires:now+66*3600000,version:'66'};
     rooms.ALONE={code:'ALONE',gid:'',status:'lobby',phase:'lobby',players:1,created:now-18000000,updatedAt:now-18000000,progressedAt:now-18000000,expires:now+67*3600000,version:'66'};
+    // A lobby whose host left it empty: the summary remains but the room is gone, so it is never listed.
+    rooms.GONE={code:'GONE',gid:'',status:'lobby',phase:'lobby',players:1,created:now-900000,updatedAt:now-900000,progressedAt:now-900000,expires:now+5*3600000,version:'71'};presence.set('GONE',{uids:new Set(),host:null,ready:true,hostReady:true,audience:{}});
     // A lobby opened from the owner's marked browser: listed with a label, never counted.
     rooms.MINE={code:'MINE',gid:'',status:'lobby',phase:'lobby',players:2,created:now-300000,updatedAt:now,progressedAt:now,expires:now+6*3600000,version:'66',internal:true};presence.set('MINE',{uids:new Set(['own1','own2']),host:'own1',ready:true,hostReady:true,audience:{own1:{country:'MY'}}});
-    for(const code of ['ZW2NE','ALONE'])presence.set(code,{uids:new Set(),host:null,ready:true,hostReady:true,audience:{}});
+    for(const code of ['ZW2NE','ALONE'])presence.set(code,{uids:new Set(),host:'away',ready:true,hostReady:true,audience:{}});
     presence.set('DEMO',{uids:new Set(['a','b','c','d','e','f']),host:'absent',ready:true,hostReady:true,audience:{a:{country:'MY'},b:{country:'MY'},c:{country:'CN'},d:{country:'SG'},e:{country:'SG'}}});presence.set('TEST',{uids:new Set(['g','h','i']),host:'g',ready:true,hostReady:true,audience:{g:{country:'MY'},h:{country:'JP'}}});
     health={DEMO:{code:'DEMO',version:'55',read:1,write:0,reconnect:3,updatedAt:now}};loaded=true;updated=now;render();
   }else{
