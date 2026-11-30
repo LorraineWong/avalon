@@ -509,3 +509,21 @@ records and does a full reload every 30 minutes. Browser checks run with Playwri
 outside the checkout: admin (36 cases), layout (126 cases), forms, traffic and the
 five-browser multiplayer flow, which now also asserts the 6-hour and 24-hour lobby
 tiers. Runtime/cache version is v66.
+
+## v67 growth page and country coverage
+
+The private dashboard adds a Growth & retention page: new players (no game in the
+previous equally long window), returning players, an invite factor (invite-link seats
+÷ rooms created) and P50/P75/P90 lobby waits for new rooms; a per-visit journey from
+arrival to rematch; new-player retention by first game day (next day, 3 and 7 days,
+incomplete periods shown as —); source-to-finished-game conversion; and a start-hour ×
+country heatmap. Funnels mark their largest drop, the live strip counts countries, and
+more than 20% unknown country raises an observation and an explanation on the
+country page. The phase timeline is a single time axis coloured by phase with
+rejected proposals marked, a per-quest table and the raw records folded below.
+Dashboard scrollbars are hidden until an area scrolls or is pointed at. New labels in
+all nine languages. Quest results are not recorded; that would need a rules change.
+Public runtime: the country lookup waits 3 seconds instead of 1.5, and a failed or
+unknown result is retried after 30 seconds instead of being reused for five minutes.
+Collection scope, DNT/GPC handling and Firebase rules are unchanged. Browser checks
+with Playwright were not run in this checkout. Runtime/cache version is v67.

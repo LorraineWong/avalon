@@ -12,12 +12,14 @@ window.AvalonRegion = (() => {
     pending=(async()=>{
       let controller,timer;
       try{
-        controller=new AbortController();timer=setTimeout(()=>controller.abort(),1500);
+        controller=new AbortController();timer=setTimeout(()=>controller.abort(),3000);
         const response=await fetch(url.href,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
         if(!response.ok)throw Error('region unavailable');
         const body=await response.json();result=body.source==='cloudflare'?window.AvalonCountries.normalize(body.country):'ZZ';
       }catch{result='ZZ';}
-      finally{clearTimeout(timer);expires=Date.now()+300000;}
+      // A known country is reused for five minutes; a failed or unknown lookup is retried after 30 seconds,
+      // so the next report can upgrade an unknown record (records only ever move from unknown to known).
+      finally{clearTimeout(timer);expires=Date.now()+(result==='ZZ'?30000:300000);}
       return result;
     })().finally(()=>{pending=null;});
     return pending;

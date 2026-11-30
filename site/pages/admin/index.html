@@ -9,20 +9,20 @@
   <title>Avalon · Operations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site-shell.css?v=66">
-  <link rel="stylesheet" href="../assets/css/theme.css?v=66">
-  <link rel="stylesheet" href="./_/style.css?v=66">
+  <link rel="stylesheet" href="../assets/css/site-shell.css?v=67">
+  <link rel="stylesheet" href="../assets/css/theme.css?v=67">
+  <link rel="stylesheet" href="./_/style.css?v=67">
   <script defer src="../vendor/firebase-app-compat.js"></script>
   <script defer src="../vendor/firebase-auth-compat.js"></script>
   <script defer src="../vendor/firebase-database-compat.js"></script>
   <script defer src="../vendor/firebase-app-check-compat.js"></script>
-  <script defer src="../config/app-check.js?v=66"></script>
-  <script defer src="../assets/js/app-check.js?v=66"></script>
-  <script defer src="./_/config.js?v=66"></script>
-  <script defer src="./_/copy.js?v=66"></script>
-  <script defer src="../assets/js/country-codes.js?v=66"></script>
-  <script defer src="./_/model.js?v=66"></script>
-  <script defer src="./_/console.js?v=66"></script>
+  <script defer src="../config/app-check.js?v=67"></script>
+  <script defer src="../assets/js/app-check.js?v=67"></script>
+  <script defer src="./_/config.js?v=67"></script>
+  <script defer src="./_/copy.js?v=67"></script>
+  <script defer src="../assets/js/country-codes.js?v=67"></script>
+  <script defer src="./_/model.js?v=67"></script>
+  <script defer src="./_/console.js?v=67"></script>
 </head>
 <body class="operator">
   <header class="operator-header"><a href="https://playavalonnow.com/" class="av-brand"><img src="../assets/brand-mark-dark.svg" id="mark" alt="" width="36" height="40"><span><b>AVALON</b><small data-copy="readOnly"></small></span></a><div class="tools"><select id="language" aria-label="Language"></select><button id="theme" class="icon-button" aria-label="Theme"><span data-icon="sun"></span></button><button id="logout" class="icon-button" hidden><span data-icon="logout"></span></button></div></header>
@@ -30,6 +30,7 @@
     <nav id="navigation" aria-label="Operations" hidden>
       <span class="eyebrow">OPERATIONS</span>
       <button data-pane="overview" aria-current="page"><span data-icon="overview"></span><span data-copy="overview"></span></button>
+      <button data-pane="growth"><span data-icon="growth"></span><span data-copy="growth"></span></button>
       <button data-pane="traffic"><span data-icon="traffic"></span><span data-copy="traffic"></span></button>
       <button data-pane="origins"><span data-icon="globe"></span><span data-copy="origins"></span></button>
       <button data-pane="rooms"><span data-icon="rooms"></span><span data-copy="rooms"></span></button>
@@ -60,6 +61,13 @@
           <section class="panel"><div class="section-head"><h2 data-copy="recentTables"></h2><button class="text-action" data-go="analysis"><span data-copy="analysis"></span><span data-icon="arrow"></span></button></div><div id="recent-tables"></div></section>
           <div class="two-column equal"><section class="panel traffic-feature"><div class="section-head"><h2 data-copy="sessionTrend"></h2><button class="text-action" data-go="traffic"><span data-copy="traffic"></span><span data-icon="arrow"></span></button></div><div id="overview-traffic"></div></section><section class="panel"><h2 data-copy="trend"></h2><div id="trend"></div></section></div>
           <section class="panel"><h2 data-copy="alerts"></h2><p class="note" data-copy="alertHint"></p><div id="alerts"></div></section>
+        </section>
+        <section data-panel="growth" hidden>
+          <div id="growth-metrics" class="metrics"></div>
+          <section class="panel"><h2 data-copy="journeyTitle"></h2><p class="note" data-copy="journeyHint"></p><div id="journey" class="journey"></div></section>
+          <section class="panel"><h2 data-copy="cohortTitle"></h2><p class="note" data-copy="cohortHint"></p><div id="cohorts"></div></section>
+          <div class="two-column equal"><section class="panel"><h2 data-copy="waitTitle"></h2><p class="note" data-copy="waitHint"></p><div id="waits"></div></section><section class="panel"><h2 data-copy="channelTitle"></h2><p class="note" data-copy="channelHint"></p><div id="channels"></div></section></div>
+          <section class="panel"><h2 data-copy="heatTitle"></h2><p class="note" data-copy="heatHint"></p><div id="heatmap"></div></section>
         </section>
         <section data-panel="traffic" hidden>
           <div id="traffic-metrics" class="metrics"></div>
