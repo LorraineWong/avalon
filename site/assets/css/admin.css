@@ -187,3 +187,42 @@
   .operator .toolbar.custom .filter-controls #refresh{width:100%}
 }
 @media(max-width:760px){.operator .toolbar.custom .date-range #apply-dates{grid-column:auto;width:100%}}
+/* Scrollbars stay invisible at rest and appear only while that area scrolls or is pointed at. */
+html:has(>body.operator),.operator *{scrollbar-color:transparent transparent}
+html.is-scrolling:has(>body.operator),.operator .is-scrolling,.operator *:hover{scrollbar-color:color-mix(in srgb,var(--ink-dim) 55%,transparent) transparent}
+@supports not (scrollbar-color:auto){html:has(>body.operator)::-webkit-scrollbar,.operator ::-webkit-scrollbar{width:10px;height:10px;background:transparent}html:has(>body.operator)::-webkit-scrollbar-thumb,.operator ::-webkit-scrollbar-thumb{background:transparent;border:3px solid transparent;border-radius:10px;background-clip:padding-box}html.is-scrolling:has(>body.operator)::-webkit-scrollbar-thumb,.operator .is-scrolling::-webkit-scrollbar-thumb,.operator :hover::-webkit-scrollbar-thumb{background-color:color-mix(in srgb,var(--ink-dim) 55%,transparent)}}
+/* v67: growth page, largest funnel drop, retention cohorts, hour × country heatmap and phase track. */
+.operator .funnel-row.worst>span{color:var(--ink);font-weight:600}
+.operator .funnel-row.worst i span{background:var(--evil-ink)}
+.operator .funnel-row.worst .drop{font-weight:600}
+.operator .journey{max-width:760px}
+.operator .cohort-table tbody tr:first-child td{border-bottom-color:var(--border-strong)}
+.operator .cohort-cell{display:inline-block;min-width:104px;padding:4px 9px;border-radius:7px;color:var(--ink);background:color-mix(in srgb,var(--chart-primary) calc(var(--level,0) * 60%),var(--surface-inset));font-variant-numeric:tabular-nums}
+.operator .cohort-cell.pending{min-width:0;padding:4px 0;background:none;color:var(--ink-dim)}
+.operator .heat-wrap{overflow-x:auto}
+.operator .chart.heat{max-height:none;min-width:420px;max-width:780px}
+.operator .heat .heat-cell{fill:var(--chart-primary)}
+.operator .heat .heat-empty{fill:var(--chart-track)}
+.operator .heat [data-tip]:hover rect,.operator .heat [data-tip]:focus-visible rect{stroke:var(--accent);stroke-width:1.5}
+.operator .coverage-warn{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;margin:0 0 14px;padding:12px 14px;border:1px solid var(--accent-border);border-radius:10px;background:var(--accent-wash);color:var(--ink);font-size:12px;line-height:1.7}
+.operator .coverage-warn .op-icon{width:17px;height:17px;margin-top:2px;color:var(--accent)}
+.operator .timeline-summary{margin:4px 0 10px;font-size:13px;color:var(--ink)}
+.operator .chart.phase-track{max-height:none;margin:2px 0 4px}
+.operator .phase-track .seg-propose{fill:color-mix(in srgb,var(--chart-primary) 45%,var(--surface))}
+.operator .phase-track .seg-vote{fill:var(--chart-secondary)}
+.operator .phase-track .seg-quest{fill:var(--chart-primary)}
+.operator .phase-track .seg-assassin{fill:var(--evil-ink)}
+.operator .phase-track .seg-other{fill:var(--chart-track)}
+.operator .phase-track .reject{fill:var(--evil-ink)}
+.operator .phase-track .quest-mark{stroke:var(--ink-dim);stroke-width:1;stroke-dasharray:2 3}
+.operator .phase-legend span::before,.operator .phase-legend span+span::before{background:var(--chart-track)}
+.operator .phase-legend span.propose::before{background:color-mix(in srgb,var(--chart-primary) 45%,var(--surface))}
+.operator .phase-legend span.vote::before{background:var(--chart-secondary)}
+.operator .phase-legend span.quest::before{background:var(--chart-primary)}
+.operator .phase-legend span.assassin::before{background:var(--evil-ink)}
+.operator .phase-legend span.reject::before{background:var(--evil-ink);border-radius:50%}
+.operator .attempt-dots{display:inline-flex;gap:3px;margin-right:8px;vertical-align:middle}
+.operator .attempt-dots i{width:8px;height:8px;border-radius:50%;background:var(--chart-primary)}
+.operator .attempt-dots i.reject{background:var(--evil-ink)}
+.operator .phase-detail .chart-table .timeline{margin-top:8px}
+@media(max-width:760px){.operator .chart.heat text{font-size:18px}.operator .chart.phase-track text{font-size:20px}}

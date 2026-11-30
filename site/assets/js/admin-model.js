@@ -32,6 +32,9 @@ window.AvalonAdminModel = (() => {
   // "UTC+8", "UTC-4:30": the zone's current offset, for labels.
   function utcLabel(at=Date.now()){const m=Math.round(offset(at)/60000),h=Math.trunc(Math.abs(m)/60),r=Math.abs(m)%60;return 'UTC'+(m<0?'-':'+')+h+(r?':'+String(r).padStart(2,'0'):'');}
   const middle=list=>{if(!list.length)return null;const s=[...list].sort((a,b)=>a-b);return (s[Math.floor((s.length-1)/2)]+s[Math.floor(s.length/2)])/2;};
+  // Linear-interpolated quantile (q from 0 to 1) of a list of numbers.
+  const quantile=(list,q)=>{if(!list.length)return null;const s=[...list].sort((a,b)=>a-b),i=(s.length-1)*q,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo);};
+  const quantiles=list=>({p50:quantile(list,.5),p75:quantile(list,.75),p90:quantile(list,.9),n:list.length});
   const timed=g=>g.started>0&&g.ended>0&&g.ended>=g.started;
   const order=[...moduleNames];
   // One rule set per game, in a stable order, so identical set-ups group together.
@@ -94,7 +97,9 @@ window.AvalonAdminModel = (() => {
     const followed=new Set(Object.values(lobbies).filter(l=>l.previousGid).map(l=>l.code+'_'+l.previousGid));
     // Games whose lobby was never observed (recovered snapshots, legacy clients) sit outside the funnel.
     const lobbyGames=new Set(Object.values(lobbies).filter(l=>l.gid).map(l=>l.code+'_'+l.gid));
-    return {games:gs,lobbies:ls,started:gs.length,done:done.length,median,waitMedian:waiting.length?(waiting[Math.floor((waiting.length-1)/2)]+waiting[Math.floor(waiting.length/2)])/2:null,
+    // First lobbies only: a rematch lobby is already full, so it would hide how long a new room waits.
+    const fresh=ls.filter(l=>!l.previousGid),readyWaits=fresh.filter(l=>l.readyAt>=l.created&&l.readyAt>0).map(l=>(l.readyAt-l.created)/60000),startWaits=fresh.filter(l=>l.started>=l.created&&l.started>0).map(l=>(l.started-l.created)/60000);
+    return {waits:{ready:quantiles(readyWaits),start:quantiles(startWaits)},games:gs,lobbies:ls,started:gs.length,done:done.length,median,waitMedian:waiting.length?(waiting[Math.floor((waiting.length-1)/2)]+waiting[Math.floor(waiting.length/2)])/2:null,
       good:done.filter(g=>g.winner==='good').length,completion:gs.length?done.length/gs.length:null,
       rematches:done.filter(g=>followed.has(g.code+'_'+g.gid)).length,
       funnel:[ls.length,ls.filter(l=>l.readyAt>0).length,ls.filter(l=>l.started>0).length,ls.filter(l=>l.ended>0).length],
@@ -136,6 +141,10 @@ window.AvalonAdminModel = (() => {
     // Sessions per first-touch source that went on to create or join a room (same session only).
     const sourceRooms={},sourceJoined={};for(const s of all){const key=s.source||'unknown';if(s.created>0)sourceRooms[key]=(sourceRooms[key]||0)+1;if(s.joined>0)sourceJoined[key]=(sourceJoined[key]||0)+1;}
     for(const s of all){const code=normalize(s.country),group=countries[code]||(countries[code]={sessions:0,views:0,clicks:0});group.sessions++;group.views+=s.views||0;group.clicks+=s.clicks||0;}
+    const has=(s,name)=>s.steps[name]>0,sourceSeated={},sourceStarted={},sourceCompleted={};
+    for(const s of all){const key=s.source||'unknown';if(s.created>0||s.joined>0)sourceSeated[key]=(sourceSeated[key]||0)+1;if(has(s,'game_started'))sourceStarted[key]=(sourceStarted[key]||0)+1;if(has(s,'game_completed'))sourceCompleted[key]=(sourceCompleted[key]||0)+1;}
+    // One visit's path from arrival to a second game, each step counted once per session.
+    const journey=[all.length,all.filter(s=>has(s,'create_tab')||has(s,'join_tab')||s.created>0||s.joined>0).length,all.filter(s=>s.created>0||s.joined>0).length,all.filter(s=>has(s,'game_started')).length,all.filter(s=>has(s,'game_completed')).length,all.filter(s=>has(s,'rematch')).length];
     const home=all.filter(s=>s.home>0),reach=steps=>steps.map(name=>all.filter(s=>s.steps[name]>0).length);
     return {views,clicks:totalClicks,sessions:sessions.size,browsers:browserDays.size,returning:[...browserDays.values()].filter(d=>d.size>1).length,engaged:all.filter(s=>s.clicks>0).length,homeSessions:home.length,createdSessions:home.filter(s=>s.created>0).length,
       seated:all.filter(s=>s.created>0||s.joined>0).length,
@@ -143,7 +152,7 @@ window.AvalonAdminModel = (() => {
       createFlow:reach(['create_tab','create_submit','room_created']),joinFlow:reach(['join_tab','join_submit','room_joined']),
       joinTries:clicks.join_submit?.count||0,joinTried:all.filter(s=>s.steps.join_submit>0).length,joinTriedOk:all.filter(s=>s.steps.join_submit>0&&s.joined>0).length,
       pages:Object.entries(pages).filter(([,r])=>r.count>0).map(([name,r])=>({name,count:r.count,sessions:r.sessions.size})).sort((a,b)=>b.count-a.count),
-      buttons:Object.entries(clicks).filter(([,r])=>r.count>0).map(([name,r])=>({name,count:r.count,sessions:r.sessions.size})).sort((a,b)=>b.count-a.count),events,sources,sourceRooms,sourceJoined,screens,languages,countries,
+      buttons:Object.entries(clicks).filter(([,r])=>r.count>0).map(([name,r])=>({name,count:r.count,sessions:r.sessions.size})).sort((a,b)=>b.count-a.count),events,sources,sourceRooms,sourceJoined,sourceSeated,sourceStarted,sourceCompleted,journey,screens,languages,countries,
       days:days.map(d=>({day:d.day,views:d.views,clicks:d.clicks,sessions:d.sessions.size,seated:d.seated.size}))};
   }
   function normalize(value){return window.AvalonCountries?window.AvalonCountries.normalize(value):'ZZ';}
@@ -160,11 +169,34 @@ window.AvalonAdminModel = (() => {
     for(const g of games){const row=audience(byGame.get(g.code+'_'+g.gid),Number(g.players)||0);total+=row.total;known+=row.known;reported+=row.reported;for(const [code,n]of Object.entries(row.counts))counts[code]=(counts[code]||0)+n;}
     return {counts,total,known,reported};
   }
+  // Reported players by anonymous ID across the period and the equally long window before it:
+  // new faces, earlier players who came back, and how many new faces played again 1, 3 and 7 days later.
+  function players(games,participants,period,now=Date.now()){
+    const before=previous(period),allowed=new Set(Object.values(games||{}).filter(g=>g.internal!==true).map(g=>g.code+'_'+g.gid)),seen=new Map();
+    for(const p of Object.values(participants||{})){if(!p?.uid||!allowed.has(p.code+'_'+p.gid)||!(p.started>=before.start)||p.started>period.end)continue;const set=seen.get(p.uid)||new Set();set.add(day(p.started));seen.set(p.uid,set);}
+    const startKey=day(period.start),today=day(now),endKey=day(period.end),horizon=endKey>=today?shift(today,-1):endKey;
+    let current=0,earlier=0,returned=0;const first=new Map();
+    for(const [uid,set] of seen){const list=[...set].sort(),old=list[0]<startKey,recent=list.some(d=>d>=startKey);if(old)earlier++;if(recent)current++;if(old&&recent)returned++;if(!old)first.set(uid,list);}
+    const cohorts=keys(period).map(key=>{
+      const group=[...first.values()].filter(list=>list[0]===key);
+      const within=n=>shift(key,n)>horizon?null:group.filter(list=>list.some(d=>d>key&&d<=shift(key,n))).length;
+      return {day:key,size:group.length,d1:within(1),d3:within(3),d7:within(7)};
+    });
+    return {current,newcomers:first.size,earlier,returned,cohorts};
+  }
+  // Player-seats by connection country and the hour a game started; unreported seats count as unknown.
+  function hourCountry(games,participants){
+    const seats=seatsByGame(participants),rows={};
+    for(const g of games){const hour=Number(hourFormat.format(g.started))%24,list=[...(seats.get(g.code+'_'+g.gid)||new Map()).values()];
+      for(const p of list){const k=normalize(p.country);(rows[k]||(rows[k]=Array(24).fill(0)))[hour]++;}
+      const missing=(Number(g.players)||0)-list.length;if(missing>0)(rows.ZZ||(rows.ZZ=Array(24).fill(0)))[hour]+=missing;}
+    return rows;
+  }
   // Unhandled public-page errors, summed by version, kind and screen size.
   function errors(records,period){
     const rows=Object.values(records||{}).filter(r=>r.day>=day(period.start)&&r.day<=day(period.end)),groups={};let total=0;
     for(const r of rows){const key=r.version+'|'+r.kind+'|'+r.screen,n=Number(r.count)||0,g=groups[key]||(groups[key]={version:r.version,kind:r.kind,screen:r.screen,count:0,last:0});g.count+=n;g.last=Math.max(g.last,r.updatedAt||0);total+=n;}
     return {total,groups:Object.values(groups).sort((a,b)=>b.count-a.count)};
   }
-  return {day,range,between,previous,setZone,zone:()=>ZONE,home:HOME,utcLabel,visitDay,report,traffic,errors,audience,origins,tables,roomFunnel,combo};
+  return {players,hourCountry,quantile,day,range,between,previous,setZone,zone:()=>ZONE,home:HOME,utcLabel,visitDay,report,traffic,errors,audience,origins,tables,roomFunnel,combo};
 })();

@@ -15,6 +15,7 @@
   let period=M.range(7),history={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState(),errors:pageState()};
   function pageState(){return {items:{},cursor:null,more:false,pages:0};}
   const paths={
+    growth:'<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7Z"/><path d="M12 14c0-3-2-5-7-5 0 3 2 5 7 5Z"/>',
     globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
     overview:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     traffic:'<path d="M3 3v18h18M7 14l5-5 4 3 5-8"/><path d="M16 4h5v5"/>',
@@ -39,6 +40,7 @@
   const num=n=>new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(n);
   const minutes=n=>n==null?'—':new Intl.NumberFormat(lang,{style:'unit',unit:'minute',unitDisplay:'short',maximumFractionDigits:1}).format(n);
   const percent=(a,b)=>b?new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(a/b)+' · '+num(a)+' / '+num(b):'— · 0 / 0';
+  const pct=x=>new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(x);
   const date=at=>at?new Intl.DateTimeFormat(lang,{timeZone:M.zone(),month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(at):'—';
   const phase=r=>copy[lang]['phase_'+r.phase]||t('unknown');
   const empty=()=>'<p class="empty">'+esc(t('empty'))+'</p>';
@@ -59,7 +61,7 @@
     const last=points[points.length-1];
     return '<svg class="spark" viewBox="-2 0 '+(w+4)+' '+h+'" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="'+points.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'"/><circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="2.5"/></svg>';
   }
-  function metric(label,value,note='',cls='',series=null){const glyph=({pageViews:'eye',sessions:'users',clicks:'cursor',startedStage:'play',endedStage:'check',median:'clock',completion:'check',goodRate:'analysis',rematch:'refresh',engagement:'cursor',createConversion:'rooms',readErrors:'warn',writeErrors:'warn',reconnects:'refresh',sample:'users',reportingRooms:'rooms',tablesPlayed:'rooms',uniquePlayers:'users',visitors:'eye',seatedRate:'play',perTable:'refresh'})[label]||'analysis';return '<article class="metric'+(cls?' '+cls:'')+'"><div class="metric-heading"><span class="metric-icon">'+icon(glyph)+'</span><span>'+esc(t(label))+'</span></div><b>'+esc(value)+'</b><small>'+esc(note)+'</small>'+spark(series)+'</article>';}
+  function metric(label,value,note='',cls='',series=null){const glyph=({pageViews:'eye',sessions:'users',clicks:'cursor',startedStage:'play',endedStage:'check',median:'clock',completion:'check',goodRate:'analysis',rematch:'refresh',engagement:'cursor',createConversion:'rooms',readErrors:'warn',writeErrors:'warn',reconnects:'refresh',sample:'users',reportingRooms:'rooms',tablesPlayed:'rooms',uniquePlayers:'users',visitors:'eye',seatedRate:'play',perTable:'refresh',newPlayers:'growth',returnRate:'refresh',inviteFactor:'users',readyWait:'clock'})[label]||'analysis';return '<article class="metric'+(cls?' '+cls:'')+'"><div class="metric-heading"><span class="metric-icon">'+icon(glyph)+'</span><span>'+esc(t(label))+'</span></div><b>'+esc(value)+'</b><small>'+esc(note)+'</small>'+spark(series)+'</article>';}
   // Ratios over fewer than ten items are dimmed and labelled, so a single game never reads as a trend.
   function ratioMetric(label,a,b,note='',series=null){const low=b>0&&b<10;return metric(label,b?new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(a/b):'—',num(a)+' / '+num(b)+(note?' · '+note:'')+(low?' · '+t('lowSample'):''),low?'low-sample':'',series);}
   function change(current,before){if(before==null)return '';if(!before)return current?t('noBaseline'):'';const d=(current-before)/before;return t('vsPrevious').replace('{0}',(d>0?'+':'')+new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(d));}
@@ -90,9 +92,9 @@
     return rows.length?'<div class="breakdown">'+rows.map(([key,value])=>'<div class="breakdown-row"><span>'+esc(key)+'</span><i aria-hidden="true"><b style="width:'+value/max*100+'%"></b></i><span>'+num(value)+'</span></div>').join('')+'</div>':empty();
   }
   function rank(label,value,max){return '<div class="rank-label"><span>'+esc(label)+'</span><i aria-hidden="true"><b style="width:'+(max?value/max*100:0)+'%"></b></i></div>';}
+  function countryName(code){if(code==='ZZ')return t('countryUnknown');try{return new Intl.DisplayNames([lang],{type:'region'}).of(code);}catch{return code;}}
   function countryLabel(value){
-    const code=C.normalize(value);let name=t('countryUnknown');
-    if(code!=='ZZ')try{name=new Intl.DisplayNames([lang],{type:'region'}).of(code);}catch{name=code;}
+    const code=C.normalize(value),name=countryName(code);
     return '<span class="country-label"><span aria-hidden="true">'+(C.flag(code)||icon('globe'))+'</span>'+esc(name)+'</span>';
   }
   function countryList(result,label){
@@ -155,7 +157,9 @@
       +metric('uniquePlayers',num(report.people),joined(t('playersNote').replace('{0}',num(report.seats)),change(report.people,pastReport?.people)),'',report.days.map(d=>d.seats))
       +metric('visitors',num(visits.browsers),joined(t('visitorsNote').replace('{0}',num(visits.sessions)).replace('{1}',num(visits.views)),change(visits.browsers,pastVisits?.browsers)),'',visits.days.map(d=>d.sessions))
       +ratioMetric('seatedRate',visits.seated,visits.sessions,'',visits.days.map(d=>d.sessions?d.seated/d.sessions:0)));
-    html('live-strip','<span class="live-label">'+icon('health')+esc(t('liveNow'))+'</span><span>'+esc(t('online'))+' <b>'+esc(ready?num(identities.size):'…')+'</b></span><span>'+esc(t('active'))+' <b>'+esc(ready?num(live.filter(r=>presence.get(r.code)?.uids.size>0).length):'…')+'</b></span>');
+    const people={};for(const state of presence.values())for(const uid of state.uids){const value=state.audience?.[uid]||{country:'ZZ',updatedAt:0};if(!people[uid]||people[uid].updatedAt<value.updatedAt)people[uid]=value;}
+    const liveCountries=new Set(Object.values(people).map(p=>C.normalize(p.country)).filter(code=>code!=='ZZ')).size;
+    html('live-strip','<span class="live-label">'+icon('health')+esc(t('liveNow'))+'</span><span>'+esc(t('online'))+' <b>'+esc(ready?num(identities.size):'…')+'</b></span><span>'+esc(t('active'))+' <b>'+esc(ready?num(live.filter(r=>presence.get(r.code)?.uids.size>0).length):'…')+'</b></span><span>'+esc(t('liveCountries'))+' <b>'+esc(ready?num(liveCountries):'…')+'</b></span>');
     const trafficRows=visits.days.map(d=>({label:d.day.slice(5),a:d.views,b:d.clicks}));
     html('overview-traffic',bars(visits.days.map(d=>({label:d.day.slice(5),a:d.sessions})),'trafficTrend',false,['sessions']));
     html('traffic-trend',bars(trafficRows,'trafficTrend',true,['pageViews','clicks']));
@@ -170,9 +174,9 @@
       +table(['eventsLabel','number'],Object.entries(visits.events).filter(([,n])=>n>0).map(([key,n])=>[esc(t('click_'+key)),num(n)])):empty());
     html('trend',bars(report.days.map(d=>({label:d.day.slice(5),a:d.starts,b:d.ends})),'trend',true));
     // Each room once: created, joined by someone else, five seated, started, finished, played again.
-    const stages=['stage_created','stage_joined','stage_ready','stage_started','stage_finished','stage_rematch'],base=report.rooms[0];
-    html('funnel',stages.map((k,i)=>{const n=report.rooms[i],lost=i?report.rooms[i-1]-n:0;return '<div class="funnel-row"><span>'+esc(t(k))+'</span><b>'+esc(num(n))+' <small>'+esc(base?new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(n/base):'—')+'</small></b><i aria-hidden="true"><span style="width:'+(base?n/base*100:0)+'%"></span></i>'+(lost>0?'<em class="drop">'+esc(t('dropLabel').replace('{0}',num(lost)))+'</em>':'')+'</div>';}).join('')+(report.unlinked?'<p class="note funnel-gap">'+esc(t('funnelUnlinked').replace('{0}',num(report.unlinked)))+'</p>':''));
-    html('insights',insights(report,visits));
+    const stages=['stage_created','stage_joined','stage_ready','stage_started','stage_finished','stage_rematch'];
+    html('funnel',funnelHTML(stages,report.rooms)+(report.unlinked?'<p class="note funnel-gap">'+esc(t('funnelUnlinked').replace('{0}',num(report.unlinked)))+'</p>':''));
+    html('insights',insights(report,visits,M.origins(report.games,seats)));
     const n=$('game-players').value,shown=report.tables.filter(r=>!n||String(r.players)===n);
     html('recent-tables',report.tables.length?'<div class="table-cards">'+report.tables.slice(0,3).map(tableCard).join('')+'</div>':empty());
     const tablePage=paged('tables',shown);
@@ -202,16 +206,53 @@
     html('modules',table(['moduleCombo','sample','goodRate'],Object.entries(report.combos).sort(([,a],[,b])=>b.games-a.games).map(([key,row])=>[esc(comboLabel(key)),num(row.games),esc(percent(row.good,row.done))])));
     const countries=Object.entries(visits.countries).sort(([a,x],[b,y])=>a==='ZZ'?1:b==='ZZ'?-1:y.sessions-x.sessions);
     const knownCountries=visits.sessions-(visits.countries.ZZ?.sessions||0);
-    html('visit-origins',visits.sessions?'<p class="note">'+esc(t('knownCoverage'))+' · '+esc(percent(knownCountries,visits.sessions))+'</p>'+table(['country','sessions','pageViews','clicks'],countries.map(([code,r])=>[countryLabel(code),num(r.sessions),num(r.views),num(r.clicks)]))+(knownCountries===0?'<p class="note">'+esc(t('countryEmpty'))+'</p>':''):empty());
+    const warn=visits.sessions>=10&&(visits.countries.ZZ?.sessions||0)/visits.sessions>=.2?'<p class="coverage-warn">'+icon('warn')+'<span>'+esc(t('unknownWarn'))+'</span></p>':'';
+    html('visit-origins',visits.sessions?warn+'<p class="note">'+esc(t('knownCoverage'))+' · '+esc(percent(knownCountries,visits.sessions))+'</p>'+table(['country','sessions','pageViews','clicks'],countries.map(([code,r])=>[countryLabel(code),num(r.sessions),num(r.views),num(r.clicks)]))+(knownCountries===0?'<p class="note">'+esc(t('countryEmpty'))+'</p>':''):empty());
     html('game-origins',countryList(M.origins(report.games,seats),'gameSeats'));
-    const people={};for(const state of presence.values())for(const uid of state.uids){const value=state.audience?.[uid]||{country:'ZZ',updatedAt:0};if(!people[uid]||people[uid].updatedAt<value.updatedAt)people[uid]=value;}
     html('live-origins',countryList(M.audience(people,Object.keys(people).length),'online'));
     const errors=Object.values(health),totals=kind=>errors.length?num(errors.reduce((sum,h)=>sum+(h[kind]||0),0)):'—';
     html('health-metrics',metric('readErrors',totals('read'))+metric('writeErrors',totals('write'))+metric('reconnects',totals('reconnect'))+metric('reportingRooms',num(errors.length)));
     const clientErrors=M.errors(history.errors.items,period);
     html('client-errors',history.errors.unavailable?'<p class="empty">'+esc(t('errorsUnavailable'))+'</p>':clientErrors.total?'<p class="note">'+esc(t('clientErrors')+' · '+num(clientErrors.total))+'</p>'+table(['versionLabel','errorKind','screenLabel','number','lastSeen'],clientErrors.groups.map(g=>['<code>'+esc(g.version)+'</code>',esc(t('error_'+g.kind)),esc(t(g.screen)),num(g.count),esc(date(g.last))])):empty());
     html('health',table(['room','readErrors','writeErrors','reconnects','perHour','time'],errors.sort((a,b)=>b.updatedAt-a.updatedAt).map(h=>{const rate=reconnectRate(h,report.tables);return ['<code>'+esc(h.code)+'</code>',num(h.read),num(h.write),num(h.reconnect),rate==null?'—':num(rate),esc(date(h.updatedAt))];})));
+    renderGrowth(report,visits,gs,seats);
     lastReport=report;
+  }
+  // Growth and retention: new and returning players, invites, waits, sources and play hours.
+  function renderGrowth(report,visits,gs,seats){
+    const crowd=M.players(gs,seats,period,Date.now()),invites=visits.sourceJoined.invite||0,made=report.rooms[0],w=report.waits;
+    html('growth-metrics',
+      metric('newPlayers',num(crowd.newcomers),crowd.current?t('newPlayersNote').replace('{0}',percent(crowd.newcomers,crowd.current)).replace('{1}',num(period.days)):'')
+      +ratioMetric('returnRate',crowd.returned,crowd.earlier,t('returnRateNote'))
+      +metric('inviteFactor',made?num(Math.round(invites/made*10)/10):'—',t('inviteFactorNote').replace('{0}',num(invites)).replace('{1}',num(made)).replace('{2}',num(visits.events.invite_shared||0)))
+      +metric('readyWait',minutes(w.ready.p50),w.ready.n?'P75 '+minutes(w.ready.p75)+' · P90 '+minutes(w.ready.p90):''));
+    html('journey',visits.sessions?funnelHTML(['journey_visit','journey_try','journey_seated','journey_started','journey_completed','journey_rematch'],visits.journey):empty());
+    const cell=(n,size)=>n==null?'<span class="cohort-cell pending" title="'+esc(t('cohortPending'))+'">—</span>':'<span class="cohort-cell" style="--level:'+(size?(n/size).toFixed(2):0)+'">'+esc(percent(n,size))+'</span>';
+    const groups=crowd.cohorts.filter(c=>c.size>0),sum=key=>{const ripe=groups.filter(c=>c[key]!=null);return ripe.length?[ripe.reduce((n,c)=>n+c[key],0),ripe.reduce((n,c)=>n+c.size,0)]:[null,0];};
+    const total=['d1','d3','d7'].map(sum);
+    html('cohorts',groups.length?'<div class="cohort-table">'+table(['cohortDay','newPlayers','retainD1','retainD3','retainD7'],[['<b>'+esc(t('allCohorts'))+'</b>','<b>'+esc(num(crowd.newcomers))+'</b>',...total.map(([n,size])=>cell(n,size))],...groups.map(c=>[esc(c.day.slice(5)),num(c.size),cell(c.d1,c.size),cell(c.d3,c.size),cell(c.d7,c.size)])])+'</div>':empty());
+    html('waits',w.ready.n||w.start.n?table(['waitMetric','waitP50','waitP75','waitP90','sample'],[['waitReady',w.ready],['waitStart',w.start]].map(([k,q])=>[esc(t(k)),esc(minutes(q.p50)),esc(minutes(q.p75)),esc(minutes(q.p90)),num(q.n)])):empty());
+    const sources=Object.entries(visits.sources).sort(([,a],[,b])=>b-a);
+    html('channels',sources.length?table(['sources','sessions','seatedLabel','startedLabel','completedLabel'],sources.map(([key,n])=>[esc(t(key)),num(n),esc(percent(visits.sourceSeated[key]||0,n)),esc(percent(visits.sourceStarted[key]||0,n)),esc(percent(visits.sourceCompleted[key]||0,n))])):empty());
+    html('heatmap',heatmap(M.hourCountry(report.games,seats)));
+  }
+  // Funnel steps with the share kept from the first step; the step that loses the most is marked.
+  function funnelHTML(labels,counts){
+    const base=counts[0]||0,drops=counts.map((n,i)=>i?Math.max(0,counts[i-1]-n):0),worst=Math.max(0,...drops);
+    return labels.map((k,i)=>{const n=counts[i]||0,lost=drops[i],top=lost>0&&lost===worst;
+      return '<div class="funnel-row'+(top?' worst':'')+'"><span>'+esc(t(k))+'</span><b>'+esc(num(n))+' <small>'+esc(base?pct(n/base):'—')+'</small></b><i aria-hidden="true"><span style="width:'+(base?Math.min(100,n/base*100):0)+'%"></span></i>'+(lost>0?'<em class="drop">'+esc(t(top?'dropWorst':'dropLabel').replace('{0}',num(lost)))+'</em>':'')+'</div>';}).join('');
+  }
+  // Countries (most seats first, unknown last) by hour of game start; darker cells hold more seats.
+  function heatmap(rows){
+    const all=Object.entries(rows).map(([code,hours])=>({code,hours,total:hours.reduce((a,b)=>a+b,0)})).filter(r=>r.total>0);
+    const shown=all.filter(r=>r.code!=='ZZ').sort((a,b)=>b.total-a.total).slice(0,8).concat(all.filter(r=>r.code==='ZZ'));
+    if(!shown.length)return empty();
+    const max=Math.max(1,...shown.flatMap(r=>r.hours)),left=104,size=21,gap=2,rowH=26,top=4,width=left+24*size+8,height=top+shown.length*rowH+26;
+    const cells=shown.map((r,y)=>{const label=(C.flag(r.code)?C.flag(r.code)+' ':'')+(r.code==='ZZ'?t('countryUnknown'):r.code);
+      return '<text x="'+(left-10)+'" y="'+(top+y*rowH+17)+'" text-anchor="end">'+esc(label)+'</text>'+r.hours.map((n,h)=>{const tip=t('heatCell').replace('{0}',countryName(r.code)).replace('{1}',String(h).padStart(2,'0')).replace('{2}',num(n));
+        return '<g data-tip="'+esc(tip)+'" tabindex="'+(y===0&&h===0?'0':'-1')+'" role="img" aria-label="'+esc(tip)+'"><rect class="'+(n?'heat-cell':'heat-empty')+'" x="'+(left+h*size)+'" y="'+(top+y*rowH)+'" width="'+(size-gap)+'" height="'+(rowH-gap)+'" rx="3"'+(n?' fill-opacity="'+(0.35+0.65*n/max).toFixed(2)+'"':'')+'/></g>';}).join('');}).join('');
+    const axis=[0,3,6,9,12,15,18,21].map(h=>'<text x="'+(left+h*size+(size-gap)/2)+'" y="'+(height-6)+'" text-anchor="middle">'+String(h).padStart(2,'0')+'</text>').join('');
+    return '<div class="heat-wrap"><svg class="chart heat" viewBox="0 0 '+width+' '+height+'" role="group" aria-label="'+esc(t('heatTitle')+' · '+t('chartKeyboard'))+'">'+cells+axis+'</svg></div>';
   }
   // Reconnects per hour of play at the table that reported them (the report is cumulative per room).
   function reconnectRate(h,tables){const r=tables.find(r=>r.code===h.code&&r.last>r.first);if(!r||!h.reconnect)return null;return h.reconnect/Math.max(.25,(r.last-r.first)/3600000);}
@@ -222,13 +263,15 @@
     return '<div class="flow"><h3>'+esc(t(title))+'</h3><ol>'+steps.map((name,i)=>'<li><span>'+esc(t('click_'+name))+'</span><b>'+esc(num(counts[i]))+'</b>'+(i&&base?'<small>'+esc(new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(counts[i]/base))+'</small>':'')+'</li>').join('')+'</ol></div>';
   }
   // Plain-language observations drawn only from the loaded figures.
-  function insights(report,visits){
+  function insights(report,visits,seatOrigins){
     const items=[],lonely=report.rooms[0]-report.rooms[1];
     if(lonely>0)items.push(['warn',t('insight_lonely').replace('{0}',num(lonely)).replace('{1}',num(report.rooms[0]))]);
     if(report.played)items.push(['refresh',t('insight_rematch').replace('{0}',num(report.perTable)).replace('{1}',num(report.mostGames))]);
     const invited=visits.sources.invite||0;
     if(visits.events.invite_shared)items.push(['users',t('insight_invite').replace('{0}',num(visits.events.invite_shared||0)).replace('{1}',num(invited)).replace('{2}',num(visits.sourceJoined.invite||0))]);
     if(visits.joinTried)items.push(['cursor',t('insight_join').replace('{0}',num(visits.joinTries)).replace('{1}',num(visits.joinTried)).replace('{2}',num(visits.joinTriedOk))]);
+    const unknownVisits=visits.countries.ZZ?.sessions||0,unknownSeats=seatOrigins.total-seatOrigins.known;
+    if(visits.sessions+seatOrigins.total>=10&&(unknownVisits/Math.max(1,visits.sessions)>=.2||unknownSeats/Math.max(1,seatOrigins.total)>=.2))items.push(['globe',t('insight_unknown').replace('{0}',visits.sessions?pct(unknownVisits/visits.sessions):'—').replace('{1}',seatOrigins.total?pct(unknownSeats/seatOrigins.total):'—')]);
     for(const h of Object.values(health)){const rate=reconnectRate(h,report.tables);if(rate!=null&&rate>=5)items.push(['health',t('insight_reconnect').replace('{0}',h.code).replace('{1}',num(Math.round(rate)))]);}
     return items.length?'<ul class="insights">'+items.map(([glyph,text])=>'<li>'+icon(glyph)+'<span>'+esc(text)+'</span></li>').join('')+'</ul>':'<p class="empty">'+esc(t('insight_none'))+'</p>';
   }
@@ -268,9 +311,10 @@
     if(open){target.replaceChildren();return;}
     button.setAttribute('aria-expanded','true');button.textContent=t('phasesHide');
     const index=[...document.querySelectorAll('[data-phases]')].indexOf(button)+1,head='<h3>'+esc(t('gameNumber').replace('{0}',index))+' · '+esc(t('timeline'))+'</h3>';
-    if(demo){target.innerHTML=head+timelineHTML([{phase:'propose',at:Date.now()-900000,quest:0,attempt:1},{phase:'end',at:Date.now()-600000,quest:2,attempt:1}]);return;}
+    const game=history.games.items[code+'_'+gid],until=game?.ended>0?game.ended:(game?.progressedAt||0);
+    if(demo){target.innerHTML=head+timelineHTML(demoTimeline(game?.started||Date.now()-1500000),until);return;}
     target.innerHTML=head+'<p class="empty">'+esc(t('loading'))+'</p>';
-    try{const snap=await db.ref('monitor/timeline/'+code+'/'+gid).orderByChild('at').limitToLast(200).once('value');if(generation===dialogEpoch&&button.getAttribute('aria-expanded')==='true')target.innerHTML=head+timelineHTML(snap.val());}
+    try{const snap=await db.ref('monitor/timeline/'+code+'/'+gid).orderByChild('at').limitToLast(200).once('value');if(generation===dialogEpoch&&button.getAttribute('aria-expanded')==='true')target.innerHTML=head+timelineHTML(snap.val(),until);}
     catch{if(generation===dialogEpoch)target.innerHTML=head+'<p class="empty">'+esc(t('timelineError'))+'</p>';}
   }
   // One page of a long list, with previous/next controls; the page is clamped when the list shrinks.
@@ -292,7 +336,7 @@
     rendered.clear();++epoch;++historyEpoch;stops.splice(0).forEach(off=>off());roomStops.forEach(off=>off());roomStops.clear();presence.clear();closeDetail();if($('room-dialog').open)$('room-dialog').close();
     rooms={};health={};history={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState(),errors:pageState()};loaded=false;busy=false;connected=false;updated=0;
     $('dashboard').hidden=true;$('navigation').hidden=true;$('gate').hidden=false;
-    for(const id of ['rooms','tables','recent-tables','insights','table-gantt','table-games','metrics','alerts','quality','trend','funnel','health','health-metrics','modules','timeline','detail-summary','hours','distribution','coverage','live-strip','overview-traffic','traffic-trend','traffic-metrics','page-ranking','click-ranking','sources','screens','event-results','visit-origins','live-origins','game-origins','detail-countries','returning','languages','lobby-fill','stalled','client-errors'])$(id).replaceChildren();
+    for(const id of ['rooms','tables','recent-tables','insights','table-gantt','table-games','metrics','alerts','quality','trend','funnel','health','health-metrics','modules','timeline','detail-summary','hours','distribution','coverage','live-strip','overview-traffic','traffic-trend','traffic-metrics','page-ranking','click-ranking','sources','screens','event-results','visit-origins','live-origins','game-origins','detail-countries','returning','languages','lobby-fill','stalled','client-errors','growth-metrics','journey','cohorts','waits','channels','heatmap'])$(id).replaceChildren();
   }
   function failed(){stop();message('failure');}
   function watchPresence(){
@@ -397,9 +441,36 @@
       await loadHistory(true);
     }catch{if(generation===epoch)failed();}
   }
-  function timelineHTML(events){
-    const rows=Object.values(events||{}).sort((a,b)=>a.at-b.at);
-    return rows.length?'<ol class="timeline">'+rows.map(e=>'<li><b>'+esc(phase(e))+'</b><time>'+esc(date(e.at))+'</time><small>'+esc(t('quest')+' '+(e.quest+1)+' · '+t('attempt')+' '+e.attempt)+'</small></li>').join(''):'<p class="empty">'+esc(t('noTimeline'))+'</p>';
+  // A game's public phases on one time axis: colour shows the phase, dots mark rejected proposals,
+  // and a per-quest table gives proposals and time. The raw records stay available below.
+  const phaseGroup=p=>['propose','vote','quest','assassin'].includes(p)?p:'other';
+  function timelineHTML(events,until=Date.now()){
+    const rows=Object.values(events||{}).filter(e=>e&&e.at>0).sort((a,b)=>a.at-b.at);
+    if(!rows.length)return '<p class="empty">'+esc(t('noTimeline'))+'</p>';
+    const list='<ol class="timeline">'+rows.map(e=>'<li><b>'+esc(phase(e))+'</b><time>'+esc(date(e.at))+'</time><small>'+esc(t('quest')+' '+(e.quest+1)+' · '+t('attempt')+' '+e.attempt)+'</small></li>').join('')+'</ol>';
+    const last=rows[rows.length-1],end=last.phase==='end'?last.at:Math.max(last.at,until||0);
+    const segs=rows.map((e,i)=>({...e,from:e.at,to:i<rows.length-1?rows[i+1].at:end})).filter(e=>e.phase!=='end'&&e.to>e.from);
+    if(!segs.length)return list;
+    const start=segs[0].from,total=Math.max(1,end-start),w=600,x=v=>8+(v-start)/total*(w-16),clock=at=>new Intl.DateTimeFormat(lang,{timeZone:M.zone(),hour:'2-digit',minute:'2-digit',hour12:false}).format(at);
+    const rowName=key=>key==='assassin'?t('phase_assassin'):t('questShort').replace('{0}',num(key+1));
+    const quests=new Map();
+    for(const e of segs){const key=e.phase==='assassin'?'assassin':Number(e.quest)||0,q=quests.get(key)||{key,time:0,attempts:0,from:e.from};q.time+=e.to-e.from;if(e.phase==='propose'||e.phase==='vote')q.attempts=Math.max(q.attempts,Number(e.attempt)||1);quests.set(key,q);}
+    const rejected=[...quests.values()].reduce((n,q)=>n+Math.max(0,q.attempts-1),0),slow=segs.reduce((a,b)=>b.to-b.from>a.to-a.from?b:a);
+    const label=e=>(e.phase==='assassin'?'':rowName(Number(e.quest)||0)+' · ')+phase(e)+(e.phase==='propose'||e.phase==='vote'?' · '+t('attempt')+' '+num(Number(e.attempt)||1):'');
+    const bars=segs.map((e,i)=>{const tip=label(e)+' · '+minutes((e.to-e.from)/60000)+' · '+clock(e.from);
+      return '<g data-tip="'+esc(tip)+'" tabindex="'+(i?'-1':'0')+'" role="img" aria-label="'+esc(tip)+'"><rect class="chart-hit" x="'+x(e.from).toFixed(1)+'" y="0" width="'+Math.max(2,x(e.to)-x(e.from)).toFixed(1)+'" height="46" fill="transparent"/><rect class="seg seg-'+phaseGroup(e.phase)+'" x="'+x(e.from).toFixed(1)+'" y="16" width="'+Math.max(2,x(e.to)-x(e.from)-1).toFixed(1)+'" height="22" rx="2"/>'+(e.phase==='propose'&&Number(e.attempt)>1?'<circle class="reject" cx="'+(x(e.from)+1).toFixed(1)+'" cy="7" r="4"/>':'')+'</g>';}).join('');
+    let lastLabel=-Infinity;
+    const marks=[...quests.values()].sort((a,b)=>a.from-b.from).map(q=>{const at=x(q.from);if(at-lastLabel<80)return '';lastLabel=at;return '<line class="quest-mark" x1="'+at.toFixed(1)+'" x2="'+at.toFixed(1)+'" y1="14" y2="42"/><text x="'+(at+2).toFixed(1)+'" y="60">'+esc(rowName(q.key))+'</text>';}).join('');
+    const legend='<div class="legend phase-legend">'+['propose','vote','quest','assassin','other'].filter(k=>segs.some(e=>phaseGroup(e.phase)===k)).map(k=>'<span class="'+k+'">'+esc(k==='other'?t('phaseOther'):t('phase_'+k))+'</span>').join('')+(rejected?'<span class="reject">'+esc(t('rejectMark'))+'</span>':'')+'</div>';
+    const summary='<p class="timeline-summary">'+esc(joined(t('timelineTotal').replace('{0}',minutes(total/60000)),t('timelineRejected').replace('{0}',num(rejected)),t('timelineSlowest').replace('{0}',label(slow)+' · '+minutes((slow.to-slow.from)/60000))))+'</p>';
+    const dots=n=>'<span class="attempt-dots" aria-hidden="true">'+Array.from({length:n},(_,i)=>'<i'+(i<n-1?' class="reject"':'')+'></i>').join('')+'</span>';
+    const perQuest=table(['quest','attemptsLabel','durationLabel','shareLabel'],[...quests.values()].sort((a,b)=>a.from-b.from).map(q=>[esc(rowName(q.key)),q.attempts?dots(q.attempts)+esc(num(q.attempts)):'—',esc(minutes(q.time/60000)),esc(pct(q.time/total))]));
+    return summary+'<svg class="chart phase-track" viewBox="0 0 '+w+' 66" role="group" aria-label="'+esc(t('timeline')+' · '+t('chartKeyboard'))+'">'+bars+marks+'</svg>'+legend+perQuest+'<details class="chart-table"><summary>'+esc(t('timelineRaw'))+'</summary>'+list+'</details>';
+  }
+  // Synthetic phases for the loopback preview: one rejected proposal on the second quest.
+  function demoTimeline(start){
+    const steps=[['propose',0,1,2],['vote',0,1,1],['quest',0,1,2],['propose',1,1,3],['vote',1,1,1],['propose',1,2,2],['vote',1,2,1],['quest',1,2,2],['propose',2,1,2],['vote',2,1,1],['quest',2,1,3],['assassin',2,1,2],['end',2,1,0]];
+    let at=start;return steps.map(([phase,quest,attempt,mins])=>{const e={phase,at,quest,attempt};at+=mins*60000;return e;});
   }
   function showDetail(code,gid){
     if(!/^[A-Z0-9]{4,8}$/.test(code)||gid&&!/^[A-Z0-9]{8}$/.test(gid))return;
@@ -416,7 +487,7 @@
     renderOrigin(gid?seated:presence.get(code)?.audience||{});
     if(!demo&&!gid){const originRef=db.ref('monitor/audience/'+code+'/'+scope).limitToLast(10),onOrigin=s=>renderOrigin(s.val()||{});originRef.on('value',onOrigin,()=>renderOrigin({}));dialogStop=()=>originRef.off('value',onOrigin);}
     if(!gid){$('timeline').innerHTML='<p class="empty">'+esc(t('noTimeline'))+'</p>';return;}
-    if(demo){$('timeline').innerHTML=timelineHTML([{phase:'propose',at:r.started||Date.now()-900000,quest:0,attempt:1},{phase:r.phase||'end',at:Date.now()-600000,quest:0,attempt:1}]);return;}
+    if(demo){$('timeline').innerHTML=timelineHTML(demoTimeline(Date.now()-1080000).filter(e=>e.at<=Date.now()).slice(0,7));return;}
     $('timeline').textContent=t('loading');
     const query=db.ref('monitor/timeline/'+code+'/'+gid).orderByChild('at').limitToLast(200);
     const fn=s=>{if(generation===dialogEpoch)$('timeline').innerHTML=timelineHTML(s.val());};
@@ -479,16 +550,18 @@
       for(let k=0;k<[5,1,3,2,4,1,2,1,2,3,1,2,1,2][n];k++,i++){
         const started=at,finished=n!==1,ended=started+(12+(i*7)%15)*60000,gid='DEMO'+String(i).padStart(4,'0');if(started>now)break;
         history.games.items[code+'_'+gid]={code,gid,created,status:finished?'end':'play',phase:finished?'end':['quest','vote','assassin'][i%3],progressedAt:started+600000,players:5+n%4,started,ended:finished&&i!==2?ended:0,winner:finished?(i%3?'good':'evil'):'',quest:2+i%3,modules:n%2?'merlin,percival,morgana,lady':'merlin,percival,morgana',version:i===2?'0':'66'}; // i=2: a recovered record without an end time
-        for(let seat=0;seat<5;seat++)history.participants.items[code+'_'+gid+'_'+seat]={code,gid,uid:code+'seat'+seat,started,country:['MY','CN','SG','GB','ZZ'][(n+seat)%5],updatedAt:started};
+        for(let seat=0;seat<5;seat++)history.participants.items[code+'_'+gid+'_'+seat]={code,gid,uid:seat<2?'regular'+((n*2+seat)%9):seat===2?'fresh'+(n%4):code+'seat'+seat,started,country:['MY','CN','SG','GB','ZZ'][(n+seat)%5],updatedAt:started};
         if(i!==2)history.lobbies.items['sample'+i]={code,gid,created:k?at-60000:created,readyAt:started-60000,started,ended:finished?ended:0,peak:5+n%4,previousGid};
         previousGid=gid;at=ended+(2+i%4)*60000;
       }
     }
+    for(let n=0;n<4;n++){const started=period.start-(n+2)*86400000+3600000*20,gid='PAST000'+n;history.games.items['PAST_'+gid]={code:'PAST',gid,created:started-300000,status:'end',phase:'end',progressedAt:started,players:5,started,ended:started+1200000,winner:'good',quest:3,modules:'merlin,percival,morgana',version:'66'};
+      for(let seat=0;seat<5;seat++)history.participants.items['PAST_'+gid+'_'+seat]={code:'PAST',gid,uid:seat<3?'regular'+((n*3+seat)%9):'past'+n+seat,started,country:['MY','SG','CN','ZZ','MY'][seat],updatedAt:started};}
     for(let i=0;i<40;i++){const at=period.start-period.days*86400000+(i%7)*86400000+3600000*(8+i%12);history.traffic.items['before'+i]={uid:'earlier'+i,sid:'old'+i,day:M.day(at),firstAt:at,country:'MY',source:'direct',screen:'large',language:'zh',views:{home:2},clicks:{create_tab:1},events:{}};}
     for(let i=0;i<56;i++){
       const at=period.start+(i%7)*86400000+3600000*(8+i%12);if(at>now)continue;
       const made=i%4===0;
-      history.traffic.items['sample'+i]={uid:'synthetic'+i%20,sid:'tab'+i,day:M.day(at),firstAt:at,country:['MY','SG','CN','US','JP','ZZ'][i%6],source:['direct','search','social','internal','invite'][i%5],screen:i%3?'small':'large',language:['zh','en','zh','ja','zh-TW'][i%5],views:{home:2+i%3,guide:i%2,about:i%5===0?1:0},clicks:{create_tab:1,join_tab:i%2,create_submit:made?1:0,guide_open:i%2},events:{room_created:made?1:0,room_joined:i%3===0?1:0}};
+      history.traffic.items['sample'+i]={uid:'synthetic'+i%20,sid:'tab'+i,day:M.day(at),firstAt:at,country:['MY','SG','CN','US','JP','ZZ'][i%6],source:['direct','search','social','internal','invite'][i%5],screen:i%3?'small':'large',language:['zh','en','zh','ja','zh-TW'][i%5],views:{home:2+i%3,guide:i%2,about:i%5===0?1:0},clicks:{create_tab:1,join_tab:i%2,create_submit:made?1:0,guide_open:i%2},events:{room_created:made?1:0,room_joined:i%3===0?1:0,game_started:made||i%3===0?1:0,game_completed:(made||i%3===0)&&i%5!==1?1:0,rematch:made&&i%8===0?1:0,invite_shared:made?1:0}};
     }
     history.lobbies.items.waiting={code:'TEST',created:now-600000,updatedAt:now,readyAt:0,started:0,ended:0,peak:3};
     for(let i=0;i<14;i++){const at=period.start+(i%7)*86400000+3600000*(9+i);if(at<now-1800000)history.lobbies.items['empty'+i]={code:'IDLE',created:at,updatedAt:at+60000,readyAt:0,started:0,ended:0,peak:[1,1,1,2,2,3,4][i%7]};}
@@ -507,5 +580,9 @@
   }
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshHistory();});
   const tick=setInterval(()=>{if(loaded){if(!demo){watchPresence();if(Date.now()-updated>=60000)refreshHistory();}render();}},30000);
+  // Marks whichever area is scrolling so its scrollbar shows, then hides it again after a pause.
+  const scrollTimers=new WeakMap();
+  document.addEventListener('scroll',e=>{const el=e.target===document?document.documentElement:e.target;if(!(el instanceof Element))return;
+    el.classList.add('is-scrolling');clearTimeout(scrollTimers.get(el));scrollTimers.set(el,setTimeout(()=>el.classList.remove('is-scrolling'),900));},{capture:true,passive:true});
   window.addEventListener('pagehide',()=>{clearInterval(tick);stop();});
 })();

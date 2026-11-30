@@ -217,8 +217,9 @@ interface language, raw IP, city or coordinates. Responses are `private, no-stor
 The Worker does not log or persist requests or add a database/service binding.
 
 The client requests only the confirmed same-origin path in `site/config/region.js`,
-with credentials omitted, no referrer, no caching and a 1.5-second timeout. Results
-are shared in memory for five minutes. DNT/GPC, development/preview hosts, missing
+with credentials omitted, no referrer, no caching and a 3-second timeout. A known
+country is shared in memory for five minutes; a failed or unknown lookup is retried
+after 30 seconds, so a later report can upgrade an unknown record. DNT/GPC, development/preview hosts, missing
 metadata and failures return `ZZ`; game/network operations never await geography.
 
 The production game and this same-origin API now run on the existing Cloudflare
