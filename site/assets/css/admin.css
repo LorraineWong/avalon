@@ -235,3 +235,10 @@ html.is-scrolling:has(>body.operator),.operator .is-scrolling,.operator *:hover{
 .operator .quest-marks i.ok{color:var(--good-ink);background:color-mix(in srgb,var(--good-ink) 16%,transparent)}
 .operator .quest-marks i.fail{color:var(--evil-ink);background:color-mix(in srgb,var(--evil-ink) 16%,transparent)}
 .operator .cohort-cell.fail-rate{background:color-mix(in srgb,var(--evil-ink) calc(var(--level,0) * 45%),var(--surface-inset))}
+/* One refresh for every page, beside the language and theme controls; icon-only on phones. */
+.operator .operator-header #refresh{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 14px;font-size:13px;background:var(--surface-inset)}
+.operator .operator-header #refresh[hidden]{display:none}
+.operator .operator-header #refresh .op-icon{width:16px;height:16px}
+.operator .pill.own{margin-left:6px;color:var(--accent);background:var(--accent-wash)}
+@media(max-width:760px){.operator .operator-header #refresh{min-width:44px;padding:8px}.operator .operator-header #refresh>[data-copy]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media(max-width:760px){.operator .operator-header{flex-wrap:wrap;row-gap:10px}.operator .operator-header .tools{flex-wrap:nowrap;margin-left:auto}}
