@@ -45,6 +45,7 @@ const base='http://localhost:4173/'+privatePath+'/';
   assert.equal(await page.locator('#rooms tbody tr').count(),3);
   assert.equal(await page.locator('#rooms tbody tr:has(code:text-is("MINE")) .pill.own').count(),1,'own room listed with a label');
   assert.equal(await page.locator('#refresh').isVisible(),true,'refresh available on live rooms');
+  await page.locator('#room-state').selectOption('all');assert.equal(await page.locator('#rooms tbody code:text-is("GONE")').count(),0,'a deleted room is never listed');await page.locator('#room-state').selectOption('');
   await page.locator('#filter').fill('DEMO');assert.equal(await page.locator('#rooms tbody tr').count(),1);
   await page.locator('#filter').fill('ZZZZ');assert.equal(await page.locator('#rooms tbody tr').count(),0);
   await page.locator('#filter').fill('');
