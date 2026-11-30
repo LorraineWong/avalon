@@ -56,7 +56,7 @@ window.AvalonPolicyLayout = function(content, lang){
   body=body.replace('<section id="privacy-additions">','<div id="privacy-additions"></div>').replace(/<\/section>/g,'');
   body=body.replace(/(<h2 id="(section-\d+)">[\s\S]*?<\/h2>)([\s\S]*?)(?=<h2|$)/g,(_,heading,id,copy)=>'<section class="policy-section" aria-labelledby="'+id+'">'+heading+copy+'</section>');
   intro=intro.replace(/(<\/h1>)\s*<p>([\s\S]*?)<\/p>/,'$1<p class="document-meta">$2</p>');
-  return '<header class="document-header"><p class="document-eyebrow">PlayAvalonNow</p>'+intro+'</header>'+
+  return '<header class="document-header">'+intro+'</header>'+
     '<div class="policy-layout"><details class="policy-toc"><summary>'+label+'</summary>'+
     '<nav aria-label="'+label+'">'+links.join('')+'</nav></details>'+
     '<article class="policy-body">'+glance+body+'</article></div>';
