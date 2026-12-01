@@ -3,7 +3,9 @@
  *   node tests/run-all.mjs          offline checks only
  *   node tests/run-all.mjs --live   also run the production security smoke test,
  *                                   which creates and removes a temporary room and
- *                                   two anonymous users in the live Firebase project */
+ *                                   two anonymous users in the live Firebase project.
+ *                                   Without AVALON_APPCHECK_TOKEN it obtains an App Check
+ *                                   token through live-security-smoke.mjs. */
 import { readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -24,8 +26,10 @@ for(const file of scripts){
   if(syntax.status!==0) console.log(syntax.stderr.trim());
 }
 
+// Production enforces App Check, so the live smoke test needs a token from the real site.
+const entry=f=>f==='security-smoke-test.mjs'&&!process.env.AVALON_APPCHECK_TOKEN?'live-security-smoke.mjs':f;
 for(const f of files){
-  const r=spawnSync(process.execPath,[dir+f],{encoding:'utf8'});
+  const r=spawnSync(process.execPath,[dir+entry(f)],{encoding:'utf8'});
   const ok=r.status===0; if(!ok) failed=true;
   console.log((ok?'PASS':'FAIL')+'  '+f);
   if(!ok) console.log((r.stderr||r.stdout).trim().split('\n').slice(0,12).join('\n'));

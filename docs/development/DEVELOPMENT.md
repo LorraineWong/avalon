@@ -34,7 +34,7 @@ The Firebase Web API key is a public project identifier. Access control depends 
 node tests/run-all.mjs
 ```
 
-The default runner includes only offline rule, multiplayer-simulation and UI checks. `node tests/run-all.mjs --live` additionally runs the security smoke test against the configured live Firebase backend using temporary test rooms; review that test before using a different project. See [playtest coverage](../game/PLAYTEST.md) for test boundaries.
+The default runner includes only offline rule, multiplayer-simulation and UI checks. `node tests/run-all.mjs --live` additionally runs the security smoke test against the configured live Firebase backend using temporary test rooms; review that test before using a different project. Production enforces App Check, so the runner first exchanges the maintainer's locally stored App Check debug token for a short-lived token (`tests/live-security-smoke.mjs`); neither value is printed or committed. See [playtest coverage](../game/PLAYTEST.md) for test boundaries.
 
 GitHub Actions runs the offline checks on pull requests targeting `main` and on
 pushes to `main`, using Node.js 24 and commit-pinned GitHub actions. The required

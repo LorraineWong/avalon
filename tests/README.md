@@ -33,6 +33,15 @@ This creates and removes temporary anonymous users and a test room in the
 configured production Firebase project. Use it only when authorised, check the
 target and never touch real players' rooms. CI must not run it for untrusted PRs.
 
+Production enforces App Check for Authentication and the database. Unless
+`AVALON_APPCHECK_TOKEN` is already set, the runner calls
+`tests/live-security-smoke.mjs`, which exchanges an owner-registered App Check
+debug token (kept outside the repository, by default in
+`~/.config/avalon/app-check-debug-token`) for a short-lived App Check token.
+Neither value is printed or saved. Automated browsers fail attestation, so they
+cannot supply a token. Without the debug-token file the live check stops before
+creating anything.
+
 ## Maintaining tests
 
 - Assert observable rules/behaviour rather than exact spaces, quote choices or
