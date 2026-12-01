@@ -17,20 +17,23 @@
 .tutorial-entry-hero{display:flex;justify-content:center;margin-top:20px}
 :root[data-theme] .tutorial-entry-hero .tutorial-entry-button{max-width:100%;padding:6px 18px 6px 6px;border:1px solid var(--accent-border);border-radius:999px;background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:var(--theme-shadow)}
 
-/* Rail: same height and radius as the section links; outlined so Play stays primary. */
+/* Rail: the outlined twin of the gold Play button beside it — same height, radius,
+   type and border colour; gold text and a plain play glyph instead of the filled disc. */
 :root[data-theme] .guide-jump .tutorial-entry{display:flex;flex:none;margin-left:auto}
-:root[data-theme] .guide-jump .tutorial-entry .tutorial-entry-button{gap:8px;padding:6px 14px 6px 6px;border:1px solid var(--accent-border);border-radius:8px;background:var(--surface);color:var(--ink);font-size:13px}
-:root[data-theme] .guide-jump .tutorial-entry-play{width:26px;height:26px}
-
+:root[data-theme] .guide-jump .tutorial-entry .tutorial-entry-button{justify-content:center;gap:6px;padding:8px 14px;border:1px solid #ac8136;border-radius:8px;background:var(--surface);color:var(--accent);font-family:inherit;font-size:inherit}
+:root[data-theme] .guide-jump .tutorial-entry .tutorial-entry-button:hover{color:var(--accent)}
+:root[data-theme] .guide-jump .tutorial-entry-play{width:auto;height:auto;background:none;color:currentColor}
+:root[data-theme] .guide-jump .tutorial-entry-play .ic{margin:0}
+/* The bar always uses the short label so Practice and Play read as an even pair. */
+:root[data-theme] .guide-jump :is(.tutorial-entry-duration,.tutorial-entry-title){display:none}
+:root[data-theme] .guide-jump .tutorial-entry-copy>.tutorial-entry-short{display:inline}
 
 /* Phones: the hero pill wraps its text; the rail puts Practice and Play side by side. */
 @media(max-width:720px){
   :root[data-theme] .guide-jump.has-practice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
   :root[data-theme] .guide-jump.has-practice .guide-sections{grid-column:1/-1}
   :root[data-theme] .guide-jump.has-practice .tutorial-entry{margin:0;min-width:0}
-  :root[data-theme] .guide-jump.has-practice .tutorial-entry .tutorial-entry-button{width:100%;min-height:44px;padding:4px 8px 4px 4px;font-size:12px;white-space:normal}
-  :root[data-theme] .guide-jump.has-practice :is(.tutorial-entry-duration,.tutorial-entry-title){display:none}
-  :root[data-theme] .guide-jump.has-practice .tutorial-entry-copy>.tutorial-entry-short{display:inline}
+  :root[data-theme] .guide-jump.has-practice .tutorial-entry .tutorial-entry-button{width:100%;min-height:44px;padding:6px 10px;white-space:normal}
   :root[data-theme] .guide-jump.has-practice .guide-play{margin:0}
 }
 @media(max-width:420px){
