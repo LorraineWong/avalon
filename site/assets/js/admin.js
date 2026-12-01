@@ -558,9 +558,10 @@
     const now=Date.now();
     rooms={DEMO:{code:'DEMO',gid:'DEMO1234',status:'play',phase:'vote',players:7,created:now-3600000,started:now-1800000,updatedAt:now,progressedAt:now-1800000,expires:now+3600000,version:'55'},TEST:{code:'TEST',gid:'',status:'lobby',phase:'lobby',players:3,created:now-600000,updatedAt:now,progressedAt:now,expires:now+3600000,version:'49'}};
     // Fourteen synthetic tables: rematches share a room code and creation time.
+    // They use only the days before today so the count never depends on the time of day.
     let i=0;
     for(let n=0;n<14;n++){
-      const code=['DEMO','TEST','KQ7RD','M4XPA','ZW2NE','HB9TC','PL5UV','QA3MN','RT8VX','SB2KL','UC6PW','VD4JH','WE9FG','XF7TY'][n],created=period.start+(n%7)*86400000+3600000*(n<7?19+n%3:13+n%3);let at=created+300000,previousGid='';
+      const code=['DEMO','TEST','KQ7RD','M4XPA','ZW2NE','HB9TC','PL5UV','QA3MN','RT8VX','SB2KL','UC6PW','VD4JH','WE9FG','XF7TY'][n],created=period.start+(n%Math.max(1,period.days-1))*86400000+3600000*(n<7?19+n%3:13+n%3);let at=created+300000,previousGid='';
       for(let k=0;k<[5,1,3,2,4,1,2,1,2,3,1,2,1,2][n];k++,i++){
         const started=at,finished=n!==1,ended=started+(12+(i*7)%15)*60000,gid='DEMO'+String(i).padStart(4,'0');if(started>now)break;
         history.games.items[code+'_'+gid]={code,gid,created,status:finished?'end':'play',phase:finished?'end':['quest','vote','assassin'][i%3],progressedAt:started+600000,players:5+n%4,started,ended:finished&&i!==2?ended:0,winner:finished?(i%3?'good':'evil'):'',...(finished?(()=>{const results=(i%3?['SSS','SFSS','FSSFS']:['FFF','SFFF','FSFSF'])[i%3===0?0:(i%5)%3];return {results,fails:[...results].map((r,j)=>r==='F'?String(1+(i+j)%2):'0').join('')};})():{}),quest:2+i%3,modules:n%2?'merlin,percival,morgana,lady':'merlin,percival,morgana',version:i===2?'0':'66'}; // i=2: a recovered record without an end time
