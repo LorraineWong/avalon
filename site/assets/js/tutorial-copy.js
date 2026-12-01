@@ -6,7 +6,7 @@ export const keys = [
 ];
 const rows = {
   en: [
-    'Try a guided practice round', 'Team up with friends, vote, and uncover the traitors in your team.',
+    'New to Avalon? Play a practice game', 'Team up with friends, vote, and uncover the traitors in your team.',
     'Practice round', 'About 2 minutes · Five players · Offline practice', 'Exit practice', 'Play again', 'Continue',
     'Only you can see your role. You are a Loyal Servant of Arthur: help Good complete three Quests, and keep Merlin hidden.',
     'You are the Leader. Select two players at the table, then submit your team. The Leader may join their own team.',
@@ -24,7 +24,7 @@ const rows = {
     'Back to Create room', 'Success: {0} · Fail: {1}'
   ],
   zh: [
-    '跟着提示，练一轮', '和朋友组队、投票，找出藏在队伍里的叛徒。', '练习一轮', '约两分钟 · 五人 · 离线练习', '退出练习', '再玩一次', '继续',
+    '第一次玩？先来一局练习', '和朋友组队、投票，找出藏在队伍里的叛徒。', '练习一轮', '约两分钟 · 五人 · 离线练习', '退出练习', '再玩一次', '继续',
     '只有你能看到自己的身份。你是忠臣：帮助好人完成三次成功任务，同时保护梅林的身份。',
     '你是队长。在圆桌上选择两名队员，再提交队伍。队长也可以选自己。',
     '五个人都要对这支队伍投票，包括没有入选的人。赞成票过半，任务才会开始。',
@@ -41,7 +41,7 @@ const rows = {
     '回到首页建房', '成功：{0} · 失败：{1}'
   ],
   'zh-TW': [
-    '跟著提示，練一輪', '和朋友組隊、投票，找出藏在隊伍裡的叛徒。', '練習一輪', '約兩分鐘 · 五人 · 離線練習', '退出練習', '再玩一次', '繼續',
+    '第一次玩？先來一局練習', '和朋友組隊、投票，找出藏在隊伍裡的叛徒。', '練習一輪', '約兩分鐘 · 五人 · 離線練習', '退出練習', '再玩一次', '繼續',
     '只有你能看到自己的身分。你是忠臣：幫助好人完成三次成功任務，同時保護梅林的身分。',
     '你是隊長。在圓桌上選擇兩名隊員，再提交隊伍。隊長也可以選自己。',
     '五個人都要對這支隊伍投票，包括沒有入選的人。贊成票過半，任務才會開始。',
@@ -58,7 +58,7 @@ const rows = {
     '回到首頁建房', '成功：{0} · 失敗：{1}'
   ],
   ru: [
-    'Пройдите учебный раунд', 'Собирайте команду, голосуйте и находите предателей среди друзей.', 'Учебный раунд', 'Около 2 минут · Пять игроков · Без сети', 'Выйти из обучения', 'Ещё раз', 'Продолжить',
+    'Впервые? Сыграйте пробную партию', 'Собирайте команду, голосуйте и находите предателей среди друзей.', 'Учебный раунд', 'Около 2 минут · Пять игроков · Без сети', 'Выйти из обучения', 'Ещё раз', 'Продолжить',
     'Только вы видите свою роль. Вы — Верный слуга Артура: помогите Добру успешно выполнить три задания и скрывайте Мерлина.',
     'Вы — Лидер. Выберите двух игроков за столом и предложите команду. Можно выбрать себя.',
     'Все пять игроков голосуют за команду, даже если не входят в неё. Задание начнётся только при одобрении большинства.',
@@ -75,7 +75,7 @@ const rows = {
     'К созданию комнаты', 'Успех: {0} · Провал: {1}'
   ],
   es: [
-    'Prueba una ronda guiada', 'Forma equipos, vota y descubre a los traidores entre tus amigos.', 'Ronda de práctica', 'Unos 2 minutos · Cinco jugadores · Sin conexión', 'Salir de la práctica', 'Volver a jugar', 'Continuar',
+    '¿Primera vez? Juega una partida de práctica', 'Forma equipos, vota y descubre a los traidores entre tus amigos.', 'Ronda de práctica', 'Unos 2 minutos · Cinco jugadores · Sin conexión', 'Salir de la práctica', 'Volver a jugar', 'Continuar',
     'Solo tú ves tu rol. Eres un Sirviente leal de Arturo: ayuda al Bien a completar tres misiones y oculta a Merlín.',
     'Eres el Líder. Elige a dos jugadores de la mesa y propón el equipo. Puedes incluirte.',
     'Los cinco votan, incluso quienes no están en el equipo. La mayoría debe aprobarlo antes de comenzar la misión.',
@@ -92,7 +92,7 @@ const rows = {
     'Volver a Crear sala', 'Éxito: {0} · Fracaso: {1}'
   ],
   pt: [
-    'Experimente uma rodada guiada', 'Monte equipes, vote e descubra os traidores entre seus amigos.', 'Rodada de prática', 'Cerca de 2 minutos · Cinco jogadores · Sem conexão', 'Sair da prática', 'Jogar de novo', 'Continuar',
+    'Primeira vez? Jogue uma partida de treino', 'Monte equipes, vote e descubra os traidores entre seus amigos.', 'Rodada de prática', 'Cerca de 2 minutos · Cinco jogadores · Sem conexão', 'Sair da prática', 'Jogar de novo', 'Continuar',
     'Só você vê seu papel. Você é um Servo Leal de Arthur: ajude o Bem a concluir três missões e mantenha Merlin em segredo.',
     'Você é o Líder. Escolha dois jogadores na mesa e proponha a equipe. Você pode se escolher.',
     'Os cinco jogadores votam, mesmo quem não está na equipe. A maioria precisa aprovar antes da missão começar.',
@@ -109,7 +109,7 @@ const rows = {
     'Voltar para Criar sala', 'Sucesso: {0} · Fracasso: {1}'
   ],
   vi: [
-    'Thử một vòng có hướng dẫn', 'Lập đội, bỏ phiếu và tìm kẻ phản bội giữa những người bạn.', 'Vòng luyện tập', 'Khoảng 2 phút · Năm người · Ngoại tuyến', 'Thoát luyện tập', 'Chơi lại', 'Tiếp tục',
+    'Lần đầu chơi? Thử một ván luyện tập', 'Lập đội, bỏ phiếu và tìm kẻ phản bội giữa những người bạn.', 'Vòng luyện tập', 'Khoảng 2 phút · Năm người · Ngoại tuyến', 'Thoát luyện tập', 'Chơi lại', 'Tiếp tục',
     'Chỉ bạn thấy vai trò của mình. Bạn là Trung thần của Arthur: giúp phe Thiện hoàn thành ba nhiệm vụ và giữ kín Merlin.',
     'Bạn là Đội trưởng. Chọn hai người trên bàn rồi đề cử đội. Bạn có thể chọn chính mình.',
     'Cả năm người đều bỏ phiếu, kể cả người không trong đội. Đa số phải đồng ý thì nhiệm vụ mới bắt đầu.',
@@ -126,7 +126,7 @@ const rows = {
     'Về Tạo phòng', 'Thành công: {0} · Thất bại: {1}'
   ],
   ja: [
-    'ガイドに沿って練習しよう', '仲間とチームを組み、投票して、隠れた裏切り者を見つけよう。', '練習ラウンド', '約2分 · 5人 · オフライン練習', '練習を終了', 'もう一度遊ぶ', '続ける',
+    'はじめての方へ：練習プレイ', '仲間とチームを組み、投票して、隠れた裏切り者を見つけよう。', '練習ラウンド', '約2分 · 5人 · オフライン練習', '練習を終了', 'もう一度遊ぶ', '続ける',
     '自分の役職は自分だけに見えます。あなたは忠臣です。善の陣営の任務を3回成功させ、マーリンの正体を守りましょう。',
     'あなたはリーダーです。円卓から2人を選び、チームを提案してください。自分も選べます。',
     'チーム外の人も含め、5人全員が投票します。過半数の賛成で任務が始まります。',
@@ -143,7 +143,7 @@ const rows = {
     'ルーム作成に戻る', '成功：{0} · 失敗：{1}'
   ],
   ko: [
-    '안내에 따라 한 라운드 연습', '친구와 팀을 꾸리고 투표하며 숨어 있는 배신자를 찾아보세요.', '연습 라운드', '약 2분 · 5명 · 오프라인 연습', '연습 나가기', '다시 하기', '계속',
+    '처음이신가요? 연습 게임 해보기', '친구와 팀을 꾸리고 투표하며 숨어 있는 배신자를 찾아보세요.', '연습 라운드', '약 2분 · 5명 · 오프라인 연습', '연습 나가기', '다시 하기', '계속',
     '내 역할은 나만 볼 수 있습니다. 당신은 충신입니다. 선의 임무를 세 번 성공시키고 멀린의 정체를 지키세요.',
     '당신은 리더입니다. 원탁에서 두 명을 선택하고 팀을 제안하세요. 자신도 선택할 수 있습니다.',
     '팀에 없는 사람도 포함하여 다섯 명 모두 투표합니다. 과반수가 찬성해야 임무가 시작됩니다.',
@@ -166,17 +166,17 @@ export const copy = Object.fromEntries(Object.entries(rows).map(([lang, values])
 }));
 
 // Refinements keep the same locale selection and terminology as the room UI.
-const refinementKeys=['entryMeta','perspective','timeJump','demoHint','pickTarget','confirmStab'];
+const refinementKeys=['entryShort','entryMeta','perspective','timeJump','demoHint','pickTarget','confirmStab'];
 const refinements={
-  en:['About 2 minutes · Learn team building, voting and Quests on your own.','Assassin view · {0}','Why are we at the finale?','This is an action demo, not a deduction test. The middle rounds were skipped, so there is no evidence to solve. Pick any eligible player to see what the assassination changes.','Select a player at the table','Confirm assassination'],
-  zh:['约两分钟 · 一个人练习组队、投票和出任务牌','刺客视角 · {0}','为什么直接到了终局？','这里是操作体验，不是推理测验。中间几轮已跳过，没有足够线索判断谁是梅林。任选一位可选玩家，看看刺杀如何改变胜负。','先在圆桌上选一位玩家','确认刺杀'],
-  'zh-TW':['約兩分鐘 · 一個人練習組隊、投票和出任務牌','刺客視角 · {0}','為什麼直接到了終局？','這裡是操作體驗，不是推理測驗。中間幾輪已跳過，沒有足夠線索判斷誰是梅林。任選一位可選玩家，看看刺殺如何改變勝負。','先在圓桌上選一位玩家','確認刺殺'],
-  ru:['Около 2 минут · Учитесь собирать команду, голосовать и выполнять задания самостоятельно.','Взгляд Убийцы · {0}','Почему мы уже в финале?','Это знакомство с действием, а не проверка дедукции. Средние раунды пропущены, поэтому улик нет. Выберите любого доступного игрока и посмотрите, как убийство меняет исход.','Выберите игрока за столом','Подтвердить убийство'],
-  es:['Unos 2 minutos · Aprende a formar equipos, votar y realizar misiones por tu cuenta.','Perspectiva del Asesino · {0}','¿Por qué estamos en el final?','Es una demostración, no una prueba de deducción. Se omitieron las rondas intermedias y no hay pistas suficientes. Elige a cualquier jugador disponible para ver cómo el asesinato cambia el resultado.','Elige a un jugador de la mesa','Confirmar asesinato'],
-  pt:['Cerca de 2 min · Aprenda a montar equipes, votar e cumprir missões por conta própria.','Perspectiva do Assassino · {0}','Por que já estamos no final?','Esta é uma demonstração, não um teste de dedução. As rodadas intermediárias foram puladas e não há pistas suficientes. Escolha qualquer jogador disponível para ver como o assassinato muda o resultado.','Escolha um jogador na mesa','Confirmar assassinato'],
-  vi:['Khoảng 2 phút · Tự luyện lập đội, bỏ phiếu và ra bài nhiệm vụ.','Góc nhìn Sát thủ · {0}','Sao đã đến phần kết?','Đây là phần thử thao tác, không phải bài kiểm tra suy luận. Các vòng giữa đã được bỏ qua nên chưa có đủ manh mối. Chọn bất kỳ người hợp lệ nào để xem ám sát thay đổi kết quả ra sao.','Chọn một người trên bàn','Xác nhận ám sát'],
-  ja:['約2分 · 一人でチーム編成・投票・任務カードを練習できます。','暗殺者の視点 · {0}','なぜ最終局面に進んだの？','これは操作体験で、推理のテストではありません。途中のラウンドを省略したため、判断する手掛かりはありません。選べる相手を選び、暗殺が勝敗をどう変えるか確かめましょう。','円卓から相手を選んでください','暗殺を確定'],
-  ko:['약 2분 · 혼자서 팀 구성, 투표와 임무 카드 사용을 연습하세요.','암살자의 시점 · {0}','왜 벌써 최종 단계인가요?','조작을 체험하는 단계이며 추리 시험이 아닙니다. 중간 라운드를 건너뛰어 판단할 단서가 없습니다. 선택 가능한 사람을 골라 암살이 승패를 어떻게 바꾸는지 확인하세요.','원탁에서 상대를 선택하세요','암살 확정']
+  en:['Practice first','Learn in 2 min · Learn team building, voting and Quests on your own.','Assassin view · {0}','Why are we at the finale?','This is an action demo, not a deduction test. The middle rounds were skipped, so there is no evidence to solve. Pick any eligible player to see what the assassination changes.','Select a player at the table','Confirm assassination'],
+  zh:['先练一局','2 分钟上手 · 一个人练习组队、投票和出任务牌','刺客视角 · {0}','为什么直接到了终局？','这里是操作体验，不是推理测验。中间几轮已跳过，没有足够线索判断谁是梅林。任选一位可选玩家，看看刺杀如何改变胜负。','先在圆桌上选一位玩家','确认刺杀'],
+  'zh-TW':['先練一局','2 分鐘上手 · 一個人練習組隊、投票和出任務牌','刺客視角 · {0}','為什麼直接到了終局？','這裡是操作體驗，不是推理測驗。中間幾輪已跳過，沒有足夠線索判斷誰是梅林。任選一位可選玩家，看看刺殺如何改變勝負。','先在圓桌上選一位玩家','確認刺殺'],
+  ru:['Пробная партия','Освоите за 2 минуты · Учитесь собирать команду, голосовать и выполнять задания самостоятельно.','Взгляд Убийцы · {0}','Почему мы уже в финале?','Это знакомство с действием, а не проверка дедукции. Средние раунды пропущены, поэтому улик нет. Выберите любого доступного игрока и посмотрите, как убийство меняет исход.','Выберите игрока за столом','Подтвердить убийство'],
+  es:['Partida de práctica','Aprende en 2 min · Aprende a formar equipos, votar y realizar misiones por tu cuenta.','Perspectiva del Asesino · {0}','¿Por qué estamos en el final?','Es una demostración, no una prueba de deducción. Se omitieron las rondas intermedias y no hay pistas suficientes. Elige a cualquier jugador disponible para ver cómo el asesinato cambia el resultado.','Elige a un jugador de la mesa','Confirmar asesinato'],
+  pt:['Partida de treino','Aprenda em 2 min · Aprenda a montar equipes, votar e cumprir missões por conta própria.','Perspectiva do Assassino · {0}','Por que já estamos no final?','Esta é uma demonstração, não um teste de dedução. As rodadas intermediárias foram puladas e não há pistas suficientes. Escolha qualquer jogador disponível para ver como o assassinato muda o resultado.','Escolha um jogador na mesa','Confirmar assassinato'],
+  vi:['Ván luyện tập','Hiểu luật trong 2 phút · Tự luyện lập đội, bỏ phiếu và ra bài nhiệm vụ.','Góc nhìn Sát thủ · {0}','Sao đã đến phần kết?','Đây là phần thử thao tác, không phải bài kiểm tra suy luận. Các vòng giữa đã được bỏ qua nên chưa có đủ manh mối. Chọn bất kỳ người hợp lệ nào để xem ám sát thay đổi kết quả ra sao.','Chọn một người trên bàn','Xác nhận ám sát'],
+  ja:['練習プレイ','2分でわかる · 一人でチーム編成・投票・任務カードを練習できます。','暗殺者の視点 · {0}','なぜ最終局面に進んだの？','これは操作体験で、推理のテストではありません。途中のラウンドを省略したため、判断する手掛かりはありません。選べる相手を選び、暗殺が勝敗をどう変えるか確かめましょう。','円卓から相手を選んでください','暗殺を確定'],
+  ko:['연습 게임','2분이면 익혀요 · 혼자서 팀 구성, 투표와 임무 카드 사용을 연습하세요.','암살자의 시점 · {0}','왜 벌써 최종 단계인가요?','조작을 체험하는 단계이며 추리 시험이 아닙니다. 중간 라운드를 건너뛰어 판단할 단서가 없습니다. 선택 가능한 사람을 골라 암살이 승패를 어떻게 바꾸는지 확인하세요.','원탁에서 상대를 선택하세요','암살 확정']
 };
 keys.push(...refinementKeys);
 for(const [lang,values] of Object.entries(refinements)){

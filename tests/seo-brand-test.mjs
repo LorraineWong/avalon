@@ -36,7 +36,7 @@ try{
   assert.match(staticHome,/<header class="av-header">[\s\S]*?<\/header>/,'homepage header is static HTML');
   assert.doesNotMatch(staticHome,/data-theme-toggle|data-site-language|data-mobile-menu/,'static header has no JavaScript-only controls');
   assert.match(home,/<head>[\s\S]*?classList\.add\('js'\)[\s\S]*?\.js \.static-home\{display:none\}/,'static block never flashes for players');
-  const credits='Game design by Don Eskridge. Published by Indie Boards &amp; Cards. PlayAvalonNow is an unofficial fan project, not affiliated with or endorsed by them.';
+  const credits='The Resistance: Avalon is designed by Don Eskridge and published by Indie Boards &amp; Cards. PlayAvalonNow is an unofficial fan project, not affiliated with or endorsed by them.';
   assert.ok(staticHome.split(credits).length>2,'disclaimer appears in the homepage block and footer');
   for(const page of readdirSync(out,{recursive:true}).filter(name=>String(name).endsWith('.html')&&!/^(dev|docs|ops-)/.test(String(name)))){
     const source=read(String(page)).toString();
