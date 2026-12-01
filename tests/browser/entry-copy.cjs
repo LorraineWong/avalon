@@ -12,8 +12,8 @@ const fs=require('node:fs');const assert=require('node:assert/strict');
    await p.goto(surface==='home'?`http://localhost:4173/dev/ui-preview.html?state=home&lang=${lang}`:`http://localhost:4173/how-to-play/${route}/`);
    await p.locator('.tutorial-entry-button').waitFor();await p.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
    assert.equal(await p.locator('.tutorial-entry-duo img').count(),2,'shared Good/Evil card artwork');
-   assert.ok((await p.locator('.tutorial-entry-good').getAttribute('src')).endsWith('/servant.webp'));
-   assert.ok((await p.locator('.tutorial-entry-evil').getAttribute('src')).endsWith('/assassin.webp'));
+   assert.ok((await p.locator('.tutorial-entry-good').getAttribute('src')).endsWith('/thumb/servant.webp'));
+   assert.ok((await p.locator('.tutorial-entry-evil').getAttribute('src')).endsWith('/thumb/assassin.webp'));
    const result=await p.locator('.tutorial-entry-button').evaluate(el=>{
     const box=el.getBoundingClientRect(),copy=el.querySelector('.tutorial-entry-copy'),art=el.querySelector('.tutorial-entry-art').getBoundingClientRect(),play=el.querySelector('.tutorial-entry-play').getBoundingClientRect(),c=copy.getBoundingClientRect();
     const text=[...copy.children].map(child=>{const r=child.getBoundingClientRect(),style=getComputedStyle(child);return{text:child.textContent,lines:Math.round(r.height/parseFloat(style.lineHeight)),overflow:child.scrollWidth>child.clientWidth+1,clipped:r.left<box.left||r.right>box.right+1||r.top<box.top||r.bottom>box.bottom+1,font:style.fontSize,textOverflow:style.textOverflow};});
