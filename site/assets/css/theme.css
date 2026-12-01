@@ -1064,3 +1064,24 @@ html.menu-open{overflow:hidden}
 /* Hero brand: the display face sets small capitals, which hides the word breaks in
    "PlayAvalonNow". A gap between the three words keeps the one-word brand readable. */
 :root[data-theme] .hero h1.hero-brand span+span{margin-left:.32em}
+
+/* ===== Footer =====
+   Row 1: brand mark, name and one-line pitch | page links.  Row 2: rights notice in small print. */
+:root[data-theme] .av-footer{display:block;margin-top:48px;padding:32px 0 40px;border-top:1px solid var(--border);color:var(--ink-muted)}
+:root[data-theme] .av-footer-main{display:flex;align-items:flex-start;justify-content:space-between;gap:24px 48px}
+:root[data-theme] .av-footer-brand{display:grid;gap:8px;max-width:420px;min-width:0}
+:root[data-theme] .av-footer .av-footer-mark{display:inline-flex;align-items:center;gap:10px;min-height:0;width:max-content;color:var(--ink);text-decoration:none}
+:root[data-theme] .av-footer-mark img{flex:none;width:28px;height:28px;border-radius:6px}
+:root[data-theme] .av-footer-mark strong{font:700 15px/1.3 var(--av-font);letter-spacing:0;color:var(--ink)}
+:root[data-theme] .av-footer-brand p{margin:0;max-width:none;font:400 13px/1.6 var(--av-font);color:var(--ink-muted)}
+:root[data-theme] .av-footer nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 24px;max-width:560px;padding-top:4px}
+:root[data-theme] .av-footer nav a{min-height:32px;font:500 13px/1.5 var(--av-font);color:var(--ink-muted);text-decoration:none}
+:root[data-theme] .av-footer nav a:hover{color:var(--accent)}
+:root[data-theme] .av-footer .av-credits{margin:24px 0 0;padding-top:16px;max-width:none;border-top:1px solid var(--border);font:400 12px/1.6 var(--av-font);color:var(--ink-dim,var(--ink-muted))}
+@media(max-width:720px){
+  :root[data-theme] .av-footer{margin-top:32px;padding:24px 0 32px}
+  :root[data-theme] .av-footer-main{flex-direction:column;gap:16px}
+  :root[data-theme] .av-footer nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:start;gap:0 16px;max-width:none;width:100%;padding:0}
+  :root[data-theme] .av-footer nav a{min-height:40px}
+  :root[data-theme] .av-footer .av-credits{margin-top:16px}
+}
