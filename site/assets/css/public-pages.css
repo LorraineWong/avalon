@@ -156,3 +156,11 @@
 @media(max-width:600px){:root[data-theme] main.wrap.document-page{padding:20px 0 32px}}
 @media(max-width:999px){:root[data-theme] main.wrap.document-page .policy-toc summary{display:flex;align-items:center;gap:8px;list-style:none}:root[data-theme] main.wrap.document-page .policy-toc summary::-webkit-details-marker{display:none}:root[data-theme] main.wrap.document-page .policy-toc summary::before{content:'▸';color:var(--ink-dim);transition:transform .15s}:root[data-theme] main.wrap.document-page .policy-toc[open] summary::before{transform:rotate(90deg)}}
 @media(prefers-reduced-motion:reduce){:root[data-theme] main.wrap.document-page .policy-toc summary::before{transition:none}}
+
+/* About type scale: lead 16px, main column 15px, sidebar 14px, fine print 13px. */
+:root[data-theme] main.wrap.document-page .project-intro>p.document-lead{max-width:72ch;font:400 16px/1.8 var(--av-font);color:var(--ink-muted)}
+:root[data-theme] main.wrap.document-page .about-main :is(p,li){font:400 15px/1.8 var(--av-font)}
+:root[data-theme] main.wrap.document-page .about-main p.project-original{margin:0 0 16px;color:var(--ink-muted)}
+:root[data-theme] main.wrap.document-page .about-main p.project-notice{margin:0;padding:0;border:0;border-radius:0;background:none;font-size:var(--content-small,13px);line-height:1.7;color:var(--ink-dim)}
+:root[data-theme] main.wrap.document-page .about-sidebar p{font:400 14px/1.75 var(--av-font)}
+:root[data-theme] main.wrap.document-page .about-sidebar :is(.project-small,.project-details>p){font-size:var(--content-small,13px);line-height:1.7}

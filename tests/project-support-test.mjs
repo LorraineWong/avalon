@@ -21,7 +21,9 @@ for(const {id} of window.AvalonLocales.languages){
   assert.equal(elements(html,'h1').length,1,id+' single page heading');
   assert.equal(elements(html,'h2').length,4,id+' highlights, credits, contact and support have clear section headings');
   assert.ok(/licens|授权|授權|лиценз|licencia|licenciamento|cấp phép|ライセンス|라이선스/i.test(html),id+' licensing and collaboration contact is visible');
-  assert.ok(html.indexOf('class="project-status"')<html.indexOf('class="project-overview"'),id+' project status is immediately visible');
+  assert.doesNotMatch(html,/project-status/,id+' no separate status banner; the fan-project notice sits with the credits');
+  assert.match(html,/class="project-notice"/,id+' fan-project notice is kept');
+  assert.ok(html.indexOf('class="project-overview"')<html.indexOf('class="project-original"'),id+' original-game credit sits in the credits section');
   assert.ok(html.indexOf('class="project-contact-section"')<html.indexOf('class="project-support-simple"'),id+' contact precedes optional support');
   const links=elements(html,'a');
   assert.ok(links.some(l=>l.href==='https://github.com/LorraineWong'),id+' approved GitHub profile');
