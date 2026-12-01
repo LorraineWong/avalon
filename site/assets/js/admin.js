@@ -575,7 +575,7 @@
     for(let i=0;i<56;i++){
       const at=period.start+(i%7)*86400000+3600000*(8+i%12);if(at>now)continue;
       const made=i%4===0;
-      history.traffic.items['sample'+i]={uid:'synthetic'+i%20,sid:'tab'+i,day:M.day(at),firstAt:at,country:['MY','SG','CN','US','JP','ZZ'][i%6],source:['direct','search','social','internal','invite'][i%5],screen:i%3?'small':'large',language:['zh','en','zh','ja','zh-TW'][i%5],views:{home:2+i%3,guide:i%2,about:i%5===0?1:0},clicks:{create_tab:1,join_tab:i%2,create_submit:made?1:0,guide_open:i%2},events:{room_created:made?1:0,room_joined:i%3===0?1:0,game_started:made||i%3===0?1:0,game_completed:(made||i%3===0)&&i%5!==1?1:0,rematch:made&&i%8===0?1:0,invite_shared:made?1:0}};
+      history.traffic.items['sample'+i]={uid:'synthetic'+i%20,sid:'tab'+i,day:M.day(at),firstAt:at,country:['MY','SG','CN','US','JP','ZZ'][i%6],source:['direct','search','social','internal','invite'][i%5],screen:i%3?'small':'large',language:['zh','en','zh','ja','zh-TW'][i%5],views:{home:2+i%3,guide:i%2,about:i%5===0?1:0},clicks:{create_tab:1,join_tab:i%2,create_submit:made?1:0,guide_open:i%2,tutorial_open:i%3===0?1:0},events:{tutorial_completed:i%6===0?1:0,tutorial_to_room:i%12===0?1:0,room_created:made?1:0,room_joined:i%3===0?1:0,game_started:made||i%3===0?1:0,game_completed:(made||i%3===0)&&i%5!==1?1:0,rematch:made&&i%8===0?1:0,invite_shared:made?1:0}};
     }
     history.lobbies.items.waiting={code:'TEST',created:now-600000,updatedAt:now,readyAt:0,started:0,ended:0,peak:3};
     for(let i=0;i<14;i++){const at=period.start+(i%7)*86400000+3600000*(9+i);if(at<now-1800000)history.lobbies.items['empty'+i]={code:'IDLE',created:at,updatedAt:at+60000,readyAt:0,started:0,ended:0,peak:[1,1,1,2,2,3,4][i%7]};}
