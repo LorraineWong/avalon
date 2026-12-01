@@ -389,7 +389,8 @@ details.rules summary{color:#dbc07c;font-family:var(--serif);letter-spacing:.8px
 .rejs i{border-color:rgba(213,179,109,.4)}.rejs i.x{background:#c7a252;border-color:#f1d58c}.rejs i.last{border-color:#bc6b58}
 .seatp .pav{border:1px solid rgba(213,181,116,.48);box-shadow:0 0 0 .5cqw rgba(66,43,25,.85),0 7px 20px rgba(0,0,0,.55)}
 .seatp .pn{background:rgba(12,9,7,.88);border-radius:4px;border-color:rgba(185,145,74,.3);color:#e7d6b6}
-.seatp.team .pav{box-shadow:0 0 0 .75cqw #799aa4,0 0 3cqw rgba(121,154,164,.5)}
+/* Proposed or questing team: the selection blue, without the leader's outline or scale. */
+.seatp.team .pav{box-shadow:0 0 0 .9cqw #2aaef2,0 0 3.4cqw rgba(42,174,242,.6)}
 .seatp.picked .pav{box-shadow:0 0 0 .8cqw #2aaef2,0 0 3.4cqw rgba(42,174,242,.55)}
 .seatp.skill-known .pav{outline:.55cqw solid #e5c66f;outline-offset:.65cqw}.seatp .b-known{top:-1.4cqw;right:-1.5cqw;display:grid;place-items:center;width:4.8cqw;height:4.8cqw;border-radius:50%;background:#d6b45f;color:#211509;font-size:clamp(9px,2.4cqw,13px);filter:none;border:.35cqw solid #3c2817}
 .seatp.me .pn{border-color:#d8b96d;color:#f3dfa8}

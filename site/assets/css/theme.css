@@ -1027,3 +1027,7 @@ html.menu-open{overflow:hidden}
 :root[data-theme] .seatp.known-ally .b-known{background:var(--evil-wash);color:var(--evil-ink);border-color:var(--evil-ink)}
 .assassin-allies{margin-top:16px;margin-bottom:0}
 .assassin-allies .sheet-head{flex-wrap:wrap;gap:12px}
+/* Team name borders follow the ring; a deeper team blue keeps the ring and name border visible on light surfaces. */
+:root[data-theme] .seatp.team:not(.picked) .pn{border-color:#2aaef2}
+:root[data-theme="light"] .seatp.team:not(.picked) .pav{box-shadow:0 0 0 .9cqw #1592cf,0 0 3cqw rgba(21,146,207,.42)}
+:root[data-theme="light"] .seatp.team:not(.picked) .pn{border-color:#1592cf}

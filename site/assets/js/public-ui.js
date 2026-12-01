@@ -66,7 +66,7 @@
   render();
   if(kind==='guide'){
     (async()=>{
-      const {renderTutorialEntry,loadTutorialEntryStyles}=await import(new URL('assets/js/tutorial-entry.js?v=83',base).href);
+      const {renderTutorialEntry,loadTutorialEntryStyles}=await import(new URL('assets/js/tutorial-entry.js?v=84',base).href);
       await loadTutorialEntryStyles();
       const target=new URL('./',base);target.searchParams.set('practice','1');target.searchParams.set('lang',lang);
       const lead=document.querySelector('.guide-quick-start')||document.querySelector('main h1');
