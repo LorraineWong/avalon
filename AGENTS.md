@@ -1,5 +1,7 @@
 # Avalon Online maintenance
 
+## Project rules
+
 Read [CONTRIBUTING.md](CONTRIBUTING.md), [architecture](docs/development/ARCHITECTURE.md) and
 [maintenance notes](docs/development/MAINTENANCE.md) before changing this repository.
 If a private `../avalon-ops` checkout exists, also read and follow its `AGENTS.md`.
