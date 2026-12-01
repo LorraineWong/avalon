@@ -21,6 +21,8 @@
     if(kind==='support'){
       document.querySelector('main').innerHTML=window.AvalonProject.render(lang);
       document.querySelector('main').classList.add('project-page','document-page');
+      // Re-rendering replaces the target of a link such as #contact, so restore the jump.
+      if(location.hash.length>1) requestAnimationFrame(()=>document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());
     } else if(kind!=='guide'){
       const policy=window.AvalonPolicies.get(lang,kind);document.querySelector('main').innerHTML=kind==='privacy'&&window.AvalonPrivacyPage?window.AvalonPrivacyPage(policy,lang):policy;
       document.querySelector('main h1').textContent=l[kind==='privacy'?2:3];
@@ -66,7 +68,7 @@
   render();
   if(kind==='guide'){
     (async()=>{
-      const {renderTutorialEntry,loadTutorialEntryStyles}=await import(new URL('assets/js/tutorial-entry.js?v=85',base).href);
+      const {renderTutorialEntry,loadTutorialEntryStyles}=await import(new URL('assets/js/tutorial-entry.js?v=86',base).href);
       await loadTutorialEntryStyles();
       const target=new URL('./',base);target.searchParams.set('practice','1');target.searchParams.set('lang',lang);
       const lead=document.querySelector('.guide-quick-start')||document.querySelector('main h1');
