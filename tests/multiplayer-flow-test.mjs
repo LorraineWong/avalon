@@ -126,7 +126,9 @@ async function openClient(db,{uid,store=new Map(),hash=''}){
   const database=()=>({ref:p=>conn.ref(p)});
   database.ServerValue={TIMESTAMP:{'.sv':'timestamp'}};
   const auth={currentUser:null,async signInAnonymously(){ this.currentUser={uid}; return {user:this.currentUser}; }};
-  const log=kind=>(...a)=>errors.push(kind+': '+a.map(x=>x&&x.stack||String(x)).join(' '));
+  // The homepage practice entry is a lazy ES module that this classic-script VM cannot import.
+  // Its own tests cover it; the expected 'tutorial unavailable' fallback is not a room problem.
+  const log=kind=>(...a)=>{ if(kind==='console.warn'&&a[0]==='tutorial unavailable') return; errors.push(kind+': '+a.map(x=>x&&x.stack||String(x)).join(' ')); };
   const context={
     console:{log(){},info(){},error:log('console.error'),warn:log('console.warn')},
     crypto:webcrypto,TextEncoder,TextDecoder,URL,Map,Set,Promise,Uint8Array,Uint32Array,ArrayBuffer,

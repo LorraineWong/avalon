@@ -175,9 +175,9 @@ let activeCase = 'initialization';
             `${route} ${theme} ${width} guide overflow`,
           );
           const locale = languages[routes.indexOf(route)];
-          assert.ok(
-            (await page.locator('.guide-play').getAttribute('href')).includes('lang=' + locale),
-          );
+          const playHref=await page.locator('.guide-play').getAttribute('href');
+          // English uses the canonical root without a redundant language query.
+          assert.ok(locale==='en' ? playHref==='../../' : playHref.includes('lang=' + locale));
           checks++;
         }
     // No-JS reading and deterministic fallback also work with a saved different language.

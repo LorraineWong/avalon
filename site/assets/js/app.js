@@ -385,11 +385,39 @@ const S = {
 };
 
 /* ================= Boot ================= */
+// Invite links (room hash) skip the practice entry so joining stays one step.
+const tutorialEnabled=()=>!location.hash;
+let tutorial=null, tutorialDone=false;
+async function loadTutorial(){
+  if(!tutorialEnabled()) return;
+  const [{createTutorial},{loadTutorialEntryStyles}]=await Promise.all([import('./tutorial.js?v=83'),import('./tutorial-entry.js?v=83')]);
+  await loadTutorialEntryStyles();
+  // Warm only the practice artwork before offering the offline entry.
+  await Promise.all(buildRoles(5,presetSettings('classic',5)).roles.map(role=>new Promise(resolve=>{
+    const image=new Image(); image.onload=image.onerror=resolve; image.src=ROLE_META[role].art;
+  })));
+  tutorial=createTutorial({
+    context:gameViewContext, buildRoles, presetSettings, privateRoleData, sizes:SIZES,
+    tableView, actionBlock, overlay:gameOverlayContent, questChoices,
+    t, rName, roleArt, avStyle, ic, esc, language:()=>LANG, render, updateView, siteFooter,
+    header:()=>AvalonShell.header(LANG,'./','home',''),
+    // Count-only signal; the controller still receives no room or network API.
+    completed:()=>{ if(!tutorialDone){ tutorialDone=true; recordEvent('tutorial_completed'); } },
+    home:()=>{
+      const url=new URL(location.href);url.searchParams.delete('practice');history.replaceState(null,'',url.pathname+url.search+url.hash);
+      S.ui.homeMode='create';render();requestAnimationFrame(()=>$('#nick')?.focus());
+    }
+  });
+  if(new URL(location.href).searchParams.get('practice')==='1') tutorial.start();
+  else render();
+}
+
 async function boot(){
   LANG = validLanguage(new URL(location.search||'',location.origin||'https://playavalonnow.com').searchParams.get('lang') || LS.get('lang'));
   document.documentElement.lang = languageTag(LANG);
   if(!window.crypto || !crypto.subtle){ $('#app').innerHTML='<div class="glass card">This browser does not support Web Crypto. Please use a recent Chrome / Safari / Edge (https).</div>'; return; }
   render();
+  loadTutorial().catch(e=>console.warn('tutorial unavailable',e));
   const uid = await Net.init();
   if(!uid){ render(); return; }
   if(window.AvalonTraffic)window.AvalonTraffic.bind(Net.db,uid);
@@ -472,11 +500,14 @@ function detect(){
   if(snap.end && !prev.end) S.ov.push({type:'end'});
 }
 
+// A completed practice followed by a real room in the same page visit counts once.
+function tutorialRoom(){ if(tutorialDone===true){ tutorialDone='room'; recordEvent('tutorial_to_room'); } }
+
 /* Optional first-party event interface. No SDK, network request or queue by default. */
 function recordEvent(name, fields={}, once=''){
   const sink=window.AvalonAnalytics;
   if(typeof sink?.track!=='function') return;
-  if(!['room_created','room_joined','game_started','game_completed','rematch','invite_shared'].includes(name)) return;
+  if(!['room_created','room_joined','game_started','game_completed','rematch','invite_shared','tutorial_completed','tutorial_to_room'].includes(name)) return;
   const stored=LS.get('events'), sent=Array.isArray(stored)?stored:[];
   const key=once?name+':'+once:'';
   if(key && sent.includes(key)) return;
@@ -533,7 +564,7 @@ async function createRoom(){
     }
     if(!code) throw new Error('reservation failed');
     enterRoom(code); S.autoSeat=false;
-    if(await Net.pub('seat/'+ME.pid,{pid:ME.pid,nick,pub:ME.pub,joined:Date.now(),act:null,capabilities:{privateLancelotDeck:1}})) recordEvent('room_created');
+    if(await Net.pub('seat/'+ME.pid,{pid:ME.pid,nick,pub:ME.pub,joined:Date.now(),act:null,capabilities:{privateLancelotDeck:1}})) { recordEvent('room_created'); tutorialRoom(); }
     Net.markOnline();
   }catch(e){ toast(t('writeFail')); }
   finally{ S.ui.busy=false; render(); }
@@ -557,7 +588,7 @@ async function takeSeat(){
   S.ui.busy=true; render();
   try{
     S.ui.nick=nick; LS.set('nick', nick);
-    if(await Net.pub('seat/'+ME.pid,{pid:ME.pid,nick,pub:ME.pub,joined:Date.now(),act:null,capabilities:{privateLancelotDeck:1}})) recordEvent('room_joined');
+    if(await Net.pub('seat/'+ME.pid,{pid:ME.pid,nick,pub:ME.pub,joined:Date.now(),act:null,capabilities:{privateLancelotDeck:1}})) { recordEvent('room_joined'); tutorialRoom(); }
   }finally{ S.ui.busy=false; render(); }
 }
 async function renameSeat(){
@@ -951,6 +982,18 @@ async function computeNext(g){
 }
 
 /* ================= Rendering ================= */
+// Tutorial views supply local state; the default context continues to use the live room.
+function gameViewContext(state=S, player=ME, network=Net){
+  return {state, player, network};
+}
+function contextBindings(context){
+  return {
+    nickOf:p=>context.state.seats[p]?.nick || context.state.game?.nicks?.[p] || '?',
+    acted:p=>!!(context.state.seats[p]?.act && context.state.game && context.state.seats[p].act.k===context.state.game.step),
+    isHost:()=>context.state.game?.host===context.player.pid
+  };
+}
+
 function nickOf(p){ const g=S.game; return (S.seats[p] && S.seats[p].nick) || (g && g.nicks && g.nicks[p]) || '?'; }
 function avatar(p, cls){ return '<div class="'+(cls||'av')+' player-avatar" style="'+avStyle(p)+'" aria-hidden="true"></div>'; }
 
@@ -1005,6 +1048,7 @@ function render(){
   const app=$('#app'); if(!app) return;
   document.title=LANG==='en'?'Play Avalon Online with Friends | PlayAvalonNow':((LOCALES?extra('pageTitle'):(LANG==='zh'?'阿瓦隆在线玩｜免费、无需注册、5–10 人好友房':'PlayAvalonNow | Free 5–10 Player Social Deduction Game'))+' | PlayAvalonNow');
   document.documentElement.lang=languageTag(LANG);
+  if(tutorial?.active && !S.code){ tutorial.render(); return; }
   const gameActive=!!(S.code && S.game && S.game.status!=='lobby');
   document.body.classList.toggle('game-active', gameActive);
   document.body.classList.toggle('game-ended', gameActive && S.game.status==='end');
@@ -1031,7 +1075,7 @@ function topBar(){
   const conn=Net.connected();
   const st = !Net.everConnected ? t('connecting') : (conn ? t('online') : t('offline'));
   if(!S.code && typeof AvalonShell!=='undefined') return AvalonShell.header(LANG,'./','home','<span class="av-status '+(conn?'is-online':Net.everConnected?'is-offline':'is-connecting')+'" role="status" aria-label="'+esc(st)+'" title="'+esc(st)+'"><span class="status-dot" aria-hidden="true"></span>'+st+'</span>')+((Net.authFailed || (!Net.everConnected && S.bootAt && Date.now()-S.bootAt>15000))?'<div class="banner-off">'+t('noNet')+'</div>':'');
-  return '<div class="top"><button class="brand av-brand" data-a="home" aria-label="'+t('home')+'"><span class="av-mark"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=76" data-brand-mark="assets/" alt="'+brandAlt()+'" width="40" height="40"></span><span><b>AVALON</b><small>'+t('sub')+'</small></span></button>'
+  return '<div class="top"><button class="brand av-brand" data-a="home" aria-label="'+t('home')+'"><span class="av-mark"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=83" data-brand-mark="assets/" alt="'+brandAlt()+'" width="40" height="40"></span><span><b>AVALON</b><small>'+t('sub')+'</small></span></button>'
     +(!S.code?'<nav class="site-navigation" aria-label="Main navigation"><button data-a="home" aria-current="page">'+t('home')+'</button><a href="'+guideRoute()+'">'+t('guide')+'</a><a href="privacy/">'+t('privacy')+'</a><a href="unofficial-notice/">'+t('legal')+'</a></nav>':'')
     +'<div class="top-r">'+(S.code&&S.game?((S.game.status!=='lobby'?'<button class="chip btn privacy-cover-btn" data-a="privacyCover" aria-label="'+t('privacyCover')+'">'+ic('eyeoff')+'<span>'+t('privacyCover')+'</span></button>':'')+(S.game.status==='lobby'?'<button class="chip btn rules-access" data-a="rules" aria-label="'+t('rulesAnytime')+'">'+ic('book')+'<span>'+t('rulesAnytime')+'</span></button>':'')+'<span class="chip room-chip"><span class="dot '+(conn?'on':'')+'"></span><b style="letter-spacing:2px">'+esc(S.code)+'</b></span>'):'<span class="chip"><span class="dot '+(conn?'on':'')+'"></span>'+st+'</span>')
     +(typeof AvalonShell!=='undefined'?AvalonShell.themeControl(LANG)+AvalonShell.languageControl(LANG,'siteLanguage')+AvalonShell.menuControl(LANG,'./','',Boolean(S.code)):'')+'</div></div>'
@@ -1179,7 +1223,7 @@ function renderConfirmModal(){
 }
 function privacyCoverHtml(){
   if(!S.ui.privacyCover) return '';
-  return '<div class="privacy-cover" role="dialog" aria-modal="true"><div class="privacy-cover-crest"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=76" data-brand-mark="assets/" alt="'+brandAlt()+'" width="78" height="78"></div><h2>'+t('coveredTitle')+'</h2><p>'+t('coveredHint')+'</p><button class="btn pri big" data-a="privacyCover">'+t('revealScreen')+'</button></div>';
+  return '<div class="privacy-cover" role="dialog" aria-modal="true"><div class="privacy-cover-crest"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=83" data-brand-mark="assets/" alt="'+brandAlt()+'" width="78" height="78"></div><h2>'+t('coveredTitle')+'</h2><p>'+t('coveredHint')+'</p><button class="btn pri big" data-a="privacyCover">'+t('revealScreen')+'</button></div>';
 }
 function setHomeMode(mode){
   if(S.code || S.ui.busy || !['create','join'].includes(mode)) return;
@@ -1197,6 +1241,7 @@ function viewHome(){
         +'<button class="home-mode-tab" id="homeTab-create" role="tab" aria-controls="homeRoomForm" aria-selected="'+!joining+'" tabindex="'+(joining?'-1':'0')+'" data-a="homeCreate" '+(S.ui.busy?'disabled':'')+'>'+t('create')+'</button>'
         +'<button class="home-mode-tab" id="homeTab-join" role="tab" aria-controls="homeRoomForm" aria-selected="'+joining+'" tabindex="'+(joining?'0':'-1')+'" data-a="homeJoin" '+(S.ui.busy?'disabled':'')+'>'+t('join')+'</button>'
       +'</div>'
+      +(tutorialEnabled() && tutorial ? tutorial.entry() : '')
       +'<div id="homeRoomForm" role="tabpanel" aria-labelledby="homeTab-'+(joining?'join':'create')+'">'
         +'<div class="home-field"><label for="nick">'+t('nick')+'</label><input class="input" id="nick" aria-label="'+t('nick')+'" enterkeyhint="'+(joining?'next':'go')+'" maxlength="12" placeholder="'+t('nickPh')+'" value="'+esc(S.ui.nick)+'"></div>'
         +(joining?'<div class="home-field"><label for="joinCode">'+t('roomCode')+'</label><input class="input code" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" id="joinCode" maxlength="8" placeholder="'+t('codePh')+'" value="'+esc(S.ui.joinCode)+'"></div>':'')
@@ -1263,8 +1308,9 @@ function viewLobby(){
     +'<div class="glass card lobby-roles"><h2>'+t('roleSettings')+(host?'':' <span class="muted small">· '+t('hostOnly')+'</span>')+'</h2>'+roleSetup+'</div></div>';
 }
 
-function pickMode(g){
-  if(S.ui.busy || g.status!=='play') return null;
+function pickMode(g, context=gameViewContext()){
+  const {state:S, player:ME}=context;
+  if(S.ui.busy || S.ui.confirm || context.selectionLocked || g.status!=='play') return null;
   const me=ME.pid;
   if(g.phase==='propose' && g.order[g.leader]===me) return {max:g.quests[g.q].size, ok:()=>true};
   if(g.phase==='lady' && g.lady && g.lady.holder===me) return {max:1, ok:u=>u!==me && !g.lady.used.includes(u)};
@@ -1273,7 +1319,8 @@ function pickMode(g){
   if(g.phase==='assassin' && ((g.recruitedPlayer&&g.recruitedPlayer===me)||(!g.recruitedPlayer&&S.mine&&S.mine.role==='assassin'))) return {max:1, ok:u=>u!==me};
   return null;
 }
-function needsAct(g,u){
+function needsAct(g,u, context=gameViewContext()){
+  const {state:S, player:ME}=context;
   if(g.phase==='propose') return g.order[g.leader]===u;
   if(g.phase==='vote') return true;
   if(g.phase==='quest') return (g.team||[]).includes(u);
@@ -1351,7 +1398,8 @@ function visibleReaction(seat){
   const r=seat&&seat.reaction, def=r&&REACTIONS.find(x=>x.id===r.id);
   return def && Date.now()-r.at<REACTION_MS ? def : null;
 }
-function publicDraftTeam(g){
+function publicDraftTeam(g, context=gameViewContext()){
+  const {state:S, player:ME}=context;
   if(!g || g.phase!=='propose') return [];
   const leader=g.order[g.leader], max=g.quests[g.q].size;
   if(leader===ME.pid) return S.ui.pick.slice(0,max);
@@ -1373,18 +1421,22 @@ function phaseActors(g){
   // Recruitment and assassination actors are deliberately not exposed here.
   return [];
 }
-function actionStatus(g){
+function actionStatus(g, context=gameViewContext()){
+  const {network:Net}=context;
+  const {nickOf, acted}=contextBindings(context);
   const actors=phaseActors(g); if(!actors.length || g.phase==='propose') return '';
   const waiting=actors.filter(pid=>!acted(pid));
   if(!waiting.length) return '<div class="action-status done">✓ '+t('allDone')+'</div>';
   return '<div class="action-status"><b>'+t('waitingFor')+'</b><div class="wait-people">'+waiting.map(pid=>'<span class="wait-person '+(Net.isOnline(pid)?'':'offline')+'"><i class="player-avatar" style="'+avStyle(pid)+'"></i><span>'+esc(nickOf(pid))+(Net.isOnline(pid)?'':' · '+t('offlinePlayer'))+'</span></span>').join('')+'</div></div>';
 }
-function tableView(g){
-  const n=g.order.length, pm=pickMode(g), endRoles=g.status==='end'?(g.roles||{}):null;
+function tableView(g, context=gameViewContext()){
+  const {state:S, player:ME, network:Net}=context;
+  const {nickOf, acted}=contextBindings(context);
+  const n=g.order.length, pm=pickMode(g,context), endRoles=g.status==='end'?(g.roles||{}):null;
   const privateNotes=S.ui.notesOpen?readPrivateNotes():{};
   const sees=new Set((S.peek&&S.mine&&S.mine.sees)||[]), lady={}; if(S.peek) S.ladyMine.forEach(x=>lady[x.target]=x.side); // private info only while the role card is open
   const checked={}; if(S.peek) S.checksMine.filter(x=>x.source!=='lady').forEach(x=>checked[x.target]=x.side);
-  const draftTeam=publicDraftTeam(g);
+  const draftTeam=publicDraftTeam(g,context);
   const last=(g.rounds||[]).slice(-1)[0];
   const showVotes = last && g.status==='play' && (g.phase==='quest' || (g.phase==='propose' && !last.ok && last.q===g.q));
   const L=g.order[g.leader];
@@ -1398,7 +1450,7 @@ function tableView(g){
     let tags='';
     if(endRoles && endRoles[p]) tags+='<span class="tag '+((g.allegiances&&g.allegiances[p])||side(endRoles[p]))+'">'+roleIcon(endRoles[p])+' '+rName(endRoles[p])+'</span>';
     else {
-      if(sees.has(p)) tags+='<span class="tag clue">'+t(S.mine.see)+'</span>';
+      if(sees.has(p)) tags+='<span class="tag '+(S.mine.see==='see_allies'?'evil':'clue')+'">'+t(S.mine.see)+'</span>';
       if(lady[p]) tags+='<span class="tag '+lady[p]+'">'+ic('droplet')+' '+t(lady[p])+'</span>';
       if((g.revealed||[]).includes(p)) tags+='<span class="tag evil">◉ '+rName('revealer')+'</span>';
       const note=privateNotes[p], noteLabel=note&&noteMarkLabel(note.mark);
@@ -1412,12 +1464,14 @@ function tableView(g){
     if(g.status==='play' && p===L && ['propose','vote','quest','excalibur'].includes(g.phase)) badges+='<span class="badge b-crown">'+ic('crown')+'</span>';
     if(g.lady && g.lady.holder===p && g.status==='play') badges+='<span class="badge b-lady">'+ic('droplet')+'</span>';
     if(g.excaliburHolder===p && g.status==='play') badges+='<span class="badge b-lady">'+ic('sword')+'</span>';
-    if(g.status==='play' && needsAct(g,p)) badges+= acted(p) ? '<span class="badge b-act">✓</span>' : '<span class="badge b-wait">'+ic('clock')+'</span>';
+    if(g.status==='play' && needsAct(g,p,context)) badges+= acted(p) ? '<span class="badge b-act">✓</span>' : '<span class="badge b-wait">'+ic('clock')+'</span>';
     if(showVotes && last.votes[p]!==undefined) badges+='<span class="badge b-vote '+(last.votes[p]?'y':'n')+'">'+(last.votes[p]?'✓':'✗')+'</span>';
-    const cls='seatp'+(onTeam?' team':'')+(can?' pick':'')+(picked?' picked':'')+(skillKnown?' skill-known':'')+(p===ME.pid?' me':'')+(g.assassinPick===p?' stabbed':'')+(pm&&!can?' dimmed':'');
-    return '<button class="'+cls+'" title="'+esc(nickOf(p))+'" style="left:'+x.toFixed(2)+'%;top:calc('+y.toFixed(2)+'% - var(--seat-avatar)/2);--seat-w:'+seatW.toFixed(1)+'cqw" '+(can?'data-pick="'+esc(p)+'"':'tabindex="-1"')+'>'
-      +'<div class="pav player-avatar" style="'+avStyle(p)+'">'+badges+'</div>'
-      +'<div class="pn">'+(p===ME.pid?'<b class="me-chip">'+t('meMark')+'</b>':'')+(i+1)+'·'+esc(nickOf(p))+'</div><div class="pt">'+tags+'</div></button>';
+    // Exact portraits are public only after the game ends or a role is explicitly revealed.
+    const publicRole=endRoles?.[p] || ((g.revealed||[]).includes(p)?'revealer':null);
+    const cls='seatp'+(onTeam?' team':'')+(can?' pick':'')+(picked?' picked':'')+(skillKnown?' skill-known':'')+(sees.has(p)&&S.mine.see==='see_allies'?' known-ally':'')+(p===ME.pid?' me':'')+(g.assassinPick===p?' stabbed':'')+(pm&&!can?' dimmed':'');
+    return '<button class="'+cls+'" title="'+esc(nickOf(p))+'" style="left:'+x.toFixed(2)+'%;top:calc('+y.toFixed(2)+'% - var(--seat-avatar)/2);--seat-w:'+seatW.toFixed(1)+'cqw" '+(can?'data-pick="'+esc(p)+'"':'tabindex="-1" aria-disabled="true"')+'>'
+      +'<div class="pav '+(publicRole?'role-avatar':'player-avatar')+'" style="'+(publicRole?'':avStyle(p))+'">'+(publicRole?roleArt(publicRole,'seat-role-art'):'')+badges+'</div>'
+      +'<div class="pn">'+(p===ME.pid?'<b class="me-chip">'+esc(context.selfLabel||t('meMark'))+'</b>':'')+(i+1)+'·'+esc(nickOf(p))+'</div><div class="pt">'+tags+'</div></button>';
   }).join('');
   // Full labels on wide tables; compact ones (quest number / fail-card count) on phones.
   const qt=g.quests.map((q,i)=>{ const full=q.r?t('fails',q.fails):t('questN',i+1);
@@ -1433,18 +1487,22 @@ function tableView(g){
     +(g.lady&&g.lady.log&&g.lady.log.length?'<p class="muted small" style="text-align:center;margin:4px 0 6px">'+ic('droplet')+' '+g.lady.log.map(x=>esc(nickOf(x.from))+' → '+esc(nickOf(x.to))).join(' · ')+'</p>':'')
     +(g.events&&g.events.length?'<p class="muted small" style="text-align:center;margin:4px 0 6px">'+g.events.slice(-3).map(x=>ic('sparkle')+' '+t(x.type)+(x.player?' · '+esc(nickOf(x.player)):'')).join(' · ')+'</p>':'')+'</div>';
 }
-function assassinationResult(g, compact=false){
+function assassinationResult(g, compact=false, context=gameViewContext()){
+  const {nickOf}=contextBindings(context);
   const target=g&&g.assassinPick, roles=g&&g.roles;
   if(!target || !roles || !roles[target]) return '';
   const role=roles[target], hit=role==='merlin';
-  return '<section class="assassination-result '+(hit?'hit':'miss')+(compact?' compact':'')+'"><div class="assassination-mark">'+(hit?'✓':'✕')+'</div><div class="assassination-copy"><small>'+t('assResult')+'</small><strong>'+(hit?t('assHit'):t('assMiss'))+'</strong><div class="assassination-target"><span class="assassination-avatar player-avatar" style="'+avStyle(target)+'"></span><span><b>'+esc(nickOf(target))+'</b><em>'+t('revealedAs',esc(nickOf(target)),'<b>'+roleIcon(role)+' '+rName(role)+'</b>')+'</em></span></div></div></section>';
+  return '<section class="assassination-result '+(hit?'hit':'miss')+(compact?' compact':'')+'"><div class="assassination-mark">'+(hit?'✓':'✕')+'</div><div class="assassination-copy"><small>'+t('assResult')+'</small><strong>'+(hit?t('assHit'):t('assMiss'))+'</strong><div class="assassination-target"><span class="assassination-avatar role-avatar">'+roleArt(role,'revealed-role-art')+'</span><span><b>'+esc(nickOf(target))+'</b><em>'+t('revealedAs',esc(nickOf(target)),'<b>'+roleIcon(role)+' '+rName(role)+'</b>')+'</em></span></div></div></section>';
 }
-function selectedTeamReview(list,size){
+function selectedTeamReview(list,size,context=gameViewContext()){
+  const {nickOf}=contextBindings(context);
   return '<section class="selected-team-review"><div class="selected-team-head"><b>'+t('selectedTeam')+' · '+list.length+'/'+size+'</b>'+(list.length?'<small>'+t('tapRemove')+'</small>':'')+'</div><div class="selected-people">'+list.map((pid,i)=>'<button class="selected-person" data-pick="'+esc(pid)+'" aria-label="'+t('tapRemove')+' · '+esc(nickOf(pid))+'"><span class="selected-order">'+(i+1)+'</span><i class="player-avatar" style="'+avStyle(pid)+'"></i><span>'+esc(nickOf(pid))+'</span><em>'+ic('x')+'</em></button>').join('')+'</div></section>';
 }
-function actionBlock(g){
+function actionBlock(g, context=gameViewContext()){
+  const {state:S, player:ME}=context;
+  const {nickOf, acted, isHost}=contextBindings(context);
   const me=ME.pid, inGame=g.order.includes(me), busy=S.ui.busy, mine=S.ui.myActs[g.step], L=g.order[g.leader];
-  if(g.status==='end'){ const ass=assassinationResult(g,true); return '<div class="glass card act end-result"><h2>'+(g.winner==='good'?ic('shield')+' '+t('goodWin'):ic('sword')+' '+t('evilWin'))+'</h2>'+(ass||'<div class="hint">'+t(g.reason)+'</div>')
+  if(g.status==='end'){ const ass=assassinationResult(g,true,context); return '<div class="glass card act end-result"><h2>'+(g.winner==='good'?ic('shield')+' '+t('goodWin'):ic('sword')+' '+t('evilWin'))+'</h2>'+(ass||'<div class="hint">'+t(g.reason)+'</div>')
     +'<div class="row">'+(isHost()?'<button class="btn pri big" data-a="again">'+ic('refresh')+t('again')+'</button>':'<span class="muted">'+t('waitAgain')+'</span>')+'<button class="btn ghost big" data-a="showend">'+t('allRoles')+'</button></div></div>'; }
   if(!inGame) return '<div class="glass card act"><h2>'+ic('eye')+' '+t('spectator')+'</h2><div class="hint">'+t('ph_'+g.phase)+'</div></div>';
   const prog=(list)=>{ const k=list.filter(acted).length; return '<div class="progress"><b style="width:'+(100*k/list.length)+'%"></b></div>'; };
@@ -1455,10 +1513,10 @@ function actionBlock(g){
     if(L===me){
       const sword=g.settings.excalibur && S.ui.pick.length===size ? '<div class="hint" style="margin-top:10px">'+ic('sword')+' '+t('excaliburPick')+'<br><span class="muted small">'+t('excaliburHint')+'</span></div><div class="pickrow">'+S.ui.pick.filter(u=>u!==me).map(u=>'<button class="tag '+(S.ui.excalibur===u?'good':'')+'" data-excalibur="'+esc(u)+'">'+ic('sword')+' '+esc(nickOf(u))+'</button>').join('')+'</div>' : '';
       const ready=S.ui.pick.length===size && (!g.settings.excalibur||!!S.ui.excalibur);
-      h='<h2>'+ic('crown')+' '+t('leaderPick', size)+'</h2><div class="hint">'+t('leaderHint')+'</div>'+selectedTeamReview(S.ui.pick,size)+sword
+      h='<h2>'+ic('crown')+' '+t('leaderPick', size)+'</h2><div class="hint">'+t('leaderHint')+'</div>'+selectedTeamReview(S.ui.pick,size,context)+sword
         +'<button class="btn pri big" style="width:100%" data-a="propose" '+(!ready||busy?'disabled':'')+'>'+(acted(me)?t('resubmit'):t('submitTeam'))+'</button>';
     }
-    else { const draft=publicDraftTeam(g); h='<h2>'+ic('clock')+' '+t('waitLeader', esc(nickOf(L)), size)+'</h2><div class="hint">'+t('discuss')+'</div>'+(draft.length?'<div class="muted tiny" style="margin-bottom:5px">'+t('leaderDraft')+' · '+draft.length+'/'+size+'</div>'+chips(draft):''); }
+    else { const draft=publicDraftTeam(g,context); h='<h2>'+ic('clock')+' '+t('waitLeader', esc(nickOf(L)), size)+'</h2><div class="hint">'+t('discuss')+'</div>'+(draft.length?'<div class="muted tiny" style="margin-bottom:5px">'+t('leaderDraft')+' · '+draft.length+'/'+size+'</div>'+chips(draft):''); }
   } else if(g.phase==='vote'){
     h='<h2>'+ic('vote')+' '+t('voteTitle')+'</h2>'+chips(g.team)
       +'<div class="row"><button class="btn good big '+(mine===true?'sel':'')+'" data-vote="1" aria-pressed="'+(mine===true)+'" '+(busy?'disabled':'')+'>'+ic('check')+t('approve')+(mine===true?'<span class="vote-selected">'+t('selectedLabel')+'</span>':'')+'</button>'
@@ -1473,8 +1531,7 @@ function actionBlock(g){
         const qv=S.ui.questConfirm;
         h+='<div class="quest-confirm '+(qv==='S'?'success':'fail')+'"><div><small>'+t('confirmQuest')+'</small><strong>'+(qv==='S'?'✓ '+t('success'):'✗ '+t('fail'))+'</strong><p>'+t('confirmQuestHint')+'</p></div><button class="btn '+(qv==='S'?'good':'evil')+' big" data-a="questSubmit" '+(busy?'disabled':'')+'>'+(qv==='S'?t('confirmSuccess'):t('confirmFail'))+'</button><button class="btn ghost" data-a="questCancel">'+t('changeChoice')+'</button></div>';
       } else {
-        h+='<div class="quest-choices"><button class="btn quest-choice success '+(mine==='S'?'sel':'')+'" data-quest="S" '+(!choices.includes('S')||busy?'disabled':'')+'>'+ic('check')+t('success')+'</button>'
-          +'<button class="btn quest-choice fail '+(mine==='F'?'sel':'')+'" data-quest="F" '+(!choices.includes('F')||busy?'disabled':'')+'>'+ic('x')+t('fail')+'</button></div>';
+        h+='<div class="quest-choices">'+choices.map(value=>'<button class="btn quest-choice '+(value==='S'?'success':'fail')+' '+(mine===value?'sel':'')+'" data-quest="'+value+'" '+(busy?'disabled':'')+'>'+ic(value==='S'?'check':'x')+t(value==='S'?'success':'fail')+'</button>').join('')+'</div>';
       }
       h+='<div class="hint" style="margin:10px 0 0">'+note+(acted(me)?' '+t('youPlayed'):'')+(g.quests[g.q].two?' '+t('twoNote'):'')+'</div>';
     } else h+='<div class="hint">'+t('waitTeam')+' '+t('played', g.team.filter(acted).length, g.team.length)+(g.quests[g.q].two?' · '+t('twoNote'):'')+'</div>';
@@ -1496,7 +1553,7 @@ function actionBlock(g){
     if((g.recruitedPlayer&&g.recruitedPlayer===me)||(!g.recruitedPlayer&&S.mine&&S.mine.role==='assassin')) h='<h2>'+ic('sword')+' '+t('assTitle')+'</h2><div class="hint">'+t('assMe')+'</div><button class="btn evil big" style="width:100%" data-a="single" '+(S.ui.pick.length!==1||busy?'disabled':'')+'>'+t('stab', S.ui.pick[0]?esc(nickOf(S.ui.pick[0])):'…')+'</button>';
     else h='<h2>'+ic('sword')+' '+t('assTitle')+'</h2><div class="hint" style="margin-bottom:0">'+t('assWait')+(S.mine&&((S.mine.allegiance||side(S.mine.role))==='evil')?' '+t('assEvil'):'')+'</div>';
   }
-  return '<div class="glass card act">'+h+actionStatus(g)+'</div>';
+  return '<div class="glass card act">'+h+(g.phase==='assassin'?assassinAllies(context):'')+actionStatus(g,context)+'</div>';
 }
 function roleBar(){
   const g=S.game, me=ME.pid; if(!g.order.includes(me)) return '';
@@ -1504,7 +1561,7 @@ function roleBar(){
   // Who am I at this table: portrait, seat number and name, with rename one tap away.
   const id='<button class="me-id" data-a="editName" aria-label="'+t('editName')+'"><i class="player-avatar" style="'+avStyle(me)+'"></i><span class="me-text"><small>'+t('youAre')+' · '+t('seatNo', g.order.indexOf(me)+1)+'</small><b><span>'+esc(nickOf(me))+'</span><em>'+ic('pencil')+'</em></b></span></button>';
   const role=!S.mine ? '<span class="me-role muted small">'+t('loadingRole')+'</span>'
-    : '<button class="me-role '+(S.peek?s:'')+'" data-a="peek" aria-expanded="'+!!S.peek+'"><span class="rb-ic">'+(S.peek?roleArt(S.mine.role,'rolebar-art'):'<span class="card-seal"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=76" data-brand-mark="assets/" alt="'+brandAlt()+'" width="32" height="32"></span>')+'</span><span class="me-text"><small>'+t('myRole')+'</small><b>'+(S.peek?rName(S.mine.role):t('tapReveal'))+'</b></span></button>';
+    : '<button class="me-role '+(S.peek?s:'')+'" data-a="peek" aria-expanded="'+!!S.peek+'"><span class="rb-ic">'+(S.peek?roleArt(S.mine.role,'rolebar-art'):'<span class="card-seal"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=83" data-brand-mark="assets/" alt="'+brandAlt()+'" width="32" height="32"></span>')+'</span><span class="me-text"><small>'+t('myRole')+'</small><b>'+(S.peek?rName(S.mine.role):t('tapReveal'))+'</b></span></button>';
   return '<div class="glass card mebar">'+id+role+'</div>'
     +(S.peek&&S.mine?'<button class="sheet-backdrop" data-a="peek" aria-label="'+t('hideRole')+'"></button><div class="glass card know-card sheet"><div class="sheet-head"><b class="'+(s==='good'?'res-s':'res-f')+'">'+roleIcon(S.mine.role)+' '+rName(S.mine.role)+' · '+t(s)+'</b><button class="btn ghost sm sheet-close" data-a="peek">'+ic('eyeoff')+t('hideRole')+'</button></div><div class="identity-detail"><div class="identity-portrait '+s+'">'+roleArt(S.mine.role,'identity-art')+'<span>'+t(s)+'</span></div><div class="identity-knowledge">'+knowBlock()+'</div></div></div>':'');
 }
@@ -1518,9 +1575,21 @@ function hostToolsPanel(g){
   }
   return '<section class="glass card host-tools"><h3>'+ic('crown')+' '+t('hostTools')+'</h3><div class="row"><select class="host-select" id="hostSuccessor" aria-label="'+t('transferTo')+'">'+options+'</select><button class="btn" data-a="prepareHostTransfer" '+(!candidates.length?'disabled':'')+'>'+ic('swap')+t('transferHost')+'</button></div></section>';
 }
-function knowBlock(){
+function knownPerson(u,cls,label,context=gameViewContext()){
+  const {nickOf}=contextBindings(context);
+  return '<span class="known-person '+cls+'"><span class="known-avatar player-avatar" style="'+avStyle(u)+'"></span><span><b>'+esc(nickOf(u))+'</b>'+(label?'<small>'+label+'</small>':'')+'</span></span>';
+}
+function assassinAllies(context=gameViewContext()){
+  const state=context.state, mine=state.mine;
+  if(mine?.see!=='see_allies') return '';
+  return '<section class="know assassin-allies"><div class="sheet-head"><b>'+t('youSee',t(mine.see))+'</b><button class="btn ghost" data-a="peek" aria-expanded="'+!!state.peek+'">'+ic(state.peek?'eyeoff':'eye')+t(state.peek?'hideRole':'tapReveal')+'</button></div>'
+    +(state.peek?'<div class="known-people">'+(mine.sees.length?mine.sees.map(id=>knownPerson(id,'evil',t(mine.see),context)).join(''):t('none'))+'</div>':'')+'</section>';
+}
+function knowBlock(context=gameViewContext()){
+  const {state:S}=context;
+  const {nickOf}=contextBindings(context);
   const m=S.mine; let h='<div class="small" style="margin-bottom:8px">'+rDesc(m.role)+'</div>';
-  const person=(u,cls,label)=>'<span class="known-person '+cls+'"><span class="known-avatar player-avatar" style="'+avStyle(u)+'"></span><span><b>'+esc(nickOf(u))+'</b>'+(label?'<small>'+label+'</small>':'')+'</span></span>';
+  const person=(u,cls,label)=>knownPerson(u,cls,label,context);
   if(m.allegiance&&m.allegiance!==side(m.role)) h+='<div class="know"><b class="'+(m.allegiance==='good'?'res-s':'res-f')+'">'+t('currentLoyalty',t(m.allegiance))+'</b></div>';
   if(m.see) h+='<div class="know"><div class="kl">'+t('youSee', t(m.see))+'</div><div class="known-people">'+((m.sees||[]).length?m.sees.map(u=>person(u,'clue',t(m.see))).join(''):t('none'))+'</div></div>';
   S.ladyMine.forEach(x=>{ h+='<div class="know"><div class="kl">'+ic('droplet')+' '+t('ladyLog')+'</div>'+person(x.target,x.side,t(x.side))+'</div>'; });
@@ -1549,14 +1618,23 @@ function renderOverlay(){
   const key=JSON.stringify([o.type, o.flipped, o.qi, o.r && o.r.att, o.r && o.r.q, LANG, S.mine && S.mine.role]);
   if(el._k===key) return; // keep animations from restarting
   el._k=key;
-  const g=S.game; let h='';
+  if(o.type==='night' && !S.mine){ S.ov.shift(); return renderOverlay(); }
+  const h=gameOverlayContent(o,S.game);
+  el.innerHTML='<div class="ov" role="dialog" aria-modal="true" aria-label="'+(o.type==='night'?t('yourRole'):t('result'))+'"><div class="glass ovbox '+(o.type==='night'?'night-sheet':'')+'">'+h+'</div></div>';
+  requestAnimationFrame(()=>{ const primary=o.type==='night'&&!o.flipped?el.querySelector?.('.rolecard'):(el.querySelector?.('[data-a="ovnext"]')||el.querySelector?.('button')); primary?.focus?.(); });
+}
+
+function gameOverlayContent(o,g,context=gameViewContext()){
+  const {state:S,player:ME}=context;
+  const {nickOf,isHost}=contextBindings(context);
+  let h='';
   if(o.type==='night'){
-    const m=S.mine; if(!m){ S.ov.shift(); return renderOverlay(); }
+    const m=S.mine; if(!m) return '';
     const s=m.allegiance||side(m.role);
     h='<h2>'+ic('moon')+' '+t('nightTitle')+'</h2><p class="lead">'+t('nightLead')+'</p>'
-      +'<button type="button" class="rolecard '+(o.flipped?'flip':'')+'" data-a="flipcard" aria-label="'+(o.flipped?rName(m.role):t('flip'))+'"><span class="in"><span class="face back"><span class="card-orbit" aria-hidden="true"></span><span class="card-seal large"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=76" data-brand-mark="assets/" alt="'+brandAlt()+'" width="72" height="72"></span><span class="card-wordmark">AVALON</span><span class="card-secret">'+ic('lock')+extra('secretIdentity')+'</span></span>'
+      +'<button type="button" class="rolecard '+(o.flipped?'flip':'')+'" data-a="flipcard" aria-label="'+(o.flipped?rName(m.role):t('flip'))+'"><span class="in"><span class="face back"><span class="card-orbit" aria-hidden="true"></span><span class="card-seal large"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=83" data-brand-mark="assets/" alt="'+brandAlt()+'" width="72" height="72"></span><span class="card-wordmark">AVALON</span><span class="card-secret">'+ic('lock')+extra('secretIdentity')+'</span></span>'
       +'<span class="face front '+s+'">'+roleArt(m.role,'rolecard-art')+'<span class="rolecard-caption"><span class="rs">'+ic(s==='good'?'shield':'sword')+t(s)+'</span><span class="rn">'+rName(m.role)+'</span></span></span></span></button>'
-      +(o.flipped?knowBlock()+'<button class="btn pri big" style="width:100%" data-a="ovnext">'+t('gotIt')+'</button>':'<button class="btn pri big" style="width:100%" data-a="flipcard">'+t('flip')+'</button>');
+      +(o.flipped?knowBlock(context)+'<button class="btn pri big" style="width:100%" data-a="ovnext">'+t('gotIt')+'</button>':'<button class="btn pri big" style="width:100%" data-a="flipcard">'+t('flip')+'</button>');
   } else if(o.type==='vote'){
     const r=o.r, yes=Object.values(r.votes).filter(Boolean).length, no=Object.keys(r.votes).length-yes;
     h='<h2>'+ic('vote')+' '+t('voteReveal')+'</h2><p class="lead">'+t('questN', r.q+1)+' · '+t('try', r.att)+'</p>'
@@ -1572,17 +1650,16 @@ function renderOverlay(){
     h='<h2>'+ic('sword')+' '+t('questReveal', o.qi+1)+'</h2><p class="lead">'+q.team.map(u=>esc(nickOf(u))).join(' · ')+'</p><p class="muted tiny reveal-note">'+t('shuffledNote')+'</p>'
       +'<div class="cards">'+cards.map((c,i)=>'<div class="qcard" style="animation-delay:'+(400+i*450)+'ms"><div class="f b"></div><div class="f '+(c==='S'?'s':'x')+'">'+(c==='S'?'✓':'✗')+'</div></div>').join('')+'</div>'
       +'<div class="bigres '+(q.r==='S'?'good':'evil')+'" style="animation-delay:'+(600+q.size*450)+'ms">'+(q.r==='S'?t('qSuccess'):t('qFail'))+'</div>'
-      +'<p class="muted">'+t('fails', q.fails)+(q.two?' · '+t('needTwo'):'')+'</p><button class="btn pri big" style="width:100%" data-a="ovnext">OK</button>';
+      +'<p class="muted">'+t('fails', q.fails)+(q.two?' · '+t('needTwo'):'')+'</p>'+(context.overlayControls===false?'':'<button class="btn pri big" style="width:100%" data-a="ovnext">OK</button>');
   } else if(o.type==='lady'){
     const x=o.x; h='<h2>'+ic('droplet')+' '+t('ph_lady')+'</h2><div class="bigres '+x.side+'" style="margin:18px 0">'+esc(nickOf(x.target))+' · '+t(x.side)+'</div><button class="btn pri big" style="width:100%" data-a="ovnext">OK</button>';
   } else if(o.type==='end'){
     const roles=g.roles||{};
-    h=(g.assassinPick?'<h2>'+ic('sword')+' '+t('assResult')+'</h2>'+assassinationResult(g):'<h2>'+(g.winner==='good'?ic('shield'):ic('sword'))+'</h2>')+'<div class="bigres '+g.winner+'">'+(g.winner==='good'?t('goodWin'):t('evilWin'))+'</div>'+(g.assassinPick?'':'<p class="lead" style="margin-top:8px">'+t(g.reason)+'</p>')
-      +'<div class="endroles">'+g.order.map(u=>'<div class="'+((g.allegiances&&g.allegiances[u])||side(roles[u]))+'"><span>'+esc(nickOf(u))+(u===ME.pid?' ('+t('you')+')':'')+'</span><b>'+roleIcon(roles[u])+' '+rName(roles[u])+'</b></div>').join('')+'</div>'
-      +'<div class="row">'+(isHost()?'<button class="btn pri big" data-a="again">'+ic('refresh')+t('again')+'</button>':'')+'<button class="btn big" data-a="ovnext">'+t('close')+'</button></div>';
+    h=(g.assassinPick?'<h2>'+ic('sword')+' '+t('assResult')+'</h2>'+assassinationResult(g,false,context):'<h2>'+(g.winner==='good'?ic('shield'):ic('sword'))+'</h2>')+'<div class="bigres '+g.winner+'">'+(g.winner==='good'?t('goodWin'):t('evilWin'))+'</div>'+(g.assassinPick?'':'<p class="lead" style="margin-top:8px">'+t(g.reason)+'</p>')
+      +'<div class="endroles">'+g.order.map(u=>'<div class="'+((g.allegiances&&g.allegiances[u])||side(roles[u]))+'">'+roleArt(roles[u],'end-role-art')+'<span class="end-role-copy"><b>'+esc(nickOf(u))+(u===ME.pid&&context.labelSelf!==false?' ('+t('you')+')':'')+'</b><small>'+roleIcon(roles[u])+' '+rName(roles[u])+'</small></span></div>').join('')+'</div>'
+      +(context.overlayControls===false?'':'<div class="row">'+(isHost()?'<button class="btn pri big" data-a="again">'+ic('refresh')+t('again')+'</button>':'')+'<button class="btn big" data-a="ovnext">'+t('close')+'</button></div>');
   }
-  el.innerHTML='<div class="ov" role="dialog" aria-modal="true" aria-label="'+(o.type==='night'?t('yourRole'):t('result'))+'"><div class="glass ovbox '+(o.type==='night'?'night-sheet':'')+'">'+h+'</div></div>';
-  requestAnimationFrame(()=>{ const primary=o.type==='night'&&!o.flipped?el.querySelector?.('.rolecard'):(el.querySelector?.('[data-a="ovnext"]')||el.querySelector?.('button')); primary?.focus?.(); });
+  return h;
 }
 
 /* ================= Events ================= */
@@ -1607,7 +1684,7 @@ document.addEventListener('keydown', e=>{
   }
   if(e.key==='Escape' && S.ui.rename) return closeRename();
   if(e.key==='Enter' && e.target.id==='renameInput'){e.preventDefault();return saveRename();}
-  if(e.key==='Escape' && S.ui.confirm){ S.ui.confirm=null; renderConfirmModal(); return; }
+  if(e.key==='Escape' && S.ui.confirm){ S.ui.confirm=null; render(); return; }
   if(e.key==='Escape' && S.ui.qrOpen){ closeInvite(); return; }
   if(e.key==='Escape' && S.ui.infoOpen){ S.ui.infoOpen=null; renderInfoModal(); return; }
   if(e.key==='Escape' && S.ui.rulesOpen){ S.ui.rulesOpen=false; renderRulesModal(); return; }
@@ -1657,7 +1734,7 @@ document.addEventListener('click', e=>{
     case 'closeInfo': S.ui.infoOpen=null; return renderInfoModal();
     case 'invite': return openInvite();
     case 'closeQR': return closeInvite();
-    case 'confirmCancel': S.ui.confirm=null; return renderConfirmModal();
+    case 'confirmCancel': S.ui.confirm=null; return render();
     case 'confirmRun': return runConfirmed();
     case 'privacyCover': S.ui.privacyCover=!S.ui.privacyCover; if(S.ui.privacyCover) S.peek=false; return render();
     case 'questSubmit': { const v=S.ui.questConfirm; S.ui.questConfirm=null; return v?submit(v):render(); }
@@ -1708,4 +1785,14 @@ window.addEventListener('hashchange', ()=>{
 
 S.bootAt=Date.now();
 if('serviceWorker' in navigator && location.protocol==='https:') window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(e=>console.warn('service worker',e)));
+
+// Local tutorial actions never reach room actions, encryption, storage or analytics.
+document.addEventListener('keydown',e=>{
+  if(tutorial?.active && tutorial.handleKeydown(e)){ e.preventDefault(); e.stopImmediatePropagation(); }
+},true);
+document.addEventListener('click',e=>{
+  if(!tutorial || S.code) return;
+  if(tutorial.handle(e)) { e.preventDefault(); e.stopImmediatePropagation(); }
+},true);
+
 boot();

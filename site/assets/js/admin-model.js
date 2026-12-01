@@ -152,7 +152,7 @@ window.AvalonAdminModel = (() => {
     return {views,clicks:totalClicks,sessions:sessions.size,browsers:browserDays.size,returning:[...browserDays.values()].filter(d=>d.size>1).length,engaged:all.filter(s=>s.clicks>0).length,homeSessions:home.length,createdSessions:home.filter(s=>s.created>0).length,
       seated:all.filter(s=>s.created>0||s.joined>0).length,
       // Sessions reaching each step; invite arrivals can join without the first two steps.
-      createFlow:reach(['create_tab','create_submit','room_created']),joinFlow:reach(['join_tab','join_submit','room_joined']),
+      createFlow:reach(['create_tab','create_submit','room_created']),joinFlow:reach(['join_tab','join_submit','room_joined']),tutorialFlow:reach(['tutorial_open','tutorial_completed','tutorial_to_room']),
       joinTries:clicks.join_submit?.count||0,joinTried:all.filter(s=>s.steps.join_submit>0).length,joinTriedOk:all.filter(s=>s.steps.join_submit>0&&s.joined>0).length,
       pages:Object.entries(pages).filter(([,r])=>r.count>0).map(([name,r])=>({name,count:r.count,sessions:r.sessions.size})).sort((a,b)=>b.count-a.count),
       buttons:Object.entries(clicks).filter(([,r])=>r.count>0).map(([name,r])=>({name,count:r.count,sessions:r.sessions.size})).sort((a,b)=>b.count-a.count),events,sources,sourceRooms,sourceJoined,sourceSeated,sourceStarted,sourceCompleted,journey,screens,languages,countries,
