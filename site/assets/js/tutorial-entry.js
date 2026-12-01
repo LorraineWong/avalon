@@ -1,4 +1,4 @@
-import {copy} from './tutorial-copy.js?v=87';
+import {copy} from './tutorial-copy.js?v=88';
 
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // The existing game Play icon marks the practice wherever it is offered.
@@ -8,7 +8,7 @@ export function loadTutorialEntryStyles(){
   if(stylesheet) return stylesheet;
   stylesheet=new Promise((resolve,reject)=>{
     const link=document.createElement('link');link.rel='stylesheet';
-    link.href=new URL('../css/tutorial-entry.css?v=87',import.meta.url).href;
+    link.href=new URL('../css/tutorial-entry.css?v=88',import.meta.url).href;
     link.onload=resolve;link.onerror=()=>reject(new Error('Tutorial entry styles unavailable'));
     document.head.append(link);
   });
@@ -22,5 +22,5 @@ export function renderTutorialEntry(lang,{href=null,placement='hero'}={}){
   const duration=pack.entryMeta.split(' · ')[0];
   const tag=href?'a':'button';
   const target=href?'href="'+escape(href)+'"':'type="button" data-tutorial="start"';
-  return '<div class="tutorial-entry tutorial-entry-'+placement+'"><'+tag+' class="tutorial-entry-button" '+target+'><span class="tutorial-entry-play" aria-hidden="true">'+play+'</span><span class="tutorial-entry-copy"><b>'+escape(pack.entry)+'</b><small class="tutorial-entry-duration">'+escape(duration)+'</small></span></'+tag+'></div>';
+  return '<div class="tutorial-entry tutorial-entry-'+placement+'"><'+tag+' class="tutorial-entry-button" '+target+'><span class="tutorial-entry-play" aria-hidden="true">'+play+'</span><span class="tutorial-entry-copy"><b class="tutorial-entry-title">'+escape(pack.entry)+'</b><b class="tutorial-entry-short">'+escape(pack.entryShort)+'</b><small class="tutorial-entry-duration">'+escape(duration)+'</small></span></'+tag+'></div>';
 }
