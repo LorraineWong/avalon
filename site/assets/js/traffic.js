@@ -2,8 +2,8 @@
 window.AvalonTraffic = (() => {
   'use strict';
   const pages=['home','guide','about','privacy','terms'];
-  const clicks=['create_tab','join_tab','create_submit','join_submit','guide_open','about_open','privacy_open','terms_open','home_open','support_open','theme_change','language_change'];
-  const events=['room_created','room_joined','game_started','game_completed','rematch','invite_shared'];
+  const clicks=['create_tab','join_tab','create_submit','join_submit','guide_open','about_open','privacy_open','terms_open','home_open','support_open','theme_change','language_change','tutorial_open'];
+  const events=['room_created','room_joined','game_started','game_completed','rematch','invite_shared','tutorial_completed','tutorial_to_room'];
   const hosts=['playavalonnow.com','lorrainewong.github.io'];
   const version=(()=>{try{const v=new URL(document.currentScript.src).searchParams.get('v');return /^[0-9]{1,6}$/.test(v||'')?v:'0';}catch{return '0';}})();
   const base=new URL('../../',document.currentScript.src),path=location.pathname.startsWith(base.pathname)?location.pathname.slice(base.pathname.length):null;
@@ -95,7 +95,7 @@ window.AvalonTraffic = (() => {
   async function bootContent(){
     if(!enabled||page==='home')return;
     try{
-      for(const file of ['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=76','assets/js/app-check.js?v=76'])await load(file);
+      for(const file of ['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=83','assets/js/app-check.js?v=83'])await load(file);
       firebase.initializeApp(window.AvalonFirebase);window.AvalonAppCheck.activate(firebase);
       const auth=firebase.auth(),cred=auth.currentUser?null:await auth.signInAnonymously();bind(firebase.database(),(auth.currentUser||cred.user).uid);
     }catch{} // Public content remains usable when reporting services are blocked.
@@ -107,6 +107,7 @@ window.AvalonTraffic = (() => {
       const el=event.target.closest('button,a');if(!el)return;
       const action=({homeCreate:'create_tab',homeJoin:'join_tab',create:'create_submit',join:'join_submit',theme:'theme_change'})[el.dataset.a];
       if(action){count('clicks',action);return;}
+      if(el.matches('.tutorial-entry-button')){count('clicks','tutorial_open');if(el.tagName==='A')flush();return;}
       if(el.matches('[data-theme-toggle]')){count('clicks','theme_change');return;}
       if(el.tagName==='A')try{
         const url=new URL(el.href,location.href);

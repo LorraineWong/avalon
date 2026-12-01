@@ -1013,3 +1013,17 @@ html.menu-open{overflow:hidden}
 @media(max-width:600px){:root[data-theme] .lobby-talk{font-size:13px;padding:10px 12px}}
 /* Role, player-count and FAQ anchors clear the sticky guide navigation. */
 :root main.wrap :is([id^="role-"],[id^="players-"],#faq-players){scroll-margin-top:var(--guide-nav-offset,100px)}
+
+/* Faction result surfaces use the shared red Evil palette in both themes. */
+:root[data-theme] .endroles>.evil{background:var(--evil-wash);color:var(--evil-ink)}
+/* A forced Quest choice is one action, not a second disabled card. */
+:root[data-theme] .quest-choices:has(>button:only-child){grid-template-columns:minmax(0,1fr)}
+
+/* Confirmation sentences and player names retain their authored case. */
+:root[data-theme] .confirm-sheet :is(h2,h3){text-transform:none;font-variant:normal;letter-spacing:0}
+/* Private allies use the existing Evil palette and can be hidden with role knowledge. */
+:root[data-theme] .assassin-allies .known-person.evil{background:var(--evil-wash);border-color:var(--evil-ink)}
+:root[data-theme] .seatp.known-ally:not(.picked) .pav{outline-color:var(--evil-ink)}
+:root[data-theme] .seatp.known-ally .b-known{background:var(--evil-wash);color:var(--evil-ink);border-color:var(--evil-ink)}
+.assassin-allies{margin-top:16px;margin-bottom:0}
+.assassin-allies .sheet-head{flex-wrap:wrap;gap:12px}

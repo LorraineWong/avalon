@@ -66,11 +66,17 @@ const {ref,set,get,query,orderByChild,limitToLast,runTransaction}=require(deps+'
   const trafficBox={window:{addEventListener:(name,fn)=>handlers[name]=fn},document:{currentScript:{src:'https://playavalonnow.com/assets/js/traffic.js'},documentElement:{lang:'en'},referrer:'',readyState:'loading',addEventListener:(name,fn)=>handlers[name]=fn},location:{hostname:'playavalonnow.com',pathname:'/',origin:'https://playavalonnow.com'},navigator:{},URL,Intl,Date,Number,Uint8Array,Object,Array,Math,JSON,Promise,crypto:require('node:crypto').webcrypto,innerWidth:390,sessionStorage:{getItem:key=>store.get(key)||null,setItem:(key,value)=>store.set(key,value)},setTimeout(fn){visits.push(fn);return visits.length;},firebase:sdk};
   vm.runInNewContext(fs.readFileSync('site/assets/js/traffic.js','utf8'),trafficBox);
   trafficBox.window.AvalonRegion={get:async()=> 'MY'};
-  trafficBox.window.AvalonTraffic.bind(guest,'guest');trafficBox.window.AvalonTraffic.track('room_created');
+  trafficBox.window.AvalonTraffic.bind(guest,'guest');trafficBox.window.AvalonTraffic.track('room_created');trafficBox.window.AvalonTraffic.track('tutorial_completed');
+  handlers.click({target:{closest:()=>({dataset:{tutorial:'start'},tagName:'BUTTON',matches:sel=>sel==='.tutorial-entry-button'})}});
   while(visits.length)await visits.shift()();
   const traffic=await assertSucceeds(get(query(ref(admin,'monitor/traffic'),orderByChild('day'),limitToLast(500))));
   assert.equal(Object.keys(traffic.val()||{}).length,1,'shipped traffic collector must pass actual rules');
   const [visitId,visit]=Object.entries(traffic.val())[0];assert.equal(visit.views.home,1);assert.equal(visit.events.room_created,1);assert.equal(visit.country,'MY');
+  assert.equal(visit.clicks.tutorial_open,1);assert.equal(visit.events.tutorial_completed,1);assert.equal(visit.events.tutorial_to_room,0);
+  // Clients cached before the practice counters write records without those optional keys.
+  const legacy=JSON.parse(JSON.stringify(visit));delete legacy.clicks.tutorial_open;delete legacy.events.tutorial_completed;delete legacy.events.tutorial_to_room;legacy.sid='a'.repeat(24);legacy.updatedAt=Date.now()-2000;
+  await assertSucceeds(set(ref(guest,'monitor/traffic/guest_'+legacy.day+'_'+legacy.sid),legacy));
+  await assertFails(set(ref(guest,'monitor/traffic/'+visitId),{...visit,clicks:{...visit.clicks,tutorial_step:1}}));
   await assertSucceeds(get(ref(guest,'monitor/traffic/'+visitId)));
   await assertFails(get(ref(host,'monitor/traffic/'+visitId)));
   await assertFails(get(query(ref(otherAdmin,'monitor/traffic'),orderByChild('day'),limitToLast(500))));
