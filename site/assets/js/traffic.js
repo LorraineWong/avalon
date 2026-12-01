@@ -95,7 +95,7 @@ window.AvalonTraffic = (() => {
   async function bootContent(){
     if(!enabled||page==='home')return;
     try{
-      for(const file of ['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=89','assets/js/app-check.js?v=89'])await load(file);
+      for(const file of ['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=90','assets/js/app-check.js?v=90'])await load(file);
       firebase.initializeApp(window.AvalonFirebase);window.AvalonAppCheck.activate(firebase);
       const auth=firebase.auth(),cred=auth.currentUser?null:await auth.signInAnonymously();bind(firebase.database(),(auth.currentUser||cred.user).uid);
     }catch{} // Public content remains usable when reporting services are blocked.

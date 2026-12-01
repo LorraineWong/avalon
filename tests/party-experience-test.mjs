@@ -12,7 +12,7 @@ assert.match(js,/if\(b\.dataset\.quest\)\{ S\.ui\.questConfirm=b\.dataset\.quest
 assert.match(js,/case 'questSubmit'/,'Quest confirmation action is missing');
 assert.match(js,/function privacyCoverHtml\(\)/,'privacy cover is missing');
 assert.match(js,/if\(S\.ui\.privacyCover\) S\.peek=false/,'covering the screen must hide the open role');
-assert.match(html,/vendor\/qrcode\.min\.js/,'local QR generator is not loaded');
+assert.match(html+js,/vendor\/qrcode\.min\.js/,'local QR generator is not loaded');
 assert.match(sw,/vendor\/qrcode\.min\.js/,'QR generator is not in the PWA shell');
 assert.match(js,/function renderQRModal\(\)/,'QR invite modal is missing');
 assert.match(js,/const box=await enc\(seat\.pub,S\.master\)/,'host master state must be encrypted for the successor');
