@@ -1,8 +1,9 @@
-import {copy} from './tutorial-copy.js?v=84';
+import {copy} from './tutorial-copy.js?v=85';
 
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const goodPortrait=new URL('../roles/servant.webp',import.meta.url).href;
-const evilPortrait=new URL('../roles/assassin.webp',import.meta.url).href;
+const goodPortrait=new URL('../roles/thumb/servant.webp',import.meta.url).href;
+// Entry thumbnails are small copies; full portraits load only for the practice itself.
+const evilPortrait=new URL('../roles/thumb/assassin.webp',import.meta.url).href;
 // The existing game Play icon is shared by both entry points.
 const play='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
 let stylesheet;
@@ -10,7 +11,7 @@ export function loadTutorialEntryStyles(){
   if(stylesheet) return stylesheet;
   stylesheet=new Promise((resolve,reject)=>{
     const link=document.createElement('link');link.rel='stylesheet';
-    link.href=new URL('../css/tutorial-entry.css?v=84',import.meta.url).href;
+    link.href=new URL('../css/tutorial-entry.css?v=85',import.meta.url).href;
     link.onload=resolve;link.onerror=()=>reject(new Error('Tutorial entry styles unavailable'));
     document.head.append(link);
   });
