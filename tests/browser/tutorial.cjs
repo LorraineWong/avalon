@@ -16,10 +16,10 @@ fs.mkdirSync(output,{recursive:true});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const action=async selector=>{await page.locator(selector).first().click();};
   const next=()=>action('#tutorial [data-a=ovnext]');
-  async function home(lang='en',flag=true){
-   await page.goto(`${base}/dev/ui-preview.html?state=home&lang=${lang}${flag?'&tutorial=1':''}`);
+  async function home(lang='en',hash=''){
+   await page.goto(`${base}/dev/ui-preview.html?state=home&lang=${lang}${hash}`);
    await page.waitForFunction(()=>typeof ME!=='undefined'&&!!ME.pid);
-   if(flag)await page.locator('[data-tutorial=start]').waitFor();
+   if(!hash)await page.locator('[data-tutorial=start]').waitFor();
   }
   async function start(){await action('[data-tutorial=start]');await action('#tutorial .rolecard');}
   async function propose(ids=['you','arthur']){
@@ -37,9 +37,9 @@ fs.mkdirSync(output,{recursive:true});
   }
   function fits(label){return page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1).then(ok=>assert.ok(ok,label+' overflow'));}
   async function shot(name){await page.waitForTimeout(1000);await page.screenshot({path:path.join(output,name+'.png'),fullPage:true});}
-  // The opt-out home is byte-identical to the original renderer and fetches no tutorial resources.
+  // Invite links (room hash) keep the one-step join and fetch no tutorial resources.
   const requested=[];page.on('request',r=>requested.push(r.url()));
-  await home('en',false);assert.equal(await page.locator('[data-tutorial]').count(),0);
+  await home('en','#ABCD12');assert.equal(await page.locator('[data-tutorial]').count(),0);
   assert.ok(!requested.some(url=>url.includes('/tutorial')));
   // Both branches, all locales/themes and narrow/desktop layouts.
   for(const lang of ['en','zh','zh-TW','ru','es','pt','vi','ja','ko'])
@@ -112,7 +112,7 @@ fs.mkdirSync(output,{recursive:true});
   const fresh=await browser.newContext({serviceWorkers:'block'});
   await fresh.route('https://**',route=>route.abort());
   const cold=await fresh.newPage();
-  await cold.goto(`${base}/dev/ui-preview.html?state=home&lang=en&tutorial=1`);
+  await cold.goto(`${base}/dev/ui-preview.html?state=home&lang=en`);
   await cold.locator('[data-tutorial=start]').waitFor();
   await cold.evaluate(()=>{
    for(const name of ['attach','pub','act','draftTeam','markOnline','takeSeat','dropRoom']) Net[name]=()=>{throw Error('Unexpected tutorial backend call: '+name);};

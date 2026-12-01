@@ -101,13 +101,9 @@ window.AvalonShell = (() => {
   const pageNames={guide:'how-to-play',privacy:'privacy-policy',legal:'terms',support:'about'};
   function pagePath(kind,lang){const route=locale(lang)?.route||'en';return kind==='home'?(lang==='en'?'':'?lang='+lang):pageNames[kind]+'/'+route+'/';}
   const aboutLabels={en:'About',zh:'关于项目','zh-TW':'關於專案',ru:'О проекте',es:'Acerca de',pt:'Sobre',vi:'Giới thiệu',ja:'このサイトについて',ko:'프로젝트 소개'};
-  function previewHref(href,kind){
-    const enabled=typeof location!=='undefined' && typeof URL==='function' && new URL(location.search||'',location.origin||'http://localhost').searchParams.get('tutorial')==='1';
-    return enabled && (kind==='home'||kind==='guide') ? href+(href.includes('?')?'&':'?')+'tutorial=1' : href;
-  }
   function links(lang,base,current){
     const w=pack(lang)?.shell || words[lang]||words.en;
-    return ['home','guide','support','privacy','legal'].map((kind,i)=>'<a href="'+previewHref(base+pagePath(kind,lang),kind)+'"'+(kind===current?' aria-current="page"':'')+'>'+[w[0],w[1],aboutLabels[lang]||aboutLabels.en,w[2],w[3]][i]+'</a>').join('');
+    return ['home','guide','support','privacy','legal'].map((kind,i)=>'<a href="'+base+pagePath(kind,lang)+'"'+(kind===current?' aria-current="page"':'')+'>'+[w[0],w[1],aboutLabels[lang]||aboutLabels.en,w[2],w[3]][i]+'</a>').join('');
   }
   const escapeText=value=>String(value).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   // Localized strings come from locales.js; English is the fallback for every page.

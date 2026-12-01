@@ -1,10 +1,10 @@
-# Local onboarding practice
+# Onboarding practice
 
-The homepage offers the secondary practice entry only with `?tutorial=1` and no
-room hash. How-to-Play pages offer the same lazy entry below their introduction
-when that flag is present. Their entry links directly to `?tutorial=1&practice=1`
-with the selected language; Exit removes the one-shot practice parameter. Unflagged home markup and room-entry handlers are unchanged. This is
-a local review feature; publishing it requires a separate release decision.
+The homepage shows the secondary practice entry whenever there is no room hash;
+invite links keep their one-step join. How-to-Play pages show the same lazy entry
+below their introduction. Their entry links directly to `?practice=1` with the
+selected language; Exit removes that one-shot parameter. Room-entry handlers are
+unchanged.
 
 Prepare and serve the site using the normal commands:
 
@@ -14,14 +14,29 @@ cd dist
 python3 -m http.server 4173
 ```
 
-Open `http://localhost:4173/dev/ui-preview.html?state=home&tutorial=1&lang=zh`
-for a fully isolated homepage with a fake backend. The root UI is also available
-at `http://localhost:4173/?tutorial=1&lang=zh`; its normal homepage authentication
-still initializes. Use the developer preview for offline UI review.
+Open `http://localhost:4173/dev/ui-preview.html?state=home&lang=zh`
+for a fully isolated homepage with a fake backend. Use the developer preview for
+offline UI review.
+
+## Counters
+
+The existing first-party traffic collector counts three practice numbers, with no
+player input, role, choice or step detail:
+
+- `tutorial_open` (click): the entry card on the homepage or a guide.
+- `tutorial_completed` (event): the first practice to reach the end screen in a
+  page visit, reported through the controller's count-only `completed` callback.
+- `tutorial_to_room` (event): a room created or joined after a completed practice
+  in the same page visit, once.
+
+The database rules accept these keys as optional so clients cached before the
+release keep writing valid records. Deploy the rules before the client release:
+the client writes every known key, and unknown keys are rejected. The private
+dashboard shows them as a three-step guided-practice funnel.
 
 ## Components and state
 
-`app.js` lazily imports `tutorial.js` only for opted-in visits.
+`app.js` lazily imports `tutorial.js` after the first homepage render.
 `tutorial-entry.js` and `tutorial-entry.css` supply the same card to the homepage
 and the guide; the guide imports no game controller or Firebase code for it. That module imports
 `tutorial-copy.js`, which selects static copy with the existing language setting.
@@ -31,8 +46,8 @@ practice to work after disconnecting without a previous practice run.
 The controller owns its game, seats, selection, private role data and player
 perspective. Shared presentation helpers accept an explicit view context; their
 default remains the real room. No live state is temporarily replaced. The
-controller receives no room submission, analytics, persistence or network API.
-Flagged pages are excluded from the existing traffic collector.
+controller receives no room submission, persistence or network API; its only
+outward signal is the count-only completion callback described above.
 
 The practice uses `presetSettings('classic',5)`, `buildRoles`, `privateRoleData`,
 `questChoices` and the five-player quest sizes. This project's classic five-player

@@ -385,13 +385,14 @@ const S = {
 };
 
 /* ================= Boot ================= */
-const tutorialEnabled=()=>new URL(location.search||'',location.origin||'https://playavalonnow.com').searchParams.get('tutorial')==='1' && !location.hash;
-let tutorial=null;
+// Invite links (room hash) skip the practice entry so joining stays one step.
+const tutorialEnabled=()=>!location.hash;
+let tutorial=null, tutorialDone=false;
 async function loadTutorial(){
   if(!tutorialEnabled()) return;
   const [{createTutorial},{loadTutorialEntryStyles}]=await Promise.all([import('./tutorial.js?v=83'),import('./tutorial-entry.js?v=83')]);
   await loadTutorialEntryStyles();
-  // Warm only the opted-in practice artwork before offering the offline entry.
+  // Warm only the practice artwork before offering the offline entry.
   await Promise.all(buildRoles(5,presetSettings('classic',5)).roles.map(role=>new Promise(resolve=>{
     const image=new Image(); image.onload=image.onerror=resolve; image.src=ROLE_META[role].art;
   })));
@@ -400,6 +401,8 @@ async function loadTutorial(){
     tableView, actionBlock, overlay:gameOverlayContent, questChoices,
     t, rName, roleArt, avStyle, ic, esc, language:()=>LANG, render, updateView, siteFooter,
     header:()=>AvalonShell.header(LANG,'./','home',''),
+    // Count-only signal; the controller still receives no room or network API.
+    completed:()=>{ if(!tutorialDone){ tutorialDone=true; recordEvent('tutorial_completed'); } },
     home:()=>{
       const url=new URL(location.href);url.searchParams.delete('practice');history.replaceState(null,'',url.pathname+url.search+url.hash);
       S.ui.homeMode='create';render();requestAnimationFrame(()=>$('#nick')?.focus());
@@ -497,11 +500,14 @@ function detect(){
   if(snap.end && !prev.end) S.ov.push({type:'end'});
 }
 
+// A completed practice followed by a real room in the same page visit counts once.
+function tutorialRoom(){ if(tutorialDone===true){ tutorialDone='room'; recordEvent('tutorial_to_room'); } }
+
 /* Optional first-party event interface. No SDK, network request or queue by default. */
 function recordEvent(name, fields={}, once=''){
   const sink=window.AvalonAnalytics;
   if(typeof sink?.track!=='function') return;
-  if(!['room_created','room_joined','game_started','game_completed','rematch','invite_shared'].includes(name)) return;
+  if(!['room_created','room_joined','game_started','game_completed','rematch','invite_shared','tutorial_completed','tutorial_to_room'].includes(name)) return;
   const stored=LS.get('events'), sent=Array.isArray(stored)?stored:[];
   const key=once?name+':'+once:'';
   if(key && sent.includes(key)) return;
@@ -558,7 +564,7 @@ async function createRoom(){
     }
     if(!code) throw new Error('reservation failed');
     enterRoom(code); S.autoSeat=false;
-    if(await Net.pub('seat/'+ME.pid,{pid:ME.pid,nick,pub:ME.pub,joined:Date.now(),act:null,capabilities:{privateLancelotDeck:1}})) recordEvent('room_created');
+    if(await Net.pub('seat/'+ME.pid,{pid:ME.pid,nick,pub:ME.pub,joined:Date.now(),act:null,capabilities:{privateLancelotDeck:1}})) { recordEvent('room_created'); tutorialRoom(); }
     Net.markOnline();
   }catch(e){ toast(t('writeFail')); }
   finally{ S.ui.busy=false; render(); }
@@ -582,7 +588,7 @@ async function takeSeat(){
   S.ui.busy=true; render();
   try{
     S.ui.nick=nick; LS.set('nick', nick);
-    if(await Net.pub('seat/'+ME.pid,{pid:ME.pid,nick,pub:ME.pub,joined:Date.now(),act:null,capabilities:{privateLancelotDeck:1}})) recordEvent('room_joined');
+    if(await Net.pub('seat/'+ME.pid,{pid:ME.pid,nick,pub:ME.pub,joined:Date.now(),act:null,capabilities:{privateLancelotDeck:1}})) { recordEvent('room_joined'); tutorialRoom(); }
   }finally{ S.ui.busy=false; render(); }
 }
 async function renameSeat(){

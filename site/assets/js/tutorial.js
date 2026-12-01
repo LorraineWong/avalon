@@ -1,7 +1,8 @@
 import {copy} from './tutorial-copy.js?v=83';
 import {renderTutorialEntry} from './tutorial-entry.js?v=83';
 
-// This controller has no backend, storage, analytics or live-room action dependency.
+// This controller has no backend, storage or live-room action dependency.
+// It only reports completion through the optional count-only ui.completed callback.
 export function createTutorial(ui){
   const order=['you','arthur','rowan','morgan','galahad'];
   const settings=ui.presetSettings('classic',5);
@@ -67,7 +68,7 @@ export function createTutorial(ui){
     const g=state.game;
     g.assassinPick=confirmTarget;g.roles=roles;g.status='end';g.phase='end';
     g.winner=roles[confirmTarget]==='merlin'?'evil':'good';g.reason=g.winner==='evil'?'rhit':'rmiss';
-    confirmTarget=null;state.peek=false;go('end');
+    confirmTarget=null;state.peek=false;ui.completed?.();go('end');
   }
   function content(){
     const g=state.game,ctx=context();
@@ -96,7 +97,7 @@ export function createTutorial(ui){
     if(stage==='assassin') html+='<details class="tutorial-context"><summary>'+ui.esc(text('timeJump'))+'</summary><p>'+ui.esc(text('skipped'))+'</p><p>'+ui.esc(text('demoHint'))+'</p></details>';
     html+='</header><div class="game tutorial-layout'+(tableNeeded?'':' tutorial-single')+'">';
     if(tableNeeded) html+='<div class="game-table">'+ui.tableView(g,context())+'</div>';
-    html+='<div class="tutorial-action '+(stage==='identity'?'night-sheet':'')+'">'+content()+'</div></div><div class="tutorial-utilities"><a class="btn link" href="how-to-play/'+(document.documentElement.lang==='zh-CN'?'zh-cn':ui.language()==='zh-TW'?'zh-tw':ui.language())+'/?tutorial=1" target="_blank" rel="noopener">'+ui.ic('book')+ui.t('guide')+'</a></div></section></main>'+ui.siteFooter();
+    html+='<div class="tutorial-action '+(stage==='identity'?'night-sheet':'')+'">'+content()+'</div></div><div class="tutorial-utilities"><a class="btn link" href="how-to-play/'+(document.documentElement.lang==='zh-CN'?'zh-cn':ui.language()==='zh-TW'?'zh-tw':ui.language())+'/" target="_blank" rel="noopener">'+ui.ic('book')+ui.t('guide')+'</a></div></section></main>'+ui.siteFooter();
     ui.updateView(document.querySelector('#app'),html);
   }
 

@@ -176,7 +176,7 @@
     html('screens',breakdown(Object.fromEntries(Object.entries(visits.screens).map(([key,n])=>[t(key),n]))));
     html('returning',visits.browsers?breakdown({[t('uniqueBrowsers')]:visits.browsers,[t('returning')]:visits.returning})+'<p class="note">'+esc(t('returning')+' · '+percent(visits.returning,visits.browsers))+'</p>':empty());
     html('languages',breakdown(Object.fromEntries(Object.entries(visits.languages).sort(([,a],[,b])=>b-a).map(([key,n])=>[languages[key]||t('unknown'),n]))));
-    html('event-results',visits.sessions?flow('flowCreate',['create_tab','create_submit','room_created'],visits.createFlow)+flow('flowJoin',['join_tab','join_submit','room_joined'],visits.joinFlow)
+    html('event-results',visits.sessions?flow('flowCreate',['create_tab','create_submit','room_created'],visits.createFlow)+flow('flowJoin',['join_tab','join_submit','room_joined'],visits.joinFlow)+flow('flowTutorial',['tutorial_open','tutorial_completed','tutorial_to_room'],visits.tutorialFlow)
       +table(['eventsLabel','number'],Object.entries(visits.events).filter(([,n])=>n>0).map(([key,n])=>[esc(t('click_'+key)),num(n)])):empty());
     html('trend',bars(report.days.map(d=>({label:d.day.slice(5),a:d.starts,b:d.ends})),'trend',true));
     // Each room once: created, joined by someone else, five seated, started, finished, played again.

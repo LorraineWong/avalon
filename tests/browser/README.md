@@ -57,7 +57,7 @@ country entry. `tests/emulator/rooms.cjs` checks room rules on the emulator:
 the game-start update, fixed and seat-bound secret keys, payload size caps,
 ownership and cleanup.
 
-- `tutorial.cjs`: opted-in local onboarding, all nine languages, both themes,
+- `tutorial.cjs`: homepage onboarding practice (invite links show no entry), all nine languages, both themes,
   phone/desktop journeys, pivotal rejection and next leader, waiting outside the
   team, both assassination outcomes, replay/exit, offline practice from a fresh
   cache after loading the entry, reduced motion, keyboard and language switching.
@@ -65,7 +65,7 @@ ownership and cleanup.
   screenshots to an ignored local directory (`TUTORIAL_SCREENSHOTS` overrides it).
 
 - `guide-tutorial.cjs`: all nine guide languages, both themes and phone/desktop
-  layouts; opt-out pages fetch no tutorial assets; opted-in links preserve the
+  layouts; entry links preserve the
   language and start practice directly in a fake-backend homepage. Includes Exit,
   language switching and the preview link back to the guide.
 

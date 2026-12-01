@@ -25,7 +25,8 @@ globalThis.document={body:{classList:{remove:noop}},documentElement:{lang:'en'},
 globalThis.requestAnimationFrame=noop;
 const ui={...rules,sizes:rules.SIZES,context:(state,player,network)=>(ctx={state,player,network}),
  tableView:()=>'',actionBlock:()=>'',overlay:()=>'',ic:()=>'',avStyle:()=>'',rName:role=>role,esc:String,t:key=>key,language:()=>language,
- render:()=>tutorial.render(),updateView:(_,value)=>html=value,header:()=>'',siteFooter:()=>'',home:noop};
+ render:()=>tutorial.render(),updateView:(_,value)=>html=value,header:()=>'',siteFooter:()=>'',home:noop,completed:()=>completions++};
+let completions=0;
 const tutorial=createTutorial(ui);
 function click(dataset){const b={dataset,closest:()=>true};assert.equal(tutorial.handle({target:{closest:()=>b}}),true);}
 function start(){click({tutorial:'start'});click({a:'flipcard'});click({a:'ovnext'});}
@@ -46,7 +47,7 @@ click({tutorial:'cancel'});assert.equal(ctx.state.game.status,'play');assert.equ
 click({pick:'rowan'});assert.deepEqual(ctx.state.ui.pick,['rowan'],'cancel unlocks another target');
 click({a:'single'});assert.equal(tutorial.handleKeydown({key:'Escape'}),true);assert.equal(ctx.selectionLocked,false);
 click({a:'peek'});assert.equal(ctx.state.peek,false);click({a:'peek'});assert.equal(ctx.state.peek,true);click({pick:'arthur'});
-click({a:'single'});click({tutorial:'finish'});assert.equal(ctx.state.game.winner,'evil');
+click({a:'single'});click({tutorial:'finish'});assert.equal(ctx.state.game.winner,'evil');assert.equal(completions,1,'completion reported once at the end');
 click({tutorial:'replay'});assert.equal(ctx.state.mine.role,'servant');assert.equal(ctx.state.game.rounds.length,0);
 click({a:'flipcard'});click({a:'ovnext'});team(['you','morgan']);click({vote:'1'});click({a:'ovnext'});
 click({quest:'F'});assert.equal(ctx.state.ui.questConfirm,null,'Good cannot choose Fail');

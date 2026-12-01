@@ -5,12 +5,7 @@
   const base=new URL(named?'../../':'../',location.href);
   const kind=named?({'how-to-play':'guide','privacy-policy':'privacy',terms:'legal',about:'support'}[named[1]]):path.includes('/support/')?'support':path.includes('/privacy/')?'privacy':path.includes('/unofficial-notice/')?'legal':'guide';
   const registry=window.AvalonLocales;
-  const tutorialPreview=new URL(location.href).searchParams.get('tutorial')==='1';
-  function localizedUrl(kind,next){
-    const url=new URL(AvalonShell.pagePath(kind,next)+location.hash,base);
-    if(tutorialPreview) url.searchParams.set('tutorial','1');
-    return url.href;
-  }
+  const localizedUrl=(kind,next)=>new URL(AvalonShell.pagePath(kind,next)+location.hash,base).href;
   const labels={zh:['首页','玩法指南','隐私政策','使用条款与声明'],en:['Home','How to play','Privacy Policy','Terms & Notices']};
   let saved; try { saved=JSON.parse(localStorage.getItem('lwav.lang')||'null'); } catch {}
   const languageRoute=named?.[2];
@@ -70,10 +65,10 @@
   }
   render();
   if(kind==='guide'){
-    if(tutorialPreview) (async()=>{
+    (async()=>{
       const {renderTutorialEntry,loadTutorialEntryStyles}=await import(new URL('assets/js/tutorial-entry.js?v=83',base).href);
       await loadTutorialEntryStyles();
-      const target=new URL('./',base);target.searchParams.set('tutorial','1');target.searchParams.set('practice','1');target.searchParams.set('lang',lang);
+      const target=new URL('./',base);target.searchParams.set('practice','1');target.searchParams.set('lang',lang);
       const lead=document.querySelector('.guide-quick-start')||document.querySelector('main h1');
       lead.insertAdjacentHTML('afterend',renderTutorialEntry(lang,target.href));
       document.querySelector('.tutorial-entry').classList.add('guide-tutorial-entry');

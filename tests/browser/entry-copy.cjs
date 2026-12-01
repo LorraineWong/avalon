@@ -9,7 +9,7 @@ const fs=require('node:fs');const assert=require('node:assert/strict');
   const locales=[['en','en'],['zh','zh-cn'],['zh-TW','zh-tw'],['ru','ru'],['es','es'],['pt','pt'],['vi','vi'],['ja','ja'],['ko','ko']];
   for(const [lang,route] of locales)for(const theme of ['light','dark'])for(const [width,height] of [[320,720],[390,844],[1440,1000]])for(const surface of ['home','guide']){
    await p.setViewportSize({width,height});
-   await p.goto(surface==='home'?`http://localhost:4173/dev/ui-preview.html?state=home&tutorial=1&lang=${lang}`:`http://localhost:4173/how-to-play/${route}/?tutorial=1`);
+   await p.goto(surface==='home'?`http://localhost:4173/dev/ui-preview.html?state=home&lang=${lang}`:`http://localhost:4173/how-to-play/${route}/`);
    await p.locator('.tutorial-entry-button').waitFor();await p.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
    assert.equal(await p.locator('.tutorial-entry-duo img').count(),2,'shared Good/Evil card artwork');
    assert.ok((await p.locator('.tutorial-entry-good').getAttribute('src')).endsWith('/servant.webp'));
