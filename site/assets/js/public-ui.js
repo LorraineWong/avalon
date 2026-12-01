@@ -68,12 +68,14 @@
   render();
   if(kind==='guide'){
     (async()=>{
-      const {renderTutorialEntry,loadTutorialEntryStyles}=await import(new URL('assets/js/tutorial-entry.js?v=86',base).href);
+      const {renderTutorialEntry,loadTutorialEntryStyles}=await import(new URL('assets/js/tutorial-entry.js?v=87',base).href);
       await loadTutorialEntryStyles();
       const target=new URL('./',base);target.searchParams.set('practice','1');target.searchParams.set('lang',lang);
-      const lead=document.querySelector('.guide-quick-start')||document.querySelector('main h1');
-      lead.insertAdjacentHTML('afterend',renderTutorialEntry(lang,target.href));
-      document.querySelector('.tutorial-entry').classList.add('guide-tutorial-entry');
+      // The practice sits beside "Play" in the sticky section bar: practise first, or start.
+      const rail=document.querySelector('.guide-jump'), play=rail?.querySelector('.guide-play');
+      if(!play) return;
+      play.insertAdjacentHTML('beforebegin',renderTutorialEntry(lang,{href:target.href,placement:'rail'}));
+      rail.classList.add('has-practice');
       window.dispatchEvent(new Event('resize'));
     })().catch(error=>console.warn('Tutorial guide entry unavailable',error));
     const bar=document.querySelector('.guide-jump'), links=[...bar.querySelectorAll('.guide-sections a')];
