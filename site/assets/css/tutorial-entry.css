@@ -1,29 +1,44 @@
-/* The entry sits before the nickname, with the same secondary-action weight. */
-.tutorial-entry{margin-bottom:16px}
-:root[data-theme] .tutorial-entry .tutorial-entry-button{display:flex;align-items:center;cursor:pointer;text-decoration:none;border:1px solid var(--border);border-radius:8px;font:600 14px/1.25 var(--av-font);width:100%;padding:12px;gap:12px;background:var(--surface);border-color:var(--border);color:var(--ink);text-align:left;justify-content:flex-start;white-space:normal}
-:root[data-theme] .tutorial-entry .tutorial-entry-button:hover{background:var(--surface-inset);border-color:var(--accent-border)}
-.tutorial-entry-art{display:block;flex:none;width:48px;aspect-ratio:3/4;overflow:hidden;border-radius:8px;border:1px solid var(--border-strong)}
-.tutorial-entry-portrait{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-/* Two existing role cards introduce Good and Evil without a new illustration. */
-.tutorial-entry-duo{position:relative;width:64px;height:64px;aspect-ratio:auto;border:0;border-radius:0;overflow:visible}
-.tutorial-entry-duo .tutorial-entry-portrait{position:absolute;width:32px;height:48px;border:1px solid;border-radius:6px;background:var(--surface)}
-.tutorial-entry-duo .tutorial-entry-good{left:0;top:0;border-color:var(--good-ink)}
-.tutorial-entry-duo .tutorial-entry-evil{right:0;bottom:0;border-color:var(--evil-ink)}
-.tutorial-entry-button>.tutorial-entry-copy{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere}
-.tutorial-entry-copy>b{font:600 15px/1.4 var(--sans)}
-.tutorial-entry-copy small{font:400 13px/1.5 var(--sans);color:var(--ink-muted)}
-.tutorial-entry-copy .tutorial-entry-duration{color:var(--accent);font-weight:600}
-.tutorial-entry-play{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent-wash);color:var(--accent);border:1px solid var(--accent-border)}
+/* Guided-practice entry: one compact pill, offered as a secondary action.
+   Hover, press and focus come from the shared button system in theme.css.
+   "hero": under the homepage facts, centred on the artwork.
+   "rail": beside Play in the guide's sticky section bar. */
+.tutorial-entry .ic{flex:none;width:14px;height:14px}
+:root[data-theme] .tutorial-entry .tutorial-entry-button{display:inline-flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;text-decoration:none;font:600 14px/1.3 var(--sans);color:var(--ink)}
+.tutorial-entry-play{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:999px;background:var(--accent);color:var(--surface)}
+:root[data-theme="dark"] .tutorial-entry-play{color:var(--accent-ink)}
+.tutorial-entry-play .ic{margin-left:2px}
+.tutorial-entry-copy{display:inline-flex;align-items:baseline;gap:8px;min-width:0}
+.tutorial-entry-copy>b{font-weight:600}
+.tutorial-entry-copy>.tutorial-entry-short{display:none}
+.tutorial-entry-copy .tutorial-entry-duration{font:500 12px/1.3 var(--sans);color:var(--ink-muted);white-space:nowrap}
+.tutorial-entry-copy .tutorial-entry-duration::before{content:"·";margin-right:8px;color:var(--border-strong)}
 
+/* Hero: a glass pill that reads as part of the banner, not as another card. */
+.tutorial-entry-hero{display:flex;justify-content:center;margin-top:20px}
+:root[data-theme] .tutorial-entry-hero .tutorial-entry-button{max-width:100%;padding:6px 18px 6px 6px;border:1px solid var(--accent-border);border-radius:999px;background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:var(--theme-shadow)}
 
-.guide-tutorial-entry{max-width:480px;margin-bottom:20px}
-.tutorial-entry .ic{flex:none;width:1.15em;height:1.15em}
-.tutorial-entry-button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* Rail: the outlined twin of the gold Play button beside it — same height, radius,
+   type and border colour; gold text and a plain play glyph instead of the filled disc. */
+:root[data-theme] .guide-jump .tutorial-entry{display:flex;flex:none;margin-left:auto}
+:root[data-theme] .guide-jump .tutorial-entry .tutorial-entry-button{justify-content:center;gap:6px;padding:8px 14px;border:1px solid #ac8136;border-radius:8px;background:var(--surface);color:var(--accent);font-family:inherit;font-size:inherit}
+:root[data-theme] .guide-jump .tutorial-entry .tutorial-entry-button:hover{color:var(--accent)}
+:root[data-theme] .guide-jump .tutorial-entry-play{width:auto;height:auto;background:none;color:currentColor}
+:root[data-theme] .guide-jump .tutorial-entry-play .ic{margin:0}
+/* The bar always uses the short label so Practice and Play read as an even pair. */
+:root[data-theme] .guide-jump :is(.tutorial-entry-duration,.tutorial-entry-title){display:none}
+:root[data-theme] .guide-jump .tutorial-entry-copy>.tutorial-entry-short{display:inline}
 
-/* On phones the Play marker shares the duration row, leaving the full text width
-   below it. Existing 32px controls and 12px gaps keep every line separated. */
+/* Phones: the hero pill wraps its text; the rail puts Practice and Play side by side. */
+@media(max-width:720px){
+  :root[data-theme] .guide-jump.has-practice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  :root[data-theme] .guide-jump.has-practice .guide-sections{grid-column:1/-1}
+  :root[data-theme] .guide-jump.has-practice .tutorial-entry{margin:0;min-width:0}
+  :root[data-theme] .guide-jump.has-practice .tutorial-entry .tutorial-entry-button{width:100%;min-height:44px;padding:6px 10px;white-space:normal}
+  :root[data-theme] .guide-jump.has-practice .guide-play{margin:0}
+}
 @media(max-width:420px){
-  .tutorial-entry-button{position:relative}
-  .tutorial-entry-play{position:absolute;top:12px;right:12px}
-  .tutorial-entry-copy .tutorial-entry-duration{display:flex;align-items:center;min-height:32px;padding-right:44px}
+  :root[data-theme] .tutorial-entry-hero{margin-top:16px}
+  :root[data-theme] .tutorial-entry-hero .tutorial-entry-button{padding:6px 14px 6px 6px;text-align:left}
+  .tutorial-entry-hero .tutorial-entry-copy{flex-direction:column;align-items:flex-start;gap:2px}
+  .tutorial-entry-hero .tutorial-entry-duration::before{content:none}
 }

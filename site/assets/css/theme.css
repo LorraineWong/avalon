@@ -1031,3 +1031,57 @@ html.menu-open{overflow:hidden}
 :root[data-theme] .seatp.team:not(.picked) .pn{border-color:#2aaef2}
 :root[data-theme="light"] .seatp.team:not(.picked) .pav{box-shadow:0 0 0 .9cqw #1592cf,0 0 3cqw rgba(21,146,207,.42)}
 :root[data-theme="light"] .seatp.team:not(.picked) .pn{border-color:#1592cf}
+
+/* ===== Button interaction system =====
+   One behaviour for every control, in both themes. Documented in docs/development/DESIGN.md.
+   - Primary (solid gold): hover lightens and casts a soft shadow.
+   - Secondary (outlined): hover fills with the hover wash and the border turns gold.
+   - Tabs and section links: hover fills with the hover wash; the selected state is unchanged.
+   - Semantic game buttons (vote, quest, good/evil, start, leave, danger) keep their colours.
+   - Every control: no lift on hover, a 1px press on click, the same gold focus ring. */
+:root[data-theme] :is(button,.btn,.button,.guide-jump a,.tutorial-entry-button,select){transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease,transform .1s ease}
+:root[data-theme] :is(.btn,.button,.theme-toggle,.mobile-menu-toggle,.mobile-menu-head button,.home-mode-tab,.guide-jump a,.tutorial-entry .tutorial-entry-button,.reaction-btn,.tool-tab):hover:not(:disabled){transform:none}
+:root[data-theme] :is(.btn,.button,.theme-toggle,.mobile-menu-toggle,.mobile-menu-head button,.home-mode-tab,.guide-jump a,.tutorial-entry .tutorial-entry-button,.reaction-btn,.tool-tab):active:not(:disabled){transform:translateY(1px)}
+:root[data-theme] :is(.btn,.button,.theme-toggle,.mobile-menu-toggle,.mobile-menu-head button,.home-mode-tab,.guide-jump a,.tutorial-entry .tutorial-entry-button,.reaction-btn,.tool-tab,.av-controls select,.language-picker select):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Primary */
+:root[data-theme] :is(.btn.pri,.button:not(.alt),.guide-jump .guide-play,.btn.start-action.ready):hover:not(:disabled){background:#efd397;border-color:#96702c;color:#271d0d;filter:none;box-shadow:0 4px 12px #5c421026}
+
+/* Secondary */
+:root[data-theme] :is(.btn:not(.pri,.good,.evil,.danger,.start-action,.leave-action,.quest-choice,.link,[data-vote]),.button.alt,.theme-toggle,.mobile-menu-toggle,.mobile-menu-head button,.chip.btn):hover:not(:disabled),
+:root[data-theme] :is(.hero-copy,.guide-jump) .tutorial-entry .tutorial-entry-button:hover{background:var(--hover);border-color:var(--accent);color:var(--ink);box-shadow:none}
+:root[data-theme] :is(.av-controls select,.language-picker select):hover{border-color:var(--accent)}
+
+/* Tabs and section links (the selected one keeps its own look) */
+:root[data-theme] :is(.home-mode-tab:not([aria-selected="true"]),.guide-jump .guide-sections a:not([aria-current]),.rules-tabs .btn:not(.active),.tool-tab):hover:not(:disabled){background:var(--hover);color:var(--ink);border-color:transparent;box-shadow:none}
+
+/* Keep exceptions that are deliberately different */
+:root[data-theme] .quest-confirm .btn.ghost:hover:not(:disabled){background:transparent;color:inherit;border-color:color-mix(in srgb,currentColor 35%,transparent)}
+:root[data-theme] .reaction-btn:hover:not(:disabled){color:var(--accent)}
+
+@media(prefers-reduced-motion:reduce){:root[data-theme] :is(button,.btn,.button,.guide-jump a,.tutorial-entry-button,select){transition:none}:root[data-theme] :is(.btn,.button,.theme-toggle,.mobile-menu-toggle,.mobile-menu-head button,.home-mode-tab,.guide-jump a,.tutorial-entry .tutorial-entry-button,.reaction-btn,.tool-tab):active:not(:disabled){transform:none}}
+
+/* Hero brand: the display face sets small capitals, which hides the word breaks in
+   "PlayAvalonNow". A gap between the three words keeps the one-word brand readable. */
+:root[data-theme] .hero h1.hero-brand span+span{margin-left:.32em}
+
+/* ===== Footer =====
+   Row 1: the header's brand lockup and a one-line pitch | page links.
+   Row 2: rights notice in small print, separated by space rather than a second rule. */
+:root[data-theme] .av-footer{display:block;margin-top:48px;padding:32px 0 40px;border-top:1px solid var(--border);color:var(--ink-muted)}
+:root[data-theme] .av-footer-main{display:flex;align-items:flex-start;justify-content:space-between;gap:24px 48px}
+:root[data-theme] .av-footer-brand{display:grid;gap:12px;max-width:420px;min-width:0}
+:root[data-theme] .av-footer .av-footer-mark{flex:none;width:max-content;min-height:0}
+:root[data-theme] .av-footer .av-footer-mark b{color:var(--ink)}
+:root[data-theme] .av-footer-brand p{margin:0;max-width:none;font:400 13px/1.6 var(--av-font);color:var(--ink-muted)}
+:root[data-theme] .av-footer nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 24px;max-width:560px;padding-top:4px}
+:root[data-theme] .av-footer nav a{min-height:32px;font:500 13px/1.5 var(--av-font);color:var(--ink-muted);text-decoration:none}
+:root[data-theme] .av-footer nav a:hover{color:var(--accent)}
+:root[data-theme] .av-footer .av-credits{margin:28px 0 0;padding:0;max-width:none;border:0;font:400 12px/1.6 var(--av-font);color:var(--ink-dim,var(--ink-muted))}
+@media(max-width:720px){
+  :root[data-theme] .av-footer{margin-top:32px;padding:24px 0 32px}
+  :root[data-theme] .av-footer-main{flex-direction:column;gap:16px}
+  :root[data-theme] .av-footer nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:start;gap:0 16px;max-width:none;width:100%;padding:0}
+  :root[data-theme] .av-footer nav a{min-height:40px}
+  :root[data-theme] .av-footer .av-credits{margin-top:16px}
+}

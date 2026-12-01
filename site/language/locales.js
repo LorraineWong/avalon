@@ -433,7 +433,7 @@ window.AvalonLocales = {
         "隱私政策",
         "使用條款與聲明",
         "阿瓦隆 · 在線版",
-        "免費非官方粉絲項目。請支持正版桌游。"
+        "免費的阿瓦隆粉絲版，5–10 人一起玩。喜歡的話，請支持正版桌遊。"
       ],
       "extra": {
         "darkMode": "深色模式",
@@ -849,7 +849,7 @@ window.AvalonLocales = {
         "Политика конфиденциальности",
         "Условия и уведомления",
         "Авалон · Онлайн",
-        "Бесплатный неофициальный фан-проект. Пожалуйста, поддержите официальную настольную игру."
+        "Бесплатный фанатский «Авалон» для 5–10 игроков. Пожалуйста, поддержите официальную настольную игру."
       ],
       "extra": {
         "darkMode": "Темный режим",
@@ -1265,7 +1265,7 @@ window.AvalonLocales = {
         "Política de privacidad",
         "Términos y avisos",
         "Ávalon · En línea",
-        "Proyecto de fans no oficial gratuito. Por favor apoye el juego de mesa oficial."
+        "Avalon gratis, hecho por fans, para 5 a 10 jugadores. Apoya el juego de mesa oficial."
       ],
       "extra": {
         "darkMode": "modo oscuro",
@@ -1681,7 +1681,7 @@ window.AvalonLocales = {
         "Política de Privacidade",
         "Termos e Avisos",
         "Avalon · Online",
-        "Projeto de fã não oficial gratuito. Por favor, apoie o jogo de tabuleiro oficial."
+        "Avalon grátis, feito por fãs, para 5 a 10 jogadores. Apoie o jogo de tabuleiro oficial."
       ],
       "extra": {
         "darkMode": "Modo escuro",
@@ -2097,7 +2097,7 @@ window.AvalonLocales = {
         "Chính sách bảo mật",
         "Điều khoản & Thông báo",
         "Avalon · Trực tuyến",
-        "Dự án fan hâm mộ không chính thức miễn phí. Hãy ủng hộ trò chơi board chính thức."
+        "Avalon miễn phí do người hâm mộ làm, cho 5–10 người chơi. Hãy ủng hộ bản board game chính thức."
       ],
       "extra": {
         "darkMode": "Chế độ tối",
@@ -2153,7 +2153,7 @@ window.AvalonLocales = {
         "Privacy Policy",
         "Terms & Notices",
         "Avalon · Online",
-        "Free unofficial fan project. Please support the official board game."
+        "Free, fan-made Avalon for 5–10 players. Please support the official board game."
       ],
       "extra": {
         "darkMode": "Dark mode",
@@ -2205,7 +2205,7 @@ window.AvalonLocales = {
         "隐私政策",
         "使用条款与声明",
         "阿瓦隆 · 在线版",
-        "免费非官方粉丝项目。请支持正版桌游。"
+        "免费的阿瓦隆粉丝版，5–10 人一起玩。喜欢的话，请支持正版桌游。"
       ],
       "extra": {
         "darkMode": "深色模式",
@@ -2659,7 +2659,7 @@ window.AvalonLocales = {
         "プライバシー",
         "利用規約・表記",
         "アヴァロン · オンライン",
-        "無料の非公式ファン作品。正規のゲームも応援してください。"
+        "5〜10人で遊べる、無料のファンメイド版アヴァロン。正規のボードゲームもぜひ応援してください。"
       ],
       "policies": {
         "privacy": "<h1>プライバシーポリシー</h1><p>最終更新：2026年11月30日。</p><p>PlayAvalonNowはLorraine Wongが保守する無料の非公式ファン作品です。このポリシーでは、サイトとオンラインゲームの提供に使用する情報を説明します。メールアドレスや本名の入力は不要です。</p>\n<h2>ゲームの運営に使用する情報</h2><p>Firebase匿名認証はランダムなユーザーIDを作成します。Realtime DatabaseはそのID、ニックネーム、部屋への参加状況とオンライン状態、公開ゲーム情報、暗号化された役職と行動データを処理します。これらはプレイヤーの接続とゲームの同期に使用されます。ゲーム用の名前を使用し、機密性の高い個人情報は入力しないでください。</p>\n<h2>他のプレイヤーに見える情報</h2><p>同じ部屋のプレイヤーには、ニックネーム、接続状態、公開された行動が見えます。秘密の役職と行動は受信対象者向けに暗号化されますが、ゲームを実行するホストのブラウザは信頼される前提です。ホスト端末の侵害、改変クライアント、画面の覗き見からは保護できません。</p>\n<h2>ブラウザに保存する情報</h2><p>アプリはlocalStorageに復号用秘密鍵、名前、言語、テーマ、最後の部屋コード、個人の推理メモを保存します。メモはFirebaseに送信せず、ホストとも共有しません。同じブラウザを使う他の人に見られる可能性はあります。Firebaseも匿名ログインの維持にブラウザの保存領域を使う場合があります。</p>\n<h2>保存期間と部屋の有効期限</h2><p>ホスト以外が誰も参加していない部屋は、ホストが最後にいた時点から6時間で期限切れになります。誰かが参加した待機室や再戦用の待機室は24時間、進行中のゲームは72時間、終了したゲームは24時間の有効期限マーカーを使います。期限切れの部屋はホストが再接続した際に削除されます。定期的なサーバー削除はないため、ホストが戻らなければ残る場合があります。保守時に古い情報を削除する場合もあります。部屋の期限切れによって匿名認証アカウントが自動削除されるわけではありません。</p>\n<h2>サービス提供者とネットワーク情報</h2><p>本番サイトはGitHub Pagesでホストされています。オンラインプレイのデータはGoogle Firebaseで処理され、Realtime Databaseのリージョンはシンガポール（asia-southeast1）です。WebフォントはGoogle Fontsから提供されます。これらのサービスは、各自の方針に基づきIPアドレスなど必要なネットワーク情報を処理する場合があります。</p><p>当サイトは下記の自社ページ閲覧・クリック統計を利用します。広告トラッカーはなく、プレイヤー情報は販売しません。広告Cookieは設定しませんが、Firebaseやホスティング事業者が各方針に従い必要なブラウザ保存領域やCookieを利用する場合があります。</p>\n<h2>選択肢と連絡先</h2><p>名前の変更、退室、ゲーム内のメモの消去、ブラウザ設定でのサイトデータ削除ができます。ブラウザデータを消すとローカル鍵も失われ、進行中のゲームを復元できなくなる場合があります。退室してもゲーム履歴が必ず削除されるわけではありません。</p><p>プライバシーやセキュリティの問題は<a href=\"https://github.com/LorraineWong/avalon/security/advisories/new\" target=\"_blank\" rel=\"noopener noreferrer\">GitHubの非公開脆弱性報告</a>からご連絡ください。公開Issueに私的な部屋情報を載せないでください。サービスの変更に応じて本ポリシーを改定する場合があり、最終更新日が現在の版を示します。</p>",
@@ -3075,7 +3075,7 @@ window.AvalonLocales = {
         "개인정보 처리방침",
         "이용약관 및 안내",
         "아발론 · 온라인",
-        "무료 비공식 팬 프로젝트입니다. 정식 게임도 응원해 주세요."
+        "5~10명이 함께 즐기는 무료 팬메이드 아발론입니다. 정식 보드게임도 응원해 주세요."
       ],
       "policies": {
         "privacy": "<h1>개인정보 처리방침</h1><p>최종 업데이트: 2026년 11월 30일.</p><p>PlayAvalonNow는 Lorraine Wong이 관리하는 무료 비공식 팬 프로젝트입니다. 이 방침은 웹사이트와 멀티플레이 게임 제공에 사용하는 정보를 설명합니다. 이메일 주소나 실명을 제공할 필요가 없습니다.</p>\n<h2>게임 운영에 사용하는 정보</h2><p>Firebase 익명 인증은 임의 사용자 ID를 생성합니다. Realtime Database는 이 ID, 닉네임, 방 참가 및 접속 상태, 공개 게임 상태, 암호화된 역할과 행동 데이터를 처리합니다. 이 정보는 플레이어를 연결하고 게임을 동기화하는 데 사용됩니다. 게임용 닉네임을 사용하고 민감한 개인정보는 입력하지 마세요.</p>\n<h2>다른 플레이어가 볼 수 있는 정보</h2><p>같은 방의 플레이어는 닉네임, 접속 상태, 공개 게임 활동을 볼 수 있습니다. 비밀 역할과 행동은 수신 대상에 맞춰 암호화되지만 게임을 실행하는 방장의 브라우저는 신뢰한다는 전제입니다. 방장 기기 침해, 변조된 클라이언트 또는 화면 엿보기까지 보호하지는 못합니다.</p>\n<h2>브라우저에 저장되는 정보</h2><p>앱은 localStorage에 복호화 개인 키, 닉네임, 언어, 테마, 최근 방 코드, 개인 추리 메모를 저장합니다. 메모는 Firebase에 업로드하거나 방장과 공유하지 않습니다. 같은 브라우저를 사용하는 다른 사람이 볼 수는 있습니다. Firebase도 익명 로그인 유지를 위해 브라우저 저장 공간을 사용할 수 있습니다.</p>\n<h2>보관과 방 만료</h2><p>방장 외에 아무도 들어오지 않은 방은 방장이 마지막으로 있었던 때부터 6시간 뒤 만료됩니다. 누군가 들어온 대기실이나 재경기 대기실은 24시간, 진행 중인 게임은 72시간, 종료된 게임은 24시간의 만료 표시를 사용합니다. 만료된 방은 방장이 다시 연결할 때 삭제됩니다. 정기적인 서버 삭제 작업은 없으므로 방장이 돌아오지 않으면 남아 있을 수 있습니다. 유지보수 중 오래된 데이터를 삭제할 수도 있습니다. 방 만료가 익명 인증 계정의 자동 삭제를 뜻하지는 않습니다.</p>\n<h2>서비스 제공업체와 네트워크 정보</h2><p>정식 웹사이트는 GitHub Pages에서 호스팅됩니다. 멀티플레이 데이터는 Google Firebase에서 처리하며 Realtime Database 리전은 싱가포르(asia-southeast1)입니다. 웹 글꼴은 Google Fonts에서 제공합니다. 이 서비스들은 각자의 정책에 따라 IP 주소 등 필요한 네트워크 정보를 처리할 수 있습니다.</p><p>사이트는 아래 설명한 자체 페이지 조회·클릭 통계를 사용합니다. 광고 추적기가 없고 플레이어 데이터를 판매하지 않습니다. 광고 쿠키는 설정하지 않지만 Firebase와 호스팅 제공업체는 자체 정책에 따라 필요한 브라우저 저장 공간이나 쿠키를 사용할 수 있습니다.</p>\n<h2>선택권과 문의</h2><p>닉네임 변경, 방 나가기, 게임 내 개인 메모 삭제, 브라우저 설정에서 사이트 데이터 삭제가 가능합니다. 브라우저 데이터를 지우면 로컬 키도 사라져 기존 게임을 복구하지 못할 수 있습니다. 방에서 나가더라도 게임 기록이 반드시 지워지는 것은 아닙니다.</p><p>개인정보 또는 보안 문의는 <a href=\"https://github.com/LorraineWong/avalon/security/advisories/new\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub 비공개 취약점 보고</a>를 이용해 주세요. 공개 이슈에 비공개 방 정보를 넣지 마세요. 서비스 변경에 따라 이 방침을 수정할 수 있으며 최종 업데이트 날짜가 현재 버전을 나타냅니다.</p>",
@@ -3348,55 +3348,55 @@ window.AvalonLocales.guide = {
 (() => {
   const additions = {
     en: {
-      credits: 'Game design by Don Eskridge. Published by Indie Boards & Cards. PlayAvalonNow is an unofficial fan project, not affiliated with or endorsed by them.',
+      credits: 'The Resistance: Avalon is designed by Don Eskridge and published by Indie Boards & Cards. PlayAvalonNow is an unofficial fan project, not affiliated with or endorsed by them.',
       roleArtAlt: '{name} character illustration',
       artAlt: '{name} illustration',
       brandAlt: 'PlayAvalonNow logo'
     },
     zh: {
-      credits: '游戏设计：Don Eskridge。发行：Indie Boards & Cards。PlayAvalonNow 是非官方粉丝项目，与上述设计者和发行商无关联，也未获得其认可。',
+      credits: '《The Resistance: Avalon》由 Don Eskridge 设计、Indie Boards & Cards 发行。PlayAvalonNow 是非官方粉丝项目，与设计者和发行商无关联，也未获得其认可。',
       roleArtAlt: '{name}角色插画',
       artAlt: '{name}插画',
       brandAlt: 'PlayAvalonNow 标志'
     },
     'zh-TW': {
-      credits: '遊戲設計：Don Eskridge。發行：Indie Boards & Cards。PlayAvalonNow 是非官方粉絲專案，與上述設計者和發行商沒有關聯，也未獲得其認可。',
+      credits: '《The Resistance: Avalon》由 Don Eskridge 設計、Indie Boards & Cards 發行。PlayAvalonNow 是非官方粉絲專案，與設計者和發行商沒有關聯，也未獲得其認可。',
       roleArtAlt: '{name}角色插畫',
       artAlt: '{name}插畫',
       brandAlt: 'PlayAvalonNow 標誌'
     },
     ru: {
-      credits: 'Автор игры — Don Eskridge. Издатель — Indie Boards & Cards. PlayAvalonNow — неофициальный фанатский проект, не связанный с ними и не одобренный ими.',
+      credits: 'Автор The Resistance: Avalon — Don Eskridge, издатель — Indie Boards & Cards. PlayAvalonNow — неофициальный фанатский проект, не связанный с ними и не одобренный ими.',
       roleArtAlt: 'Иллюстрация персонажа: {name}',
       artAlt: 'Иллюстрация: {name}',
       brandAlt: 'Логотип PlayAvalonNow'
     },
     es: {
-      credits: 'Diseño del juego: Don Eskridge. Publicado por Indie Boards & Cards. PlayAvalonNow es un proyecto de fans no oficial, sin afiliación con ellos ni respaldo de su parte.',
+      credits: 'The Resistance: Avalon fue diseñado por Don Eskridge y publicado por Indie Boards & Cards. PlayAvalonNow es un proyecto de fans no oficial, sin afiliación con ellos ni respaldo de su parte.',
       roleArtAlt: 'Ilustración del personaje {name}',
       artAlt: 'Ilustración de {name}',
       brandAlt: 'Logotipo de PlayAvalonNow'
     },
     pt: {
-      credits: 'Design do jogo: Don Eskridge. Publicado pela Indie Boards & Cards. O PlayAvalonNow é um projeto de fãs não oficial, sem afiliação nem aprovação deles.',
+      credits: 'The Resistance: Avalon foi criado por Don Eskridge e publicado pela Indie Boards & Cards. O PlayAvalonNow é um projeto de fãs não oficial, sem afiliação nem aprovação deles.',
       roleArtAlt: 'Ilustração do personagem {name}',
       artAlt: 'Ilustração: {name}',
       brandAlt: 'Logotipo do PlayAvalonNow'
     },
     vi: {
-      credits: 'Thiết kế trò chơi: Don Eskridge. Phát hành: Indie Boards & Cards. PlayAvalonNow là dự án không chính thức của người hâm mộ, không liên kết với họ và không được họ chứng thực.',
+      credits: 'The Resistance: Avalon do Don Eskridge thiết kế và Indie Boards & Cards phát hành. PlayAvalonNow là dự án không chính thức của người hâm mộ, không liên kết với họ và không được họ chứng thực.',
       roleArtAlt: 'Hình minh họa nhân vật {name}',
       artAlt: 'Hình minh họa {name}',
       brandAlt: 'Biểu trưng PlayAvalonNow'
     },
     ja: {
-      credits: 'ゲームデザイン：Don Eskridge。発行：Indie Boards & Cards。PlayAvalonNow は非公式のファンプロジェクトであり、両者とは提携しておらず、承認も受けていません。',
+      credits: '『The Resistance: Avalon』のゲームデザインは Don Eskridge、発行は Indie Boards & Cards です。PlayAvalonNow は非公式のファンプロジェクトであり、両者とは提携しておらず、承認も受けていません。',
       roleArtAlt: '{name}のキャラクターイラスト',
       artAlt: '{name}のイラスト',
       brandAlt: 'PlayAvalonNow のロゴ'
     },
     ko: {
-      credits: '게임 디자인: Don Eskridge. 퍼블리셔: Indie Boards & Cards. PlayAvalonNow는 비공식 팬 프로젝트이며, 이들과 제휴하지 않았고 이들의 승인도 받지 않았습니다.',
+      credits: 'The Resistance: Avalon은 Don Eskridge가 디자인하고 Indie Boards & Cards가 발행했습니다. PlayAvalonNow는 비공식 팬 프로젝트이며, 이들과 제휴하지 않았고 승인도 받지 않았습니다.',
       roleArtAlt: '{name} 캐릭터 일러스트',
       artAlt: '{name} 일러스트',
       brandAlt: 'PlayAvalonNow 로고'
