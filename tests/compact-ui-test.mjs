@@ -19,7 +19,7 @@ match(css,/\.sheet\{position:fixed;left:0;right:0;bottom:0/,'open tools must bec
 match(js,/setProperty\('--dock-h'/,'page padding must follow the real height of the fixed action dock');
 
 // "Which one am I?" — marked on the round table and named in the identity bar.
-match(js,/p===ME\.pid\?'<b class="me-chip">'\+t\('meMark'\)/,'my own seat must carry a visible marker');
+match(js,/p===ME\.pid\?'<b class="me-chip">'\+esc\(context\.selfLabel\|\|t\('meMark'\)\)/,'my own seat must carry a visible marker');
 match(css,/\.seatp\.me:not\(\.picked\) \.pn\{/,'my own name plate needs a distinct style');
 match(js,/t\('youAre'\)\+' · '\+t\('seatNo', g\.order\.indexOf\(me\)\+1\)/,'the identity bar must state my seat number');
 

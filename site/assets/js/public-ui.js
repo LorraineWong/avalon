@@ -5,18 +5,24 @@
   const base=new URL(named?'../../':'../',location.href);
   const kind=named?({'how-to-play':'guide','privacy-policy':'privacy',terms:'legal',about:'support'}[named[1]]):path.includes('/support/')?'support':path.includes('/privacy/')?'privacy':path.includes('/unofficial-notice/')?'legal':'guide';
   const registry=window.AvalonLocales;
+  const tutorialPreview=new URL(location.href).searchParams.get('tutorial')==='1';
+  function localizedUrl(kind,next){
+    const url=new URL(AvalonShell.pagePath(kind,next)+location.hash,base);
+    if(tutorialPreview) url.searchParams.set('tutorial','1');
+    return url.href;
+  }
   const labels={zh:['首页','玩法指南','隐私政策','使用条款与声明'],en:['Home','How to play','Privacy Policy','Terms & Notices']};
   let saved; try { saved=JSON.parse(localStorage.getItem('lwav.lang')||'null'); } catch {}
   const languageRoute=named?.[2];
   let lang=languageRoute?registry.languages.find(x=>x.route===languageRoute).id:kind==='guide'?(registry.languages.find(x=>path.endsWith('/'+x.route+'/')||path.endsWith('/'+x.route+'/index.html'))?.id || 'en'):(registry.languages.some(x=>x.id===saved)?saved:'en');
-  if(!named){location.replace(new URL(AvalonShell.pagePath(kind,lang)+location.hash,base).href);return;}
+  if(!named){location.replace(localizedUrl(kind,lang));return;}
   function render(){
     const l=registry.packs[lang]?.shell || labels[lang];
     // A shared guide URL also establishes the language for linked public pages.
     try {localStorage.setItem('lwav.lang',JSON.stringify(lang));} catch {}
     const oldNav=document.querySelector('body>nav, body>.av-header');
     oldNav.outerHTML=AvalonShell.header(lang,base.href,kind);
-    document.querySelector('[data-site-language]').onchange=e=>{const next=e.target.value;try{localStorage.setItem('lwav.lang',JSON.stringify(next));}catch{}location.href=new URL(AvalonShell.pagePath(kind,next)+location.hash,base).href;};
+    document.querySelector('[data-site-language]').onchange=e=>{const next=e.target.value;try{localStorage.setItem('lwav.lang',JSON.stringify(next));}catch{}location.href=localizedUrl(kind,next);};
     if(kind==='support'){
       document.querySelector('main').innerHTML=window.AvalonProject.render(lang);
       document.querySelector('main').classList.add('project-page','document-page');
@@ -64,6 +70,15 @@
   }
   render();
   if(kind==='guide'){
+    if(tutorialPreview) (async()=>{
+      const {renderTutorialEntry,loadTutorialEntryStyles}=await import(new URL('assets/js/tutorial-entry.js?v=83',base).href);
+      await loadTutorialEntryStyles();
+      const target=new URL('./',base);target.searchParams.set('tutorial','1');target.searchParams.set('practice','1');target.searchParams.set('lang',lang);
+      const lead=document.querySelector('.guide-quick-start')||document.querySelector('main h1');
+      lead.insertAdjacentHTML('afterend',renderTutorialEntry(lang,target.href));
+      document.querySelector('.tutorial-entry').classList.add('guide-tutorial-entry');
+      window.dispatchEvent(new Event('resize'));
+    })().catch(error=>console.warn('Tutorial guide entry unavailable',error));
     const bar=document.querySelector('.guide-jump'), links=[...bar.querySelectorAll('.guide-sections a')];
     const sections=links.map(link=>document.querySelector(link.getAttribute('href')));
     let queued=false, active;

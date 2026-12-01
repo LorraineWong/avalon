@@ -1,0 +1,29 @@
+/* The entry sits before the nickname, with the same secondary-action weight. */
+.tutorial-entry{margin-bottom:16px}
+:root[data-theme] .tutorial-entry .tutorial-entry-button{display:flex;align-items:center;cursor:pointer;text-decoration:none;border:1px solid var(--border);border-radius:8px;font:600 14px/1.25 var(--av-font);width:100%;padding:12px;gap:12px;background:var(--surface);border-color:var(--border);color:var(--ink);text-align:left;justify-content:flex-start;white-space:normal}
+:root[data-theme] .tutorial-entry .tutorial-entry-button:hover{background:var(--surface-inset);border-color:var(--accent-border)}
+.tutorial-entry-art{display:block;flex:none;width:48px;aspect-ratio:3/4;overflow:hidden;border-radius:8px;border:1px solid var(--border-strong)}
+.tutorial-entry-portrait{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+/* Two existing role cards introduce Good and Evil without a new illustration. */
+.tutorial-entry-duo{position:relative;width:64px;height:64px;aspect-ratio:auto;border:0;border-radius:0;overflow:visible}
+.tutorial-entry-duo .tutorial-entry-portrait{position:absolute;width:32px;height:48px;border:1px solid;border-radius:6px;background:var(--surface)}
+.tutorial-entry-duo .tutorial-entry-good{left:0;top:0;border-color:var(--good-ink)}
+.tutorial-entry-duo .tutorial-entry-evil{right:0;bottom:0;border-color:var(--evil-ink)}
+.tutorial-entry-button>.tutorial-entry-copy{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere}
+.tutorial-entry-copy>b{font:600 15px/1.4 var(--sans)}
+.tutorial-entry-copy small{font:400 13px/1.5 var(--sans);color:var(--ink-muted)}
+.tutorial-entry-copy .tutorial-entry-duration{color:var(--accent);font-weight:600}
+.tutorial-entry-play{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent-wash);color:var(--accent);border:1px solid var(--accent-border)}
+
+
+.guide-tutorial-entry{max-width:480px;margin-bottom:20px}
+.tutorial-entry .ic{flex:none;width:1.15em;height:1.15em}
+.tutorial-entry-button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* On phones the Play marker shares the duration row, leaving the full text width
+   below it. Existing 32px controls and 12px gaps keep every line separated. */
+@media(max-width:420px){
+  .tutorial-entry-button{position:relative}
+  .tutorial-entry-play{position:absolute;top:12px;right:12px}
+  .tutorial-entry-copy .tutorial-entry-duration{display:flex;align-items:center;min-height:32px;padding-right:44px}
+}

@@ -21,7 +21,7 @@ window.AvalonTraffic = (() => {
       return localStorage.getItem('lwav.internal')==='1';
     }catch{return false;}
   }
-  const internal=internalDevice(),page=pageKind(path),enabled=!internal&&!!page&&hosts.includes(location.hostname)&&navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl;
+  const internal=internalDevice(),page=pageKind(path),enabled=new URL(location.href).searchParams.get('tutorial')!=='1'&&!internal&&!!page&&hosts.includes(location.hostname)&&navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl;
   let db=null,uid=null,timer=null,busy=false,pending={},dead=false,memorySession=null,retryAt=0,faults={},faultBudget=5;
   const deferred={};
   function day(at=Date.now()){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'}).format(at);}
@@ -95,7 +95,7 @@ window.AvalonTraffic = (() => {
   async function bootContent(){
     if(!enabled||page==='home')return;
     try{
-      for(const file of ['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=76','assets/js/app-check.js?v=76'])await load(file);
+      for(const file of ['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=83','assets/js/app-check.js?v=83'])await load(file);
       firebase.initializeApp(window.AvalonFirebase);window.AvalonAppCheck.activate(firebase);
       const auth=firebase.auth(),cred=auth.currentUser?null:await auth.signInAnonymously();bind(firebase.database(),(auth.currentUser||cred.user).uid);
     }catch{} // Public content remains usable when reporting services are blocked.

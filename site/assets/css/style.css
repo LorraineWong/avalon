@@ -842,3 +842,57 @@ button.me-id:hover,button.me-role:hover,button.me-id:focus-visible,button.me-rol
 .roletiles .rt>span:last-child>:is(b,span){display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;flex:none;-webkit-line-clamp:2}
 :root[data-theme] #app .roletiles .rt>span:last-child>b{font-size:13px;line-height:18px;margin-bottom:3px;hyphens:auto}
 :root[data-theme] #app .roletiles .rt>span:last-child>span{font-size:12px;line-height:17px}
+
+/* Keep the revealed quest-card face visible when flip animation is disabled. */
+@media (prefers-reduced-motion:reduce){.qcard{transform:rotateY(180deg)}}
+/* Keep the card back out of the revealed face, including WebKit compositing. */
+.rolecard.flip .back{visibility:hidden}
+.rolecard .back>*{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+
+/* Revealed portraits follow public role knowledge, never hidden allegiances. */
+.role-avatar{position:relative;background:var(--surface-raised)}
+.seat-role-art,.revealed-role-art{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:inherit}
+.seat-role-art{position:absolute;inset:0}
+.endroles>div{align-items:center;justify-content:flex-start;gap:12px}
+.end-role-art{flex:none;width:48px;aspect-ratio:3/4;object-fit:cover;object-position:50% 18%;border-radius:6px}
+.end-role-copy{display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere}
+.end-role-copy small{font:400 13px/1.5 var(--sans)}
+
+/* One current-step surface, followed by the actual game components. */
+.tutorial-toolbar,.tutorial-step-heading{display:flex;align-items:center;gap:12px}
+.tutorial-toolbar{justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+#tutorial .tutorial-toolbar .btn{min-height:44px}
+.tutorial-step h2{margin:0}
+.tutorial-step p{margin:12px 0}
+.tutorial-step .progress{margin:12px 0}
+.tutorial-layout{margin-top:16px}
+.tutorial-single{display:block;max-width:500px;margin:16px auto 0}
+.tutorial-card:has(.tutorial-single){max-width:640px;margin:auto}
+#tutorial .tutorial-action{min-width:0}
+#tutorial .tutorial-action>.act{padding:0;border:0;box-shadow:none;background:none}
+#tutorial .tutorial-action>.act::after{display:none}
+#tutorial .tutorial-action>.act>h2,#tutorial .tutorial-action>h2{display:none}
+#tutorial .tutorial-action>.lead{display:none}
+#tutorial .tutorial-action.night-sheet{width:auto;padding:0}
+#tutorial .tutorial-action .row,.tutorial-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.tutorial-actions .btn{flex:1;min-height:48px;white-space:normal}
+#tutorial .tutorial-confirm{width:100%;padding:16px;background:var(--surface-inset);color:var(--ink);border:1px solid var(--border);box-shadow:none}
+#tutorial .tutorial-confirm h3{margin:0;font:600 16px/1.5 var(--sans);color:var(--ink)}
+.tutorial-context{color:var(--ink-muted);font-size:13px}
+.tutorial-context summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--accent);text-decoration:underline}
+.tutorial-utilities{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+#tutorial .tutorial-perspective{display:inline-flex;gap:6px;margin:12px 0 0}
+@media(max-width:900px){
+  .tutorial-layout{grid-template-columns:minmax(0,1fr)}
+  #tutorial .game-table>.card{margin-bottom:0}
+  .tutorial-actions{flex-direction:column}
+}
+@media(max-width:420px){.endroles{grid-template-columns:minmax(0,1fr)}}
+
+#tutorial .tutorial-action .vlist{grid-template-columns:minmax(0,1fr)}
+#tutorial .tutorial-action:has(.cards)>p.muted{display:none}
+/* Keep the five-player table at the normal phone width inside the teaching card. */
+@media(max-width:900px){
+  #tutorial .game-table{margin-inline:-16px}
+  #tutorial .seatp.pick{min-width:44px;min-height:44px}
+}

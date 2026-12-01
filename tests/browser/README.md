@@ -56,3 +56,19 @@ per-player countries and prevents hosts from reading/spoofing another player's
 country entry. `tests/emulator/rooms.cjs` checks room rules on the emulator:
 the game-start update, fixed and seat-bound secret keys, payload size caps,
 ownership and cleanup.
+
+- `tutorial.cjs`: opted-in local onboarding, all nine languages, both themes,
+  phone/desktop journeys, pivotal rejection and next leader, waiting outside the
+  team, both assassination outcomes, replay/exit, offline practice from a fresh
+  cache after loading the entry, reduced motion, keyboard and language switching.
+  It uses only the fake-backend UI preview, blocks external requests, and writes
+  screenshots to an ignored local directory (`TUTORIAL_SCREENSHOTS` overrides it).
+
+- `guide-tutorial.cjs`: all nine guide languages, both themes and phone/desktop
+  layouts; opt-out pages fetch no tutorial assets; opted-in links preserve the
+  language and start practice directly in a fake-backend homepage. Includes Exit,
+  language switching and the preview link back to the guide.
+
+- `entry-copy.cjs`: nine languages, both themes, 320/390/1440px, and homepage/guide
+  entry cards (108 cases). Checks text/art/play separation, full text visibility,
+  preserved type sizes, keyboard launch, and localized practice links.
