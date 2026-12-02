@@ -201,5 +201,24 @@ window.AvalonAdminModel = (() => {
     for(const r of rows){const key=r.version+'|'+r.kind+'|'+r.screen,n=Number(r.count)||0,g=groups[key]||(groups[key]={version:r.version,kind:r.kind,screen:r.screen,count:0,last:0});g.count+=n;g.last=Math.max(g.last,r.updatedAt||0);total+=n;}
     return {total,groups:Object.values(groups).sort((a,b)=>b.count-a.count)};
   }
-  return {players,hourCountry,quantile,day,range,between,previous,setZone,zone:()=>ZONE,home:HOME,utcLabel,visitDay,report,traffic,errors,audience,origins,tables,roomFunnel,combo};
+  // Rejected proposals per quest from a game's public phases. A proposal counts as rejected
+  // when another one follows on the same quest, or when its vote is the last phase of an
+  // ended game before that quest was played: the fifth rejection ends the game.
+  function rejections(events,ended=false){
+    const rows=Object.values(events||{}).filter(e=>e&&e.at>0).sort((a,b)=>a.at-b.at),quests=new Map();
+    for(const e of rows){
+      if(e.phase==='end'||e.phase==='assassin')continue;
+      const key=Number(e.quest)||0,q=quests.get(key)||{attempts:0,rejected:0,played:false,fifth:false};
+      if(e.phase==='propose'||e.phase==='vote')q.attempts=Math.max(q.attempts,Number(e.attempt)||1);
+      if(e.phase==='quest'||e.phase==='excalibur')q.played=true;
+      quests.set(key,q);
+    }
+    const done=ended||rows.at(-1)?.phase==='end',last=rows.filter(e=>e.phase!=='end').at(-1);
+    for(const [key,q] of quests){
+      q.fifth=done&&!q.played&&q.attempts>=5&&last?.phase==='vote'&&(Number(last.quest)||0)===key;
+      q.rejected=Math.max(0,q.attempts-1)+(q.fifth?1:0);
+    }
+    return quests;
+  }
+  return {players,rejections,hourCountry,quantile,day,range,between,previous,setZone,zone:()=>ZONE,home:HOME,utcLabel,visitDay,report,traffic,errors,audience,origins,tables,roomFunnel,combo};
 })();
