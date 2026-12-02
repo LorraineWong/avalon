@@ -11,14 +11,15 @@ try{
   const homes={zh:'zh-cn','zh-TW':'zh-tw',ru:'ru',es:'es',pt:'pt',vi:'vi',ja:'ja',ko:'ko'};
   const html=route=>read(route.startsWith('?lang=')?'_home/'+homes[route.slice(6)]+'/index.html':route+'index.html').toString();
   const version=read('service-worker.js').toString().match(/avalon-shell-v(\d+)/)[1];
-  const home=html(''),title='Play Avalon Online with Friends | PlayAvalonNow';
+  const home=html(''),title='Avalon Online Free – Play The Resistance: Avalon with Friends';
   for(const file of readdirSync(path.join(out,'dev')).filter(name=>name.endsWith('.html'))){
     const meta=elements(read('dev/'+file).toString(),'meta');
     assert.ok(meta.some(tag=>tag.name==='robots'&&tag.content.split(/[\s,]+/).includes('noindex')),'development page must not be indexed: '+file);
   }
   assert.ok(home.includes('<title>'+title+'</title>'));
-  assert.ok(home.includes('at one table or on your own voice call'),'home explains that discussion happens in person or on a call');
-  const description='Play Avalon with 5–10 players at one table or on your own voice call. Phones deal hidden roles and run votes and Quests. Free, no signup or download.';
+  assert.ok(home.includes('Play at the table or on a call'),'home explains that discussion happens in person or on a call');
+  const description='Free online Avalon for 5–10 players. Open a room, friends scan a QR code and join on their phones. No signup, no download, no ads. Play at the table or on a call.';
+  assert.ok(title.length<=65,'English title stays close to one search result line');
   for(const field of ['description','og:description','twitter:description'])assert.equal(elements(home,'meta').find(m=>m.name===field||m.property===field)?.content,description,'home '+field);
   assert.ok(!home.includes('5–10 friends'),'player count includes the host');
   assert.match(home,/<p id="startup-status"[^>]*role="status">Loading game…<\/p>/);
