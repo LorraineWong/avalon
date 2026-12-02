@@ -23,3 +23,20 @@ console.log('Reporting: Malaysia day boundaries, cohorts, missing durations, med
 
 const hostile=report({a:{...games.a,modules:'__proto__,constructor,lady,lady,unknown',version:'__proto__'}},{},p);
 assert.deepEqual(Object.keys(hostile.modules),['lady']);assert.equal(hostile.modules.lady.games,1);assert.equal(hostile.versions.__proto__,1);assert.equal(({}).games,undefined);
+
+// Rejected proposals: the fifth rejection ends the game with no later proposal to reveal it.
+{
+  const {rejections}=c.window.AvalonAdminModel;let at=0;
+  const seq=steps=>{at=0;return steps.map(([phase,quest,attempt])=>({phase,quest,attempt,at:at+=60000}));};
+  const total=m=>[...m.values()].reduce((n,q)=>n+q.rejected,0);
+  const fiveOut=seq([['propose',0,1],['vote',0,1],['quest',0,1],['propose',1,1],['vote',1,1],['propose',1,2],['vote',1,2],['quest',1,2],
+    ['propose',2,1],['vote',2,1],['propose',2,2],['vote',2,2],['propose',2,3],['vote',2,3],['propose',2,4],['vote',2,4],['propose',2,5],['vote',2,5],['end',2,5]]);
+  const r=rejections(fiveOut);
+  assert.equal(r.get(1).rejected,1);assert.equal(r.get(2).rejected,5,'the closing fifth vote is a rejection');assert.equal(r.get(2).fifth,true);assert.equal(total(r),6);
+  assert.equal(rejections(fiveOut.slice(0,-1)).get(2).rejected,4,'a fifth vote still open is not yet rejected');
+  assert.equal(rejections(fiveOut.slice(0,-1),true).get(2).rejected,5,'a missing end event falls back to the game status');
+  const approvedFifth=seq([['propose',0,1],['vote',0,1],['propose',0,2],['vote',0,2],['propose',0,3],['vote',0,3],['propose',0,4],['vote',0,4],['propose',0,5],['vote',0,5],['quest',0,5],['propose',1,1],['vote',1,1],['quest',1,1],['assassin',2,1],['end',2,1]]);
+  assert.equal(total(rejections(approvedFifth)),4,'an approved fifth proposal is not rejected');
+  const ladyBefore=seq([['quest',1,1],['lady',2,1],['propose',2,1],['vote',2,1],['propose',2,2],['vote',2,2],['propose',2,3],['vote',2,3],['propose',2,4],['vote',2,4],['propose',2,5],['vote',2,5],['end',2,5]]);
+  assert.equal(rejections(ladyBefore).get(2).rejected,5,'the Lady of the Lake before the proposals does not count as playing the quest');
+}
