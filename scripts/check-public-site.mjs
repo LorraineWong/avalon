@@ -44,7 +44,7 @@ function pageCheck(route,html,headers,version){
   requireCheck(icons.every(l=>{const u=new URL(l.href,origin+route);return u.origin===new URL(origin).origin&&!u.search&&!u.hash;}),'icon URLs must be stable');
   for(const size of [48,96,192])requireCheck(icons.some(l=>l.type==='image/png'&&l.sizes===size+'x'+size&&new URL(l.href,origin+route).href===origin+'assets/favicon-'+size+'.png'),'PNG icon size missing: '+size);
   if(!route){
-    requireCheck(get('description')==='Play Avalon with 5–10 players at one table or on your own voice call. Phones deal hidden roles and run votes and Quests. Free, no signup or download.','home player-count wording differs');
+    requireCheck(get('description')==='Free online Avalon for 5–10 players. Open a room, friends scan a QR code and join on their phones. No signup, no download, no ads. Play at the table or on a call.','home player-count wording differs');
     const data=[...html.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
     const game=data.find(d=>d['@type']==='VideoGame'),site=data.find(d=>d['@type']==='WebSite');
     requireCheck(site?.name==='PlayAvalonNow'&&site.url===origin&&game?.url===origin&&game.isAccessibleForFree===true&&game.numberOfPlayers?.minValue===5&&game.numberOfPlayers?.maxValue===10&&game.inLanguage?.length===9,'structured data differs');

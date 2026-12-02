@@ -21,7 +21,7 @@ try{
   const expected=[...registry.languages.map(l=>[l.tag,urlFor(l.id)]),['x-default',origin]].sort().join('\n');
   for(const {id,tag,route} of registry.languages){
     const html=id==='en'?read('index.html'):read('_home/'+route+'/index.html'),meta=elements(html,'meta'),links=elements(html,'link');
-    const title=(id==='en'?'Play Avalon Online with Friends':registry.packs[id].extra.pageTitle)+' | PlayAvalonNow';
+    const title=id==='en'?registry.packs.en.extra.pageTitle:registry.packs[id].extra.pageTitle+' | PlayAvalonNow';
     assert.ok(html.includes('<html lang="'+tag+'"'),id+' html lang');
     assert.ok(html.includes('<title>'+title.replaceAll('&','&amp;')+'</title>'),id+' title');
     for(const field of ['description','og:description','twitter:description'])assert.equal(meta.find(m=>m.name===field||m.property===field)?.content,copy[id].home.description,id+' '+field);
