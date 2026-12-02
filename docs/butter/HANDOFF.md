@@ -3,11 +3,13 @@
 > 给下一个接手的 AI 看。每次收工前都要更新整页，不要只往后面追加。
 > 不能公开的注意事项写在私有仓库 `avalon-ops/docs/butter/STATUS.md`，这里只写一句"见私有 STATUS"。
 
-- **更新时间**：2026-12-02
+- **更新时间**：2026-12-03
 - **上一次用的 AI 工具**：Claude Code
 - **正式网站版本**：v92
 
 ## 上次停在哪
+2026-12-03（Claude Code）：只读复盘后台的新对局，没有改网站、数据库或玩家房间。结论和建议见私有 STATUS 与 IDEAS。确认一个后台显示问题（只影响后台）：`site/assets/js/admin.js` 的 `timelineHTML` 把每轮任务的最后一次提名都当成通过，所以因连续五次否决结束的对局会少算一次否决。还没修。
+
 v92 已上线（PR #84，负责人同意后合并）：改了九种语言首页在搜索结果里显示的标题和描述（title、description，以及分享卡片用的 og/twitter 同款文字）。负责人选定了方案，理由和对比见私有 STATUS / DECISIONS。
 - 负责人要求标题第一个词放 Avalon，越南语标题也改成 Avalon 开头。
 - 英文标题：`Avalon Online Free – Play The Resistance: Avalon with Friends`（英文不再带 "| PlayAvalonNow" 后缀，其他语言仍带）。
