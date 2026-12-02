@@ -1067,7 +1067,7 @@ function updateView(element,html){
 
 function render(){
   const app=$('#app'); if(!app) return;
-  document.title=LANG==='en'?'Play Avalon Online Free – The Resistance: Avalon with Friends':((LOCALES?extra('pageTitle'):(LANG==='zh'?'阿瓦隆在线玩｜免费、无需注册、5–10 人好友房':'PlayAvalonNow | Free 5–10 Player Social Deduction Game'))+' | PlayAvalonNow');
+  document.title=LANG==='en'?'Avalon Online Free – Play The Resistance: Avalon with Friends':((LOCALES?extra('pageTitle'):(LANG==='zh'?'阿瓦隆在线玩｜免费、无需注册、5–10 人好友房':'PlayAvalonNow | Free 5–10 Player Social Deduction Game'))+' | PlayAvalonNow');
   document.documentElement.lang=languageTag(LANG);
   if(tutorial?.active && !S.code){ tutorial.render(); return; }
   const gameActive=!!(S.code && S.game && S.game.status!=='lobby');

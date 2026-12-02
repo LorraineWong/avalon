@@ -11,7 +11,7 @@ try{
   const homes={zh:'zh-cn','zh-TW':'zh-tw',ru:'ru',es:'es',pt:'pt',vi:'vi',ja:'ja',ko:'ko'};
   const html=route=>read(route.startsWith('?lang=')?'_home/'+homes[route.slice(6)]+'/index.html':route+'index.html').toString();
   const version=read('service-worker.js').toString().match(/avalon-shell-v(\d+)/)[1];
-  const home=html(''),title='Play Avalon Online Free – The Resistance: Avalon with Friends';
+  const home=html(''),title='Avalon Online Free – Play The Resistance: Avalon with Friends';
   for(const file of readdirSync(path.join(out,'dev')).filter(name=>name.endsWith('.html'))){
     const meta=elements(read('dev/'+file).toString(),'meta');
     assert.ok(meta.some(tag=>tag.name==='robots'&&tag.content.split(/[\s,]+/).includes('noindex')),'development page must not be indexed: '+file);

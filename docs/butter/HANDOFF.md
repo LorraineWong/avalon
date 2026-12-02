@@ -9,7 +9,7 @@
 
 ## 上次停在哪
 v92：改了九种语言首页在搜索结果里显示的标题和描述（title、description，以及分享卡片用的 og/twitter 同款文字）。负责人选定了方案，理由和对比见私有 STATUS / DECISIONS。
-- 英文标题：`Play Avalon Online Free – The Resistance: Avalon with Friends`（英文不再带 "| PlayAvalonNow" 后缀，其他语言仍带）。
+- 英文标题：`Avalon Online Free – Play The Resistance: Avalon with Friends`（英文不再带 "| PlayAvalonNow" 后缀，其他语言仍带）。
 - 改动的文件：`site/index.html`、`site/language/locales.js`（各语言 `pageTitle`）、`site/language/seo-copy.json`（各语言 `home.description`）、`site/assets/js/app.js`（英文标签页标题）、`scripts/check-public-site.mjs`（每天的线上检查要对上新描述）、两个测试文件，以及全站版本号 v91 → v92。
 - 首页结构化数据（WebSite）加了别名 `Play Avalon Now`。
 - 离线测试 78 项全部通过；本地浏览器确认中文、英文标签页标题正确，首页正常显示。
