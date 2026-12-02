@@ -1,7 +1,7 @@
 {
   "en": {
     "home": {
-      "description": "Play Avalon with 5–10 players at one table or on your own voice call. Phones deal hidden roles and run votes and Quests. Free, no signup or download."
+      "description": "Free online Avalon for 5–10 players. Open a room, friends scan a QR code and join on their phones. No signup, no download, no ads. Play at the table or on a call."
     },
     "guide": {
       "title": "How to Play Avalon: Rules, Roles & 5–10 Players",
@@ -26,7 +26,7 @@
   },
   "zh": {
     "home": {
-      "description": "和 5–10 位朋友玩阿瓦隆，可以同桌面对面，也可以在你们自己的语音通话里玩。手机发放秘密身份，负责投票和任务。免费，无需注册或下载。"
+      "description": "免费在线玩阿瓦隆，5–10 人。开个房间，朋友扫二维码就能用手机加入。无需注册、无需下载、没有广告。同桌面对面或语音通话都能玩。"
     },
     "guide": {
       "title": "阿瓦隆玩法指南：规则、角色与 5–10 人配置",
@@ -51,7 +51,7 @@
   },
   "zh-TW": {
     "home": {
-      "description": "和 5–10 位朋友玩阿瓦隆，可以同桌面對面，也可以在你們自己的語音通話裡玩。手機發放秘密身分，負責投票和任務。免費，無需註冊或下載。"
+      "description": "免費線上玩阿瓦隆，5–10 人。開個房間，朋友掃 QR code 就能用手機加入。無需註冊、無需下載、沒有廣告。同桌面對面或語音通話都能玩。"
     },
     "guide": {
       "title": "阿瓦隆玩法指南：規則、角色與 5–10 人配置",
@@ -76,7 +76,7 @@
   },
   "ru": {
     "home": {
-      "description": "Играйте в «Авалон» компанией из 5–10 человек за одним столом или в своём голосовом звонке. Телефоны раздают тайные роли, проводят голосования и миссии. Бесплатно, без регистрации и загрузки."
+      "description": "Бесплатный «Авалон» онлайн для 5–10 игроков. Создайте комнату — друзья сканируют QR-код и входят с телефона. Без регистрации, загрузки и рекламы. За одним столом или по звонку."
     },
     "guide": {
       "title": "Как играть в «Авалон»: правила, роли и состав на 5–10 игроков",
@@ -101,7 +101,7 @@
   },
   "es": {
     "home": {
-      "description": "Juega a Avalon con 5–10 personas en la misma mesa o en vuestra propia llamada. Los móviles reparten los roles secretos y llevan las votaciones y misiones. Gratis, sin registro ni descargas."
+      "description": "Avalon online gratis para 5–10 jugadores. Crea una sala y tus amigos se unen desde el móvil escaneando un código QR. Sin registro, sin descargas, sin anuncios. En la misma mesa o por llamada."
     },
     "guide": {
       "title": "Cómo jugar a Avalon (juego de mesa): reglas, roles y 5–10 jugadores",
@@ -126,7 +126,7 @@
   },
   "pt": {
     "home": {
-      "description": "Jogue Avalon com 5–10 pessoas na mesma mesa ou na sua própria chamada. Os celulares distribuem os papéis secretos e cuidam das votações e missões. Grátis, sem cadastro nem downloads."
+      "description": "Avalon online grátis para 5–10 jogadores. Crie uma sala e seus amigos entram pelo celular lendo um QR code. Sem cadastro, sem download, sem anúncios. Na mesma mesa ou por chamada."
     },
     "guide": {
       "title": "Como jogar Avalon: regras, papéis e 5–10 jogadores",
@@ -151,7 +151,7 @@
   },
   "vi": {
     "home": {
-      "description": "Chơi Avalon cùng 5–10 người tại cùng một bàn hoặc qua cuộc gọi thoại của nhóm. Điện thoại chia vai bí mật, điều khiển bỏ phiếu và nhiệm vụ. Miễn phí, không cần đăng ký hay tải về."
+      "description": "Chơi Avalon online miễn phí cho 5–10 người. Tạo phòng, bạn bè quét mã QR để vào bằng điện thoại. Không cần đăng ký, không tải về, không quảng cáo. Chơi cùng bàn hoặc qua cuộc gọi."
     },
     "guide": {
       "title": "Cách chơi Avalon: luật, vai trò và đội hình 5–10 người",
@@ -176,7 +176,7 @@
   },
   "ja": {
     "home": {
-      "description": "5〜10人でアヴァロンを遊べます。同じテーブルでも、いつもの通話でもOK。役職の配布、投票、クエストはスマホで進行します。無料、登録もダウンロードも不要です。"
+      "description": "5〜10人で遊べる無料のオンライン版アヴァロン。部屋を作れば、友だちはQRコードを読み取ってスマホで参加。登録・ダウンロード不要、広告なし。同じテーブルでも通話でもOK。"
     },
     "guide": {
       "title": "アヴァロンの遊び方｜ルール・役職・5〜10人の構成",
@@ -201,7 +201,7 @@
   },
   "ko": {
     "home": {
-      "description": "5–10명이 한자리에서, 또는 각자의 음성 통화로 아발론을 즐기세요. 비밀 역할 배정과 투표, 원정은 휴대폰이 진행합니다. 무료이며 가입이나 다운로드가 필요 없습니다."
+      "description": "5–10명이 즐기는 무료 온라인 아발론. 방을 만들면 친구들은 QR 코드를 스캔해 휴대폰으로 참여합니다. 가입·다운로드 없음, 광고 없음. 한자리에서도, 통화로도 OK."
     },
     "guide": {
       "title": "아발론 게임 방법｜규칙·역할·5–10인 구성",
