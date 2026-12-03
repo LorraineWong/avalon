@@ -69,7 +69,7 @@ assert.equal(done(OWNER,{admin:true},true),true);assert.equal(done(OWNER,{admin:
 function client({lang='zh',storage={},width=390,ua='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'}={}){
   const store=new Map(Object.entries(storage)),listeners={},events=[];
   const window={dispatchEvent:e=>events.push(e.type)};
-  const context={window,document:{currentScript:{src:'https://playavalonnow.com/assets/js/feedback.js?v=98'},documentElement:{lang},addEventListener:(n,f)=>{listeners[n]=f;}},
+  const context={window,document:{currentScript:{src:'https://playavalonnow.com/assets/js/feedback.js?v=99'},documentElement:{lang},addEventListener:(n,f)=>{listeners[n]=f;}},
     localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v))},navigator:{userAgent:ua,maxTouchPoints:5},innerWidth:width,CustomEvent:class{constructor(type){this.type=type;}},URL,Date,setTimeout,Promise};
   vm.createContext(context);
   vm.runInContext(read('site/language/feedback-copy.js'),context);
