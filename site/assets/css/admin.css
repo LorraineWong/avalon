@@ -81,7 +81,8 @@
 .operator .table-head code{font-size:15px;font-weight:600}
 .operator .table-head .pill.recovered{margin-left:0}
 .operator .pill.shared{color:var(--accent);background:var(--accent-wash);white-space:normal;overflow-wrap:anywhere;max-width:100%;line-height:1.45}
-.operator .shared-note{margin:-4px 0 18px}
+.operator .detail-grid:has(+.shared-note){padding-bottom:12px;border-bottom:0}
+.operator .shared-note{margin:0 0 24px}
 .operator .table-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:11px;color:var(--ink-muted)}
 .operator .table-stats>span{display:grid;gap:2px}
 .operator .table-stats b{font-size:16px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
