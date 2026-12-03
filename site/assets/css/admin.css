@@ -80,7 +80,7 @@
 .operator .table-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:12px;color:var(--ink-muted)}
 .operator .table-head code{font-size:15px;font-weight:600}
 .operator .table-head .pill.recovered{margin-left:0}
-.operator .pill.shared{color:var(--accent);background:var(--accent-wash)}
+.operator .pill.shared{color:var(--accent);background:var(--accent-wash);white-space:normal;overflow-wrap:anywhere;max-width:100%;line-height:1.45}
 .operator .shared-note{margin:-4px 0 18px}
 .operator .table-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:11px;color:var(--ink-muted)}
 .operator .table-stats>span{display:grid;gap:2px}

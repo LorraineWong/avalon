@@ -288,7 +288,10 @@
   function winStrip(games){return '<span class="win-strip" aria-hidden="true">'+games.map(g=>'<i class="'+(g.status!=='end'?'open':g.winner==='good'?'good':g.winner==='evil'?'evil':'open')+'"></i>').join('')+'</span>';}
   function span(r){const a=date(r.first),b=new Intl.DateTimeFormat(lang,{timeZone:M.zone(),hour:'2-digit',minute:'2-digit',hour12:false}).format(r.last);return a+' – '+b;}
   // Players at this table who also played another loaded table (same anonymous browser).
-  function sharedPill(r){const s=lastShared.get(r.key);return s?.players?'<span class="pill shared" title="'+esc(s.tables.map(o=>o.code).join(' · '))+'">'+esc(t('sharedPill').replace('{0}',num(s.players)))+'</span>':'';}
+  // Names the other tables directly: "Same players: EK76B · 4", at most two, then "+N tables".
+  function sharedPill(r){const s=lastShared.get(r.key);if(!s?.tables.length)return '';
+    const shown=s.tables.slice(0,2).map(o=>t('sharedItem').replace('{0}',o.code).replace('{1}',num(o.count))),more=s.tables.length-shown.length;
+    return '<span class="pill shared" title="'+esc(s.tables.map(o=>o.code).join(' · '))+'">'+esc(t('sharedLabel')+t('sharedColon')+shown.join(t('sharedJoin'))+(more?t('sharedJoin')+t('sharedMore').replace('{0}',num(more)):''))+'</span>';}
   function sharedText(r){const s=lastShared.get(r.key);return s?.tables.length?s.tables.map(o=>t('sharedItem').replace('{0}',o.code+' '+date(o.first)).replace('{1}',num(o.count))).join(' / '):t('sharedNone');}
   function tableCard(r){
     return '<button class="table-card" data-table="'+esc(r.key)+'" data-players="'+esc(r.players)+'"><span class="table-head"><code>'+esc(r.code)+'</code><span>'+esc(span(r))+'</span>'+(r.recovered?'<span class="pill recovered">'+esc(t('recovered'))+'</span>':'')+sharedPill(r)+'</span>'
