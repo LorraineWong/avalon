@@ -76,7 +76,7 @@
 :root[data-theme] main.wrap.document-page .project-support-simple p{font-size:14px;line-height:1.75}
 :root[data-theme] main.wrap.document-page .project-support-simple .project-small{font-size:13px;line-height:1.7}
 :root[data-theme] main.wrap.document-page .support-action{margin:16px 0}
-:root[data-theme] main.wrap.document-page .support-action :is(a,button){display:flex;justify-content:center;width:100%;min-height:44px;box-sizing:border-box;font-size:14px}
+:root[data-theme] main.wrap.document-page .support-action :is(a,button){display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:44px;box-sizing:border-box;font-size:14px}
 
 /* Policy documents: a narrow navigation rail and an uninterrupted reading column. */
 :root[data-theme] main.wrap.document-page .policy-layout{
