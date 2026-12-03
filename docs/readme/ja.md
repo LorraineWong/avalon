@@ -57,4 +57,4 @@ UI、遊び方、READMEは上部リンクの9言語に対応しています。�
 
 友だちとのゲームを手軽に企画できるよう、Lorraine Wongが制作・保守しています。開発には主にClaude CodeとOpenAI Codexを使用し、サイト画像はGPTで生成しました。公式カード画像は使っておらず、AIの利用は提供元の推薦を意味しません。
 
-[連絡先](mailto:hello@playavalonnow.com) · [プロジェクトと支援](https://playavalonnow.com/about/ja/) · [任意の支援](https://ko-fi.com/lorrainewong) · 支援によって機能やゲーム上の優遇が追加されることはありません。
+[連絡先](mailto:hello@playavalonnow.com) · [プロジェクトと支援](https://playavalonnow.com/about/ja/) · [任意の支援](https://paypal.me/lorrainewongss) · 支援によって機能やゲーム上の優遇が追加されることはありません。

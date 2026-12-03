@@ -57,4 +57,4 @@ python3 -m http.server 4173 --directory dist
 
 친구들과 더 쉽게 게임을 준비하도록 Lorraine Wong이 제작하고 유지보수합니다. 개발에는 주로 Claude Code와 OpenAI Codex를 사용했으며 사이트 이미지는 GPT로 생성했습니다. 공식 카드 이미지는 사용하지 않고, AI 도구 사용이 제공사의 승인을 뜻하지 않습니다.
 
-[연락처](mailto:hello@playavalonnow.com) · [소개 및 후원](https://playavalonnow.com/about/ko/) · [자율 후원](https://ko-fi.com/lorrainewong) · 후원으로 기능이나 게임상 이점을 얻을 수 없습니다.
+[연락처](mailto:hello@playavalonnow.com) · [소개 및 후원](https://playavalonnow.com/about/ko/) · [자율 후원](https://paypal.me/lorrainewongss) · 후원으로 기능이나 게임상 이점을 얻을 수 없습니다.

@@ -14,6 +14,8 @@
   M.setZone(zoneChoice==='device'?deviceZone:M.home);
   let period=M.range(7),history={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState(),errors:pageState()};
   function pageState(){return {items:{},cursor:null,more:false,pages:0};}
+  let feedback=feedbackState();
+  function feedbackState(){return {items:{},done:{},ready:false,unavailable:false};}
   const paths={
     growth:'<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7Z"/><path d="M12 14c0-3-2-5-7-5 0 3 2 5 7 5Z"/>',
     globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
@@ -32,6 +34,7 @@
     check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
     warn:'<path d="m12 3 10 18H2Z"/><path d="M12 9v5M12 17h.01"/>',
     settings:'<path d="M3 7h18M3 17h18"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>',
+    message:'<path d="M4 5h16v11H8l-4 4Z"/><path d="M8 9h8M8 12h5"/>',
     lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>'
   };
   const icon=name=>'<svg class="op-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(paths[name]||paths.analysis)+'</svg>';
@@ -134,7 +137,7 @@
     document.querySelectorAll('[data-pane]').forEach(el=>{if(el.dataset.pane===pane)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
     document.querySelectorAll('[data-panel]').forEach(el=>el.hidden=el.dataset.panel!==pane);
     // Live rooms ignore the date range, so the date controls are hidden there.
-    $('toolbar').hidden=pane==='rooms';$('coverage-row').hidden=pane==='rooms';
+    $('toolbar').hidden=pane==='rooms'||pane==='feedback';$('coverage-row').hidden=pane==='rooms'||pane==='feedback';renderFeedback();
     // Date fields appear only for a custom range; presets need one control.
     $('toolbar').classList.toggle('custom',$('range').value==='custom');
     const zoneName=z=>z===M.home?t('zoneMalaysia'):z.replace(/_/g,' ');
@@ -347,10 +350,42 @@
     const text=left<3600000?rtf.format(Math.max(1,Math.round(left/60000)),'minute'):left<172800000?rtf.format(Math.round(left/3600000),'hour'):rtf.format(Math.round(left/86400000),'day');
     return '<span class="expiry" title="'+esc(date(r.expires))+'">'+esc(text)+'</span>';
   }
+  // Player feedback, newest first. Player text is escaped and shown as written.
+  const feedbackId=id=>/^[A-Za-z0-9_-]{20}$/.test(id);
+  const deviceNames={ios:'iOS',android:'Android',windows:'Windows',mac:'macOS',linux:'Linux',safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge',samsung:'Samsung Internet',small:'📱',medium:'▭',large:'🖥',other:'—'};
+  function feedbackItems(){return Object.entries(feedback.items||{}).filter(([id,f])=>feedbackId(id)&&f&&typeof f==='object').sort((a,b)=>(b[1].at||0)-(a[1].at||0));}
+  function feedbackCard([id,f]){
+    const done=!!feedback.done[id],rating=Number(f.rating)||0,email=typeof f.email==='string'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)?f.email:'';
+    const stars=rating?'<span class="feedback-stars" role="img" aria-label="'+esc(t('feedbackStars').replace('{0}',rating))+'">'+'★'.repeat(rating)+'<i>'+'★'.repeat(5-rating)+'</i></span>':'';
+    const kind=copy[lang]['feedbackKind_'+f.kind]?t('feedbackKind_'+f.kind):t('feedbackKind_other');
+    const source=f.source==='game'?t('feedbackFromGame').replace('{0}',num(Number(f.players)||0)):t('feedbackFromAbout');
+    const device=typeof f.device==='string'&&f.device?f.device.split('/').map(k=>deviceNames[k]||'—').join(' · '):'';
+    const name=typeof f.name==='string'?f.name:'';
+    const contact=email?(name?'<b>'+esc(name)+'</b> · ':'')+'<a href="mailto:'+esc(email)+'?subject='+encodeURIComponent('PlayAvalonNow')+'">'+esc(email)+'</a>':name?'<b>'+esc(name)+'</b> · <span class="note">'+esc(t('feedbackNoContact'))+'</span>':'<span class="note">'+esc(t('feedbackNoContact'))+'</span>';
+    const text=typeof f.message==='string'&&f.message?'<p class="feedback-text">'+esc(f.message)+'</p>':'<p class="feedback-text note">'+esc(t('feedbackNoText'))+'</p>';
+    return '<li class="feedback-item'+(done?' done':'')+'"><div class="feedback-meta">'+stars+'<span class="tag">'+esc(kind)+'</span><span>'+esc(source)+'</span><time>'+esc(date(f.at))+'</time></div>'+text
+      +'<div class="feedback-contact">'+contact+'</div><div class="feedback-foot"><span class="note">'+esc([(languageFlags[f.language]||'')+' '+(languages[f.language]||''),f.version?t('feedbackVersion')+' v'+f.version:'',device?t('feedbackDevice')+' '+device:''].filter(x=>x.trim()).join(' · '))+'</span>'
+      +'<span class="feedback-actions"><button data-fb-toggle="'+id+'">'+esc(t(done?'feedbackMarkNew':'feedbackMarkDone'))+'</button><button class="danger" data-fb-remove="'+id+'">'+esc(t('feedbackDelete'))+'</button></span></div></li>';
+  }
+  function renderFeedback(){
+    const all=feedbackItems(),unread=all.filter(([id])=>!feedback.done[id]),rated=all.filter(([,f])=>Number(f.rating)>0);
+    const average=rated.length?rated.reduce((sum,[,f])=>sum+Number(f.rating),0)/rated.length:null;
+    $('feedback-badge').hidden=!unread.length;$('feedback-badge').textContent=unread.length>99?'99+':String(unread.length);
+    if(pane!=='feedback')return;
+    html('feedback-metrics',metric('feedbackCount',num(all.length))+metric('feedbackUnread',num(unread.length))+metric('feedbackAverage',average==null?'—':num(Math.round(average*10)/10)+' ★',t('feedbackRated')+' · '+num(rated.length)));
+    const list=$('feedback-filter').value==='all'?all:unread;
+    html('feedback-list',!feedback.ready?'<p class="empty">'+esc(t('loading'))+'</p>':feedback.unavailable?'<p class="empty">'+esc(t('feedbackUnavailable'))+'</p>':list.length?'<ul class="feedback-list">'+list.map(feedbackCard).join('')+'</ul>':'<p class="empty">'+esc(t('feedbackEmpty'))+'</p>');
+  }
+  function changeFeedback(id,removing){
+    if(!feedbackId(id))return;
+    if(demo){if(removing){delete feedback.items[id];delete feedback.done[id];}else if(feedback.done[id])delete feedback.done[id];else feedback.done[id]=true;render();return;}
+    if(!db)return;
+    (removing?db.ref().update({['feedback/'+id]:null,['feedbackDone/'+id]:null}):db.ref('feedbackDone/'+id).set(feedback.done[id]?null:true)).catch(()=>message('feedbackDeleteFailed'));
+  }
   function closeDetail(){++dialogEpoch;if(dialogStop){dialogStop();dialogStop=null;}}
   function stop(){
     rendered.clear();++epoch;++historyEpoch;stops.splice(0).forEach(off=>off());roomStops.forEach(off=>off());roomStops.clear();presence.clear();closeDetail();if($('room-dialog').open)$('room-dialog').close();
-    rooms={};health={};history={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState(),errors:pageState()};loaded=false;busy=false;connected=false;updated=0;
+    rooms={};health={};feedback=feedbackState();history={games:pageState(),lobbies:pageState(),traffic:pageState(),participants:pageState(),errors:pageState()};loaded=false;busy=false;connected=false;updated=0;
     $('dashboard').hidden=true;$('navigation').hidden=true;$('gate').hidden=false;
     for(const id of ['rooms','tables','recent-tables','insights','table-gantt','table-games','metrics','alerts','quality','trend','funnel','health','health-metrics','modules','timeline','detail-summary','hours','distribution','coverage','live-strip','overview-traffic','traffic-trend','traffic-metrics','page-ranking','click-ranking','sources','screens','event-results','visit-origins','live-origins','game-origins','detail-countries','returning','languages','lobby-fill','stalled','client-errors','growth-metrics','journey','cohorts','waits','channels','heatmap','quest-results'])$(id).replaceChildren();
   }
@@ -453,6 +488,12 @@
         stops.push(()=>query.off('value',fn));query.on('value',fn,()=>{if(epoch===generation)failed();});
         if(epoch!==generation)return;
       }
+      // Feedback is optional: before its rules are published, reading it must not break the dashboard.
+      const feedbackQuery=db.ref('feedback').orderByChild('at').limitToLast(200),doneRef=db.ref('feedbackDone');
+      const onFeedback=s=>{if(epoch===generation){feedback.items=s.val()||{};feedback.ready=true;feedback.unavailable=false;render();}};
+      const onDone=s=>{if(epoch===generation){feedback.done=s.val()||{};render();}};
+      stops.push(()=>{feedbackQuery.off('value',onFeedback);doneRef.off('value',onDone);});
+      feedbackQuery.on('value',onFeedback,()=>{if(epoch===generation){feedback.ready=true;feedback.unavailable=true;render();}});doneRef.on('value',onDone,()=>{});
       const ref=db.ref('.info/connected'),fn=s=>{if(generation===epoch){connected=!!s.val();render();}};stops.push(()=>ref.off('value',fn));ref.on('value',fn);
       await loadHistory(true);
     }catch{if(generation===epoch)failed();}
@@ -535,6 +576,8 @@
     const run=event.target.closest('[data-table]');if(run)showTable(run.dataset.table);
     const phases=event.target.closest('[data-phases]');if(phases)showPhases(phases);
     if(event.target.closest('[data-show-all]')){$('room-state').value='all';pages.rooms=1;render();}
+    const toggle=event.target.closest('[data-fb-toggle]');if(toggle)changeFeedback(toggle.dataset.fbToggle,false);
+    const remove=event.target.closest('[data-fb-remove]');if(remove&&confirm(t('feedbackDeleteConfirm')))changeFeedback(remove.dataset.fbRemove,true);
     const turn=event.target.closest('[data-page]');if(turn&&!turn.disabled){pages[turn.dataset.page]+=Number(turn.dataset.step);render();(turn.dataset.page==='tables'?$('tables'):$('rooms')).closest('.panel').scrollIntoView({block:'start'});}
   });
   function tip(target,event){
@@ -560,8 +603,15 @@
   $('close-dialog').onclick=()=>$('room-dialog').close();$('room-dialog').addEventListener('close',closeDetail);
   $('logout').onclick=async()=>{stop();try{await auth.signOut();}catch{message('accessError');}};
   $('login').onclick=async()=>{if(!auth)return;message('authLoading');$('login').disabled=true;$('login').setAttribute('aria-busy','true');try{const generation=epoch,result=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());if(generation===epoch&&result?.user)await signedIn(result.user);}catch{message('accessError');}finally{$('login').disabled=false;$('login').removeAttribute('aria-busy');}};
+  $('feedback-filter').onchange=()=>render();
   render();
   if(demo){
+    {const now=Date.now(),sample=(n,f)=>['demoFeedback'+String(n).padStart(8,'0'),Object.assign({uid:'demo'+n,at:now-n*5400000,source:'game',rating:0,kind:'other',message:'',name:'',email:'',language:'zh',version:'96',players:7,device:''},f)];
+      feedback={ready:true,unavailable:false,done:{demoFeedback00000003:true},items:Object.fromEntries([
+        sample(1,{rating:5,message:'很好玩！希望可以加一个计时器，讨论太久的时候提醒一下。',name:'小明',email:'xiaoming@example.com',device:'ios/safari/small'}),
+        sample(2,{rating:4,players:6,language:'en',device:'android/chrome/small'}),
+        sample(3,{source:'about',kind:'translation',players:0,language:'ja',message:'「派西维尔」の日本語表記が画面によって違います。',device:'mac/chrome/large'}),
+        sample(4,{rating:2,kind:'bug',players:8,message:'Host phone locked and the game froze for everyone. '.repeat(3).trim(),name:'Alex',language:'en',device:'ios/safari/small'})])};}
     $('gate').hidden=true;$('dashboard').hidden=false;$('navigation').hidden=false;
     const now=Date.now();
     rooms={DEMO:{code:'DEMO',gid:'DEMO1234',status:'play',phase:'vote',players:7,created:now-3600000,started:now-1800000,updatedAt:now,progressedAt:now-1800000,expires:now+3600000,version:'55'},TEST:{code:'TEST',gid:'',status:'lobby',phase:'lobby',players:3,created:now-600000,updatedAt:now,progressedAt:now,expires:now+3600000,version:'49'}};

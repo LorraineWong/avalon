@@ -57,4 +57,4 @@ The host browser remains trusted despite role encryption. See the [security poli
 
 Created and maintained by Lorraine Wong to make game nights easier to organise. Development primarily uses Claude Code and OpenAI Codex; site images were generated with GPT. No official card artwork is used, and AI-tool use implies no endorsement.
 
-[Contact](mailto:hello@playavalonnow.com) · [About & support](https://playavalonnow.com/about/en/) · [Optional support](https://ko-fi.com/lorrainewong) · Support does not unlock features or gameplay advantages.
+[Contact](mailto:hello@playavalonnow.com) · [About & support](https://playavalonnow.com/about/en/) · [Optional support](https://paypal.me/lorrainewongss) · Support does not unlock features or gameplay advantages.

@@ -15,7 +15,7 @@ const PROJECT_COPY = {
       support: "Optional support helps cover domain renewals and ongoing maintenance.",
       free: 'Playing is free. Supporting the project gives no extra roles, features or advantages. Please also support the official board game and its creators.',
       pending: 'Financial support is not open yet. You can still help by sharing the game, reporting a bug or suggesting an improvement on GitHub.',
-      pay: "Support on Ko-fi", payment: 'The link opens an external payment provider. Review the amount, currency, fees and any recurring-payment choice there before paying. Payment and refund terms are provided by that service; this site does not collect payment details or publish donor names.',
+      pay: "Support via PayPal", payment: 'The link opens an external payment provider. Review the amount, currency, fees and any recurring-payment choice there before paying. Payment and refund terms are provided by that service; this site does not collect payment details or publish donor names.',
       contact: "Feedback & contact", security: 'For security or privacy concerns, use GitHub’s private vulnerability reporting. Do not post private room data in public issues.', report: 'Report a vulnerability',
       notice: "PlayAvalonNow is an unofficial fan project, unaffiliated with the original game’s creators or publishers. Voluntary support funds this website’s maintenance and development; it grants no rights to the original game."
     },
@@ -33,7 +33,7 @@ const PROJECT_COPY = {
       support: "自愿支持将用于域名续费与日常维护。",
       free: '游戏免费，赞助不会解锁额外角色、功能或优势。也请支持正版桌游及其创作者。',
       pending: '暂未开放收款。你也可以通过分享游戏、在 GitHub 报告问题或提出建议来支持项目。',
-      pay: "通过 Ko-fi 支持", payment: '链接将打开第三方收款平台。付款前请在那里确认金额、币种、费用及是否为重复付款。支付和退款按该平台提供的条款处理；本站不收集付款资料，也不公开赞助者姓名。',
+      pay: "通过 PayPal 支持", payment: '链接将打开第三方收款平台。付款前请在那里确认金额、币种、费用及是否为重复付款。支付和退款按该平台提供的条款处理；本站不收集付款资料，也不公开赞助者姓名。',
       contact: "联系与反馈", security: '安全或隐私问题请使用 GitHub 私密漏洞报告，不要在公开 Issue 中发布私人房间资料。', report: '私密报告漏洞',
       notice: "PlayAvalonNow 是非官方粉丝项目，与原作创作者或发行方无关联。自愿支持用于本网站维护与开发，不授予原作的任何使用权。"
     },
@@ -51,7 +51,7 @@ const PROJECT_COPY = {
       support: "自願支持將用於網域續費與日常維護。",
       free: '遊戲免費，贊助不會解鎖額外角色、功能或優勢。也請支持正版桌遊及其創作者。',
       pending: '暫未開放收款。你也可以透過分享遊戲、在 GitHub 回報問題或提出建議來支持專案。',
-      pay: "透過 Ko-fi 支持", payment: '連結將開啟第三方收款平台。付款前請在該平台確認金額、幣別、費用及是否為重複付款。支付與退款按該平台提供的條款處理；本站不收集付款資料，也不公開贊助者姓名。',
+      pay: "透過 PayPal 支持", payment: '連結將開啟第三方收款平台。付款前請在該平台確認金額、幣別、費用及是否為重複付款。支付與退款按該平台提供的條款處理；本站不收集付款資料，也不公開贊助者姓名。',
       contact: "聯繫與回饋", security: '安全或隱私問題請使用 GitHub 私密漏洞報告，不要在公開 Issue 中發布私人房間資料。', report: '私密回報漏洞',
       notice: "PlayAvalonNow 是非官方粉絲專案，與原作創作者或發行方無關聯。自願支持用於本網站維護與開發，不授予原作的任何使用權。"
     },
@@ -69,7 +69,7 @@ const PROJECT_COPY = {
       support: "Добровольная поддержка помогает оплачивать продление домена и обслуживание сайта.",
       free: 'Игра бесплатна. Поддержка не открывает дополнительные роли, функции или преимущества. Поддерживайте также официальную настольную игру и её авторов.',
       pending: 'Приём пожертвований пока не открыт. Помочь можно, поделившись игрой, сообщив об ошибке или предложив улучшение на GitHub.',
-      pay: "Поддержать на Ko-fi", payment: 'Ссылка откроет внешний платёжный сервис. Перед оплатой проверьте сумму, валюту, комиссии и условия повторных платежей. Условия оплаты и возврата определяет сервис; этот сайт не собирает платёжные данные и не публикует имена спонсоров.',
+      pay: "Поддержать через PayPal", payment: 'Ссылка откроет внешний платёжный сервис. Перед оплатой проверьте сумму, валюту, комиссии и условия повторных платежей. Условия оплаты и возврата определяет сервис; этот сайт не собирает платёжные данные и не публикует имена спонсоров.',
       contact: "Связь и отзывы", security: 'О проблемах безопасности или конфиденциальности сообщайте через приватные отчёты GitHub. Не публикуйте приватные данные комнат в открытых задачах.', report: 'Сообщить об уязвимости',
       notice: "PlayAvalonNow — неофициальный фанатский проект, не связанный с авторами или издателями оригинальной игры. Добровольная поддержка идёт на обслуживание и разработку сайта и не предоставляет прав на оригинальную игру."
     },
@@ -87,7 +87,7 @@ const PROJECT_COPY = {
       support: "El apoyo voluntario ayuda a cubrir la renovación del dominio y el mantenimiento.",
       free: 'Jugar es gratis. Apoyar el proyecto no da roles, funciones ni ventajas adicionales. Apoya también el juego de mesa oficial y a sus creadores.',
       pending: 'Todavía no se aceptan aportaciones económicas. Puedes ayudar compartiendo el juego, informando de errores o proponiendo mejoras en GitHub.',
-      pay: "Apoyar en Ko-fi", payment: 'El enlace abre un proveedor de pagos externo. Comprueba allí el importe, la moneda, las comisiones y cualquier opción de pago recurrente antes de pagar. Ese servicio proporciona las condiciones de pago y reembolso; este sitio no recoge datos de pago ni publica nombres de donantes.',
+      pay: "Apoyar con PayPal", payment: 'El enlace abre un proveedor de pagos externo. Comprueba allí el importe, la moneda, las comisiones y cualquier opción de pago recurrente antes de pagar. Ese servicio proporciona las condiciones de pago y reembolso; este sitio no recoge datos de pago ni publica nombres de donantes.',
       contact: "Contacto y comentarios", security: 'Para asuntos de seguridad o privacidad, usa los informes privados de vulnerabilidades de GitHub. No publiques datos privados de salas en incidencias públicas.', report: 'Informar de una vulnerabilidad',
       notice: "PlayAvalonNow es un proyecto de fans no oficial, sin afiliación con los creadores ni editores del juego original. El apoyo voluntario financia el mantenimiento y desarrollo del sitio y no otorga derechos sobre el juego original."
     },
@@ -105,7 +105,7 @@ const PROJECT_COPY = {
       support: "O apoio voluntário ajuda a cobrir a renovação do domínio e a manutenção.",
       free: 'Jogar é gratuito. Apoiar o projeto não dá papéis, funcionalidades ou vantagens adicionais. Apoie também o jogo de tabuleiro oficial e seus criadores.',
       pending: 'Contribuições financeiras ainda não estão abertas. Você pode ajudar compartilhando o jogo, relatando erros ou sugerindo melhorias no GitHub.',
-      pay: "Apoiar no Ko-fi", payment: 'O link abre um serviço de pagamento externo. Confira o valor, a moeda, as taxas e qualquer opção de pagamento recorrente antes de pagar. As condições de pagamento e reembolso são definidas por esse serviço; este site não coleta dados de pagamento nem publica nomes de doadores.',
+      pay: "Apoiar com PayPal", payment: 'O link abre um serviço de pagamento externo. Confira o valor, a moeda, as taxas e qualquer opção de pagamento recorrente antes de pagar. As condições de pagamento e reembolso são definidas por esse serviço; este site não coleta dados de pagamento nem publica nomes de doadores.',
       contact: "Contato e sugestões", security: 'Para problemas de segurança ou privacidade, use os relatórios privados de vulnerabilidades do GitHub. Não publique dados privados de salas em issues públicas.', report: 'Relatar uma vulnerabilidade',
       notice: "PlayAvalonNow é um projeto de fãs não oficial, sem vínculo com os criadores ou editores do jogo original. O apoio voluntário financia a manutenção e o desenvolvimento deste site e não concede direitos sobre o jogo original."
     },
@@ -123,7 +123,7 @@ const PROJECT_COPY = {
       support: "Ủng hộ tự nguyện giúp chi trả gia hạn tên miền và bảo trì trang web.",
       free: 'Trò chơi miễn phí. Ủng hộ không mở thêm vai trò, tính năng hay lợi thế. Hãy ủng hộ cả trò chơi bàn chính thức và những người sáng tạo.',
       pending: 'Chưa mở nhận ủng hộ tài chính. Bạn vẫn có thể giúp bằng cách chia sẻ trò chơi, báo lỗi hoặc đề xuất cải tiến trên GitHub.',
-      pay: "Ủng hộ trên Ko-fi", payment: 'Liên kết mở dịch vụ thanh toán bên ngoài. Hãy kiểm tra số tiền, loại tiền, phí và mọi lựa chọn thanh toán định kỳ trước khi trả tiền. Điều khoản thanh toán và hoàn tiền do dịch vụ đó cung cấp; trang này không thu thập dữ liệu thanh toán hay công khai tên người ủng hộ.',
+      pay: "Ủng hộ qua PayPal", payment: 'Liên kết mở dịch vụ thanh toán bên ngoài. Hãy kiểm tra số tiền, loại tiền, phí và mọi lựa chọn thanh toán định kỳ trước khi trả tiền. Điều khoản thanh toán và hoàn tiền do dịch vụ đó cung cấp; trang này không thu thập dữ liệu thanh toán hay công khai tên người ủng hộ.',
       contact: "Liên hệ và góp ý", security: 'Với vấn đề bảo mật hoặc quyền riêng tư, hãy dùng báo cáo lỗ hổng riêng tư của GitHub. Không đăng dữ liệu phòng riêng tư trong issue công khai.', report: 'Báo cáo lỗ hổng',
       notice: "PlayAvalonNow là dự án người hâm mộ không chính thức, không liên kết với tác giả hoặc nhà phát hành trò chơi gốc. Khoản ủng hộ tự nguyện dùng để duy trì và phát triển trang web, không cấp quyền đối với trò chơi gốc."
     },
@@ -145,7 +145,7 @@ const PROJECT_COPY = {
   "support": "任意の支援はドメイン更新と日常の保守に役立ちます。",
   "free": "プレイは無料です。支援によって役職・機能・ゲーム上の優遇が追加されることはありません。正規のボードゲームと制作者も応援してください。",
   "pending": "金銭的な支援はまだ受け付けていません。紹介やGitHubでの不具合報告・改善提案でも応援できます。",
-  "pay": "Ko-fiで応援",
+  "pay": "PayPalで応援",
   "payment": "リンク先は外部の決済サービスです。支払い前に金額、通貨、手数料、定期支払いの設定をご確認ください。支払い・返金には同サービスの規約が適用されます。本站は決済情報を収集せず、支援者名を公開しません。",
   "contact": "連絡とフィードバック",
   "security": "セキュリティやプライバシーに関する問題はGitHubの非公開脆弱性報告をご利用ください。公開Issueに私的な部屋情報を投稿しないでください。",
@@ -170,7 +170,7 @@ const PROJECT_COPY = {
   "support": "자율 후원은 도메인 갱신과 지속적인 유지보수에 도움이 됩니다.",
   "free": "플레이는 무료입니다. 후원으로 추가 역할, 기능 또는 게임상 이점을 제공하지 않습니다. 정식 보드게임과 제작자도 응원해 주세요.",
   "pending": "금전 후원은 아직 열리지 않았습니다. 게임 공유나 GitHub의 버그 제보, 개선 제안으로도 도울 수 있습니다.",
-  "pay": "Ko-fi에서 후원",
+  "pay": "PayPal로 후원",
   "payment": "외부 결제 서비스로 이동합니다. 결제 전에 금액, 통화, 수수료 및 정기 결제 설정을 확인하세요. 결제와 환불에는 해당 서비스 약관이 적용됩니다. 이 사이트는 결제 정보를 수집하거나 후원자 이름을 공개하지 않습니다.",
   "contact": "연락과 의견",
   "security": "보안 또는 개인정보 문제는 GitHub의 비공개 취약점 보고를 이용해 주세요. 공개 이슈에 비공개 방 정보를 올리지 마세요.",

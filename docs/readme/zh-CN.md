@@ -57,4 +57,4 @@ python3 -m http.server 4173 --directory dist
 
 由 Lorraine Wong 创建和维护，旨在让朋友间的游戏聚会更易组织。开发主要使用 Claude Code 与 OpenAI Codex，本站图片由 GPT 生成，不使用官方卡牌图片；使用 AI 工具不代表相关公司认可或背书。
 
-[联系](mailto:hello@playavalonnow.com) · [关于与支持](https://playavalonnow.com/about/zh-cn/) · [自愿支持](https://ko-fi.com/lorrainewong) · 支持不会解锁功能或玩法优势。
+[联系](mailto:hello@playavalonnow.com) · [关于与支持](https://playavalonnow.com/about/zh-cn/) · [自愿支持](https://paypal.me/lorrainewongss) · 支持不会解锁功能或玩法优势。

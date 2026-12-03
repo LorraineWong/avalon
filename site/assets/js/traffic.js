@@ -89,16 +89,25 @@ window.AvalonTraffic = (() => {
     }
     busy=false;schedule();
   }
-  function bind(database,userId){if(!enabled||db)return;db=database;uid=userId;if(Object.keys(pending).length&&!timer)timer=setTimeout(flush,0);}
+  let shared=null,connecting=null;
+  function bind(database,userId){shared={db:database,uid:userId};if(!enabled||db)return;db=database;uid=userId;if(Object.keys(pending).length&&!timer)timer=setTimeout(flush,0);}
   function track(name){if(events.includes(name))count('events',name);}
   function load(file){return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL(file,base).href;script.onload=resolve;script.onerror=reject;document.head.append(script);});}
+  // One anonymous connection per page, shared with explicit actions such as sending feedback.
+  function connect(){
+    if(shared)return Promise.resolve(shared);
+    return connecting||(connecting=(async()=>{
+      if(!window.firebase?.apps?.length){
+        for(const file of ['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=96','assets/js/app-check.js?v=96'])await load(file);
+        firebase.initializeApp(window.AvalonFirebase);window.AvalonAppCheck.activate(firebase);
+      }
+      const auth=firebase.auth(),user=auth.currentUser||(await auth.signInAnonymously()).user;
+      return shared||(shared={db:firebase.database(),uid:user.uid});
+    })().catch(error=>{connecting=null;throw error;}));
+  }
   async function bootContent(){
     if(!enabled||page==='home')return;
-    try{
-      for(const file of ['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=95','assets/js/app-check.js?v=95'])await load(file);
-      firebase.initializeApp(window.AvalonFirebase);window.AvalonAppCheck.activate(firebase);
-      const auth=firebase.auth(),cred=auth.currentUser?null:await auth.signInAnonymously();bind(firebase.database(),(auth.currentUser||cred.user).uid);
-    }catch{} // Public content remains usable when reporting services are blocked.
+    try{const link=await connect();bind(link.db,link.uid);}catch{} // Public content remains usable when reporting services are blocked.
   }
   if(enabled){
     count('views',page);
@@ -114,7 +123,7 @@ window.AvalonTraffic = (() => {
         if(url.origin===location.origin){if(url.pathname===location.pathname&&url.search===location.search)return;let name=pageKind(url.pathname.slice(base.pathname.length));
           if(/\/(?:privacy|unofficial-notice|support)\/$/.test(url.pathname))name=url.pathname.includes('privacy')?'privacy':url.pathname.includes('support')?'about':'terms';
           const key=({home:'home_open',guide:'guide_open',about:'about_open',privacy:'privacy_open',terms:'terms_open'})[name];if(key){count('clicks',key);flush();}
-        }else if(url.hostname==='ko-fi.com'){count('clicks','support_open');flush();}
+        }else if(url.hostname==='paypal.me'||url.hostname==='www.paypal.me'||(url.hostname==='www.paypal.com'&&url.pathname.startsWith('/paypalme/'))){count('clicks','support_open');flush();}
       }catch{}
     },true);
     document.addEventListener('change',event=>{if(event.target.matches('[data-site-language],#siteLanguage'))count('clicks','language_change');});
@@ -126,5 +135,5 @@ window.AvalonTraffic = (() => {
     window.addEventListener('pageshow',event=>{if(event.persisted){dead=false;retryAt=0;count('views',page);schedule();}});
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bootContent,{once:true});else bootContent();
   }
-  return {bind,track,pageKind};
+  return {bind,track,pageKind,connect};
 })();

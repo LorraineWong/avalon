@@ -1,8 +1,8 @@
 # Privacy Notice
 
-Last updated: 30 November 2026
+Last updated: 4 December 2026
 
-Avalon Online is a free, unofficial fan project. It does not require an email address or a registered player account.
+Avalon Online is a free, unofficial fan project. Playing does not require an email address or a registered player account.
 
 ## Data used to run a game
 
@@ -65,10 +65,16 @@ Realtime Database 位于亚洲东南区（asia-southeast1）。字体由 Google 
 
 The game uses Firebase App Check with Google reCAPTCHA Enterprise to assess automated or abusive requests. Google may process IP addresses, browser and device signals, and cookies under its own policies. App Check complements authentication and database rules; it does not guarantee that every attack is blocked.
 
-Voluntary support opens Ko-fi. Ko-fi, its payment providers and the creator may receive payment or contact details under their policies. This game website does not collect card details or store donor information in game rooms.
+Voluntary support opens PayPal. PayPal, its payment providers and the creator may receive payment or contact details under their policies. This game website does not collect card details or store donor information in game rooms.
 
 游戏使用 Firebase App Check 与 Google reCAPTCHA Enterprise 评估自动化或滥用请求。Google 可能按其政策处理 IP 地址、浏览器与设备信号，以及 Cookie。App Check 配合认证与数据库规则使用，不保证拦截所有攻击。
 
-自愿支持会打开 Ko-fi。Ko-fi、支付服务商与创作者可能按其政策接收付款或联系资料。本游戏网站不收集银行卡资料，也不把赞助者信息存进游戏房间。
+自愿支持会打开 PayPal。PayPal、支付服务商与创作者可能按其政策接收付款或联系资料。本游戏网站不收集银行卡资料，也不把赞助者信息存进游戏房间。
 
-[Google Privacy](https://policies.google.com/privacy) · [Google Terms](https://policies.google.com/terms) · [Ko-fi Privacy](https://ko-fi.com/home/privacy)
+[Google Privacy](https://policies.google.com/privacy) · [Google Terms](https://policies.google.com/terms) · [PayPal Privacy](https://www.paypal.com/webapps/mpp/ua/privacy-full)
+
+## Feedback / 反馈
+
+If you send feedback through the form after a game or on the About page, we store your rating, the feedback type and the text you write, and, only if you fill them in, your name and email address. We also store the page language, site version, number of players, your anonymous account ID, the time, and your device type (for example iPhone · Safari) unless you untick that option. Only the site maintainer can read feedback. Your email address is used only to reply to that feedback. Feedback text is not sent to translation services. Handled feedback is deleted, normally within 12 months; write to hello@playavalonnow.com to have it deleted sooner.
+
+通过对局结束后的表单或“关于”页提交反馈时，我们会保存评分、反馈类型和你写的内容；称呼和邮箱只在你填写时保存。另会保存页面语言、网站版本、对局人数、匿名账号 ID、提交时间，以及设备类型（例如 iPhone · Safari，取消勾选则不保存）。只有网站维护者可以查看反馈。邮箱只用于回复这条反馈。反馈内容不会发送给翻译服务。处理完的反馈通常在 12 个月内删除；如需提前删除，请写信到 hello@playavalonnow.com。

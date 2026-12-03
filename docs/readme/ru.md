@@ -57,4 +57,4 @@ python3 -m http.server 4173 --directory dist
 
 Lorraine Wong создала и поддерживает проект, чтобы упростить организацию игр с друзьями. Разработка ведётся преимущественно с Claude Code и OpenAI Codex; изображения созданы с GPT. Официальные иллюстрации карт не используются; применение ИИ не означает одобрения его поставщиками.
 
-[Связь](mailto:hello@playavalonnow.com) · [О проекте и поддержке](https://playavalonnow.com/about/ru/) · [Добровольная поддержка](https://ko-fi.com/lorrainewong) · Поддержка не открывает функции или игровые преимущества.
+[Связь](mailto:hello@playavalonnow.com) · [О проекте и поддержке](https://playavalonnow.com/about/ru/) · [Добровольная поддержка](https://paypal.me/lorrainewongss) · Поддержка не открывает функции или игровые преимущества.

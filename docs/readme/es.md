@@ -57,4 +57,4 @@ El navegador anfitrión sigue siendo de confianza pese al cifrado. Consulta la [
 
 Creado y mantenido por Lorraine Wong para facilitar las partidas entre amigos. El desarrollo utiliza principalmente Claude Code y OpenAI Codex; las imágenes se generaron con GPT. No se usan ilustraciones oficiales de cartas ni se implica respaldo de los proveedores de IA.
 
-[Contacto](mailto:hello@playavalonnow.com) · [Acerca del proyecto y apoyo](https://playavalonnow.com/about/es/) · [Apoyo voluntario](https://ko-fi.com/lorrainewong) · El apoyo no desbloquea funciones ni ventajas de juego.
+[Contacto](mailto:hello@playavalonnow.com) · [Acerca del proyecto y apoyo](https://playavalonnow.com/about/es/) · [Apoyo voluntario](https://paypal.me/lorrainewongss) · El apoyo no desbloquea funciones ni ventajas de juego.

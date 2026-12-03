@@ -8,7 +8,7 @@ export const languages=['en','zh-cn','zh-tw','ru','es','pt','vi','ja','ko'];
 export const readmes=['README.md','docs/readme/zh-CN.md','docs/readme/zh-TW.md','docs/readme/ru.md','docs/readme/es.md','docs/readme/pt.md','docs/readme/vi.md','docs/readme/ja.md','docs/readme/ko.md'];
 export const entries=[
  ['site/meta/favicon.ico','favicon.ico'],['site/index.html','index.html'],['site/assets','assets'],['site/vendor','vendor'],['site/config','config'],
- ...['locales','game-base','project-copy','policy-copy','policy-pages'].map(name=>['site/language/'+name+'.js','assets/js/'+name+'.js']),
+ ...['locales','game-base','project-copy','policy-copy','policy-pages','feedback-copy'].map(name=>['site/language/'+name+'.js','assets/js/'+name+'.js']),
  ...languages.map(lang=>['site/language/'+lang,lang]),
  ...['privacy','unofficial-notice','support'].map(page=>['site/pages/'+page,page]),
  ['site/pwa/service-worker.js','service-worker.js'],['site/pwa/manifest.webmanifest','manifest.webmanifest'],

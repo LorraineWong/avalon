@@ -152,3 +152,24 @@ operator identity. Online distributions filter by current presence; game
 distributions count seats, not distinct people. Old or unavailable reports
 remain unknown. The same shared country-code allowlist is used by the Worker,
 client and dashboard.
+
+## Player feedback
+
+`site/assets/js/feedback.js` (copy in `site/language/feedback-copy.js`) renders a
+rating card below the game-over result for seated players and a feedback dialog
+opened from it or from the About page. Nothing is written until the player
+presses Send. One multi-path update writes `feedback/<push id>` and the sender's
+`feedbackGate/<uid>` marker with the same server timestamp; the rules require
+both, refuse edits after sending, accept only allowlisted fields and limit how
+often one anonymous account can send. Name and email are optional; the device
+field is a coarse `os/browser/screen` value, never the raw user-agent string.
+
+Only the owner identity (the same check as `monitor/`) can read `feedback`,
+mark items in `feedbackDone/<id>` or delete them, from the operator dashboard's
+Feedback panel. Feedback text is shown as written and never translated. Content
+pages reuse the traffic collector's anonymous connection via
+`AvalonTraffic.connect()`; the game page reuses its own. `dev/ui-preview.html`
+replaces the transport with an in-memory list (`window.__previewFeedback`).
+`tests/emulator/feedback.cjs` checks the rules against the database emulator.
+Publish the database rules before the client: without them, sending fails and
+the dashboard reports the panel as unavailable.

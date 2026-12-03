@@ -6,7 +6,7 @@ window.AvalonProject = (() => {
   const config = {
     github: 'https://github.com/LorraineWong',
     linkedin: 'https://www.linkedin.com/in/lorrainewongyiting/',
-    support: 'https://ko-fi.com/lorrainewong',
+    support: 'https://paypal.me/lorrainewongss',
     email: 'hello@playavalonnow.com'
   };
   const copy = PROJECT_COPY;
@@ -18,6 +18,11 @@ window.AvalonProject = (() => {
     } catch { return ''; }
   }
   const link = (href, text, cls='') => '<a'+(cls?' class="'+cls+'"':'')+' href="'+escape(href)+'" target="_blank" rel="noopener noreferrer">'+(window.AvalonShell?.socialIcon(href.includes('github.com')?'github':href.includes('linkedin.com')?'linkedin':href.includes('indieboardsandcards.com')?'external':'heart')||'')+escape(text)+'</a>';
+  // The in-page feedback form needs feedback.js; without it the email and GitHub links remain.
+  function feedbackButton(lang){
+    const f=window.AvalonFeedback&&window.AvalonFeedbackCopy?(window.AvalonFeedbackCopy[lang]||window.AvalonFeedbackCopy.en):null;
+    return f?'<div class="project-feedback-form"><button type="button" class="button" data-fb-open>'+escape(f.open)+'</button><p class="project-small">'+escape(f.openHint)+'</p></div>':'';
+  }
   function render(lang) {
     const c=copy[lang] || copy.en;
     const credits=window.AvalonLocales?.credits[lang] || window.AvalonLocales?.credits.en;
@@ -31,7 +36,7 @@ window.AvalonProject = (() => {
       (c.highlights?'<section class="project-overview" aria-labelledby="overview-title"><h2 id="overview-title">'+escape(c.highlightsTitle)+'</h2><ul class="project-highlights">'+c.highlights.map((item,i)=>'<li><span class="feature-number" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><span>'+escape(item)+'</span></li>').join('')+'</ul></section>':'')+
       (credits?'<section id="project-credits" class="project-credits-simple" aria-labelledby="credits-title"><h2 id="credits-title">'+escape(credits.title)+'</h2><p>'+escape(credits.text)+'</p>'+original+'<p class="project-notice">'+escape(c.notice)+'</p></section>':original+'<p class="project-notice">'+escape(c.notice)+'</p>')+'</div>'+
       '<aside class="about-sidebar"><section id="contact" class="project-contact-section" aria-labelledby="contact-title"><h2 id="contact-title">'+escape(c.contact)+'</h2><nav class="project-contact" aria-label="'+escape(c.contact)+'">'+(email?'<a class="project-email" href="mailto:'+escape(email)+'">'+(window.AvalonShell?.socialIcon('mail')||'')+'<span>'+escape(email)+'</span></a>':'')+(github?link(github,'GitHub'):'')+(linkedin?link(linkedin,'LinkedIn'):'')+'</nav>'+
-      '<p class="project-small">'+escape(c.rightsContact)+(c.collab?' '+escape(c.collab):'')+'</p><nav class="project-feedback" aria-label="'+escape(c.contact)+'">'+link('https://github.com/LorraineWong/avalon/issues',c.feedback,'text-action')+link('https://github.com/LorraineWong/avalon/security/advisories/new',c.report,'text-action')+'</nav></section>'+
+      feedbackButton(lang)+'<p class="project-small">'+escape(c.rightsContact)+(c.collab?' '+escape(c.collab):'')+'</p><nav class="project-feedback" aria-label="'+escape(c.contact)+'">'+link('https://github.com/LorraineWong/avalon/issues',c.feedback,'text-action')+link('https://github.com/LorraineWong/avalon/security/advisories/new',c.report,'text-action')+'</nav></section>'+
       '<section class="project-support-simple" aria-labelledby="support-title"><h2 id="support-title">'+escape(c.supportTitle)+'</h2><p>'+escape(c.support)+'</p>'+
       (support?'<p class="support-action">'+link(support,c.pay,'button alt')+'</p>':'<p>'+escape(c.pending)+'</p>')+
       '<p class="project-small">'+escape(c.free)+'</p>'+

@@ -57,4 +57,4 @@ Mã hóa vai trò vẫn dựa trên việc tin cậy trình duyệt chủ phòng
 
 Lorraine Wong tạo và duy trì dự án để việc tổ chức trò chơi cùng bạn bè thuận tiện hơn. Phát triển chủ yếu dùng Claude Code và OpenAI Codex; hình ảnh được tạo bằng GPT. Không dùng hình minh họa thẻ chính thức; việc dùng AI không hàm ý được nhà cung cấp chứng thực.
 
-[Liên hệ](mailto:hello@playavalonnow.com) · [Giới thiệu và hỗ trợ](https://playavalonnow.com/about/vi/) · [Ủng hộ tự nguyện](https://ko-fi.com/lorrainewong) · Ủng hộ không mở khóa tính năng hay lợi thế trong trò chơi.
+[Liên hệ](mailto:hello@playavalonnow.com) · [Giới thiệu và hỗ trợ](https://playavalonnow.com/about/vi/) · [Ủng hộ tự nguyện](https://paypal.me/lorrainewongss) · Ủng hộ không mở khóa tính năng hay lợi thế trong trò chơi.
