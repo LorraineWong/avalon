@@ -79,7 +79,7 @@ window.AvalonFeedback = (() => {
       +'<label class="fb-check"><input type="checkbox" name="device" checked><span>'+esc(c.device)+' <b>'+esc(deviceLabel(info))+'</b></span></label>'
       +'<p class="fb-note">'+esc(c.privacy)+' <a href="'+esc(privacy)+'" target="_blank" rel="noopener">'+esc(c.privacyLink)+'</a></p>'
       +'<p class="fb-error" role="alert" hidden></p>'
-      +'<div class="fb-actions"><button type="button" class="fb-button" data-fb-close>'+esc(c.cancel)+'</button><button type="submit" class="fb-button fb-primary">'+esc(c.submit)+'</button></div></form>';
+      +'<div class="fb-actions"><button type="button" class="fb-button" data-fb-close>'+esc(c.cancel)+'</button><button type="submit" class="fb-button fb-primary button">'+esc(c.submit)+'</button></div></form>';
     document.body.append(dialog);
     let chosen=rating;
     const form=dialog.querySelector('form'),error=dialog.querySelector('.fb-error'),submit=form.querySelector('[type=submit]');
@@ -102,7 +102,7 @@ window.AvalonFeedback = (() => {
         const link=await withTimeout(connect(),15000),id=link.key();
         await withTimeout(link.send(id,{uid:link.uid,source:source==='game'?'game':'about',rating:chosen,kind,message,name,email,language:language(),version,players:source==='game'?Number(players)||0:0,device:form.device.checked?info:''}),15000);
         save({lastSent:Date.now(),...(source==='game'&&gid?{gid,sent:true,at:Date.now()}:{})});
-        form.innerHTML='<div class="fb-head"><h2 id="fbTitle">'+esc(c.thanks)+'</h2><button type="button" class="fb-close" data-fb-close aria-label="'+esc(c.cancel)+'">×</button></div><div class="fb-actions"><button type="button" class="fb-button fb-primary" data-fb-close>OK</button></div>';
+        form.innerHTML='<div class="fb-head"><h2 id="fbTitle">'+esc(c.thanks)+'</h2><button type="button" class="fb-close" data-fb-close aria-label="'+esc(c.cancel)+'">×</button></div><div class="fb-actions"><button type="button" class="fb-button fb-primary button" data-fb-close>OK</button></div>';
         form.querySelector('.fb-primary').focus();notify();
       }catch(e){submit.disabled=false;submit.textContent=c.submit;fail(/PERMISSION_DENIED|permission/i.test(String(e?.code||e?.message||''))?c.tooSoon:c.failed);}
     });
