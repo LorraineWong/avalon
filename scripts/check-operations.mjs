@@ -4,7 +4,7 @@ const main='https://playavalonnow.com',operator='https://maskman.playavalonnow.c
 export async function checkOperations({fetcher=fetch,attempts=3,sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))}={}){
   const assert=(ok,message)=>{if(!ok)throw Error(message);};
   const probes=[
-    ['game',main+'/',async r=>{assert(r.status===200,'HTTP '+r.status);assert((r.headers.get('content-type')||'').includes('text/html'),'expected HTML');assert((await r.text()).includes('PlayAvalonNow'),'missing game document');}],
+    ['game',main+'/',async r=>{assert(r.status===200,'HTTP '+r.status);assert((r.headers.get('content-type')||'').includes('text/html'),'expected HTML');assert((await r.text()).includes('Play Avalon Now'),'missing game document');}],
     // The operator host sits behind Cloudflare Access: anonymous requests must be sent to its login, never served.
     ['operator',operator+'/',async r=>{assert(r.status===302,'expected Access login redirect, got HTTP '+r.status);assert(/\.cloudflareaccess\.com$/.test(new URL(r.headers.get('location')||'http://x').hostname),'redirect is not to Cloudflare Access');}],
     ['operator assets',operator+'/_/console.js',async r=>{assert(r.status===302,'expected Access login redirect, got HTTP '+r.status);assert(/\.cloudflareaccess\.com$/.test(new URL(r.headers.get('location')||'http://x').hostname),'redirect is not to Cloudflare Access');}],

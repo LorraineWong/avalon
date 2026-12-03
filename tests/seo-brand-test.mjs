@@ -37,19 +37,19 @@ try{
   assert.match(staticHome,/<header class="av-header">[\s\S]*?<\/header>/,'homepage header is static HTML');
   assert.doesNotMatch(staticHome,/data-theme-toggle|data-site-language|data-mobile-menu/,'static header has no JavaScript-only controls');
   assert.match(home,/<head>[\s\S]*?classList\.add\('js'\)[\s\S]*?\.js \.static-home\{display:none\}/,'static block never flashes for players');
-  const credits='The Resistance: Avalon is designed by Don Eskridge and published by Indie Boards &amp; Cards. PlayAvalonNow is an unofficial fan project, not affiliated with or endorsed by them.';
+  const credits='The Resistance: Avalon is designed by Don Eskridge and published by Indie Boards &amp; Cards. Play Avalon Now is an unofficial fan project, not affiliated with or endorsed by them.';
   assert.ok(staticHome.split(credits).length>2,'disclaimer appears in the homepage block and footer');
   for(const page of readdirSync(out,{recursive:true}).filter(name=>String(name).endsWith('.html')&&!/^(dev|docs|ops-)/.test(String(name)))){
     const source=read(String(page)).toString();
     assert.match(source,/Don Eskridge[\s\S]*?Indie Boards &amp; Cards/,'static credits: '+page);
     assert.doesNotMatch(source,/<img\b[^>]*\balt=""/,'descriptive alt text: '+page);
   }
-  assert.match(html('how-to-play/zh-cn/'), /<title>阿瓦隆玩法指南：规则、角色与 5–10 人配置 \| PlayAvalonNow<\/title>/);
-  assert.match(html('how-to-play/en/'), /<title>How to Play Avalon: Rules, Roles &amp; 5–10 Players \| PlayAvalonNow<\/title>/);
+  assert.match(html('how-to-play/zh-cn/'), /<title>阿瓦隆玩法指南：规则、角色与 5–10 人配置 \| Play Avalon Now<\/title>/);
+  assert.match(html('how-to-play/en/'), /<title>How to Play Avalon: Rules, Roles &amp; 5–10 Players \| Play Avalon Now<\/title>/);
   assert.doesNotMatch(html('how-to-play/en/'), /&amp;amp;|five minutes/);
   const data=[...home.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
   const website=data.find(item=>item['@type']==='WebSite'),game=data.find(item=>item['@type']==='VideoGame');
-  assert.equal(website.name,'PlayAvalonNow');assert.equal(website.url,origin);
+  assert.equal(website.name,'Play Avalon Now');assert.equal(website.url,origin);
   assert.equal(game.url,origin);assert.equal(game.playMode,'https://schema.org/MultiPlayer');
   assert.equal(game.numberOfPlayers.minValue,5);assert.equal(game.numberOfPlayers.maxValue,10);assert.equal(game.isAccessibleForFree,true);
   const copy=JSON.parse(readFileSync(new URL('../site/language/seo-copy.json',import.meta.url),'utf8'));
@@ -62,15 +62,15 @@ try{
     assert.ok(!meta.some(tag=>tag.name==='robots'&&/noindex/i.test(tag.content)),'public canonical page remains indexable: '+route);
     if(route&&!route.startsWith('?')){
       const [family,language]=route.split('/'),id=({'zh-cn':'zh','zh-tw':'zh-TW'}[language]||language),expected=copy[id][kinds[family]];
-      assert.ok(source.includes('<title>'+escape(expected.title+' | PlayAvalonNow')+'</title>'),route+' authored title');
-      for(const field of ['og:title','twitter:title'])assert.equal(meta.find(m=>m.name===field||m.property===field)?.content,escape(expected.title+' | PlayAvalonNow'),route+' '+field);
+      assert.ok(source.includes('<title>'+escape(expected.title+' | Play Avalon Now')+'</title>'),route+' authored title');
+      for(const field of ['og:title','twitter:title'])assert.equal(meta.find(m=>m.name===field||m.property===field)?.content,escape(expected.title+' | Play Avalon Now'),route+' '+field);
       for(const field of ['description','og:description','twitter:description'])assert.equal(meta.find(m=>m.name===field||m.property===field)?.content,escape(expected.description),route+' '+field);
       const scripts=elements(source,'script').map(s=>s.src||'');
       if(family==='how-to-play')assert.ok(!scripts.some(src=>/\/(project|project-copy|policy-copy|policy-pages)\.js/.test(src)),route+' no unused content helpers');
       if(family==='about')assert.ok(scripts.some(src=>/\/project\.js/.test(src)),route+' project renderer retained');
       if(family==='terms'||family==='privacy-policy')assert.ok(scripts.some(src=>/\/policy-pages\.js/.test(src)),route+' policy renderer retained');
     }
-    assert.equal(meta.find(tag=>tag.property==='og:site_name')?.content,'PlayAvalonNow',route);
+    assert.equal(meta.find(tag=>tag.property==='og:site_name')?.content,'Play Avalon Now',route);
     for(const tag of ['og:image','twitter:image'])assert.equal(meta.find(item=>item.property===tag||item.name===tag)?.content,origin+'assets/social-preview.png?v='+version,route);
     for(const tag of ['og:image:alt','twitter:image:alt','og:image:width','og:image:height'])assert.ok(meta.some(item=>(item.property===tag||item.name===tag)&&item.content),tag+' '+route);
     const icons=links.filter(item=>item.rel==='icon');

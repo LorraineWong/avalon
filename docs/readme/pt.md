@@ -1,11 +1,11 @@
-<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="PlayAvalonNow"></p>
-<h1 align="center">PlayAvalonNow</h1>
+<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="Play Avalon Now"></p>
+<h1 align="center">Play Avalon Now</h1>
 <p align="center"><a href="../../README.md">English</a> · <a href="zh-CN.md">简体中文</a> · <a href="zh-TW.md">繁體中文</a> · <a href="ru.md">Русский</a> · <a href="es.md">Español</a> · <a href="pt.md"><strong>Português</strong></a> · <a href="vi.md">Tiếng Việt</a> · <a href="ja.md">日本語</a> · <a href="ko.md">한국어</a></p>
 <p align="center">Adaptação não oficial de <em>The Resistance: Avalon</em> para navegador e <strong>5–10 jogadores</strong>. Cria uma sala privada, convida amigos e joga com identidades ocultas e dedução social. Grátis, sem anúncios, registo de jogador ou downloads.</p>
 <p align="center"><a href="https://playavalonnow.com/?lang=pt">Jogar</a> · <a href="https://playavalonnow.com/how-to-play/pt/">Como jogar</a> · <a href="../README.md">Documentação</a> · <a href="https://playavalonnow.com/about/pt/">Sobre</a></p>
 <p align="center"><sub>Projeto independente de fãs, sem autorização ou apoio dos autores ou editores originais. Apoia o jogo de tabuleiro oficial.</sub></p>
 
-<p align="center"><a href="https://playavalonnow.com/?lang=pt"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Cartaz do PlayAvalonNow: cinco jogadores com papéis ocultos e cartas de votação da equipa."></a></p>
+<p align="center"><a href="https://playavalonnow.com/?lang=pt"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Cartaz do Play Avalon Now: cinco jogadores com papéis ocultos e cartas de votação da equipa."></a></p>
 
 ## Joga com amigos
 

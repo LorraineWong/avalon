@@ -1,11 +1,11 @@
-<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="PlayAvalonNow"></p>
-<h1 align="center">PlayAvalonNow</h1>
+<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="Play Avalon Now"></p>
+<h1 align="center">Play Avalon Now</h1>
 <p align="center"><a href="../../README.md">English</a> · <a href="zh-CN.md"><strong>简体中文</strong></a> · <a href="zh-TW.md">繁體中文</a> · <a href="ru.md">Русский</a> · <a href="es.md">Español</a> · <a href="pt.md">Português</a> · <a href="vi.md">Tiếng Việt</a> · <a href="ja.md">日本語</a> · <a href="ko.md">한국어</a></p>
 <p align="center">面向 <strong>5–10 位玩家</strong>的《The Resistance: Avalon》非官方浏览器改编。创建私人房间，邀请朋友，一起进行隐藏身份与社交推理游戏。免费、无广告，无需注册玩家账号或下载。</p>
 <p align="center"><a href="https://playavalonnow.com/?lang=zh">开始游戏</a> · <a href="https://playavalonnow.com/how-to-play/zh-cn/">玩法指南</a> · <a href="../README.md">项目文档</a> · <a href="https://playavalonnow.com/about/zh-cn/">关于项目</a></p>
 <p align="center"><sub>独立维护的非官方粉丝项目，未获原作设计者或出版商授权或认可。请支持正版桌游。</sub></p>
 
-<p align="center"><a href="https://playavalonnow.com/?lang=zh"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="PlayAvalonNow 宣传海报：五人围桌，隐藏身份并选择组队投票牌。"></a></p>
+<p align="center"><a href="https://playavalonnow.com/?lang=zh"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Play Avalon Now 宣传海报：五人围桌，隐藏身份并选择组队投票牌。"></a></p>
 
 ## 和朋友一起玩
 

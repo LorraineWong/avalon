@@ -27,7 +27,7 @@ function pageCheck(route,html,headers,version){
   requireCheck(titles.length===1&&titles[0][1].trim()&&get('description')?.trim(),'title/description missing');
   requireCheck(get('og:title')===titles[0][1]&&get('twitter:title')===titles[0][1],'social title differs');
   requireCheck(get('og:description')===get('description')&&get('twitter:description')===get('description'),'social description differs');
-  requireCheck(get('og:url')===origin+route&&get('og:site_name')==='PlayAvalonNow','social URL/brand differs');
+  requireCheck(get('og:url')===origin+route&&get('og:site_name')==='Play Avalon Now','social URL/brand differs');
   for(const key of ['og:image','twitter:image'])requireCheck(get(key)===origin+'assets/social-preview.png?v='+version,'social image differs');
   requireCheck(get('twitter:card')==='summary_large_image'&&get('og:image:width')==='1200'&&get('og:image:height')==='630','social card dimensions/type differ');
   const home=!route||route.startsWith('?lang='),family=route.split('/')[0];
@@ -47,7 +47,7 @@ function pageCheck(route,html,headers,version){
     requireCheck(get('description')==='Free online Avalon for 5–10 players. Open a room, friends scan a QR code and join on their phones. No signup, no download, no ads. Play at the table or on a call.','home player-count wording differs');
     const data=[...html.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
     const game=data.find(d=>d['@type']==='VideoGame'),site=data.find(d=>d['@type']==='WebSite');
-    requireCheck(site?.name==='PlayAvalonNow'&&site.url===origin&&game?.url===origin&&game.isAccessibleForFree===true&&game.numberOfPlayers?.minValue===5&&game.numberOfPlayers?.maxValue===10&&game.inLanguage?.length===9,'structured data differs');
+    requireCheck(site?.name==='Play Avalon Now'&&site.url===origin&&game?.url===origin&&game.isAccessibleForFree===true&&game.numberOfPlayers?.minValue===5&&game.numberOfPlayers?.maxValue===10&&game.inLanguage?.length===9,'structured data differs');
   }
 }
 
