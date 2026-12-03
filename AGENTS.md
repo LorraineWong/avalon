@@ -80,7 +80,7 @@ If a private `../avalon-ops` checkout exists, also read and follow its `AGENTS.m
 - Code/docs use AGPL-3.0-or-later; images, the name and brand marks are excluded
   under `NOTICE` and `site/assets/LICENSE.md`. Preserve the fan-project notice and
   creation credits. Do not silently change licensing or change payment links
-  without the owner’s supplied URL. The approved link is `https://ko-fi.com/lorrainewong`.
+  without the owner’s supplied URL. The approved link is `https://paypal.me/lorrainewongss` (supplied by the owner on 4 December 2026).
 - Merge/publish only when the active session authorises it, after required
   checks. Follow [RELEASE.md](docs/development/RELEASE.md). Clean up only the completed task's
   branch; retain `main`. Distinguish GitHub Pages checks from separate Cloudflare checks; inspect the

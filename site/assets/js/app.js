@@ -50,7 +50,7 @@ const rDesc = r => ROLE_TXT[LANG][r][1];
 const side = r => ROLE_META[r] ? ROLE_META[r].side : null;
 // Image descriptions only; these helpers do not affect role assignment or game state.
 const artAlt = (key, name) => esc((LOCALES ? extra(key) : '{name}').replace('{name}', name));
-const brandAlt = () => esc(LOCALES ? extra('brandAlt') : 'PlayAvalonNow logo');
+const brandAlt = () => esc(LOCALES ? extra('brandAlt') : 'Play Avalon Now logo');
 // Module tiles use the same illustrations as the guide's module cards.
 const moduleArt = (name, label) => '<img class="tile-art module-tile-art" src="assets/modules/'+name+'.webp" alt="'+artAlt('artAlt', label)+'" loading="lazy">';
 const roleArt = (r, cls='role-art') => '<img class="'+cls+'" src="'+ROLE_META[r].art+'" alt="'+artAlt('roleArtAlt', rName(r))+'" loading="lazy">';
@@ -251,7 +251,7 @@ const LOBBY_REFRESH_MS = 15 * 60 * 1000;
 // Firebase, App Check and the QR library are not needed to draw the homepage, so the
 // page renders first and these load in the background (in order, downloaded in parallel).
 // Pages that already provide window.firebase (the offline preview) skip the download.
-const BACKEND_SCRIPTS=['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=95','assets/js/app-check.js?v=95','vendor/qrcode.min.js'];
+const BACKEND_SCRIPTS=['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=96','assets/js/app-check.js?v=96','vendor/qrcode.min.js'];
 let backendScripts=null;
 function loadScript(src){
   return new Promise((resolve,reject)=>{
@@ -415,7 +415,7 @@ for(const type of ['pointerover','focusin','touchstart']) document.addEventListe
 },{passive:true});
 async function loadTutorial(){
   if(!tutorialEnabled()) return;
-  const [{createTutorial},{loadTutorialEntryStyles}]=await Promise.all([import('./tutorial.js?v=95'),import('./tutorial-entry.js?v=95')]);
+  const [{createTutorial},{loadTutorialEntryStyles}]=await Promise.all([import('./tutorial.js?v=96'),import('./tutorial-entry.js?v=96')]);
   await loadTutorialEntryStyles();
   tutorial=createTutorial({
     context:gameViewContext, buildRoles, presetSettings, privateRoleData, sizes:SIZES,
@@ -1067,7 +1067,7 @@ function updateView(element,html){
 
 function render(){
   const app=$('#app'); if(!app) return;
-  document.title=LANG==='en'?'Avalon Online Free – Play The Resistance: Avalon with Friends':((LOCALES?extra('pageTitle'):(LANG==='zh'?'阿瓦隆在线玩｜免费、无需注册、5–10 人好友房':'PlayAvalonNow | Free 5–10 Player Social Deduction Game'))+' | PlayAvalonNow');
+  document.title=LANG==='en'?'Avalon Online Free – Play The Resistance: Avalon with Friends':((LOCALES?extra('pageTitle'):(LANG==='zh'?'阿瓦隆在线玩｜免费、无需注册、5–10 人好友房':'Play Avalon Now | Free 5–10 Player Social Deduction Game'))+' | Play Avalon Now');
   document.documentElement.lang=languageTag(LANG);
   if(tutorial?.active && !S.code){ tutorial.render(); return; }
   const gameActive=!!(S.code && S.game && S.game.status!=='lobby');
@@ -1096,7 +1096,7 @@ function topBar(){
   const conn=Net.connected();
   const st = !Net.everConnected ? t('connecting') : (conn ? t('online') : t('offline'));
   if(!S.code && typeof AvalonShell!=='undefined') return AvalonShell.header(LANG,'./','home','<span class="av-status '+(conn?'is-online':Net.everConnected?'is-offline':'is-connecting')+'" role="status" aria-label="'+esc(st)+'" title="'+esc(st)+'"><span class="status-dot" aria-hidden="true"></span>'+st+'</span>')+((Net.authFailed || (!Net.everConnected && S.bootAt && Date.now()-S.bootAt>15000))?'<div class="banner-off">'+t('noNet')+'</div>':'');
-  return '<div class="top"><button class="brand av-brand" data-a="home" aria-label="'+t('home')+'"><span class="av-mark"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=95" data-brand-mark="assets/" alt="'+brandAlt()+'" width="40" height="40"></span><span><b>AVALON</b><small>'+t('sub')+'</small></span></button>'
+  return '<div class="top"><button class="brand av-brand" data-a="home" aria-label="'+t('home')+'"><span class="av-mark"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=96" data-brand-mark="assets/" alt="'+brandAlt()+'" width="40" height="40"></span><span><b>AVALON</b><small>'+t('sub')+'</small></span></button>'
     +(!S.code?'<nav class="site-navigation" aria-label="Main navigation"><button data-a="home" aria-current="page">'+t('home')+'</button><a href="'+guideRoute()+'">'+t('guide')+'</a><a href="privacy/">'+t('privacy')+'</a><a href="unofficial-notice/">'+t('legal')+'</a></nav>':'')
     +'<div class="top-r">'+(S.code&&S.game?((S.game.status!=='lobby'?'<button class="chip btn privacy-cover-btn" data-a="privacyCover" aria-label="'+t('privacyCover')+'">'+ic('eyeoff')+'<span>'+t('privacyCover')+'</span></button>':'')+(S.game.status==='lobby'?'<button class="chip btn rules-access" data-a="rules" aria-label="'+t('rulesAnytime')+'">'+ic('book')+'<span>'+t('rulesAnytime')+'</span></button>':'')+'<span class="chip room-chip"><span class="dot '+(conn?'on':'')+'"></span><b style="letter-spacing:2px">'+esc(S.code)+'</b></span>'):'<span class="chip"><span class="dot '+(conn?'on':'')+'"></span>'+st+'</span>')
     +(typeof AvalonShell!=='undefined'?AvalonShell.themeControl(LANG)+AvalonShell.languageControl(LANG,'siteLanguage')+AvalonShell.menuControl(LANG,'./','',Boolean(S.code)):'')+'</div></div>'
@@ -1154,21 +1154,34 @@ function renderRulesModal(){
   el.innerHTML='<div class="rules-modal" role="dialog" aria-modal="true" aria-label="'+t('rulesAnytime')+'"><div class="glass rules-sheet"><div class="rules-head"><div><div class="eyebrow">AVALON GUIDE</div><h2>'+(tab==='lineup'?ic('users')+' '+t('currentLineup'):tab==='roles'?ic('shield')+' '+t('allRoleGuide'):ic('book')+' '+t('fullRules'))+'</h2></div><button class="btn ghost icon rules-close" data-a="closeRules" aria-label="'+t('close')+'">'+ic('x')+'</button></div>'+tabs+'<div class="rules-tab-content">'+content+'</div></div></div>';
   requestAnimationFrame(()=>{ el.querySelector('.rules-close')?.focus(); el.querySelector('.rules-tabs .active')?.scrollIntoView({block:'nearest',inline:'nearest'}); });
 }
+// The footer pop-ups show the same policy text as the public pages; that file loads on first open.
+let policyLoad=null;
+function loadPolicies(){
+  if(window.AvalonPolicies||policyLoad) return;
+  const own=document.querySelector('script[src*="assets/js/policy-copy.js"]');
+  policyLoad=document.createElement('script');policyLoad.src=own?own.src.replace('policy-copy.js','policy-pages.js'):'assets/js/policy-pages.js';
+  policyLoad.onload=()=>{const el=$('#infoModal');if(el)el._key=null;renderInfoModal();};
+  policyLoad.onerror=()=>{policyLoad=null;};
+  document.head.append(policyLoad);
+}
 function baseInfoContent(kind){
+  if(window.AvalonPolicies) return window.AvalonPolicies.get(LANG,kind);
+  loadPolicies();
   if(LOCALES?.packs[LANG]?.policies) return LOCALES.packs[LANG].policies[kind];
   if(LANG==='zh' && kind==='privacy') return '<p>这个网站使用 Firebase 匿名登录来连接游戏。我们会处理随机生成的匿名账号 ID、你输入的昵称、房间状态与加密后的游戏行动。你的身份解密私钥、偏好和私人推理笔记保存在当前浏览器的 localStorage。</p><p>私人笔记不会上传 Firebase，也不会分享给房主或其他玩家；但能使用这台设备和浏览器的人可能看到它们。你可以在游戏中清空本局笔记，或清除浏览器网站资料。</p><p>游戏不要求邮箱或真实姓名，也没有广告追踪器。请不要把真实姓名或敏感资料当作昵称。新房间带有 72 小时有效期标记；已结束的游戏使用 24 小时标记。房主再次连接时会清除过期房间，维护期间也可能删除旧资料。</p><p>Firebase 和字体服务可能按其政策处理必要的网络资料（例如 IP 地址）。如需报告隐私或安全问题，请使用 GitHub 仓库 Security 页面中的私密漏洞报告功能。<a href="privacy/">查看隐私全文</a>。</p>';
-  if(LANG==='zh') return '<p>PlayAvalonNow 是免费的非官方粉丝项目，与《抵抗组织：阿瓦隆》的设计者、出版商及其他权利人不存在隶属、授权、赞助或认可关系。</p><p>相关名称、角色与游戏设定归各自权利人所有。本站代码与界面为本项目开发，图片由 GPT 生成，不使用官方卡牌素材。请支持正版桌游。</p><p>本项目旨在方便玩家进行线上聚会，不宣称拥有原作知识产权，也不提供官方产品的替代授权。自愿赞助只用于网站与开发成本，不解锁游戏功能，也不代表出售或授权原作内容。</p><p>如果权利人认为本站内容存在问题，请通过 GitHub 仓库联系我们处理。<a href="unofficial-notice/">查看完整声明</a>。</p>';
+  if(LANG==='zh') return '<p>Play Avalon Now 是免费的非官方粉丝项目，与《抵抗组织：阿瓦隆》的设计者、出版商及其他权利人不存在隶属、授权、赞助或认可关系。</p><p>相关名称、角色与游戏设定归各自权利人所有。本站代码与界面为本项目开发，图片由 GPT 生成，不使用官方卡牌素材。请支持正版桌游。</p><p>本项目旨在方便玩家进行线上聚会，不宣称拥有原作知识产权，也不提供官方产品的替代授权。自愿赞助只用于网站与开发成本，不解锁游戏功能，也不代表出售或授权原作内容。</p><p>如果权利人认为本站内容存在问题，请通过 GitHub 仓库联系我们处理。<a href="unofficial-notice/">查看完整声明</a>。</p>';
   if(kind==='privacy') return '<p>This site uses Firebase Anonymous Authentication to connect games. We process a randomly generated anonymous account ID, the nickname you enter, room state, and encrypted game actions. Your role-decryption private key, preferences, and private deduction notes stay in this browser’s localStorage.</p><p>Private notes are never uploaded to Firebase or shared with the host or other players. Anyone with access to this device and browser may still see them. Clear notes in the game or remove this site’s browser data when needed.</p><p>No email or real name is required, and the site has no advertising trackers. Do not use a real name or sensitive information as your nickname. New rooms carry a 72-hour expiry marker; completed games use a 24-hour marker. The host client removes expired rooms when it reconnects, and old data may also be deleted during maintenance.</p><p>Firebase and the font provider may process necessary network data such as IP addresses under their own policies. Report privacy or security issues privately through the repository’s GitHub Security page. <a href="privacy/">Read the full privacy notice</a>.</p>';
-  return '<p>PlayAvalonNow is a free, unofficial fan project. It is not affiliated with, authorized by, sponsored, or endorsed by the designers, publishers, or other rights holders of The Resistance: Avalon.</p><p>Game, character, and setting names belong to their respective owners. The code and interface were developed for this project; site images were generated with GPT, and no official card artwork is used. Please support the official board game.</p><p>The project helps players run online game nights. It does not claim ownership of the original intellectual property or provide an official replacement licence. Voluntary support only covers site and development costs and unlocks no gameplay.</p><p>Rights holders can contact the project through its GitHub repository. <a href="unofficial-notice/">Read the full notice</a>.</p>';
+  return '<p>Play Avalon Now is a free, unofficial fan project. It is not affiliated with, authorized by, sponsored, or endorsed by the designers, publishers, or other rights holders of The Resistance: Avalon.</p><p>Game, character, and setting names belong to their respective owners. The code and interface were developed for this project; site images were generated with GPT, and no official card artwork is used. Please support the official board game.</p><p>The project helps players run online game nights. It does not claim ownership of the original intellectual property or provide an official replacement licence. Voluntary support only covers site and development costs and unlocks no gameplay.</p><p>Rights holders can contact the project through its GitHub repository. <a href="unofficial-notice/">Read the full notice</a>.</p>';
 }
-function infoContent(kind){const base=baseInfoContent(kind);return kind==='privacy'&&window.AvalonPrivacyPage?window.AvalonPrivacyPage(base,LANG):base;}
+// The pop-up already has its own title, so the page heading is dropped.
+function infoContent(kind){const base=baseInfoContent(kind);return String(kind==='privacy'&&window.AvalonPrivacyPage?window.AvalonPrivacyPage(base,LANG):base).replace(/<h1>[^<]*<\/h1>/,'');}
 function renderInfoModal(){
   const el=$('#infoModal'); if(!el) return;
   const kind=S.ui.infoOpen;
   if(!kind){ if(el.innerHTML) el.innerHTML=''; el._key=null; return; }
   const key=kind+':'+LANG; if(el._key===key) return; el._key=key;
   const title=kind==='privacy'?t('privacy'):t('legal');
-  el.innerHTML='<div class="rules-modal info-modal" role="dialog" aria-modal="true" aria-labelledby="infoTitle"><div class="glass rules-sheet info-sheet"><div class="rules-head"><div><div class="eyebrow">PlayAvalonNow</div><h2 id="infoTitle">'+title+'</h2></div><button class="btn ghost icon rules-close" data-a="closeInfo" aria-label="'+t('close')+'">'+ic('x')+'</button></div><div class="info-copy">'+infoContent(kind)+'</div></div></div>';
+  el.innerHTML='<div class="rules-modal info-modal" role="dialog" aria-modal="true" aria-labelledby="infoTitle"><div class="glass rules-sheet info-sheet"><div class="rules-head"><div><div class="eyebrow">Play Avalon Now</div><h2 id="infoTitle">'+title+'</h2></div><button class="btn ghost icon rules-close" data-a="closeInfo" aria-label="'+t('close')+'">'+ic('x')+'</button></div><div class="info-copy">'+infoContent(kind)+'</div></div></div>';
   requestAnimationFrame(()=>el.querySelector('.rules-close')?.focus());
 }
 // Keep room invitations short; never copy incoming campaign/private parameters.
@@ -1244,7 +1257,7 @@ function renderConfirmModal(){
 }
 function privacyCoverHtml(){
   if(!S.ui.privacyCover) return '';
-  return '<div class="privacy-cover" role="dialog" aria-modal="true"><div class="privacy-cover-crest"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=95" data-brand-mark="assets/" alt="'+brandAlt()+'" width="78" height="78"></div><h2>'+t('coveredTitle')+'</h2><p>'+t('coveredHint')+'</p><button class="btn pri big" data-a="privacyCover">'+t('revealScreen')+'</button></div>';
+  return '<div class="privacy-cover" role="dialog" aria-modal="true"><div class="privacy-cover-crest"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=96" data-brand-mark="assets/" alt="'+brandAlt()+'" width="78" height="78"></div><h2>'+t('coveredTitle')+'</h2><p>'+t('coveredHint')+'</p><button class="btn pri big" data-a="privacyCover">'+t('revealScreen')+'</button></div>';
 }
 function setHomeMode(mode){
   if(S.code || S.ui.busy || !['create','join'].includes(mode)) return;
@@ -1356,7 +1369,7 @@ function viewGame(){
   const offline = g.status==='play' && !isHost() && Net.connected() && Date.now()-S.joinedAt>25000 && !Net.isOnline(g.host);
   return (offline?'<div class="banner-off">⚠️ '+t('hostOffline', esc(nickOf(g.host)))+'</div>':'')
     +'<div class="game"><div class="game-table">'+tableView(g)+'</div><div class="panel">'
-    +'<div class="dock '+(g.status==='end'?'dock-end':'')+'">'+actionBlock(g)+'</div>'
+    +'<div class="dock '+(g.status==='end'?'dock-end':'')+'">'+actionBlock(g)+(g.status==='end'&&g.order.includes(ME.pid)&&window.AvalonFeedback?window.AvalonFeedback.promptHTML({gid:g.gid,players:g.order.length}):'')+'</div>'
     +roleBar()+toolPanel(g)+'</div></div>';
 }
 function notesStorageKey(g=S.game){ return g&&S.code ? 'notes.'+S.code+'.'+(g.gid||'lobby') : ''; }
@@ -1581,7 +1594,7 @@ function roleBar(){
   // Who am I at this table: portrait, seat number and name, with rename one tap away.
   const id='<button class="me-id" data-a="editName" aria-label="'+t('editName')+'"><i class="player-avatar" style="'+avStyle(me)+'"></i><span class="me-text"><small>'+t('youAre')+' · '+t('seatNo', g.order.indexOf(me)+1)+'</small><b><span>'+esc(nickOf(me))+'</span><em>'+ic('pencil')+'</em></b></span></button>';
   const role=!S.mine ? '<span class="me-role muted small">'+t('loadingRole')+'</span>'
-    : '<button class="me-role '+(S.peek?s:'')+'" data-a="peek" aria-expanded="'+!!S.peek+'"><span class="rb-ic">'+(S.peek?roleArt(S.mine.role,'rolebar-art'):'<span class="card-seal"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=95" data-brand-mark="assets/" alt="'+brandAlt()+'" width="32" height="32"></span>')+'</span><span class="me-text"><small>'+t('myRole')+'</small><b>'+(S.peek?rName(S.mine.role):t('tapReveal'))+'</b></span></button>';
+    : '<button class="me-role '+(S.peek?s:'')+'" data-a="peek" aria-expanded="'+!!S.peek+'"><span class="rb-ic">'+(S.peek?roleArt(S.mine.role,'rolebar-art'):'<span class="card-seal"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=96" data-brand-mark="assets/" alt="'+brandAlt()+'" width="32" height="32"></span>')+'</span><span class="me-text"><small>'+t('myRole')+'</small><b>'+(S.peek?rName(S.mine.role):t('tapReveal'))+'</b></span></button>';
   return '<div class="glass card mebar">'+id+role+'</div>'
     +(S.peek&&S.mine?'<button class="sheet-backdrop" data-a="peek" aria-label="'+t('hideRole')+'"></button><div class="glass card know-card sheet"><div class="sheet-head"><b class="'+(s==='good'?'res-s':'res-f')+'">'+roleIcon(S.mine.role)+' '+rName(S.mine.role)+' · '+t(s)+'</b><button class="btn ghost sm sheet-close" data-a="peek">'+ic('eyeoff')+t('hideRole')+'</button></div><div class="identity-detail"><div class="identity-portrait '+s+'">'+roleArt(S.mine.role,'identity-art')+'<span>'+t(s)+'</span></div><div class="identity-knowledge">'+knowBlock()+'</div></div></div>':'');
 }
@@ -1652,7 +1665,7 @@ function gameOverlayContent(o,g,context=gameViewContext()){
     const m=S.mine; if(!m) return '';
     const s=m.allegiance||side(m.role);
     h='<h2>'+ic('moon')+' '+t('nightTitle')+'</h2><p class="lead">'+t('nightLead')+'</p>'
-      +'<button type="button" class="rolecard '+(o.flipped?'flip':'')+'" data-a="flipcard" aria-label="'+(o.flipped?rName(m.role):t('flip'))+'"><span class="in"><span class="face back"><span class="card-orbit" aria-hidden="true"></span><span class="card-seal large"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=95" data-brand-mark="assets/" alt="'+brandAlt()+'" width="72" height="72"></span><span class="card-wordmark">AVALON</span><span class="card-secret">'+ic('lock')+extra('secretIdentity')+'</span></span>'
+      +'<button type="button" class="rolecard '+(o.flipped?'flip':'')+'" data-a="flipcard" aria-label="'+(o.flipped?rName(m.role):t('flip'))+'"><span class="in"><span class="face back"><span class="card-orbit" aria-hidden="true"></span><span class="card-seal large"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=96" data-brand-mark="assets/" alt="'+brandAlt()+'" width="72" height="72"></span><span class="card-wordmark">AVALON</span><span class="card-secret">'+ic('lock')+extra('secretIdentity')+'</span></span>'
       +'<span class="face front '+s+'">'+roleArt(m.role,'rolecard-art')+'<span class="rolecard-caption"><span class="rs">'+ic(s==='good'?'shield':'sword')+t(s)+'</span><span class="rn">'+rName(m.role)+'</span></span></span></span></button>'
       +(o.flipped?knowBlock(context)+'<button class="btn pri big" style="width:100%" data-a="ovnext">'+t('gotIt')+'</button>':'<button class="btn pri big" style="width:100%" data-a="flipcard">'+t('flip')+'</button>');
   } else if(o.type==='vote'){
@@ -1683,6 +1696,8 @@ function gameOverlayContent(o,g,context=gameViewContext()){
 }
 
 /* ================= Events ================= */
+// The post-game feedback prompt changes after a rating or an opt-out.
+window.addEventListener('avalon-feedback',()=>render());
 document.addEventListener('input', e=>{
   if(e.target.id==='nick') S.ui.nick=e.target.value;
   if(e.target.id==='joinCode') S.ui.joinCode=e.target.value.toUpperCase();

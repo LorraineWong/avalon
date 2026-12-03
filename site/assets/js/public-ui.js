@@ -68,7 +68,7 @@
   render();
   if(kind==='guide'){
     (async()=>{
-      const {renderTutorialEntry,loadTutorialEntryStyles}=await import(new URL('assets/js/tutorial-entry.js?v=95',base).href);
+      const {renderTutorialEntry,loadTutorialEntryStyles}=await import(new URL('assets/js/tutorial-entry.js?v=96',base).href);
       await loadTutorialEntryStyles();
       const target=new URL('./',base);target.searchParams.set('practice','1');target.searchParams.set('lang',lang);
       // The practice sits beside "Play" in the sticky section bar: practise first, or start.

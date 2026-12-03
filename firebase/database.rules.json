@@ -522,6 +522,78 @@
     "monitorAccess": {
       ".read": false,
       ".write": false
+    },
+    "feedback": {
+      ".read": "auth != null && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid && query.orderByChild === 'at' && query.limitToLast > 0 && query.limitToLast <= 200",
+      ".indexOn": [
+        "at"
+      ],
+      "$id": {
+        ".write": "auth != null && ((!data.exists() && newData.exists() && $id.matches(/^[A-Za-z0-9_-]{20}$/) && newData.child('uid').val() === auth.uid && newData.parent().parent().child('feedbackGate/' + auth.uid).val() === newData.child('at').val()) || (!newData.exists() && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid))",
+        ".validate": "newData.hasChildren(['uid', 'at', 'source', 'rating', 'kind', 'message', 'name', 'email', 'language', 'version', 'players', 'device', 'image']) && (newData.child('rating').val() > 0 || newData.child('message').val().length > 0)",
+        "uid": {
+          ".validate": "newData.isString() && newData.val() === auth.uid"
+        },
+        "at": {
+          ".validate": "newData.isNumber() && newData.val() === now"
+        },
+        "source": {
+          ".validate": "newData.val() === 'game' || newData.val() === 'about'"
+        },
+        "rating": {
+          ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 5"
+        },
+        "kind": {
+          ".validate": "newData.val() === 'idea' || newData.val() === 'bug' || newData.val() === 'translation' || newData.val() === 'other'"
+        },
+        "message": {
+          ".validate": "newData.isString() && newData.val().length <= 2000"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 120 && (newData.val() === '' || newData.val().matches(/^[^ @]+@[^ @]+[.][^ @]+$/))"
+        },
+        "language": {
+          ".validate": "newData.isString() && newData.val().matches(/^(en|zh|zh-TW|ru|es|pt|vi|ja|ko)$/)"
+        },
+        "version": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{1,6}$/)"
+        },
+        "players": {
+          ".validate": "newData.isNumber() && (newData.val() === 0 || (newData.val() % 1 === 0 && newData.val() >= 5 && newData.val() <= 10))"
+        },
+        "device": {
+          ".validate": "newData.isString() && (newData.val() === '' || newData.val() === 'phone' || newData.val() === 'tablet' || newData.val() === 'desktop')"
+        },
+        "image": {
+          ".validate": "newData.isBoolean() && (newData.val() === false || newData.parent().parent().parent().child('feedbackImage/' + $id).exists())"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "feedbackGate": {
+      ".read": false,
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && newData.isNumber() && newData.val() === now && (!data.exists() || data.val() < now - 600000)"
+      }
+    },
+    "feedbackDone": {
+      ".read": "auth != null && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid",
+      "$id": {
+        ".write": "auth != null && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid",
+        ".validate": "newData.val() === true && $id.matches(/^[A-Za-z0-9_-]{20}$/)"
+      }
+    },
+    "feedbackImage": {
+      "$id": {
+        ".read": "auth != null && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid",
+        ".write": "auth != null && ((!data.exists() && newData.exists() && !root.child('feedback/' + $id).exists() && newData.parent().parent().child('feedback/' + $id + '/uid').val() === auth.uid && newData.parent().parent().child('feedback/' + $id + '/image').val() === true) || (!newData.exists() && auth != null && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid))",
+        ".validate": "newData.isString() && newData.val().beginsWith('data:image/jpeg;base64,') && newData.val().length <= 200000"
+      }
     }
   }
 }

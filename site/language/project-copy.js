@@ -9,15 +9,15 @@ const PROJECT_COPY = {
       "highlightsTitle": "What makes this version different", "highlights": ["Free, with no player account and no ads.", "5–10 players, around one table or on your own call.", "Hidden roles are encrypted between browsers.", "Reconnect and host handoff if someone drops out.", "Nine languages, on phone and desktop."],
       otherTitle: "Other ways to help", other: "Sharing the game, reporting a bug or suggesting an improvement is equally welcome. Thank you for taking the time to help.", feedback: "Feedback & bug reports",
       title: "About", storyTitle: "About the project",
-      story: "I’m Lorraine Wong. I created PlayAvalonNow to make it easier to play Avalon with friends and colleagues. You can open a private room in your browser and share the link, with no player account to register.",
+      story: "I’m Lorraine Wong. I created Play Avalon Now to make it easier to play Avalon with friends and colleagues. You can open a private room in your browser and share the link, with no player account to register.",
       byline: 'A personal project by Lorraine Wong.',
       supportTitle: "Support the project",
       support: "Optional support helps cover domain renewals and ongoing maintenance.",
       free: 'Playing is free. Supporting the project gives no extra roles, features or advantages. Please also support the official board game and its creators.',
       pending: 'Financial support is not open yet. You can still help by sharing the game, reporting a bug or suggesting an improvement on GitHub.',
-      pay: "Support on Ko-fi", payment: 'The link opens an external payment provider. Review the amount, currency, fees and any recurring-payment choice there before paying. Payment and refund terms are provided by that service; this site does not collect payment details or publish donor names.',
+      pay: "Support via PayPal", payment: 'The link opens an external payment provider. Review the amount, currency, fees and any recurring-payment choice there before paying. Payment and refund terms are provided by that service; this site does not collect payment details or publish donor names.',
       contact: "Feedback & contact", security: 'For security or privacy concerns, use GitHub’s private vulnerability reporting. Do not post private room data in public issues.', report: 'Report a vulnerability',
-      notice: "PlayAvalonNow is an unofficial fan project, unaffiliated with the original game’s creators or publishers. Voluntary support funds this website’s maintenance and development; it grants no rights to the original game."
+      notice: "Play Avalon Now is an unofficial fan project, unaffiliated with the original game’s creators or publishers. Voluntary support funds this website’s maintenance and development; it grants no rights to the original game."
     },
     zh: {
       original: "原作桌游《The Resistance: Avalon》由 Don Eskridge 设计，Indie Boards & Cards 出版。",
@@ -28,14 +28,14 @@ const PROJECT_COPY = {
       "highlightsTitle": "这个版本有什么不同", "highlights": ["免费，不用注册玩家账号，也没有广告。", "5–10 人，可以围桌面对面，也可以用自己的语音通话。", "隐藏身份在浏览器之间加密传输。", "有人掉线可以重连，房主也可以转移。", "9 种语言，手机和电脑都能玩。"],
       otherTitle: "也可以这样支持", other: "分享游戏、报告问题或提出改进建议，同样是很好的支持。感谢你愿意花时间帮助这个项目变得更好。", feedback: "反馈与问题报告",
       title: "关于项目", storyTitle: "项目介绍",
-      story: "我是 Lorraine Wong。制作 PlayAvalonNow 的初衷很简单：让朋友和同事聚会时，能更方便地组织阿瓦隆游戏。打开浏览器，创建房间并分享链接，就可以邀请大家加入，无需注册玩家账号。",
+      story: "我是 Lorraine Wong。制作 Play Avalon Now 的初衷很简单：让朋友和同事聚会时，能更方便地组织阿瓦隆游戏。打开浏览器，创建房间并分享链接，就可以邀请大家加入，无需注册玩家账号。",
       byline: 'Lorraine Wong 的个人作品。', supportTitle: "支持项目维护",
       support: "自愿支持将用于域名续费与日常维护。",
       free: '游戏免费，赞助不会解锁额外角色、功能或优势。也请支持正版桌游及其创作者。',
       pending: '暂未开放收款。你也可以通过分享游戏、在 GitHub 报告问题或提出建议来支持项目。',
-      pay: "通过 Ko-fi 支持", payment: '链接将打开第三方收款平台。付款前请在那里确认金额、币种、费用及是否为重复付款。支付和退款按该平台提供的条款处理；本站不收集付款资料，也不公开赞助者姓名。',
+      pay: "通过 PayPal 支持", payment: '链接将打开第三方收款平台。付款前请在那里确认金额、币种、费用及是否为重复付款。支付和退款按该平台提供的条款处理；本站不收集付款资料，也不公开赞助者姓名。',
       contact: "联系与反馈", security: '安全或隐私问题请使用 GitHub 私密漏洞报告，不要在公开 Issue 中发布私人房间资料。', report: '私密报告漏洞',
-      notice: "PlayAvalonNow 是非官方粉丝项目，与原作创作者或发行方无关联。自愿支持用于本网站维护与开发，不授予原作的任何使用权。"
+      notice: "Play Avalon Now 是非官方粉丝项目，与原作创作者或发行方无关联。自愿支持用于本网站维护与开发，不授予原作的任何使用权。"
     },
     'zh-TW': {
       original: "原作桌遊《The Resistance: Avalon》由 Don Eskridge 設計，Indie Boards & Cards 出版。",
@@ -46,14 +46,14 @@ const PROJECT_COPY = {
       "highlightsTitle": "這個版本有什麼不同", "highlights": ["免費，不用註冊玩家帳號，也沒有廣告。", "5–10 人，可以圍桌面對面，也可以用自己的語音通話。", "隱藏身分在瀏覽器之間加密傳輸。", "有人斷線可以重連，房主也可以轉移。", "9 種語言，手機和電腦都能玩。"],
       otherTitle: "也可以這樣支持", other: "分享遊戲、回報問題或提出改進建議，同樣是很好的支持。感謝你願意花時間幫助這個專案變得更好。", feedback: "回饋與問題回報",
       title: "關於專案", storyTitle: "專案介紹",
-      story: "我是 Lorraine Wong。製作 PlayAvalonNow 的初衷很簡單：讓朋友和同事聚會時，能更方便地組織阿瓦隆遊戲。打開瀏覽器，建立房間並分享連結，就可以邀請大家加入，無需註冊玩家帳號。",
+      story: "我是 Lorraine Wong。製作 Play Avalon Now 的初衷很簡單：讓朋友和同事聚會時，能更方便地組織阿瓦隆遊戲。打開瀏覽器，建立房間並分享連結，就可以邀請大家加入，無需註冊玩家帳號。",
       byline: 'Lorraine Wong 的個人作品。', supportTitle: "支持專案維護",
       support: "自願支持將用於網域續費與日常維護。",
       free: '遊戲免費，贊助不會解鎖額外角色、功能或優勢。也請支持正版桌遊及其創作者。',
       pending: '暫未開放收款。你也可以透過分享遊戲、在 GitHub 回報問題或提出建議來支持專案。',
-      pay: "透過 Ko-fi 支持", payment: '連結將開啟第三方收款平台。付款前請在該平台確認金額、幣別、費用及是否為重複付款。支付與退款按該平台提供的條款處理；本站不收集付款資料，也不公開贊助者姓名。',
+      pay: "透過 PayPal 支持", payment: '連結將開啟第三方收款平台。付款前請在該平台確認金額、幣別、費用及是否為重複付款。支付與退款按該平台提供的條款處理；本站不收集付款資料，也不公開贊助者姓名。',
       contact: "聯繫與回饋", security: '安全或隱私問題請使用 GitHub 私密漏洞報告，不要在公開 Issue 中發布私人房間資料。', report: '私密回報漏洞',
-      notice: "PlayAvalonNow 是非官方粉絲專案，與原作創作者或發行方無關聯。自願支持用於本網站維護與開發，不授予原作的任何使用權。"
+      notice: "Play Avalon Now 是非官方粉絲專案，與原作創作者或發行方無關聯。自願支持用於本網站維護與開發，不授予原作的任何使用權。"
     },
     ru: {
       original: "Оригинальная настольная игра The Resistance: Avalon создана Don Eskridge и издана Indie Boards & Cards.",
@@ -64,14 +64,14 @@ const PROJECT_COPY = {
       "highlightsTitle": "Чем отличается эта версия", "highlights": ["Бесплатно, без аккаунта игрока и без рекламы.", "5–10 игроков — за одним столом или в вашем голосовом звонке.", "Скрытые роли шифруются между браузерами.", "Переподключение и передача хоста, если кто-то выпал.", "Девять языков, на телефоне и компьютере."],
       otherTitle: "Другие способы помочь", other: "Поделиться игрой, сообщить об ошибке или предложить улучшение — тоже ценная помощь. Спасибо за ваше время и участие.", feedback: "Отзывы и ошибки",
       title: "О проекте", storyTitle: "О проекте",
-      story: "Меня зовут Lorraine Wong. Я создала PlayAvalonNow, чтобы было проще играть в «Авалон» с друзьями и коллегами. Откройте приватную комнату в браузере и поделитесь ссылкой — регистрировать аккаунт игрока не нужно.",
+      story: "Меня зовут Lorraine Wong. Я создала Play Avalon Now, чтобы было проще играть в «Авалон» с друзьями и коллегами. Откройте приватную комнату в браузере и поделитесь ссылкой — регистрировать аккаунт игрока не нужно.",
       byline: 'Личный проект Lorraine Wong.', supportTitle: "Поддержать проект",
       support: "Добровольная поддержка помогает оплачивать продление домена и обслуживание сайта.",
       free: 'Игра бесплатна. Поддержка не открывает дополнительные роли, функции или преимущества. Поддерживайте также официальную настольную игру и её авторов.',
       pending: 'Приём пожертвований пока не открыт. Помочь можно, поделившись игрой, сообщив об ошибке или предложив улучшение на GitHub.',
-      pay: "Поддержать на Ko-fi", payment: 'Ссылка откроет внешний платёжный сервис. Перед оплатой проверьте сумму, валюту, комиссии и условия повторных платежей. Условия оплаты и возврата определяет сервис; этот сайт не собирает платёжные данные и не публикует имена спонсоров.',
+      pay: "Поддержать через PayPal", payment: 'Ссылка откроет внешний платёжный сервис. Перед оплатой проверьте сумму, валюту, комиссии и условия повторных платежей. Условия оплаты и возврата определяет сервис; этот сайт не собирает платёжные данные и не публикует имена спонсоров.',
       contact: "Связь и отзывы", security: 'О проблемах безопасности или конфиденциальности сообщайте через приватные отчёты GitHub. Не публикуйте приватные данные комнат в открытых задачах.', report: 'Сообщить об уязвимости',
-      notice: "PlayAvalonNow — неофициальный фанатский проект, не связанный с авторами или издателями оригинальной игры. Добровольная поддержка идёт на обслуживание и разработку сайта и не предоставляет прав на оригинальную игру."
+      notice: "Play Avalon Now — неофициальный фанатский проект, не связанный с авторами или издателями оригинальной игры. Добровольная поддержка идёт на обслуживание и разработку сайта и не предоставляет прав на оригинальную игру."
     },
     es: {
       original: "El juego de mesa original The Resistance: Avalon fue diseñado por Don Eskridge y publicado por Indie Boards & Cards.",
@@ -82,14 +82,14 @@ const PROJECT_COPY = {
       "highlightsTitle": "Qué hace diferente a esta versión", "highlights": ["Gratis, sin cuenta de jugador y sin anuncios.", "De 5 a 10 jugadores, en la misma mesa o en vuestra propia llamada.", "Los roles ocultos se cifran entre navegadores.", "Reconexión y traspaso del anfitrión si alguien se desconecta.", "Nueve idiomas, en móvil y ordenador."],
       otherTitle: "Otras formas de ayudar", other: "Compartir el juego, informar de un error o proponer una mejora también es una ayuda valiosa. Gracias por dedicarle tu tiempo.", feedback: "Comentarios y errores",
       title: "Acerca del proyecto", storyTitle: "Acerca del proyecto",
-      story: "Soy Lorraine Wong. Creé PlayAvalonNow para que fuera más fácil jugar a Avalon con amigos y colegas. Puedes abrir una sala privada en el navegador y compartir el enlace, sin registrar una cuenta de jugador.",
+      story: "Soy Lorraine Wong. Creé Play Avalon Now para que fuera más fácil jugar a Avalon con amigos y colegas. Puedes abrir una sala privada en el navegador y compartir el enlace, sin registrar una cuenta de jugador.",
       byline: 'Un proyecto personal de Lorraine Wong.', supportTitle: "Apoya el proyecto",
       support: "El apoyo voluntario ayuda a cubrir la renovación del dominio y el mantenimiento.",
       free: 'Jugar es gratis. Apoyar el proyecto no da roles, funciones ni ventajas adicionales. Apoya también el juego de mesa oficial y a sus creadores.',
       pending: 'Todavía no se aceptan aportaciones económicas. Puedes ayudar compartiendo el juego, informando de errores o proponiendo mejoras en GitHub.',
-      pay: "Apoyar en Ko-fi", payment: 'El enlace abre un proveedor de pagos externo. Comprueba allí el importe, la moneda, las comisiones y cualquier opción de pago recurrente antes de pagar. Ese servicio proporciona las condiciones de pago y reembolso; este sitio no recoge datos de pago ni publica nombres de donantes.',
+      pay: "Apoyar con PayPal", payment: 'El enlace abre un proveedor de pagos externo. Comprueba allí el importe, la moneda, las comisiones y cualquier opción de pago recurrente antes de pagar. Ese servicio proporciona las condiciones de pago y reembolso; este sitio no recoge datos de pago ni publica nombres de donantes.',
       contact: "Contacto y comentarios", security: 'Para asuntos de seguridad o privacidad, usa los informes privados de vulnerabilidades de GitHub. No publiques datos privados de salas en incidencias públicas.', report: 'Informar de una vulnerabilidad',
-      notice: "PlayAvalonNow es un proyecto de fans no oficial, sin afiliación con los creadores ni editores del juego original. El apoyo voluntario financia el mantenimiento y desarrollo del sitio y no otorga derechos sobre el juego original."
+      notice: "Play Avalon Now es un proyecto de fans no oficial, sin afiliación con los creadores ni editores del juego original. El apoyo voluntario financia el mantenimiento y desarrollo del sitio y no otorga derechos sobre el juego original."
     },
     pt: {
       original: "O jogo de tabuleiro original The Resistance: Avalon foi criado por Don Eskridge e publicado pela Indie Boards & Cards.",
@@ -100,14 +100,14 @@ const PROJECT_COPY = {
       "highlightsTitle": "O que torna esta versão diferente", "highlights": ["Grátis, sem conta de jogador e sem anúncios.", "5 a 10 jogadores, na mesma mesa ou na sua própria chamada.", "Os papéis ocultos são criptografados entre navegadores.", "Reconexão e troca de anfitrião se alguém sair.", "Nove idiomas, no celular e no computador."],
       otherTitle: "Outras formas de ajudar", other: "Compartilhar o jogo, relatar um erro ou sugerir uma melhoria também ajuda muito. Obrigada pelo tempo que você dedica ao projeto.", feedback: "Sugestões e erros",
       title: "Sobre o projeto", storyTitle: "Sobre o projeto",
-      story: "Sou Lorraine Wong. Criei o PlayAvalonNow para facilitar os jogos de Avalon com amigos e colegas. Você pode abrir uma sala privada no navegador e compartilhar o link, sem criar uma conta de jogador.",
+      story: "Sou Lorraine Wong. Criei o Play Avalon Now para facilitar os jogos de Avalon com amigos e colegas. Você pode abrir uma sala privada no navegador e compartilhar o link, sem criar uma conta de jogador.",
       byline: 'Um projeto pessoal de Lorraine Wong.', supportTitle: "Apoie o projeto",
       support: "O apoio voluntário ajuda a cobrir a renovação do domínio e a manutenção.",
       free: 'Jogar é gratuito. Apoiar o projeto não dá papéis, funcionalidades ou vantagens adicionais. Apoie também o jogo de tabuleiro oficial e seus criadores.',
       pending: 'Contribuições financeiras ainda não estão abertas. Você pode ajudar compartilhando o jogo, relatando erros ou sugerindo melhorias no GitHub.',
-      pay: "Apoiar no Ko-fi", payment: 'O link abre um serviço de pagamento externo. Confira o valor, a moeda, as taxas e qualquer opção de pagamento recorrente antes de pagar. As condições de pagamento e reembolso são definidas por esse serviço; este site não coleta dados de pagamento nem publica nomes de doadores.',
+      pay: "Apoiar com PayPal", payment: 'O link abre um serviço de pagamento externo. Confira o valor, a moeda, as taxas e qualquer opção de pagamento recorrente antes de pagar. As condições de pagamento e reembolso são definidas por esse serviço; este site não coleta dados de pagamento nem publica nomes de doadores.',
       contact: "Contato e sugestões", security: 'Para problemas de segurança ou privacidade, use os relatórios privados de vulnerabilidades do GitHub. Não publique dados privados de salas em issues públicas.', report: 'Relatar uma vulnerabilidade',
-      notice: "PlayAvalonNow é um projeto de fãs não oficial, sem vínculo com os criadores ou editores do jogo original. O apoio voluntário financia a manutenção e o desenvolvimento deste site e não concede direitos sobre o jogo original."
+      notice: "Play Avalon Now é um projeto de fãs não oficial, sem vínculo com os criadores ou editores do jogo original. O apoio voluntário financia a manutenção e o desenvolvimento deste site e não concede direitos sobre o jogo original."
     },
     vi: {
       original: "Trò chơi bàn gốc The Resistance: Avalon do Don Eskridge thiết kế và Indie Boards & Cards phát hành.",
@@ -118,14 +118,14 @@ const PROJECT_COPY = {
       "highlightsTitle": "Phiên bản này có gì khác biệt", "highlights": ["Miễn phí, không cần tài khoản người chơi, không quảng cáo.", "5–10 người, ngồi cùng bàn hoặc qua cuộc gọi của riêng bạn.", "Vai trò ẩn được mã hóa giữa các trình duyệt.", "Kết nối lại và chuyển quyền chủ phòng nếu có người rời đi.", "Chín ngôn ngữ, trên điện thoại và máy tính."],
       otherTitle: "Cách khác để giúp đỡ", other: "Chia sẻ trò chơi, báo lỗi hoặc đề xuất cải tiến cũng là những đóng góp đáng quý. Cảm ơn bạn đã dành thời gian giúp dự án tốt hơn.", feedback: "Góp ý và báo lỗi",
       title: "Giới thiệu dự án", storyTitle: "Giới thiệu dự án",
-      story: "Tôi là Lorraine Wong. Tôi tạo PlayAvalonNow để việc chơi Avalon cùng bạn bè và đồng nghiệp thuận tiện hơn. Bạn có thể tạo phòng riêng trên trình duyệt và chia sẻ liên kết mà không cần đăng ký tài khoản người chơi.",
+      story: "Tôi là Lorraine Wong. Tôi tạo Play Avalon Now để việc chơi Avalon cùng bạn bè và đồng nghiệp thuận tiện hơn. Bạn có thể tạo phòng riêng trên trình duyệt và chia sẻ liên kết mà không cần đăng ký tài khoản người chơi.",
       byline: 'Dự án cá nhân của Lorraine Wong.', supportTitle: "Ủng hộ dự án",
       support: "Ủng hộ tự nguyện giúp chi trả gia hạn tên miền và bảo trì trang web.",
       free: 'Trò chơi miễn phí. Ủng hộ không mở thêm vai trò, tính năng hay lợi thế. Hãy ủng hộ cả trò chơi bàn chính thức và những người sáng tạo.',
       pending: 'Chưa mở nhận ủng hộ tài chính. Bạn vẫn có thể giúp bằng cách chia sẻ trò chơi, báo lỗi hoặc đề xuất cải tiến trên GitHub.',
-      pay: "Ủng hộ trên Ko-fi", payment: 'Liên kết mở dịch vụ thanh toán bên ngoài. Hãy kiểm tra số tiền, loại tiền, phí và mọi lựa chọn thanh toán định kỳ trước khi trả tiền. Điều khoản thanh toán và hoàn tiền do dịch vụ đó cung cấp; trang này không thu thập dữ liệu thanh toán hay công khai tên người ủng hộ.',
+      pay: "Ủng hộ qua PayPal", payment: 'Liên kết mở dịch vụ thanh toán bên ngoài. Hãy kiểm tra số tiền, loại tiền, phí và mọi lựa chọn thanh toán định kỳ trước khi trả tiền. Điều khoản thanh toán và hoàn tiền do dịch vụ đó cung cấp; trang này không thu thập dữ liệu thanh toán hay công khai tên người ủng hộ.',
       contact: "Liên hệ và góp ý", security: 'Với vấn đề bảo mật hoặc quyền riêng tư, hãy dùng báo cáo lỗ hổng riêng tư của GitHub. Không đăng dữ liệu phòng riêng tư trong issue công khai.', report: 'Báo cáo lỗ hổng',
-      notice: "PlayAvalonNow là dự án người hâm mộ không chính thức, không liên kết với tác giả hoặc nhà phát hành trò chơi gốc. Khoản ủng hộ tự nguyện dùng để duy trì và phát triển trang web, không cấp quyền đối với trò chơi gốc."
+      notice: "Play Avalon Now là dự án người hâm mộ không chính thức, không liên kết với tác giả hoặc nhà phát hành trò chơi gốc. Khoản ủng hộ tự nguyện dùng để duy trì và phát triển trang web, không cấp quyền đối với trò chơi gốc."
     },
 "ja": {
       original: "原作ボードゲーム「The Resistance: Avalon」はDon Eskridgeがデザインし、Indie Boards & Cardsが出版しています。",
@@ -139,18 +139,18 @@ const PROJECT_COPY = {
   "feedback": "感想・不具合の報告",
   "title": "このプロジェクトについて",
   "storyTitle": "プロジェクト紹介",
-  "story": "Lorraine Wongです。友だちや同僚と遊べるよう、PlayAvalonNowを作りました。ブラウザで部屋を作り、リンクを共有するだけで参加できます。プレイヤー登録は不要です。",
+  "story": "Lorraine Wongです。友だちや同僚と遊べるよう、Play Avalon Nowを作りました。ブラウザで部屋を作り、リンクを共有するだけで参加できます。プレイヤー登録は不要です。",
   "byline": "Lorraine Wongの個人プロジェクトです。",
   "supportTitle": "プロジェクトを応援",
   "support": "任意の支援はドメイン更新と日常の保守に役立ちます。",
   "free": "プレイは無料です。支援によって役職・機能・ゲーム上の優遇が追加されることはありません。正規のボードゲームと制作者も応援してください。",
   "pending": "金銭的な支援はまだ受け付けていません。紹介やGitHubでの不具合報告・改善提案でも応援できます。",
-  "pay": "Ko-fiで応援",
+  "pay": "PayPalで応援",
   "payment": "リンク先は外部の決済サービスです。支払い前に金額、通貨、手数料、定期支払いの設定をご確認ください。支払い・返金には同サービスの規約が適用されます。本站は決済情報を収集せず、支援者名を公開しません。",
   "contact": "連絡とフィードバック",
   "security": "セキュリティやプライバシーに関する問題はGitHubの非公開脆弱性報告をご利用ください。公開Issueに私的な部屋情報を投稿しないでください。",
   "report": "脆弱性を非公開で報告",
-  "notice": "PlayAvalonNowは原作の制作者・出版社とは関係のない非公式ファンプロジェクトです。任意の支援はサイトの保守・開発に使われ、原作ゲームに関する権利を付与するものではありません。"
+  "notice": "Play Avalon Nowは原作の制作者・出版社とは関係のない非公式ファンプロジェクトです。任意の支援はサイトの保守・開発に使われ、原作ゲームに関する権利を付与するものではありません。"
 },
 "ko": {
       original: "원작 보드게임 The Resistance: Avalon은 Don Eskridge가 디자인하고 Indie Boards & Cards가 출판했습니다.",
@@ -164,17 +164,17 @@ const PROJECT_COPY = {
   "feedback": "의견 및 버그 제보",
   "title": "프로젝트 소개",
   "storyTitle": "프로젝트 소개",
-  "story": "저는 Lorraine Wong입니다. 친구나 동료와 아발론을 쉽게 즐길 수 있도록 PlayAvalonNow를 만들었습니다. 브라우저에서 비공개 방을 만들고 링크를 공유하면 가입 없이 함께할 수 있습니다.",
+  "story": "저는 Lorraine Wong입니다. 친구나 동료와 아발론을 쉽게 즐길 수 있도록 Play Avalon Now를 만들었습니다. 브라우저에서 비공개 방을 만들고 링크를 공유하면 가입 없이 함께할 수 있습니다.",
   "byline": "Lorraine Wong의 개인 프로젝트입니다.",
   "supportTitle": "프로젝트 후원",
   "support": "자율 후원은 도메인 갱신과 지속적인 유지보수에 도움이 됩니다.",
   "free": "플레이는 무료입니다. 후원으로 추가 역할, 기능 또는 게임상 이점을 제공하지 않습니다. 정식 보드게임과 제작자도 응원해 주세요.",
   "pending": "금전 후원은 아직 열리지 않았습니다. 게임 공유나 GitHub의 버그 제보, 개선 제안으로도 도울 수 있습니다.",
-  "pay": "Ko-fi에서 후원",
+  "pay": "PayPal로 후원",
   "payment": "외부 결제 서비스로 이동합니다. 결제 전에 금액, 통화, 수수료 및 정기 결제 설정을 확인하세요. 결제와 환불에는 해당 서비스 약관이 적용됩니다. 이 사이트는 결제 정보를 수집하거나 후원자 이름을 공개하지 않습니다.",
   "contact": "연락과 의견",
   "security": "보안 또는 개인정보 문제는 GitHub의 비공개 취약점 보고를 이용해 주세요. 공개 이슈에 비공개 방 정보를 올리지 마세요.",
   "report": "취약점 비공개 제보",
-  "notice": "PlayAvalonNow는 원작 제작자나 출판사와 관련 없는 비공식 팬 프로젝트입니다. 자율 후원은 사이트 유지보수와 개발에 쓰이며 원작 게임에 관한 권리를 부여하지 않습니다."
+  "notice": "Play Avalon Now는 원작 제작자나 출판사와 관련 없는 비공식 팬 프로젝트입니다. 자율 후원은 사이트 유지보수와 개발에 쓰이며 원작 게임에 관한 권리를 부여하지 않습니다."
 }
   };

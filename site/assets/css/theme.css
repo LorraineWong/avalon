@@ -1062,7 +1062,7 @@ html.menu-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){:root[data-theme] :is(button,.btn,.button,.guide-jump a,.tutorial-entry-button,select){transition:none}:root[data-theme] :is(.btn,.button,.theme-toggle,.mobile-menu-toggle,.mobile-menu-head button,.home-mode-tab,.guide-jump a,.tutorial-entry .tutorial-entry-button,.reaction-btn,.tool-tab):active:not(:disabled){transform:none}}
 
 /* Hero brand: the display face sets small capitals, which hides the word breaks in
-   "PlayAvalonNow". A gap between the three words keeps the one-word brand readable. */
+   "Play Avalon Now". A gap between the three words keeps them readable. */
 :root[data-theme] .hero h1.hero-brand span+span{margin-left:.32em}
 
 /* ===== Footer =====

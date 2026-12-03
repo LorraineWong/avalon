@@ -11,11 +11,11 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/css/style.css" />
-    <link rel="stylesheet" href="assets/css/site-shell.css?v=95" />
-    <link rel="stylesheet" href="assets/css/theme.css?v=95" />
-    <script src="assets/js/locales.js?v=95"></script>
-    <script src="assets/js/policy-copy.js?v=95"></script>
-    <script src="assets/js/site-shell.js?v=95"></script>
+    <link rel="stylesheet" href="assets/css/site-shell.css?v=96" />
+    <link rel="stylesheet" href="assets/css/theme.css?v=96" />
+    <script src="assets/js/locales.js?v=96"></script>
+    <script src="assets/js/policy-copy.js?v=96"></script>
+    <script src="assets/js/site-shell.js?v=96"></script>
     <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg" />
   </head>
   <body>
@@ -63,8 +63,16 @@
       })();
     </script>
     <script src="vendor/qrcode.min.js"></script>
-    <script src="assets/js/game-base.js?v=95"></script>
-    <script src="assets/js/guide.js?v=95"></script>
+    <script src="assets/js/game-base.js?v=96"></script>
+    <script src="assets/js/guide.js?v=96"></script>
+    <script src="assets/js/feedback-copy.js?v=96"></script>
+    <script src="assets/js/feedback.js?v=96"></script>
+    <script>
+      /* Feedback is kept in memory here: window.__previewFeedback lists what Send would store. */
+      window.__previewFeedback=[];
+      window.AvalonFeedbackTransport={uid:'me',key:()=>'preview'+String(window.__previewFeedback.length).padStart(13,'0'),
+        send:(id,record,image)=>new Promise(resolve=>setTimeout(()=>{window.__previewFeedback.push({id,...record,imageLength:image?image.length:0});resolve();},300))};
+    </script>
     <script src="assets/js/app.js"></script>
     <script>
       (async function(){

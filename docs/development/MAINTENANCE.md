@@ -176,7 +176,7 @@ navigation into a second row at intermediate widths.
 ## Brand name, sharing card and lobby expectation
 
 In prose, structured data, titles and invitations the product name is
-**PlayAvalonNow**; use "Avalon" only to describe the original game (for example
+**Play Avalon Now**; use "Avalon" only to describe the original game (for example
 "an unofficial fan-made companion for The Resistance: Avalon"). The header,
 footer and loading-screen wordmark intentionally keep the original
 "AVALON / Avalon · Online" lettering, which the owner prefers visually.
