@@ -39,16 +39,31 @@ window.AvalonFeedback = (() => {
       +'<p class="fb-hint">'+esc(c.promptHint)+'</p><button type="button" class="fb-never" data-fb-never>'+esc(c.never)+'</button></div>';
   }
 
-  // Coarse device type only, never the raw browser string.
-  function device(){
-    const ua=navigator.userAgent||'';
-    const os=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':/Windows/.test(ua)?'windows':/Mac OS X/.test(ua)?'mac':/Linux/.test(ua)?'linux':'other';
-    const browser=/SamsungBrowser/.test(ua)?'samsung':/Edg\//.test(ua)?'edge':/Firefox|FxiOS/.test(ua)?'firefox':/Chrome|CriOS/.test(ua)?'chrome':/Safari/.test(ua)?'safari':'other';
-    return os+'/'+browser+'/'+(innerWidth<760?'small':innerWidth<1100?'medium':'large');
+  // The player picks phone, tablet or computer; the form only suggests one. No browser string is read for storage.
+  const devices=['phone','tablet','desktop'];
+  function guessDevice(){
+    const ua=navigator.userAgent||'',touch=navigator.maxTouchPoints>1;
+    if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&touch)||(/Android/.test(ua)&&!/Mobile/.test(ua)))return 'tablet';
+    if(/iPhone|iPod|Android|Mobile/.test(ua)||(touch&&innerWidth<760))return 'phone';
+    return touch&&innerWidth<1100?'tablet':'desktop';
   }
-  function deviceLabel(value){
-    const names={ios:'iOS',android:'Android',windows:'Windows',mac:'macOS',linux:'Linux',safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge',samsung:'Samsung Internet',other:'—'};
-    const [os,browser]=value.split('/');return names[os]+' · '+names[browser];
+  // One optional picture, re-encoded as a small JPEG so it fits the free database plan.
+  const IMAGE_LIMIT=190000;
+  function shrink(file){
+    return new Promise((resolve,reject)=>{
+      if(!file||!/^image\//.test(file.type))return reject(new Error('type'));
+      const url=URL.createObjectURL(file),img=new Image();
+      img.onload=()=>{URL.revokeObjectURL(url);
+        for(const [side,quality] of [[1280,.72],[1024,.66],[800,.6],[640,.55],[480,.5]]){
+          const scale=Math.min(1,side/Math.max(img.naturalWidth,img.naturalHeight)),canvas=document.createElement('canvas');
+          canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+          const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+          const data=canvas.toDataURL('image/jpeg',quality);if(data.startsWith('data:image/jpeg;base64,')&&data.length<=IMAGE_LIMIT)return resolve(data);
+        }
+        reject(new Error('size'));};
+      img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('decode'));};
+      img.src=url;
+    });
   }
   function clean(value,max){return String(value||'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').trim().slice(0,max);}
   const validEmail=value=>value===''||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -58,7 +73,7 @@ window.AvalonFeedback = (() => {
     if(window.AvalonFeedbackTransport)return Promise.resolve(window.AvalonFeedbackTransport);
     if(!window.AvalonTraffic?.connect)return Promise.reject(new Error('offline'));
     return window.AvalonTraffic.connect().then(({db,uid})=>({uid,key:()=>db.ref('feedback').push().key,
-      send(id,record){const stamp=firebase.database.ServerValue.TIMESTAMP;return db.ref().update({['feedback/'+id]:Object.assign({},record,{at:stamp}),['feedbackGate/'+uid]:stamp});}}));
+      send(id,record,image){const stamp=firebase.database.ServerValue.TIMESTAMP;return db.ref().update({['feedback/'+id]:Object.assign({},record,{at:stamp}),['feedbackGate/'+uid]:stamp,...(image?{['feedbackImage/'+id]:image}:{})});}}));
   }
   function withTimeout(work,ms){return Promise.race([work,new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),ms))]);}
 
@@ -67,7 +82,7 @@ window.AvalonFeedback = (() => {
     const c=words();if(!c)return;
     if(dialog?.open)dialog.close();
     dialog?.remove();
-    const info=device(),privacy=new URL('privacy-policy/'+routes[language()]+'/',base).href;
+    const guess=guessDevice(),privacy=new URL('privacy-policy/'+routes[language()]+'/',base).href;
     dialog=document.createElement('dialog');dialog.className='fb-dialog';dialog.setAttribute('aria-labelledby','fbTitle');
     dialog.innerHTML='<form class="fb-form" novalidate><div class="fb-head"><h2 id="fbTitle">'+esc(c.dialogTitle)+'</h2><button type="button" class="fb-close" data-fb-close aria-label="'+esc(c.cancel)+'">×</button></div>'
       +'<fieldset class="fb-field"><legend>'+esc(c.rating)+'</legend><div class="fb-stars fb-rate">'+stars(rating,n=>'data-fb-rate="'+n+'" aria-pressed="'+(n===rating)+'"')+'</div></fieldset>'
@@ -76,12 +91,13 @@ window.AvalonFeedback = (() => {
       +'<div class="fb-pair"><label class="fb-field"><span>'+esc(c.name)+'</span><input name="name" maxlength="40" autocomplete="name"></label>'
       +'<label class="fb-field"><span>'+esc(c.email)+'</span><input name="email" type="email" maxlength="120" autocomplete="email" inputmode="email"></label></div>'
       +'<p class="fb-note">'+esc(c.contactHint)+'</p>'
-      +'<label class="fb-check"><input type="checkbox" name="device" checked><span>'+esc(c.device)+' <b>'+esc(deviceLabel(info))+'</b></span></label>'
+      +'<div class="fb-field"><span>'+esc(c.image)+'</span><div class="fb-image"><label class="fb-button fb-file"><input type="file" name="image" accept="image/*" hidden>'+esc(c.imageAdd)+'</label><span class="fb-preview" hidden><img alt=""><button type="button" class="fb-button" data-fb-unimage>'+esc(c.imageRemove)+'</button></span></div><p class="fb-note">'+esc(c.imageHint)+'</p></div>'
+      +'<label class="fb-field"><span>'+esc(c.device)+'</span><select name="device">'+devices.map(d=>'<option value="'+d+'"'+(d===guess?' selected':'')+'>'+esc(c.devices[d])+'</option>').join('')+'<option value="">'+esc(c.devices.none)+'</option></select></label>'
       +'<p class="fb-note">'+esc(c.privacy)+' <a href="'+esc(privacy)+'" target="_blank" rel="noopener">'+esc(c.privacyLink)+'</a></p>'
       +'<p class="fb-error" role="alert" hidden></p>'
       +'<div class="fb-actions"><button type="button" class="fb-button" data-fb-close>'+esc(c.cancel)+'</button><button type="submit" class="fb-button fb-primary button">'+esc(c.submit)+'</button></div></form>';
     document.body.append(dialog);
-    let chosen=rating;
+    let chosen=rating,picture='',reading=null;
     const form=dialog.querySelector('form'),error=dialog.querySelector('.fb-error'),submit=form.querySelector('[type=submit]');
     const fail=text=>{error.textContent=text;error.hidden=false;};
     dialog.addEventListener('click',event=>{
@@ -90,6 +106,11 @@ window.AvalonFeedback = (() => {
       if(rate){chosen=Number(rate.dataset.fbRate)===chosen?0:Number(rate.dataset.fbRate);
         dialog.querySelectorAll('[data-fb-rate]').forEach(b=>{const n=Number(b.dataset.fbRate);b.classList.toggle('on',n<=chosen);b.setAttribute('aria-pressed',String(n===chosen));});}
     });
+    const preview=dialog.querySelector('.fb-preview'),pick=dialog.querySelector('.fb-file');
+    const showPicture=data=>{picture=data;preview.hidden=!data;pick.hidden=!!data;preview.querySelector('img').src=data||'';};
+    form.image.addEventListener('change',()=>{const file=form.image.files[0];form.image.value='';if(!file)return;error.hidden=true;
+      reading=shrink(file).then(showPicture,()=>{showPicture('');fail(c.imageFailed);}).finally(()=>{reading=null;});});
+    dialog.addEventListener('click',event=>{if(event.target.closest('[data-fb-unimage]'))showPicture('');});
     const node=dialog;node.addEventListener('close',()=>node.remove());
     form.addEventListener('submit',async event=>{
       event.preventDefault();error.hidden=true;
@@ -99,8 +120,9 @@ window.AvalonFeedback = (() => {
       if(Date.now()-(current().lastSent||0)<GATE)return fail(c.tooSoon);
       submit.disabled=true;submit.textContent=c.sending;
       try{
+        if(reading)await reading;
         const link=await withTimeout(connect(),15000),id=link.key();
-        await withTimeout(link.send(id,{uid:link.uid,source:source==='game'?'game':'about',rating:chosen,kind,message,name,email,language:language(),version,players:source==='game'?Number(players)||0:0,device:form.device.checked?info:''}),15000);
+        await withTimeout(link.send(id,{uid:link.uid,source:source==='game'?'game':'about',rating:chosen,kind,message,name,email,language:language(),version,players:source==='game'?Number(players)||0:0,device:devices.includes(form.device.value)?form.device.value:'',image:!!picture},picture),15000);
         save({lastSent:Date.now(),...(source==='game'&&gid?{gid,sent:true,at:Date.now()}:{})});
         form.innerHTML='<div class="fb-head"><h2 id="fbTitle">'+esc(c.thanks)+'</h2><button type="button" class="fb-close" data-fb-close aria-label="'+esc(c.cancel)+'">×</button></div><div class="fb-actions"><button type="button" class="fb-button fb-primary button" data-fb-close>OK</button></div>';
         form.querySelector('.fb-primary').focus();notify();

@@ -69,11 +69,11 @@ console.log('Traffic: rotated identities merged, seated visits, create/join path
 // Every language carries every dashboard label.
 const copy={window:{}};vm.runInNewContext(read('site/assets/js/admin-copy.js'),copy);
 const languages=Object.entries(copy.window.AvalonAdminCopy),keys=Object.keys(copy.window.AvalonAdminCopy.en).sort().join();
-assert.equal(languages.length,9);
+assert.deepEqual(languages.map(([id])=>id).sort(),['en','zh'],'dashboard is maintained in English and Chinese only');
 for(const [lang,values] of languages){assert.equal(Object.keys(values).sort().join(),keys,lang+' copy keys');for(const [k,text] of Object.entries(values))assert.ok(String(text).trim(),lang+'.'+k+' is empty');}
 const used=[...read('site/pages/admin/index.html').matchAll(/data-copy="([A-Za-z_]+)"/g)].map(m=>m[1]);
 for(const key of used)assert.ok(key in copy.window.AvalonAdminCopy.en,'missing copy '+key);
-console.log('Dashboard copy: nine languages share every key.');
+console.log('Dashboard copy: English and Chinese share every key.');
 
 // Reporting days can follow the viewer's zone; Malaysia stays the default and the visit records' home.
 assert.equal(M.zone(),'Asia/Kuala_Lumpur');assert.equal(M.utcLabel(now),'UTC+8');

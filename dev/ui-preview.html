@@ -71,7 +71,7 @@
       /* Feedback is kept in memory here: window.__previewFeedback lists what Send would store. */
       window.__previewFeedback=[];
       window.AvalonFeedbackTransport={uid:'me',key:()=>'preview'+String(window.__previewFeedback.length).padStart(13,'0'),
-        send:(id,record)=>new Promise(resolve=>setTimeout(()=>{window.__previewFeedback.push({id,...record});resolve();},300))};
+        send:(id,record,image)=>new Promise(resolve=>setTimeout(()=>{window.__previewFeedback.push({id,...record,imageLength:image?image.length:0});resolve();},300))};
     </script>
     <script src="assets/js/app.js"></script>
     <script>

@@ -19,7 +19,7 @@ function evaluate(expr,scope){
   return vm.runInNewContext("String.prototype.matches=function(re){return re.test(String(this));};"+expr,scope);
 }
 const NOW=1_800_000_000_000,ID='AbCdEfGhIjKlMnOpQrSt',OWNER='owner';
-const record=(over={})=>Object.assign({uid:'guest',at:NOW,source:'game',rating:5,kind:'other',message:'',name:'',email:'',language:'zh',version:'96',players:7,device:'ios/safari/small'},over);
+const record=(over={})=>Object.assign({uid:'guest',at:NOW,source:'game',rating:5,kind:'other',message:'',name:'',email:'',language:'zh',version:'96',players:7,device:'phone',image:false},over);
 function canCreate({auth='guest',id=ID,value=record(),gate=NOW,before={},token={}}={}){
   const old=tree(before),next=tree({...before,feedback:{...(before.feedback||{}),[id]:value},feedbackGate:{[auth]:gate}});
   const scope={auth:auth?{uid:auth,token}:null,$id:id,now:NOW,root:old,data:at(old,'feedback/'+id),newData:at(next,'feedback/'+id)};
@@ -40,10 +40,10 @@ assert.equal(canCreate({value:record({uid:'someone-else'})}),false,'uid must be 
 assert.equal(canCreate({gate:NOW-1}),false,'the rate-limit marker must be written in the same update');
 assert.equal(canCreate({before:{feedback:{[ID]:record()}}}),false,'existing feedback cannot be overwritten');
 assert.equal(canCreate({id:'short'}),false,'only push ids are accepted');
-for(const bad of [{rating:6},{rating:2.5},{kind:'spam'},{source:'admin'},{message:'x'.repeat(2001)},{name:'x'.repeat(41)},{email:'not-an-email'},{email:'a@b.c'+'x'.repeat(120)},{language:'fr'},{version:'v96'},{players:4},{players:11},{device:'Mozilla/5.0 (iPhone)'},{at:NOW-1}])
+for(const bad of [{rating:6},{rating:2.5},{kind:'spam'},{source:'admin'},{message:'x'.repeat(2001)},{name:'x'.repeat(41)},{email:'not-an-email'},{email:'a@b.c'+'x'.repeat(120)},{language:'fr'},{version:'v96'},{players:4},{players:11},{device:'Mozilla/5.0 (iPhone)'},{device:'ios/safari/small'},{image:'yes'},{image:true},{at:NOW-1}])
   assert.equal(canCreate({value:record(bad)}),false,'refused '+JSON.stringify(bad).slice(0,60));
 assert.equal(canCreate({value:{...record(),nickname:'secret'}}),false,'unexpected fields are refused');
-for(const ok of [{email:'player@example.com',name:'小明'},{source:'about',players:0,device:''},{kind:'translation'},{language:'zh-TW'}])
+for(const ok of [{email:'player@example.com',name:'小明'},{source:'about',players:0,device:''},{device:'tablet'},{device:'desktop'},{kind:'translation'},{language:'zh-TW'}])
   assert.equal(canCreate({value:record(ok)}),true,'accepted '+JSON.stringify(ok));
 // Deleting is only for the owner.
 assert.equal(canCreate({value:null,before:{feedback:{[ID]:record()}}}),false,'players cannot delete feedback');
@@ -105,13 +105,27 @@ for(const [lang,c] of Object.entries(copy.AvalonFeedbackCopy)){
   assert.deepEqual(Object.keys(c.kinds).sort(),['bug','idea','other','translation'],lang+' kinds');
   assert.match(c.star,/\{0\}/,lang+' star placeholder');
 }
-const deviceRule=new RegExp(rules.feedback.$id.device['.validate'].match(/matches\(\/(.*)\/\)\)$/)[1]+'|^$');
+for(const d of ['phone','tablet','desktop',''])assert.equal(canCreate({value:record({device:d})}),true,'device '+d);
+// A picture is stored apart from the text, only together with its feedback.
+const IMG='data:image/jpeg;base64,'+'A'.repeat(1000);
+function canImage({auth='guest',value=IMG,feedback=record({image:true}),before={},token={}}={}){
+  const old=tree(before),next=tree({...before,feedback:{[ID]:feedback},feedbackImage:{[ID]:value}});
+  const rule=rules.feedbackImage.$id,scope={auth:auth?{uid:auth,token}:null,$id:ID,now:NOW,root:old,data:at(old,'feedbackImage/'+ID),newData:at(next,'feedbackImage/'+ID)};
+  return evaluate("String.prototype.beginsWith=function(x){return this.startsWith(x);};"+rule['.write'],scope)&&(value===null||evaluate("String.prototype.beginsWith=function(x){return this.startsWith(x);};"+rule['.validate'],scope));
+}
+assert.equal(canImage(),true,'picture with its feedback');
+assert.equal(canImage({feedback:record({image:false})}),false,'picture needs image:true');
+assert.equal(canImage({feedback:record({uid:'other',image:true})}),false,'picture for someone else');
+assert.equal(canImage({before:{feedback:{[ID]:record({image:true})}}}),false,'no picture added after sending');
+assert.equal(canImage({value:'data:image/png;base64,AAAA'}),false,'only JPEG');
+assert.equal(canImage({value:'data:image/jpeg;base64,'+'A'.repeat(200000)}),false,'size limit');
+assert.equal(canImage({value:null,auth:'guest',before:{feedbackImage:{[ID]:IMG}}}),false,'players cannot delete pictures');
+assert.equal(canImage({value:null,auth:OWNER,token:{admin:true},before:{...ownerRoot,feedbackImage:{[ID]:IMG}}}),true,'owner deletes pictures');
 const source=read('site/assets/js/feedback.js');
-assert.match(source,/os\+'\/'\+browser\+'\/'\+\(innerWidth<760\?'small':innerWidth<1100\?'medium':'large'\)/);
-for(const d of ['ios/safari/small','android/chrome/medium','windows/edge/large','other/other/small',''])assert.ok(deviceRule.test(d),d);
+assert.match(source,/IMAGE_LIMIT=190000/);
 // The sent record lists exactly the fields the rules require.
 const required=JSON.parse(rules.feedback.$id['.validate'].match(/hasChildren\((\[.*?\])\)/)[1].replace(/'/g,'"'));
-const sent=source.match(/link\.send\(id,\{([^}]*)\}\)/)[1].split(',').map(p=>p.split(':')[0].trim()).concat(['at']);
+const sent=source.match(/link\.send\(id,\{([^}]*)\},picture\)/)[1].split(',').map(p=>p.split(':')[0].trim()).concat(['at']);
 assert.deepEqual([...new Set(sent)].sort(),[...required].sort(),'form sends every required field and nothing else');
 // The game shows the prompt only to seated players after the game ends.
 assert.match(read('site/assets/js/app.js'),/g\.status==='end'&&g\.order\.includes\(ME\.pid\)&&window\.AvalonFeedback\?window\.AvalonFeedback\.promptHTML/);

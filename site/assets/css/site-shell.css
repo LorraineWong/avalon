@@ -50,10 +50,10 @@ main.wrap section{padding:32px 0}.lead{font-size:16px;line-height:1.75;color:var
 /* Player feedback: post-game rating card and the shared feedback dialog. */
 .fb-prompt{margin-top:12px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);text-align:center;font:14px/1.5 var(--sans,system-ui,sans-serif)}
 .fb-prompt .fb-title{margin:0 0 6px;font-weight:700;font-size:15px}.fb-prompt .fb-hint{margin:6px 0 0;color:var(--ink-muted);font-size:13px}
-.fb-prompt.fb-done{color:var(--ink-muted)}.fb-prompt.fb-done span{color:var(--accent)}
+.fb-prompt.fb-done{color:var(--ink-muted)}.fb-prompt.fb-done span{color:#e5c47a}
 .fb-stars{display:flex;justify-content:center;gap:4px}
 :root .fb-star{display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:var(--border-strong,var(--ink-muted));font:28px/1 system-ui,sans-serif;cursor:pointer;box-shadow:none;transition:color .12s,transform .12s}
-:root .fb-star.on,:root .fb-star:hover,:root .fb-stars:has(.fb-star:hover) .fb-star:has(~ .fb-star:hover){color:var(--accent)}
+:root .fb-star.on,:root .fb-star:hover,:root .fb-stars:has(.fb-star:hover) .fb-star:has(~ .fb-star:hover){color:#e5c47a}
 :root .fb-star:active{transform:scale(.9)}:root .fb-star:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 :root .fb-never{margin:6px 0 0;padding:6px 8px;min-height:32px;border:0;background:none;color:var(--ink-muted);font:12px/1.4 var(--sans,system-ui,sans-serif);text-decoration:underline;cursor:pointer;box-shadow:none}
 .fb-dialog{box-sizing:border-box;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font:15px/1.5 var(--sans,system-ui,sans-serif)}
@@ -76,3 +76,4 @@ main.wrap section{padding:32px 0}.lead{font-size:16px;line-height:1.75;color:var
 :root .fb-button:focus-visible,:root .fb-close:focus-visible,:root .fb-never:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:480px){.fb-pair{grid-template-columns:1fr}.fb-form{padding:16px}.fb-actions .fb-button{flex:1}}
 .project-feedback-form{display:grid;gap:6px;justify-items:start;margin:14px 0 6px}.project-feedback-form .project-small{margin:0}
+.fb-image{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.fb-file{display:inline-flex;align-items:center}.fb-preview{display:flex;align-items:center;gap:10px}.fb-preview[hidden],.fb-file[hidden]{display:none}.fb-preview img{width:72px;height:72px;object-fit:cover;border:1px solid var(--border);border-radius:8px}

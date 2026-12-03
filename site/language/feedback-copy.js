@@ -6,7 +6,7 @@ window.AvalonFeedbackCopy = {
     dialogTitle: 'Send feedback', rating: 'Overall rating (optional)', kind: 'Type', kinds: {idea: 'Suggestion', bug: 'Problem or bug', translation: 'Translation error', other: 'Other'},
     message: 'Your comments (optional)', messageHint: 'What was fun, what felt awkward, what went wrong…',
     name: 'Name (optional)', email: 'Email (optional)', contactHint: 'Leave an email if you would like a reply. It is used only to reply to this feedback.',
-    device: 'Include my device type (for example “iPhone · Safari”) to help find problems', privacy: 'How we handle feedback is explained in the', privacyLink: 'privacy policy',
+    device: "Device", devices: {"phone": "Phone", "tablet": "Tablet", "desktop": "Computer", "none": "Prefer not to say"}, image: "Screenshot or picture (optional)", imageAdd: "Add a picture", imageRemove: "Remove", imageHint: "One picture. It is made smaller automatically before sending.", imageFailed: "That picture could not be used. Try another one.", privacy: 'How we handle feedback is explained in the', privacyLink: 'privacy policy',
     submit: 'Send', cancel: 'Cancel', sending: 'Sending…', needSomething: 'Please choose a rating or write a few words.', badEmail: 'Please check the email address.', tooSoon: 'You sent feedback a moment ago. Please try again in 10 minutes.', failed: 'Could not send. Check your connection and try again.',
     open: 'Write feedback', openHint: 'No GitHub account needed. Write to me directly here.'
   },
@@ -15,7 +15,7 @@ window.AvalonFeedbackCopy = {
     dialogTitle: '写反馈', rating: '整体评价（可选）', kind: '类型', kinds: {idea: '建议', bug: '问题或 Bug', translation: '翻译错误', other: '其他'},
     message: '想说的话（可选）', messageHint: '哪里好玩、哪里不顺手、遇到了什么问题……',
     name: '称呼（可选）', email: '邮箱（可选）', contactHint: '想收到回复就留下邮箱，只用来回复这条反馈。',
-    device: '附上设备类型（例如“iPhone · Safari”），方便排查问题', privacy: '反馈信息如何处理，请见', privacyLink: '隐私政策',
+    device: "设备类型", devices: {"phone": "手机", "tablet": "平板", "desktop": "电脑", "none": "不填"}, image: "截图或图片（可选）", imageAdd: "添加图片", imageRemove: "移除", imageHint: "最多 1 张，发送前会自动压缩。", imageFailed: "这张图片用不了，请换一张试试。", privacy: '反馈信息如何处理，请见', privacyLink: '隐私政策',
     submit: '提交', cancel: '取消', sending: '正在提交…', needSomething: '请评分，或者写几句话。', badEmail: '邮箱格式好像不对，请检查一下。', tooSoon: '你刚刚提交过，请 10 分钟后再试。', failed: '提交失败，请检查网络后重试。',
     open: '写反馈', openHint: '不需要 GitHub 账号，直接在这里写给我。'
   },
@@ -24,7 +24,7 @@ window.AvalonFeedbackCopy = {
     dialogTitle: '寫回饋', rating: '整體評價（選填）', kind: '類型', kinds: {idea: '建議', bug: '問題或 Bug', translation: '翻譯錯誤', other: '其他'},
     message: '想說的話（選填）', messageHint: '哪裡好玩、哪裡不順手、遇到了什麼問題……',
     name: '稱呼（選填）', email: '電子郵件（選填）', contactHint: '想收到回覆就留下電子郵件，只用來回覆這則回饋。',
-    device: '附上裝置類型（例如「iPhone · Safari」），方便排查問題', privacy: '回饋資料如何處理，請見', privacyLink: '隱私權政策',
+    device: "裝置類型", devices: {"phone": "手機", "tablet": "平板", "desktop": "電腦", "none": "不填"}, image: "截圖或圖片（選填）", imageAdd: "新增圖片", imageRemove: "移除", imageHint: "最多 1 張，送出前會自動壓縮。", imageFailed: "這張圖片無法使用，請換一張試試。", privacy: '回饋資料如何處理，請見', privacyLink: '隱私權政策',
     submit: '送出', cancel: '取消', sending: '正在送出…', needSomething: '請評分，或寫幾句話。', badEmail: '電子郵件格式好像不對，請檢查一下。', tooSoon: '你剛剛送出過，請 10 分鐘後再試。', failed: '送出失敗，請檢查網路後重試。',
     open: '寫回饋', openHint: '不需要 GitHub 帳號，直接在這裡寫給我。'
   },
@@ -33,7 +33,7 @@ window.AvalonFeedbackCopy = {
     dialogTitle: 'Отправить отзыв', rating: 'Общая оценка (необязательно)', kind: 'Тип', kinds: {idea: 'Предложение', bug: 'Проблема или ошибка', translation: 'Ошибка перевода', other: 'Другое'},
     message: 'Ваш комментарий (необязательно)', messageHint: 'Что понравилось, что было неудобно, что пошло не так…',
     name: 'Имя (необязательно)', email: 'Эл. почта (необязательно)', contactHint: 'Укажите почту, если хотите получить ответ. Она используется только для ответа на этот отзыв.',
-    device: 'Приложить тип устройства (например, «iPhone · Safari»), чтобы проще найти проблему', privacy: 'Как обрабатываются отзывы, описано в', privacyLink: 'политике конфиденциальности',
+    device: "Устройство", devices: {"phone": "Телефон", "tablet": "Планшет", "desktop": "Компьютер", "none": "Не указывать"}, image: "Скриншот или картинка (необязательно)", imageAdd: "Добавить картинку", imageRemove: "Убрать", imageHint: "Одна картинка. Перед отправкой она автоматически уменьшается.", imageFailed: "Эту картинку не удалось использовать. Попробуйте другую.", privacy: 'Как обрабатываются отзывы, описано в', privacyLink: 'политике конфиденциальности',
     submit: 'Отправить', cancel: 'Отмена', sending: 'Отправка…', needSomething: 'Поставьте оценку или напишите пару слов.', badEmail: 'Проверьте адрес почты.', tooSoon: 'Вы только что отправили отзыв. Попробуйте снова через 10 минут.', failed: 'Не удалось отправить. Проверьте соединение и попробуйте ещё раз.',
     open: 'Написать отзыв', openHint: 'Аккаунт GitHub не нужен — напишите мне прямо здесь.'
   },
@@ -42,7 +42,7 @@ window.AvalonFeedbackCopy = {
     dialogTitle: 'Enviar comentarios', rating: 'Valoración general (opcional)', kind: 'Tipo', kinds: {idea: 'Sugerencia', bug: 'Problema o error', translation: 'Error de traducción', other: 'Otro'},
     message: 'Tus comentarios (opcional)', messageHint: 'Qué fue divertido, qué resultó incómodo, qué falló…',
     name: 'Nombre (opcional)', email: 'Correo (opcional)', contactHint: 'Deja un correo si quieres respuesta. Solo se usa para responder a este mensaje.',
-    device: 'Incluir el tipo de dispositivo (por ejemplo, «iPhone · Safari») para ayudar a encontrar problemas', privacy: 'Cómo tratamos los comentarios se explica en la', privacyLink: 'política de privacidad',
+    device: "Dispositivo", devices: {"phone": "Móvil", "tablet": "Tableta", "desktop": "Ordenador", "none": "Prefiero no decirlo"}, image: "Captura o imagen (opcional)", imageAdd: "Añadir imagen", imageRemove: "Quitar", imageHint: "Una imagen. Se reduce automáticamente antes de enviarla.", imageFailed: "No se pudo usar esa imagen. Prueba con otra.", privacy: 'Cómo tratamos los comentarios se explica en la', privacyLink: 'política de privacidad',
     submit: 'Enviar', cancel: 'Cancelar', sending: 'Enviando…', needSomething: 'Elige una valoración o escribe unas palabras.', badEmail: 'Revisa la dirección de correo.', tooSoon: 'Acabas de enviar un comentario. Inténtalo de nuevo en 10 minutos.', failed: 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.',
     open: 'Escribir comentarios', openHint: 'No hace falta cuenta de GitHub. Escríbeme directamente aquí.'
   },
@@ -51,7 +51,7 @@ window.AvalonFeedbackCopy = {
     dialogTitle: 'Enviar feedback', rating: 'Avaliação geral (opcional)', kind: 'Tipo', kinds: {idea: 'Sugestão', bug: 'Problema ou erro', translation: 'Erro de tradução', other: 'Outro'},
     message: 'Seus comentários (opcional)', messageHint: 'O que foi divertido, o que ficou estranho, o que deu errado…',
     name: 'Nome (opcional)', email: 'E-mail (opcional)', contactHint: 'Deixe um e-mail se quiser resposta. Ele é usado apenas para responder a este feedback.',
-    device: 'Incluir o tipo de dispositivo (por exemplo, “iPhone · Safari”) para ajudar a encontrar problemas', privacy: 'Como tratamos o feedback está explicado na', privacyLink: 'política de privacidade',
+    device: "Dispositivo", devices: {"phone": "Celular", "tablet": "Tablet", "desktop": "Computador", "none": "Prefiro não dizer"}, image: "Captura de tela ou imagem (opcional)", imageAdd: "Adicionar imagem", imageRemove: "Remover", imageHint: "Uma imagem. Ela é reduzida automaticamente antes do envio.", imageFailed: "Não foi possível usar essa imagem. Tente outra.", privacy: 'Como tratamos o feedback está explicado na', privacyLink: 'política de privacidade',
     submit: 'Enviar', cancel: 'Cancelar', sending: 'Enviando…', needSomething: 'Escolha uma avaliação ou escreva algumas palavras.', badEmail: 'Confira o endereço de e-mail.', tooSoon: 'Você acabou de enviar um feedback. Tente novamente em 10 minutos.', failed: 'Não foi possível enviar. Verifique a conexão e tente novamente.',
     open: 'Escrever feedback', openHint: 'Não precisa de conta no GitHub. Escreva para mim diretamente aqui.'
   },
@@ -60,7 +60,7 @@ window.AvalonFeedbackCopy = {
     dialogTitle: 'Gửi góp ý', rating: 'Đánh giá chung (không bắt buộc)', kind: 'Loại', kinds: {idea: 'Đề xuất', bug: 'Sự cố hoặc lỗi', translation: 'Lỗi dịch', other: 'Khác'},
     message: 'Nhận xét của bạn (không bắt buộc)', messageHint: 'Điều gì vui, điều gì bất tiện, điều gì bị lỗi…',
     name: 'Tên (không bắt buộc)', email: 'Email (không bắt buộc)', contactHint: 'Để lại email nếu bạn muốn được trả lời. Email chỉ dùng để trả lời góp ý này.',
-    device: 'Đính kèm loại thiết bị (ví dụ “iPhone · Safari”) để dễ tìm lỗi', privacy: 'Cách xử lý góp ý được nêu trong', privacyLink: 'chính sách quyền riêng tư',
+    device: "Thiết bị", devices: {"phone": "Điện thoại", "tablet": "Máy tính bảng", "desktop": "Máy tính", "none": "Không muốn nói"}, image: "Ảnh chụp màn hình hoặc hình ảnh (không bắt buộc)", imageAdd: "Thêm ảnh", imageRemove: "Gỡ", imageHint: "Một ảnh. Ảnh sẽ tự động được thu nhỏ trước khi gửi.", imageFailed: "Không dùng được ảnh này. Hãy thử ảnh khác.", privacy: 'Cách xử lý góp ý được nêu trong', privacyLink: 'chính sách quyền riêng tư',
     submit: 'Gửi', cancel: 'Hủy', sending: 'Đang gửi…', needSomething: 'Hãy chọn số sao hoặc viết vài dòng.', badEmail: 'Vui lòng kiểm tra lại email.', tooSoon: 'Bạn vừa gửi góp ý. Vui lòng thử lại sau 10 phút.', failed: 'Không gửi được. Hãy kiểm tra kết nối rồi thử lại.',
     open: 'Viết góp ý', openHint: 'Không cần tài khoản GitHub. Viết trực tiếp cho tôi tại đây.'
   },
@@ -69,7 +69,7 @@ window.AvalonFeedbackCopy = {
     dialogTitle: 'フィードバックを送る', rating: '総合評価（任意）', kind: '種類', kinds: {idea: '提案', bug: '不具合', translation: '翻訳の誤り', other: 'その他'},
     message: 'コメント（任意）', messageHint: '楽しかった点、使いにくかった点、うまくいかなかった点など…',
     name: 'お名前（任意）', email: 'メールアドレス（任意）', contactHint: '返信が必要な場合はメールアドレスを入力してください。このフィードバックへの返信にのみ使います。',
-    device: '端末の種類（例：「iPhone · Safari」）を添えて、不具合の調査に役立てる', privacy: 'フィードバックの取り扱いは', privacyLink: 'プライバシーポリシー',
+    device: "端末の種類", devices: {"phone": "スマートフォン", "tablet": "タブレット", "desktop": "パソコン", "none": "答えない"}, image: "スクリーンショット・画像（任意）", imageAdd: "画像を追加", imageRemove: "削除", imageHint: "1枚まで。送信前に自動で縮小します。", imageFailed: "この画像は使えませんでした。別の画像をお試しください。", privacy: 'フィードバックの取り扱いは', privacyLink: 'プライバシーポリシー',
     submit: '送信', cancel: 'キャンセル', sending: '送信中…', needSomething: '評価を選ぶか、ひとこと書いてください。', badEmail: 'メールアドレスを確認してください。', tooSoon: '先ほど送信済みです。10分後にもう一度お試しください。', failed: '送信できませんでした。接続を確認してもう一度お試しください。',
     open: 'フィードバックを書く', openHint: 'GitHub アカウントは不要です。ここから直接送れます。'
   },
@@ -78,7 +78,7 @@ window.AvalonFeedbackCopy = {
     dialogTitle: '의견 보내기', rating: '전체 평가 (선택)', kind: '유형', kinds: {idea: '제안', bug: '문제 또는 버그', translation: '번역 오류', other: '기타'},
     message: '하고 싶은 말 (선택)', messageHint: '재미있었던 점, 불편했던 점, 문제가 있었던 점…',
     name: '이름 (선택)', email: '이메일 (선택)', contactHint: '답장을 원하면 이메일을 남겨 주세요. 이 의견에 답장할 때만 사용합니다.',
-    device: '기기 종류(예: “iPhone · Safari”)를 함께 보내 문제 확인에 도움 주기', privacy: '의견 처리 방법은 다음에서 확인하세요:', privacyLink: '개인정보 처리방침',
+    device: "기기 종류", devices: {"phone": "휴대폰", "tablet": "태블릿", "desktop": "컴퓨터", "none": "선택 안 함"}, image: "스크린샷 또는 이미지 (선택)", imageAdd: "이미지 추가", imageRemove: "삭제", imageHint: "1장까지. 보내기 전에 자동으로 줄입니다.", imageFailed: "이 이미지는 사용할 수 없습니다. 다른 이미지를 시도해 주세요.", privacy: '의견 처리 방법은 다음에서 확인하세요:', privacyLink: '개인정보 처리방침',
     submit: '보내기', cancel: '취소', sending: '보내는 중…', needSomething: '별점을 고르거나 몇 마디 적어 주세요.', badEmail: '이메일 주소를 확인해 주세요.', tooSoon: '방금 의견을 보냈습니다. 10분 후에 다시 시도해 주세요.', failed: '보내지 못했습니다. 연결을 확인하고 다시 시도해 주세요.',
     open: '의견 쓰기', openHint: 'GitHub 계정이 없어도 됩니다. 여기에서 바로 보내 주세요.'
   }

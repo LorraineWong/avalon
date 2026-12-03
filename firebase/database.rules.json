@@ -530,7 +530,7 @@
       ],
       "$id": {
         ".write": "auth != null && ((!data.exists() && newData.exists() && $id.matches(/^[A-Za-z0-9_-]{20}$/) && newData.child('uid').val() === auth.uid && newData.parent().parent().child('feedbackGate/' + auth.uid).val() === newData.child('at').val()) || (!newData.exists() && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid))",
-        ".validate": "newData.hasChildren(['uid', 'at', 'source', 'rating', 'kind', 'message', 'name', 'email', 'language', 'version', 'players', 'device']) && (newData.child('rating').val() > 0 || newData.child('message').val().length > 0)",
+        ".validate": "newData.hasChildren(['uid', 'at', 'source', 'rating', 'kind', 'message', 'name', 'email', 'language', 'version', 'players', 'device', 'image']) && (newData.child('rating').val() > 0 || newData.child('message').val().length > 0)",
         "uid": {
           ".validate": "newData.isString() && newData.val() === auth.uid"
         },
@@ -565,7 +565,10 @@
           ".validate": "newData.isNumber() && (newData.val() === 0 || (newData.val() % 1 === 0 && newData.val() >= 5 && newData.val() <= 10))"
         },
         "device": {
-          ".validate": "newData.isString() && (newData.val() === '' || newData.val().matches(/^(ios|android|windows|mac|linux|other)[/](safari|chrome|firefox|edge|samsung|other)[/](small|medium|large)$/))"
+          ".validate": "newData.isString() && (newData.val() === '' || newData.val() === 'phone' || newData.val() === 'tablet' || newData.val() === 'desktop')"
+        },
+        "image": {
+          ".validate": "newData.isBoolean() && (newData.val() === false || newData.parent().parent().parent().child('feedbackImage/' + $id).exists())"
         },
         "$other": {
           ".validate": false
@@ -583,6 +586,13 @@
       "$id": {
         ".write": "auth != null && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid",
         ".validate": "newData.val() === true && $id.matches(/^[A-Za-z0-9_-]{20}$/)"
+      }
+    },
+    "feedbackImage": {
+      "$id": {
+        ".read": "auth != null && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid",
+        ".write": "auth != null && ((!data.exists() && newData.exists() && !root.child('feedback/' + $id).exists() && newData.parent().parent().child('feedback/' + $id + '/uid').val() === auth.uid && newData.parent().parent().child('feedback/' + $id + '/image').val() === true) || (!newData.exists() && auth != null && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid))",
+        ".validate": "newData.isString() && newData.val().beginsWith('data:image/jpeg;base64,') && newData.val().length <= 200000"
       }
     }
   }

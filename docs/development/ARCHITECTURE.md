@@ -162,10 +162,16 @@ presses Send. One multi-path update writes `feedback/<push id>` and the sender's
 `feedbackGate/<uid>` marker with the same server timestamp; the rules require
 both, refuse edits after sending, accept only allowlisted fields and limit how
 often one anonymous account can send. Name and email are optional; the device
-field is a coarse `os/browser/screen` value, never the raw user-agent string.
+field is the player's own choice of phone, tablet or desktop (pre-selected from
+the screen size, and clearable). One optional picture is re-encoded in the
+browser as a JPEG data URL under 190,000 characters and written in the same
+update to `feedbackImage/<id>`; the record carries `image: true`, the rules only
+accept the picture together with a new record that says so, and the dashboard
+loads it only when the owner asks. It lives in the database rather than Cloud
+Storage because Storage is not available on the free plan.
 
-Only the owner identity (the same check as `monitor/`) can read `feedback`,
-mark items in `feedbackDone/<id>` or delete them, from the operator dashboard's
+Only the owner identity (the same check as `monitor/`) can read `feedback` and
+`feedbackImage`, mark items in `feedbackDone/<id>` or delete them, from the operator dashboard's
 Feedback panel. Feedback text is shown as written and never translated. Content
 pages reuse the traffic collector's anonymous connection via
 `AvalonTraffic.connect()`; the game page reuses its own. `dev/ui-preview.html`

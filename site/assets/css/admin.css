@@ -251,10 +251,11 @@ html.is-scrolling:has(>body.operator),.operator .is-scrolling,.operator *:hover{
 .feedback-item.done{opacity:.62}
 .feedback-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;color:var(--ink-muted)}
 .feedback-meta .tag{padding:2px 8px;border:1px solid var(--border);border-radius:999px;color:var(--ink);font-size:12px}
-.feedback-stars{color:var(--accent);letter-spacing:1px;font-size:15px}.feedback-stars i{font-style:normal;color:var(--border)}
+.feedback-stars{color:#e5c47a;letter-spacing:1px;font-size:15px}.feedback-stars i{font-style:normal;color:var(--border)}
 .feedback-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
 .feedback-contact{font-size:14px;overflow-wrap:anywhere}.feedback-contact a{color:var(--accent)}
 .feedback-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
 .feedback-actions{display:flex;gap:8px}.feedback-actions button{min-height:36px;padding:6px 12px;border-radius:8px;font-size:13px;cursor:pointer}
 .feedback-actions button.danger{color:var(--evil-ink,#c0392b)}
 @media(max-width:600px){.feedback-actions{width:100%}.feedback-actions button{flex:1}}
+.feedback-picture img{display:block;max-width:100%;max-height:320px;border:1px solid var(--border);border-radius:8px}.feedback-show{justify-self:start;min-height:36px;padding:6px 12px;border-radius:8px;font-size:13px;cursor:pointer}

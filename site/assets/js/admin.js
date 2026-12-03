@@ -352,18 +352,19 @@
   }
   // Player feedback, newest first. Player text is escaped and shown as written.
   const feedbackId=id=>/^[A-Za-z0-9_-]{20}$/.test(id);
-  const deviceNames={ios:'iOS',android:'Android',windows:'Windows',mac:'macOS',linux:'Linux',safari:'Safari',chrome:'Chrome',firefox:'Firefox',edge:'Edge',samsung:'Samsung Internet',small:'📱',medium:'▭',large:'🖥',other:'—'};
+  const pictures=new Map();
   function feedbackItems(){return Object.entries(feedback.items||{}).filter(([id,f])=>feedbackId(id)&&f&&typeof f==='object').sort((a,b)=>(b[1].at||0)-(a[1].at||0));}
   function feedbackCard([id,f]){
     const done=!!feedback.done[id],rating=Number(f.rating)||0,email=typeof f.email==='string'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)?f.email:'';
     const stars=rating?'<span class="feedback-stars" role="img" aria-label="'+esc(t('feedbackStars').replace('{0}',rating))+'">'+'★'.repeat(rating)+'<i>'+'★'.repeat(5-rating)+'</i></span>':'';
     const kind=copy[lang]['feedbackKind_'+f.kind]?t('feedbackKind_'+f.kind):t('feedbackKind_other');
     const source=f.source==='game'?t('feedbackFromGame').replace('{0}',num(Number(f.players)||0)):t('feedbackFromAbout');
-    const device=typeof f.device==='string'&&f.device?f.device.split('/').map(k=>deviceNames[k]||'—').join(' · '):'';
+    const device=['phone','tablet','desktop'].includes(f.device)?t('feedbackDevice_'+f.device):'';
+    const picture=f.image===true?(pictures.get(id)?'<a class="feedback-picture" href="'+esc(pictures.get(id))+'" target="_blank" rel="noopener"><img src="'+esc(pictures.get(id))+'" alt="'+esc(t('feedbackImage'))+'"></a>':'<button class="feedback-show" data-fb-picture="'+id+'">'+esc(t('feedbackShowImage'))+'</button>'):'';
     const name=typeof f.name==='string'?f.name:'';
     const contact=email?(name?'<b>'+esc(name)+'</b> · ':'')+'<a href="mailto:'+esc(email)+'?subject='+encodeURIComponent('PlayAvalonNow')+'">'+esc(email)+'</a>':name?'<b>'+esc(name)+'</b> · <span class="note">'+esc(t('feedbackNoContact'))+'</span>':'<span class="note">'+esc(t('feedbackNoContact'))+'</span>';
     const text=typeof f.message==='string'&&f.message?'<p class="feedback-text">'+esc(f.message)+'</p>':'<p class="feedback-text note">'+esc(t('feedbackNoText'))+'</p>';
-    return '<li class="feedback-item'+(done?' done':'')+'"><div class="feedback-meta">'+stars+'<span class="tag">'+esc(kind)+'</span><span>'+esc(source)+'</span><time>'+esc(date(f.at))+'</time></div>'+text
+    return '<li class="feedback-item'+(done?' done':'')+'"><div class="feedback-meta">'+stars+'<span class="tag">'+esc(kind)+'</span><span>'+esc(source)+'</span><time>'+esc(date(f.at))+'</time></div>'+text+picture
       +'<div class="feedback-contact">'+contact+'</div><div class="feedback-foot"><span class="note">'+esc([(languageFlags[f.language]||'')+' '+(languages[f.language]||''),f.version?t('feedbackVersion')+' v'+f.version:'',device?t('feedbackDevice')+' '+device:''].filter(x=>x.trim()).join(' · '))+'</span>'
       +'<span class="feedback-actions"><button data-fb-toggle="'+id+'">'+esc(t(done?'feedbackMarkNew':'feedbackMarkDone'))+'</button><button class="danger" data-fb-remove="'+id+'">'+esc(t('feedbackDelete'))+'</button></span></div></li>';
   }
@@ -376,11 +377,18 @@
     const list=$('feedback-filter').value==='all'?all:unread;
     html('feedback-list',!feedback.ready?'<p class="empty">'+esc(t('loading'))+'</p>':feedback.unavailable?'<p class="empty">'+esc(t('feedbackUnavailable'))+'</p>':list.length?'<ul class="feedback-list">'+list.map(feedbackCard).join('')+'</ul>':'<p class="empty">'+esc(t('feedbackEmpty'))+'</p>');
   }
+  // Pictures load only when asked for, so the list stays light on the free download quota.
+  function showPicture(id){
+    if(!feedbackId(id)||pictures.has(id))return;
+    if(demo){pictures.set(id,'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#ddd"/><text x="160" y="96" font-size="18" text-anchor="middle" fill="#555">screenshot</text></svg>'));render();return;}
+    if(!db)return;
+    db.ref('feedbackImage/'+id).get().then(s=>{const v=s.val();if(typeof v==='string'&&v.startsWith('data:image/jpeg;base64,')){pictures.set(id,v);render();}}).catch(()=>message('feedbackDeleteFailed'));
+  }
   function changeFeedback(id,removing){
     if(!feedbackId(id))return;
-    if(demo){if(removing){delete feedback.items[id];delete feedback.done[id];}else if(feedback.done[id])delete feedback.done[id];else feedback.done[id]=true;render();return;}
+    if(demo){if(removing){delete feedback.items[id];delete feedback.done[id];pictures.delete(id);}else if(feedback.done[id])delete feedback.done[id];else feedback.done[id]=true;render();return;}
     if(!db)return;
-    (removing?db.ref().update({['feedback/'+id]:null,['feedbackDone/'+id]:null}):db.ref('feedbackDone/'+id).set(feedback.done[id]?null:true)).catch(()=>message('feedbackDeleteFailed'));
+    (removing?db.ref().update({['feedback/'+id]:null,['feedbackDone/'+id]:null,['feedbackImage/'+id]:null}):db.ref('feedbackDone/'+id).set(feedback.done[id]?null:true)).catch(()=>message('feedbackDeleteFailed'));
   }
   function closeDetail(){++dialogEpoch;if(dialogStop){dialogStop();dialogStop=null;}}
   function stop(){
@@ -554,7 +562,7 @@
     const fn=s=>{if(generation===dialogEpoch)$('timeline').innerHTML=timelineHTML(s.val(),Date.now(),r);};
     const previousStop=dialogStop;dialogStop=()=>{previousStop?.();query.off('value',fn);};query.on('value',fn,()=>{if(generation===dialogEpoch)$('timeline').textContent=t('timelineError');});
   }
-  $('language').innerHTML=Object.entries(languages).map(([id,label])=>'<option value="'+id+'" aria-label="'+label+'">'+languageFlags[id]+' '+label+'</option>').join('');$('language').value=lang;
+  $('language').innerHTML=Object.entries(languages).filter(([id])=>Object.hasOwn(copy,id)).map(([id,label])=>'<option value="'+id+'" aria-label="'+label+'">'+languageFlags[id]+' '+label+'</option>').join('');$('language').value=lang;
   $('language').onchange=()=>{lang=$('language').value;params.set('lang',lang);historyURL();render();if($('room-dialog').open)$('room-dialog').close();};
   function historyURL(){window.history.replaceState(null,'','?'+params);}
   $('theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('lwav.theme',JSON.stringify(document.documentElement.dataset.theme));}catch{}render();};
@@ -577,6 +585,7 @@
     const phases=event.target.closest('[data-phases]');if(phases)showPhases(phases);
     if(event.target.closest('[data-show-all]')){$('room-state').value='all';pages.rooms=1;render();}
     const toggle=event.target.closest('[data-fb-toggle]');if(toggle)changeFeedback(toggle.dataset.fbToggle,false);
+    const pic=event.target.closest('[data-fb-picture]');if(pic)showPicture(pic.dataset.fbPicture);
     const remove=event.target.closest('[data-fb-remove]');if(remove&&confirm(t('feedbackDeleteConfirm')))changeFeedback(remove.dataset.fbRemove,true);
     const turn=event.target.closest('[data-page]');if(turn&&!turn.disabled){pages[turn.dataset.page]+=Number(turn.dataset.step);render();(turn.dataset.page==='tables'?$('tables'):$('rooms')).closest('.panel').scrollIntoView({block:'start'});}
   });
@@ -606,12 +615,12 @@
   $('feedback-filter').onchange=()=>render();
   render();
   if(demo){
-    {const now=Date.now(),sample=(n,f)=>['demoFeedback'+String(n).padStart(8,'0'),Object.assign({uid:'demo'+n,at:now-n*5400000,source:'game',rating:0,kind:'other',message:'',name:'',email:'',language:'zh',version:'96',players:7,device:''},f)];
+    {const now=Date.now(),sample=(n,f)=>['demoFeedback'+String(n).padStart(8,'0'),Object.assign({uid:'demo'+n,at:now-n*5400000,source:'game',rating:0,kind:'other',message:'',name:'',email:'',language:'zh',version:'96',players:7,device:'',image:false},f)];
       feedback={ready:true,unavailable:false,done:{demoFeedback00000003:true},items:Object.fromEntries([
-        sample(1,{rating:5,message:'很好玩！希望可以加一个计时器，讨论太久的时候提醒一下。',name:'小明',email:'xiaoming@example.com',device:'ios/safari/small'}),
-        sample(2,{rating:4,players:6,language:'en',device:'android/chrome/small'}),
-        sample(3,{source:'about',kind:'translation',players:0,language:'ja',message:'「派西维尔」の日本語表記が画面によって違います。',device:'mac/chrome/large'}),
-        sample(4,{rating:2,kind:'bug',players:8,message:'Host phone locked and the game froze for everyone. '.repeat(3).trim(),name:'Alex',language:'en',device:'ios/safari/small'})])};}
+        sample(1,{image:true,rating:5,message:'很好玩！希望可以加一个计时器，讨论太久的时候提醒一下。',name:'小明',email:'xiaoming@example.com',device:'phone'}),
+        sample(2,{rating:4,players:6,language:'en',device:'tablet'}),
+        sample(3,{source:'about',kind:'translation',players:0,language:'ja',message:'「派西维尔」の日本語表記が画面によって違います。',device:'desktop'}),
+        sample(4,{rating:2,kind:'bug',players:8,message:'Host phone locked and the game froze for everyone. '.repeat(3).trim(),name:'Alex',language:'en',device:'phone'})])};}
     $('gate').hidden=true;$('dashboard').hidden=false;$('navigation').hidden=false;
     const now=Date.now();
     rooms={DEMO:{code:'DEMO',gid:'DEMO1234',status:'play',phase:'vote',players:7,created:now-3600000,started:now-1800000,updatedAt:now,progressedAt:now-1800000,expires:now+3600000,version:'55'},TEST:{code:'TEST',gid:'',status:'lobby',phase:'lobby',players:3,created:now-600000,updatedAt:now,progressedAt:now,expires:now+3600000,version:'49'}};
