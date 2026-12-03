@@ -39,6 +39,25 @@ window.AvalonAdminModel = (() => {
   const order=[...moduleNames];
   // One rule set per game, in a stable order, so identical set-ups group together.
   const combo=g=>[...new Set((g.modules||'').split(',').filter(name=>moduleNames.has(name)))].sort((a,b)=>order.indexOf(a)-order.indexOf(b)).join(',');
+  // The full line-up a game was dealt, mirroring buildRoles in app.js: chosen roles first,
+  // then plain Loyal Servants and Minions fill the remaining seats.
+  const EVIL_N={5:2,6:2,7:3,8:3,9:3,10:4};
+  function lineup(g){
+    const n=Number(g.players)||0,on=new Set((g.modules||'').split(',').filter(name=>moduleNames.has(name)));
+    if(!EVIL_N[n]||typeof g.modules!=='string')return null;
+    const good=[],evil=[];
+    if(on.has('merlin')){good.push('merlin');evil.push('assassin');}
+    if(on.has('percival'))good.push('percival');
+    for(const r of ['morgana','mordred','oberon'])if(on.has(r))evil.push(r);
+    if(on.has('lancelot')){good.push('lancelotGood');evil.push('lancelotEvil');}
+    for(const r of ['lunatic','brute','revealer'])if(on.has(r))evil.push(r);
+    if(on.has('cleric'))good.push('cleric');
+    if(on.has('trickster'))evil.push('trickster');
+    for(const r of ['troublemaker','untrustworthy'])if(on.has(r))good.push(r);
+    const ev=EVIL_N[n],gd=n-ev;
+    return {players:n,good,evil,servants:Math.max(0,gd-good.length),minions:Math.max(0,ev-evil.length),goodCount:gd,evilCount:ev,
+      extras:['lancelotSwitch','lady','excalibur'].filter(name=>on.has(name))};
+  }
   // Latest participant record per game and anonymous player.
   function seatsByGame(participants){
     const map=new Map();
@@ -234,5 +253,5 @@ window.AvalonAdminModel = (() => {
     }
     return quests;
   }
-  return {players,rejections,sharedPlayers,hourCountry,quantile,day,range,between,previous,setZone,zone:()=>ZONE,home:HOME,utcLabel,visitDay,report,traffic,errors,audience,origins,tables,roomFunnel,combo};
+  return {players,rejections,sharedPlayers,hourCountry,quantile,day,range,between,previous,setZone,zone:()=>ZONE,home:HOME,utcLabel,visitDay,report,traffic,errors,audience,origins,tables,roomFunnel,combo,lineup};
 })();

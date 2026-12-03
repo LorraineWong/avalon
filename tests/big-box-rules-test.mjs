@@ -77,4 +77,24 @@ const retried=await R.beginQuest(switchGame,{att:1,team:[]},1);
 assert(retried[R.PRIVATE_UPDATES].master.allegiances.lg==='evil'&&retried.lancelot.draws[0].switched,'same public step retries the same card without flipping twice');
 assert(Array.isArray(switched[R.PRIVATE_UPDATES].master.lancelotDeck),'host recovery payload retains the private deck for reconnect and handoff');
 
+// The dashboard rebuilds each game's line-up from its recorded modules; it must match the real deal.
+{
+  const mc={window:{},Intl,Date,Object,Array,Number,Math,Set};
+  vm.runInNewContext(await readFile(new URL('../site/assets/js/admin-model.js',import.meta.url),'utf8'),mc);
+  const {lineup}=mc.window.AvalonAdminModel,keys=Object.keys(R.DEFAULT_SETTINGS);
+  let seed=7,checked=0;const rand=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;
+  for(let i=0;i<400;i++){
+    const n=5+Math.floor(rand()*6),st=Object.fromEntries(keys.map(k=>[k,rand()<.35]));if(i%4===0)Object.assign(st,{merlin:true,percival:true,morgana:true});
+    const built=R.buildRoles(n,st);if(built.err)continue;
+    const l=lineup({players:n,modules:keys.filter(k=>st[k]).join(',')});
+    const fromAdmin=[...l.good,...Array(l.servants).fill('servant'),...l.evil,...Array(l.minions).fill('minion')].sort().join();
+    assert(fromAdmin===[...built.roles].sort().join(),'dashboard line-up matches buildRoles for '+n+' players: '+keys.filter(k=>st[k]).join(','));
+    checked++;
+  }
+  assert(checked>50,'enough valid line-ups were compared');
+  const seven=lineup({players:7,modules:'merlin,percival,morgana'});
+  assert(seven.servants===2&&seven.minions===1&&seven.goodCount===4&&seven.evilCount===3,'7 players: 2 Servants and 1 Minion fill the seats');
+  assert(lineup({players:7})===null,'games without a recorded rule set have no line-up');assert(lineup({players:5,modules:''}).servants===3,'no special roles: all plain seats');
+}
+
 console.log(`Big Box rules unit test: ${passed} checks passed.`);
