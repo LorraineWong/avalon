@@ -6,7 +6,7 @@
   const languageFlags={en:'🇬🇧',zh:'🇨🇳','zh-TW':'🇹🇼',ru:'🇷🇺',es:'🇪🇸',pt:'🇵🇹',vi:'🇻🇳',ja:'🇯🇵',ko:'🇰🇷'},C=window.AvalonCountries;
   const demo=params.get('demo')==='1'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   let lang=Object.hasOwn(copy,params.get('lang'))?params.get('lang'):'zh',pane='overview',rooms={},health={},presence=new Map(),stops=[],roomStops=new Map();
-  let auth=null,db=null,connected=false,loaded=false,epoch=0,historyEpoch=0,updated=0,busy=false,dialogStop=null,dialogEpoch=0,messageKey='',lastReport=null,pages={tables:1,rooms:1},fullAt=0;
+  let auth=null,db=null,connected=false,loaded=false,epoch=0,historyEpoch=0,updated=0,busy=false,dialogStop=null,dialogEpoch=0,messageKey='',lastReport=null,lastShared=new Map(),pages={tables:1,rooms:1},fullAt=0;
   // Time zone for dates and reporting days: Malaysia (the project's home) or this device.
   const deviceZone=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||M.home;}catch{return M.home;}})();
   const homeDay=new Intl.DateTimeFormat('en-CA',{timeZone:M.home,year:'numeric',month:'2-digit',day:'2-digit'});
@@ -184,6 +184,7 @@
     html('funnel',funnelHTML(stages,report.rooms)+(report.unlinked?'<p class="note funnel-gap">'+esc(t('funnelUnlinked').replace('{0}',num(report.unlinked)))+'</p>':''));
     html('insights',insights(report,visits,M.origins(report.games,seats)));
     const n=$('game-players').value,shown=report.tables.filter(r=>!n||String(r.players)===n);
+    lastShared=M.sharedPlayers(report.tables);
     html('recent-tables',report.tables.length?'<div class="table-cards">'+report.tables.slice(0,3).map(tableCard).join('')+'</div>':empty());
     const tablePage=paged('tables',shown);
     html('tables',shown.length?'<div class="table-cards" data-games="'+shown.reduce((n,r)=>n+r.games.length,0)+'" data-tables="'+shown.length+'">'+tablePage.slice.map(tableCard).join('')+'</div>'+tablePage.nav:empty());
@@ -286,8 +287,11 @@
   }
   function winStrip(games){return '<span class="win-strip" aria-hidden="true">'+games.map(g=>'<i class="'+(g.status!=='end'?'open':g.winner==='good'?'good':g.winner==='evil'?'evil':'open')+'"></i>').join('')+'</span>';}
   function span(r){const a=date(r.first),b=new Intl.DateTimeFormat(lang,{timeZone:M.zone(),hour:'2-digit',minute:'2-digit',hour12:false}).format(r.last);return a+' – '+b;}
+  // Players at this table who also played another loaded table (same anonymous browser).
+  function sharedPill(r){const s=lastShared.get(r.key);return s?.players?'<span class="pill shared" title="'+esc(s.tables.map(o=>o.code).join(' · '))+'">'+esc(t('sharedPill').replace('{0}',num(s.players)))+'</span>':'';}
+  function sharedText(r){const s=lastShared.get(r.key);return s?.tables.length?s.tables.map(o=>t('sharedItem').replace('{0}',o.code+' '+date(o.first)).replace('{1}',num(o.count))).join(' / '):t('sharedNone');}
   function tableCard(r){
-    return '<button class="table-card" data-table="'+esc(r.key)+'" data-players="'+esc(r.players)+'"><span class="table-head"><code>'+esc(r.code)+'</code><span>'+esc(span(r))+'</span>'+(r.recovered?'<span class="pill recovered">'+esc(t('recovered'))+'</span>':'')+'</span>'
+    return '<button class="table-card" data-table="'+esc(r.key)+'" data-players="'+esc(r.players)+'"><span class="table-head"><code>'+esc(r.code)+'</code><span>'+esc(span(r))+'</span>'+(r.recovered?'<span class="pill recovered">'+esc(t('recovered'))+'</span>':'')+sharedPill(r)+'</span>'
       +'<span class="table-stats"><span><b>'+esc(num(r.games.length))+'</b> '+esc(t('gamesLabel'))+'</span><span><b>'+esc(num(r.people))+'</b> '+esc(t('peopleLabel'))+'</span></span>'
       +'<span class="table-times"><span>'+esc(t('totalPlay'))+' <b>'+esc(r.timed?minutes(r.play):'—')+'</b></span><span>'+esc(t('avgGame'))+' <b>'+esc(minutes(r.avg))+'</b></span></span>'
       +'<span class="table-result">'+winStrip(r.games)+'<span>'+esc(t('good')+' '+num(r.good)+' · '+t('evil')+' '+num(r.evil))+'</span></span></button>';
@@ -305,8 +309,8 @@
     const r=(lastReport?.tables||[]).find(r=>r.key===key);if(!r)return;
     closeDetail();$('room-dialog').dataset.mode='table';
     $('detail-title').textContent=t('tableDetail').replace('{0}',r.code);
-    const h=health[r.code],rate=h?reconnectRate(h,[r]):null,fields=[['startTime',span(r)],['peopleLabel',num(r.people)],['gamesLabel',num(r.done)+' / '+num(r.games.length)],['totalPlay',r.timed?minutes(r.play):t('untimed')],['avgGame',minutes(r.avg)],['gapMedian',minutes(r.gapMedian)],['result',t('good')+' '+num(r.good)+' · '+t('evil')+' '+num(r.evil)],['reconnects',h?num(h.reconnect)+(rate!=null?' · '+t('perHour')+' '+num(Math.round(rate)):''):'—'],['rulesLabel',r.combos.map(comboLabel).join(' / ')||'—']];
-    html('detail-summary','<div class="detail-grid">'+fields.map(([k,v])=>'<div><small>'+esc(t(k))+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>');
+    const h=health[r.code],rate=h?reconnectRate(h,[r]):null,fields=[['startTime',span(r)],['peopleLabel',num(r.people)],['gamesLabel',num(r.done)+' / '+num(r.games.length)],['totalPlay',r.timed?minutes(r.play):t('untimed')],['avgGame',minutes(r.avg)],['gapMedian',minutes(r.gapMedian)],['result',t('good')+' '+num(r.good)+' · '+t('evil')+' '+num(r.evil)],['reconnects',h?num(h.reconnect)+(rate!=null?' · '+t('perHour')+' '+num(Math.round(rate)):''):'—'],['rulesLabel',r.combos.map(comboLabel).join(' / ')||'—'],['sharedLabel',sharedText(r)]];
+    html('detail-summary','<div class="detail-grid">'+fields.map(([k,v])=>'<div><small>'+esc(t(k))+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><p class="note shared-note">'+esc(t('sharedNote'))+'</p>');
     html('table-gantt',gantt(r));
     html('table-games',table(['gameNumberLabel','startTime','durationLabel','questsLabel','result','gapLabel','timeline'],r.games.map((g,i)=>{const prev=r.games[i-1],gap=prev&&prev.ended>0&&g.started>=prev.ended?minutes((g.started-prev.ended)/60000):'—';
       return [esc(t('gameNumber').replace('{0}',num(i+1))),esc(date(g.started))+(g.version==='0'?' <span class="pill recovered">'+esc(t('recovered'))+'</span>':''),esc(gameDuration(g)),(validResults(g)?questMarks(g):esc(g.quest>=0?t('questsValue').replace('{0}',num((Number(g.quest)||0)+1)):'—')),'<span class="result '+esc(g.winner||'open')+'">'+esc(g.winner?t(g.winner):t(g.status))+'</span>',esc(gap),'<button class="row-action" data-phases="'+esc(g.code+'|'+g.gid)+'" aria-expanded="false">'+esc(t('phasesShow'))+'</button>'];}))+'<div id="phase-detail" class="phase-detail" aria-live="polite"></div>');
