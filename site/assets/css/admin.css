@@ -95,6 +95,7 @@
 .operator .gantt .gantt-good{fill:var(--good-ink)}.operator .gantt .gantt-evil{fill:var(--evil-ink)}.operator .gantt .gantt-open{fill:var(--ink-dim)}
 .operator .gantt-legend span.good::before{background:var(--good-ink)}.operator .gantt-legend span.evil::before{background:var(--evil-ink)}
 .operator .result.good{color:var(--good-ink)}.operator .result.evil{color:var(--evil-ink)}
+.operator .game-rules{display:grid;gap:2px;min-width:160px;max-width:280px;white-space:normal;line-height:1.4}.operator .game-rules b{font-weight:600}
 .operator .phase-detail:not(:empty){margin-top:8px;padding:4px 16px 0;border-left:2px solid var(--accent-border)}
 .operator .phase-detail h3{font-size:14px;margin:12px 0 4px}
 .operator .flow{margin-bottom:20px}
