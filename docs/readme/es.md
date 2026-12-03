@@ -1,11 +1,11 @@
-<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="PlayAvalonNow"></p>
-<h1 align="center">PlayAvalonNow</h1>
+<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="Play Avalon Now"></p>
+<h1 align="center">Play Avalon Now</h1>
 <p align="center"><a href="../../README.md">English</a> · <a href="zh-CN.md">简体中文</a> · <a href="zh-TW.md">繁體中文</a> · <a href="ru.md">Русский</a> · <a href="es.md"><strong>Español</strong></a> · <a href="pt.md">Português</a> · <a href="vi.md">Tiếng Việt</a> · <a href="ja.md">日本語</a> · <a href="ko.md">한국어</a></p>
 <p align="center">Adaptación no oficial de <em>The Resistance: Avalon</em> para navegador y <strong>5–10 jugadores</strong>. Crea una sala privada, invita a tus amigos y juega a deducir identidades ocultas. Gratis, sin anuncios, registro de jugador ni descargas.</p>
 <p align="center"><a href="https://playavalonnow.com/?lang=es">Jugar</a> · <a href="https://playavalonnow.com/how-to-play/es/">Cómo jugar</a> · <a href="../README.md">Documentación</a> · <a href="https://playavalonnow.com/about/es/">Acerca de</a></p>
 <p align="center"><sub>Proyecto independiente de aficionados, sin autorización ni respaldo de los diseñadores o editores originales. Apoya el juego de mesa oficial.</sub></p>
 
-<p align="center"><a href="https://playavalonnow.com/?lang=es"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Cartel de PlayAvalonNow: cinco jugadores con roles ocultos y cartas de votación del equipo."></a></p>
+<p align="center"><a href="https://playavalonnow.com/?lang=es"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Cartel de Play Avalon Now: cinco jugadores con roles ocultos y cartas de votación del equipo."></a></p>
 
 ## Juega con amigos
 
@@ -57,4 +57,4 @@ El navegador anfitrión sigue siendo de confianza pese al cifrado. Consulta la [
 
 Creado y mantenido por Lorraine Wong para facilitar las partidas entre amigos. El desarrollo utiliza principalmente Claude Code y OpenAI Codex; las imágenes se generaron con GPT. No se usan ilustraciones oficiales de cartas ni se implica respaldo de los proveedores de IA.
 
-[Contacto](mailto:hello@playavalonnow.com) · [Acerca del proyecto y apoyo](https://playavalonnow.com/about/es/) · [Apoyo voluntario](https://ko-fi.com/lorrainewong) · El apoyo no desbloquea funciones ni ventajas de juego.
+[Contacto](mailto:hello@playavalonnow.com) · [Acerca del proyecto y apoyo](https://playavalonnow.com/about/es/) · [Apoyo voluntario](https://paypal.me/lorrainewongss) · El apoyo no desbloquea funciones ni ventajas de juego.

@@ -1,11 +1,11 @@
-<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="PlayAvalonNow"></p>
-<h1 align="center">PlayAvalonNow</h1>
+<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="Play Avalon Now"></p>
+<h1 align="center">Play Avalon Now</h1>
 <p align="center"><a href="../../README.md">English</a> · <a href="zh-CN.md">简体中文</a> · <a href="zh-TW.md"><strong>繁體中文</strong></a> · <a href="ru.md">Русский</a> · <a href="es.md">Español</a> · <a href="pt.md">Português</a> · <a href="vi.md">Tiếng Việt</a> · <a href="ja.md">日本語</a> · <a href="ko.md">한국어</a></p>
 <p align="center">供 <strong>5–10 位玩家</strong>遊玩的《The Resistance: Avalon》非官方瀏覽器改編。建立私人房間、邀請朋友，一起進行隱藏身分與社交推理遊戲。免費、無廣告，無需註冊玩家帳號或下載。</p>
 <p align="center"><a href="https://playavalonnow.com/?lang=zh-TW">開始遊戲</a> · <a href="https://playavalonnow.com/how-to-play/zh-tw/">玩法指南</a> · <a href="../README.md">專案文件</a> · <a href="https://playavalonnow.com/about/zh-tw/">關於專案</a></p>
 <p align="center"><sub>獨立維護的非官方粉絲專案，未獲原作設計者或出版商授權或認可。請支持正版桌遊。</sub></p>
 
-<p align="center"><a href="https://playavalonnow.com/?lang=zh-TW"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="PlayAvalonNow 宣傳海報：五人圍桌，隱藏身分並選擇組隊投票牌。"></a></p>
+<p align="center"><a href="https://playavalonnow.com/?lang=zh-TW"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Play Avalon Now 宣傳海報：五人圍桌，隱藏身分並選擇組隊投票牌。"></a></p>
 
 ## 和朋友一起玩
 
@@ -57,4 +57,4 @@ python3 -m http.server 4173 --directory dist
 
 由 Lorraine Wong 建立和維護，讓朋友間的遊戲聚會更易組織。開發主要使用 Claude Code 與 OpenAI Codex，本站圖片由 GPT 產生，未使用官方卡牌圖片；使用 AI 工具不代表相關公司認可或背書。
 
-[聯絡](mailto:hello@playavalonnow.com) · [關於與支持](https://playavalonnow.com/about/zh-tw/) · [自願支持](https://ko-fi.com/lorrainewong) · 支持不會解鎖功能或遊戲優勢。
+[聯絡](mailto:hello@playavalonnow.com) · [關於與支持](https://playavalonnow.com/about/zh-tw/) · [自願支持](https://paypal.me/lorrainewongss) · 支持不會解鎖功能或遊戲優勢。

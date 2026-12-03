@@ -29,7 +29,7 @@ export function writeContentPages(root,out){
       html=html.replace(/<script\b[^>]*src="[^"]*\/([^/"]+)\.js(?:\?[^"]*)?"[^>]*><\/script>\s*/g,(tag,file)=>unused.includes(file)?'':tag);
       const copy=searchCopy[id]?.[kind];
       if(!copy?.title?.trim()||!copy?.description?.trim())throw Error('Missing search copy: '+id+'/'+kind);
-      const title=escape(copy.title+' | PlayAvalonNow'), description=escape(copy.description);
+      const title=escape(copy.title+' | Play Avalon Now'), description=escape(copy.description);
       html=html.replace(/<title>[\s\S]*?<\/title>/,'<title>'+title+'</title>');
       html=setMetadata(html,'name','description',description);
       if(kind==='guide'){
@@ -59,7 +59,7 @@ export function writeContentPages(root,out){
       html=html.replace(/<link rel="canonical"[^>]*>/,'<link rel="canonical" href="'+origin+dest+'" />');
       const socialTitle=title, socialDescription=description;
       for(const [attribute,name,value] of [
-        ['property','og:site_name','PlayAvalonNow'],['property','og:locale',({en:'en_US','zh-CN':'zh_CN','zh-TW':'zh_TW',ru:'ru_RU',es:'es_ES',pt:'pt_BR',vi:'vi_VN',ja:'ja_JP',ko:'ko_KR'}[tag])],['property','og:url',origin+dest],['property','og:title',socialTitle],
+        ['property','og:site_name','Play Avalon Now'],['property','og:locale',({en:'en_US','zh-CN':'zh_CN','zh-TW':'zh_TW',ru:'ru_RU',es:'es_ES',pt:'pt_BR',vi:'vi_VN',ja:'ja_JP',ko:'ko_KR'}[tag])],['property','og:url',origin+dest],['property','og:title',socialTitle],
         ['property','og:description',socialDescription],['name','twitter:title',socialTitle],
         ['name','twitter:description',socialDescription]
       ])html=setMetadata(html,attribute,name,value);
@@ -88,7 +88,7 @@ export function writeContentPages(root,out){
     const {id,tag,route}=language;if(id==='en')continue;
     const extra=registry.packs[id].extra,description=searchCopy[id]?.home?.description;
     if(!extra.pageTitle?.trim()||!description?.trim())throw Error('Missing homepage search copy: '+id);
-    const title=escape(extra.pageTitle+' | PlayAvalonNow'),url=origin+'?lang='+id;
+    const title=escape(extra.pageTitle+' | Play Avalon Now'),url=origin+'?lang='+id;
     let html=home.replace(/<html lang="[^"]*"/,'<html lang="'+tag+'"');
     html=html.replace(/<title>[\s\S]*?<\/title>/,'<title>'+title+'</title>');
     html=html.replace(/<link rel="canonical"[^>]*>/,'<link rel="canonical" href="'+url+'" />');
@@ -100,7 +100,7 @@ export function writeContentPages(root,out){
   }
   // Page-name roots have a useful default even when typed without a language.
   for(const name of Object.values(names)){
-    const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlayAvalonNow</title><link rel="canonical" href="'+origin+name+'/en/"><meta http-equiv="refresh" content="0;url=en/"></head><body><p><a href="en/">Continue to Avalon Online</a></p><p>'+escape(registry.packs.en.extra.credits)+'</p></body></html>';
+    const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Play Avalon Now</title><link rel="canonical" href="'+origin+name+'/en/"><meta http-equiv="refresh" content="0;url=en/"></head><body><p><a href="en/">Continue to Avalon Online</a></p><p>'+escape(registry.packs.en.extra.credits)+'</p></body></html>';
     writeFileSync(path.join(out,name,'index.html'),html);
   }
   const redirects=[];

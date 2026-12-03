@@ -37,7 +37,7 @@ repair a damaged room or restore compatibility with an in-progress game.
 ## Rights
 
 The project's own code and documentation are licensed under AGPL-3.0-or-later
-(see `LICENSE` and `NOTICE`). Images, the PlayAvalonNow name and brand marks are
+(see `LICENSE` and `NOTICE`). Images, the Play Avalon Now name and brand marks are
 excluded. Review [third-party notices](../policies/THIRD_PARTY_NOTICES.md) when
 updating bundled libraries.
 

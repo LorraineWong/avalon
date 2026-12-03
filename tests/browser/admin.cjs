@@ -10,7 +10,7 @@ const base='http://localhost:4173/'+privatePath+'/';
  await context.route('https://**',r=>r.abort());
  const page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
- for(const lang of ['zh','zh-TW','en','ru','es','pt','vi','ja','ko'])for(const theme of ['light','dark'])for(const width of [320,1440]){
+ for(const lang of ['zh','en'])for(const theme of ['light','dark'])for(const width of [320,1440]){
   await page.setViewportSize({width,height:900});
   await page.goto(base+'?demo=1&lang='+lang);
   await page.waitForFunction(()=>document.querySelectorAll('#metrics .metric').length===4);

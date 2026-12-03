@@ -6,7 +6,7 @@ function fixture(url,options){
  if(url.includes('www.'))return new Response(null,{status:308,headers:{location:'https://playavalonnow.com/how-to-play/zh-cn/?probe=health'}});
  if(url.endsWith('/api/region'))return Response.json({country:'MY',source:'cloudflare'},{headers:{'cache-control':'private, no-store'}});
  if(url.includes('maskman.'))return new Response(null,{status:302,headers:{location:'https://team.cloudflareaccess.com/cdn-cgi/access/login/maskman.playavalonnow.com'}});
- return new Response('<title>PlayAvalonNow</title>',{headers:{'content-type':'text/html'}});
+ return new Response('<title>Play Avalon Now</title>',{headers:{'content-type':'text/html'}});
 }
 const pass=await checkOperations({fetcher:fixture});assert.equal(pass.ok,true);assert.equal(pass.results.length,5);
 let calls=0,waits=0;

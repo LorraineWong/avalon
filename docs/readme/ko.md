@@ -1,11 +1,11 @@
-<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="PlayAvalonNow"></p>
-<h1 align="center">PlayAvalonNow</h1>
+<p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="Play Avalon Now"></p>
+<h1 align="center">Play Avalon Now</h1>
 <p align="center"><a href="../../README.md">English</a> · <a href="zh-CN.md">简体中文</a> · <a href="zh-TW.md">繁體中文</a> · <a href="ru.md">Русский</a> · <a href="es.md">Español</a> · <a href="pt.md">Português</a> · <a href="vi.md">Tiếng Việt</a> · <a href="ja.md">日本語</a> · <a href="ko.md"><strong>한국어</strong></a></p>
 <p align="center"><strong>5–10명</strong>이 즐기는 <em>The Resistance: Avalon</em>의 비공식 브라우저 버전입니다. 비공개 방을 만들고 친구를 초대해 숨겨진 역할을 추리하세요. 무료이며 광고, 플레이어 가입, 다운로드가 필요 없습니다.</p>
 <p align="center"><a href="https://playavalonnow.com/?lang=ko">플레이</a> · <a href="https://playavalonnow.com/how-to-play/ko/">게임 방법</a> · <a href="../README.md">문서</a> · <a href="https://playavalonnow.com/about/ko/">프로젝트 소개</a></p>
 <p align="center"><sub>독립 운영하는 비공식 팬 프로젝트로, 원작 디자이너나 출판사의 허가 또는 승인을 받지 않았습니다. 정식 보드게임을 응원해 주세요.</sub></p>
 
-<p align="center"><a href="https://playavalonnow.com/?lang=ko"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="PlayAvalonNow 홍보 이미지: 역할을 숨기고 팀 투표 카드를 고르는 다섯 명의 플레이어."></a></p>
+<p align="center"><a href="https://playavalonnow.com/?lang=ko"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Play Avalon Now 홍보 이미지: 역할을 숨기고 팀 투표 카드를 고르는 다섯 명의 플레이어."></a></p>
 
 ## 친구와 플레이
 
@@ -57,4 +57,4 @@ python3 -m http.server 4173 --directory dist
 
 친구들과 더 쉽게 게임을 준비하도록 Lorraine Wong이 제작하고 유지보수합니다. 개발에는 주로 Claude Code와 OpenAI Codex를 사용했으며 사이트 이미지는 GPT로 생성했습니다. 공식 카드 이미지는 사용하지 않고, AI 도구 사용이 제공사의 승인을 뜻하지 않습니다.
 
-[연락처](mailto:hello@playavalonnow.com) · [소개 및 후원](https://playavalonnow.com/about/ko/) · [자율 후원](https://ko-fi.com/lorrainewong) · 후원으로 기능이나 게임상 이점을 얻을 수 없습니다.
+[연락처](mailto:hello@playavalonnow.com) · [소개 및 후원](https://playavalonnow.com/about/ko/) · [자율 후원](https://paypal.me/lorrainewongss) · 후원으로 기능이나 게임상 이점을 얻을 수 없습니다.

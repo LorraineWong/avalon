@@ -38,10 +38,10 @@ for(const {id} of window.AvalonLocales.languages){
 }
 assert.equal(window.AvalonProject.title('unknown'),window.AvalonProject.title('en'));
 for(const url of ['javascript:alert(1)','http://example.com','https://user:pass@example.com','not a URL']){
-  const invalid=project(projectSource.replace("support: 'https://ko-fi.com/lorrainewong'","support: "+JSON.stringify(url))).AvalonProject.render('en');
+  const invalid=project(projectSource.replace("support: 'https://paypal.me/lorrainewongss'","support: "+JSON.stringify(url))).AvalonProject.render('en');
   assert.equal(elements(invalid,'a').length,6,'unsafe payment URL must stay hidden');
 }
-const enabled=project(projectSource.replace("support: 'https://ko-fi.com/lorrainewong'",`support: 'https://example.com/support?note=%22%3E%3Cscript%3E'`)).AvalonProject.render('en');
+const enabled=project(projectSource.replace("support: 'https://paypal.me/lorrainewongss'",`support: 'https://example.com/support?note=%22%3E%3Cscript%3E'`)).AvalonProject.render('en');
 assert.equal(elements(enabled,'a').length,7,'approved HTTPS payment page can be enabled');
 for(const email of ['someone@gmail.com','x@playavalonnow.com.evil.example','"><script>@playavalonnow.com']){
   const html=project(projectSource.replace("email: 'hello@playavalonnow.com'","email: "+JSON.stringify(email))).AvalonProject.render('en');
@@ -50,7 +50,7 @@ for(const email of ['someone@gmail.com','x@playavalonnow.com.evil.example','"><s
 assert.ok(elements(enabled,'a').some(l=>l.href.startsWith('https://example.com/')));
 assert.match(enabled,/external payment provider/);
 const page=readPublic('support/index.html');
-assert.match(page,/https:\/\/ko-fi\.com\/lorrainewong/,'static fallback links the approved support page');
+assert.match(page,/https:\/\/paypal\.me\/lorrainewongss/,'static fallback links the approved support page');
 assert.match(readPublic('assets/js/site-shell.js'),/support:'about'/,'named About route');
 assert.match(readPublic('assets/js/app.js'),/support\//,'legacy support fallback');
 console.log('Project page: nine languages, approved social links, pending payment state, safe external URLs and static fallback.');
