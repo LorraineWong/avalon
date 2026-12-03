@@ -58,11 +58,11 @@ main.wrap section{padding:32px 0}.lead{font-size:16px;line-height:1.75;color:var
 :root .fb-never{margin:6px 0 0;padding:6px 8px;min-height:32px;border:0;background:none;color:var(--ink-muted);font:12px/1.4 var(--sans,system-ui,sans-serif);text-decoration:underline;cursor:pointer;box-shadow:none}
 .fb-dialog{box-sizing:border-box;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font:15px/1.5 var(--sans,system-ui,sans-serif)}
 .fb-dialog::backdrop{background:var(--overlay,rgba(0,0,0,.6))}
-.fb-form{display:grid;gap:14px;padding:18px 20px 20px}
+.fb-form{display:grid;gap:12px;padding:18px 20px 20px}
 .fb-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.fb-head h2{margin:0;font-size:var(--dialog-title,20px);line-height:1.3}
 :root .fb-close{flex:none;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:var(--ink-muted);font:24px/1 system-ui,sans-serif;cursor:pointer;box-shadow:none}
 .fb-field{display:grid;gap:6px;min-width:0;margin:0;padding:0;border:0}.fb-field>span,.fb-field>legend{padding:0;color:var(--ink-muted);font-size:13px;font-weight:600}
-.fb-field .fb-stars{justify-content:flex-start}
+.fb-dialog .fb-stars{justify-content:flex-start;margin:-4px 0 0 -6px}
 :root .fb-dialog :is(input:not([type=checkbox]),select,textarea){box-sizing:border-box;width:100%;min-height:44px;margin:0;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-inset,var(--surface));color:var(--ink);font:16px/1.4 var(--sans,system-ui,sans-serif)}
 :root .fb-dialog textarea{min-height:104px;resize:vertical}
 :root .fb-dialog :is(input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
@@ -72,10 +72,18 @@ main.wrap section{padding:32px 0}.lead{font-size:16px;line-height:1.75;color:var
 .fb-check{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--ink-muted);cursor:pointer}.fb-check input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}.fb-check b{color:var(--ink);font-weight:600;white-space:nowrap}
 .fb-error{margin:0;padding:8px 12px;border-radius:8px;background:var(--evil-wash,rgba(200,60,60,.12));color:var(--evil-ink,#c0392b);font-size:14px}
 /* The action row stays visible while the form scrolls, so Send is always in reach on phones. */
-.fb-actions{position:sticky;bottom:0;z-index:1;display:flex;justify-content:flex-end;gap:10px;margin:0 -20px -20px;padding:12px 20px 16px;border-top:1px solid var(--border);background:var(--surface)}
+.fb-actions{position:sticky;bottom:0;z-index:1;display:grid;gap:8px;margin:4px -20px -20px;padding:12px 20px 14px;border-top:1px solid var(--border);background:var(--surface)}
+.fb-actions .fb-button{width:100%}
+.fb-actions .fb-note{margin:0;text-align:center;font-size:12px}
+.fb-done-actions{border-top:0;padding-top:4px}
+:root .fb-attach{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:0;padding:0 2px;border:0;background:none;color:var(--accent);font:600 14px/1.2 var(--sans,system-ui,sans-serif);cursor:pointer;box-shadow:none}
+.fb-attach svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:root .fb-attach:focus-within,:root .fb-attach:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.fb-more summary{width:max-content;color:var(--ink-muted);font-size:13px;font-weight:600;cursor:pointer}
+.fb-more-body{display:grid;gap:12px;margin-top:12px}
 :root .fb-button{min-height:44px;margin:0;padding:0 18px;border:1px solid var(--border);border-radius:8px;background:var(--surface-raised,var(--surface));color:var(--ink);font:600 15px/1 var(--sans,system-ui,sans-serif);cursor:pointer;box-shadow:none}
 :root .fb-button:disabled{opacity:.6;cursor:progress}
 :root .fb-button:focus-visible,:root .fb-close:focus-visible,:root .fb-never:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media(max-width:480px){.fb-pair{grid-template-columns:1fr}.fb-form{padding:16px}.fb-actions{margin:0 -16px -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.fb-actions .fb-button{flex:1}}
+@media(max-width:480px){.fb-pair{grid-template-columns:1fr}.fb-form{padding:16px}.fb-actions{margin:4px -16px -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}}
 
-.fb-image{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.fb-file{display:inline-flex;align-items:center}.fb-preview{display:flex;align-items:center;gap:10px}.fb-preview[hidden],.fb-file[hidden]{display:none}.fb-preview img{width:72px;height:72px;object-fit:cover;border:1px solid var(--border);border-radius:8px}
+.fb-image{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.fb-file{display:inline-flex;align-items:center}.fb-preview{display:flex;align-items:center;gap:10px}.fb-preview[hidden],.fb-attach[hidden]{display:none}.fb-preview img{width:56px;height:56px;object-fit:cover;border:1px solid var(--border);border-radius:8px}

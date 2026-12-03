@@ -59,11 +59,11 @@
 :root[data-theme] main.wrap.document-page .project-contact-section{margin:0;padding:0 0 24px;border:0;border-bottom:1px solid var(--border)}
 :root[data-theme] main.wrap.document-page .project-feedback-section{margin:0;padding:0 0 24px;border-bottom:1px solid var(--border)}
 :root[data-theme] main.wrap.document-page .project-feedback-section>p{font-size:14px;line-height:1.75;margin:0}
-:root[data-theme] main.wrap.document-page .project-feedback-section>p.support-action{margin:16px 0 8px}
-:root[data-theme] main.wrap.document-page .project-feedback-section>p.project-small{font-size:13px;line-height:1.7}
-:root[data-theme] main.wrap.document-page .project-feedback-section>p.project-alt{margin:16px 0 0}
+:root[data-theme] main.wrap.document-page .project-feedback-section>p.support-action{margin:16px 0 12px}
+:root[data-theme] main.wrap.document-page .project-feedback-section>p.project-alt{font-size:13px;line-height:1.7;color:var(--ink-muted)}
+:root[data-theme] main.wrap.document-page .project-alt a{color:var(--accent);font-weight:600;text-decoration:none}
+:root[data-theme] main.wrap.document-page .project-alt a:hover{text-decoration:underline;text-underline-offset:3px}
 :root[data-theme] main.wrap.document-page .project-feedback-section+.project-contact-section{padding-top:24px}
-:root[data-theme] main.wrap.document-page .project-alt+.project-feedback{padding-top:4px}
 :root[data-theme] main.wrap.document-page .about-sidebar h2{font-size:18px;margin-bottom:12px}
 :root[data-theme] main.wrap.document-page .project-contact{
   display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin:0;

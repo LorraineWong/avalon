@@ -84,18 +84,19 @@ window.AvalonFeedback = (() => {
     dialog?.remove();
     const guess=guessDevice(),privacy=new URL('privacy-policy/'+routes[language()]+'/',base).href;
     dialog=document.createElement('dialog');dialog.className='fb-dialog';dialog.setAttribute('aria-labelledby','fbTitle');
+    // Only the stars, the message, a picture and an email are on show; type, name and device sit under "More".
     dialog.innerHTML='<form class="fb-form" novalidate><div class="fb-head"><h2 id="fbTitle">'+esc(c.dialogTitle)+'</h2><button type="button" class="fb-close" data-fb-close aria-label="'+esc(c.cancel)+'">×</button></div>'
-      +'<fieldset class="fb-field"><legend>'+esc(c.rating)+'</legend><div class="fb-stars fb-rate">'+stars(rating,n=>'data-fb-rate="'+n+'" aria-pressed="'+(n===rating)+'"')+'</div></fieldset>'
+      +'<div class="fb-stars fb-rate" role="group" aria-label="'+esc(c.rating)+'">'+stars(rating,n=>'data-fb-rate="'+n+'" aria-pressed="'+(n===rating)+'"')+'</div>'
+      +'<textarea name="message" rows="4" maxlength="2000" aria-label="'+esc(c.message)+'" placeholder="'+esc(c.messageHint)+'"></textarea>'
+      +'<div class="fb-image"><label class="fb-attach"><input type="file" name="image" accept="image/*" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.5 12.6 21a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6l8.2-8.2"/></svg>'+esc(c.imageAdd)+'</label><span class="fb-preview" hidden><img alt=""><button type="button" class="fb-attach" data-fb-unimage>'+esc(c.imageRemove)+'</button></span></div>'
+      +'<input name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" aria-label="'+esc(c.email)+'" placeholder="'+esc(c.emailHint)+'">'
+      +'<details class="fb-more"><summary>'+esc(c.more)+'</summary><div class="fb-more-body">'
       +'<label class="fb-field"><span>'+esc(c.kind)+'</span><select name="kind">'+kinds.map(k=>'<option value="'+k+'"'+(k===(source==='game'?'other':'idea')?' selected':'')+'>'+esc(c.kinds[k])+'</option>').join('')+'</select></label>'
-      +'<label class="fb-field"><span>'+esc(c.message)+'</span><textarea name="message" rows="4" maxlength="2000" placeholder="'+esc(c.messageHint)+'"></textarea></label>'
-      +'<div class="fb-pair"><label class="fb-field"><span>'+esc(c.name)+'</span><input name="name" maxlength="40" autocomplete="name"></label>'
-      +'<label class="fb-field"><span>'+esc(c.email)+'</span><input name="email" type="email" maxlength="120" autocomplete="email" inputmode="email"></label></div>'
-      +'<p class="fb-note">'+esc(c.contactHint)+'</p>'
-      +'<div class="fb-field"><span>'+esc(c.image)+'</span><div class="fb-image"><label class="fb-button fb-file"><input type="file" name="image" accept="image/*" hidden>'+esc(c.imageAdd)+'</label><span class="fb-preview" hidden><img alt=""><button type="button" class="fb-button" data-fb-unimage>'+esc(c.imageRemove)+'</button></span></div><p class="fb-note">'+esc(c.imageHint)+'</p></div>'
+      +'<label class="fb-field"><span>'+esc(c.name)+'</span><input name="name" maxlength="40" autocomplete="name"></label>'
       +'<label class="fb-field"><span>'+esc(c.device)+'</span><select name="device">'+devices.map(d=>'<option value="'+d+'"'+(d===guess?' selected':'')+'>'+esc(c.devices[d])+'</option>').join('')+'<option value="">'+esc(c.devices.none)+'</option></select></label>'
-      +'<p class="fb-note">'+esc(c.privacy)+' <a href="'+esc(privacy)+'" target="_blank" rel="noopener">'+esc(c.privacyLink)+'</a></p>'
+      +'</div></details>'
       +'<p class="fb-error" role="alert" hidden></p>'
-      +'<div class="fb-actions"><button type="button" class="fb-button" data-fb-close>'+esc(c.cancel)+'</button><button type="submit" class="fb-button fb-primary button">'+esc(c.submit)+'</button></div></form>';
+      +'<div class="fb-actions"><button type="submit" class="fb-button fb-primary button">'+esc(c.submit)+'</button><p class="fb-note">'+esc(c.privacy)+' <a href="'+esc(privacy)+'" target="_blank" rel="noopener">'+esc(c.privacyLink)+'</a></p></div></form>';
     document.body.append(dialog);
     let chosen=rating,picture='',reading=null;
     const form=dialog.querySelector('form'),error=dialog.querySelector('.fb-error'),submit=form.querySelector('[type=submit]');
@@ -106,7 +107,7 @@ window.AvalonFeedback = (() => {
       if(rate){chosen=Number(rate.dataset.fbRate)===chosen?0:Number(rate.dataset.fbRate);
         dialog.querySelectorAll('[data-fb-rate]').forEach(b=>{const n=Number(b.dataset.fbRate);b.classList.toggle('on',n<=chosen);b.setAttribute('aria-pressed',String(n===chosen));});}
     });
-    const preview=dialog.querySelector('.fb-preview'),pick=dialog.querySelector('.fb-file');
+    const preview=dialog.querySelector('.fb-preview'),pick=dialog.querySelector('.fb-attach');
     const showPicture=data=>{picture=data;preview.hidden=!data;pick.hidden=!!data;preview.querySelector('img').src=data||'';};
     form.image.addEventListener('change',()=>{const file=form.image.files[0];form.image.value='';if(!file)return;error.hidden=true;
       reading=shrink(file).then(showPicture,()=>{showPicture('');fail(c.imageFailed);}).finally(()=>{reading=null;});});
@@ -124,7 +125,7 @@ window.AvalonFeedback = (() => {
         const link=await withTimeout(connect(),15000),id=link.key();
         await withTimeout(link.send(id,{uid:link.uid,source:source==='game'?'game':'about',rating:chosen,kind,message,name,email,language:language(),version,players:source==='game'?Number(players)||0:0,device:devices.includes(form.device.value)?form.device.value:'',image:!!picture},picture),15000);
         save({lastSent:Date.now(),...(source==='game'&&gid?{gid,sent:true,at:Date.now()}:{})});
-        form.innerHTML='<div class="fb-head"><h2 id="fbTitle">'+esc(c.thanks)+'</h2><button type="button" class="fb-close" data-fb-close aria-label="'+esc(c.cancel)+'">×</button></div><p class="fb-thanks">'+esc(c.thanksText)+'</p><div class="fb-actions"><button type="button" class="fb-button fb-primary button" data-fb-close>'+esc(c.close)+'</button></div>';
+        form.innerHTML='<div class="fb-head"><h2 id="fbTitle">'+esc(c.thanks)+'</h2><button type="button" class="fb-close" data-fb-close aria-label="'+esc(c.cancel)+'">×</button></div><p class="fb-thanks">'+esc(c.thanksText)+'</p><div class="fb-actions fb-done-actions"><button type="button" class="fb-button fb-primary button" data-fb-close>'+esc(c.close)+'</button></div>';
         form.querySelector('.fb-primary').focus();notify();
       }catch(e){submit.disabled=false;submit.textContent=c.submit;fail(/PERMISSION_DENIED|permission/i.test(String(e?.code||e?.message||''))?c.tooSoon:c.failed);}
     });
