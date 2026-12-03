@@ -201,6 +201,20 @@ window.AvalonAdminModel = (() => {
     for(const r of rows){const key=r.version+'|'+r.kind+'|'+r.screen,n=Number(r.count)||0,g=groups[key]||(groups[key]={version:r.version,kind:r.kind,screen:r.screen,count:0,last:0});g.count+=n;g.last=Math.max(g.last,r.updatedAt||0);total+=n;}
     return {total,groups:Object.values(groups).sort((a,b)=>b.count-a.count)};
   }
+  // Tables that share reported anonymous players: for each table, the other tables with at
+  // least one same browser identity, most shared first, and how many of its players appear
+  // elsewhere. Unreported seats never match, so this can only under-count the same people.
+  function sharedPlayers(tables){
+    const owners=new Map(),result=new Map();
+    for(const r of tables||[])for(const uid of new Set(r.uids||[])){const list=owners.get(uid)||[];list.push(r);owners.set(uid,list);}
+    for(const r of tables||[]){
+      const others=new Map(),seen=new Set();
+      for(const uid of new Set(r.uids||[]))for(const o of owners.get(uid)||[])if(o.key!==r.key){seen.add(uid);others.set(o.key,(others.get(o.key)||0)+1);}
+      const list=[...others].map(([key,count])=>{const o=tables.find(t=>t.key===key);return {key,code:o.code,first:o.first,count};}).sort((a,b)=>b.count-a.count||a.first-b.first);
+      result.set(r.key,{players:seen.size,tables:list});
+    }
+    return result;
+  }
   // Rejected proposals per quest from a game's public phases. A proposal counts as rejected
   // when another one follows on the same quest, or when its vote is the last phase of an
   // ended game before that quest was played: the fifth rejection ends the game.
@@ -220,5 +234,5 @@ window.AvalonAdminModel = (() => {
     }
     return quests;
   }
-  return {players,rejections,hourCountry,quantile,day,range,between,previous,setZone,zone:()=>ZONE,home:HOME,utcLabel,visitDay,report,traffic,errors,audience,origins,tables,roomFunnel,combo};
+  return {players,rejections,sharedPlayers,hourCountry,quantile,day,range,between,previous,setZone,zone:()=>ZONE,home:HOME,utcLabel,visitDay,report,traffic,errors,audience,origins,tables,roomFunnel,combo};
 })();

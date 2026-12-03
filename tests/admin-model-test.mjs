@@ -40,3 +40,18 @@ assert.deepEqual(Object.keys(hostile.modules),['lady']);assert.equal(hostile.mod
   const ladyBefore=seq([['quest',1,1],['lady',2,1],['propose',2,1],['vote',2,1],['propose',2,2],['vote',2,2],['propose',2,3],['vote',2,3],['propose',2,4],['vote',2,4],['propose',2,5],['vote',2,5],['end',2,5]]);
   assert.equal(rejections(ladyBefore).get(2).rejected,5,'the Lady of the Lake before the proposals does not count as playing the quest');
 }
+
+// Tables sharing anonymous players: counts per other table and players seen elsewhere.
+{
+  const {sharedPlayers}=c.window.AvalonAdminModel;
+  const tables=[{key:'A_1',code:'AAAAA',first:1,uids:['p1','p2','p3','p4','p5']},{key:'B_2',code:'BBBBB',first:2,uids:['p1','p2','p3','p4','p9']},
+    {key:'C_3',code:'CCCCC',first:3,uids:['p5','p9','q1']},{key:'D_4',code:'DDDDD',first:4,uids:[]},{key:'A_5',code:'AAAAA',first:5,uids:['p1','p1']}];
+  const r=sharedPlayers(tables),a=r.get('A_1');
+  assert.deepEqual([...a.tables.map(t=>t.code+':'+t.count)],['BBBBB:4','CCCCC:1','AAAAA:1'],'most shared first, then earlier tables; a reused room code is another table');
+  assert.equal(a.players,5,'every player of A was seen elsewhere');
+  assert.equal(r.get('B_2').players,5);assert.deepEqual([...r.get('C_3').tables.map(t=>t.code+':'+t.count)],['AAAAA:1','BBBBB:1']);
+  assert.equal(r.get('C_3').players,2,'the newcomer q1 is not counted');
+  assert.deepEqual([...r.get('D_4').tables],[]);assert.equal(r.get('D_4').players,0,'unreported seats never match');
+  assert.equal(r.get('A_5').players,1,'a repeated ID counts once');
+  assert.equal(sharedPlayers([]).size,0);
+}
