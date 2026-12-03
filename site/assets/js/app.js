@@ -1154,14 +1154,27 @@ function renderRulesModal(){
   el.innerHTML='<div class="rules-modal" role="dialog" aria-modal="true" aria-label="'+t('rulesAnytime')+'"><div class="glass rules-sheet"><div class="rules-head"><div><div class="eyebrow">AVALON GUIDE</div><h2>'+(tab==='lineup'?ic('users')+' '+t('currentLineup'):tab==='roles'?ic('shield')+' '+t('allRoleGuide'):ic('book')+' '+t('fullRules'))+'</h2></div><button class="btn ghost icon rules-close" data-a="closeRules" aria-label="'+t('close')+'">'+ic('x')+'</button></div>'+tabs+'<div class="rules-tab-content">'+content+'</div></div></div>';
   requestAnimationFrame(()=>{ el.querySelector('.rules-close')?.focus(); el.querySelector('.rules-tabs .active')?.scrollIntoView({block:'nearest',inline:'nearest'}); });
 }
+// The footer pop-ups show the same policy text as the public pages; that file loads on first open.
+let policyLoad=null;
+function loadPolicies(){
+  if(window.AvalonPolicies||policyLoad) return;
+  const own=document.querySelector('script[src*="assets/js/policy-copy.js"]');
+  policyLoad=document.createElement('script');policyLoad.src=own?own.src.replace('policy-copy.js','policy-pages.js'):'assets/js/policy-pages.js';
+  policyLoad.onload=()=>{const el=$('#infoModal');if(el)el._key=null;renderInfoModal();};
+  policyLoad.onerror=()=>{policyLoad=null;};
+  document.head.append(policyLoad);
+}
 function baseInfoContent(kind){
+  if(window.AvalonPolicies) return window.AvalonPolicies.get(LANG,kind);
+  loadPolicies();
   if(LOCALES?.packs[LANG]?.policies) return LOCALES.packs[LANG].policies[kind];
   if(LANG==='zh' && kind==='privacy') return '<p>这个网站使用 Firebase 匿名登录来连接游戏。我们会处理随机生成的匿名账号 ID、你输入的昵称、房间状态与加密后的游戏行动。你的身份解密私钥、偏好和私人推理笔记保存在当前浏览器的 localStorage。</p><p>私人笔记不会上传 Firebase，也不会分享给房主或其他玩家；但能使用这台设备和浏览器的人可能看到它们。你可以在游戏中清空本局笔记，或清除浏览器网站资料。</p><p>游戏不要求邮箱或真实姓名，也没有广告追踪器。请不要把真实姓名或敏感资料当作昵称。新房间带有 72 小时有效期标记；已结束的游戏使用 24 小时标记。房主再次连接时会清除过期房间，维护期间也可能删除旧资料。</p><p>Firebase 和字体服务可能按其政策处理必要的网络资料（例如 IP 地址）。如需报告隐私或安全问题，请使用 GitHub 仓库 Security 页面中的私密漏洞报告功能。<a href="privacy/">查看隐私全文</a>。</p>';
   if(LANG==='zh') return '<p>Play Avalon Now 是免费的非官方粉丝项目，与《抵抗组织：阿瓦隆》的设计者、出版商及其他权利人不存在隶属、授权、赞助或认可关系。</p><p>相关名称、角色与游戏设定归各自权利人所有。本站代码与界面为本项目开发，图片由 GPT 生成，不使用官方卡牌素材。请支持正版桌游。</p><p>本项目旨在方便玩家进行线上聚会，不宣称拥有原作知识产权，也不提供官方产品的替代授权。自愿赞助只用于网站与开发成本，不解锁游戏功能，也不代表出售或授权原作内容。</p><p>如果权利人认为本站内容存在问题，请通过 GitHub 仓库联系我们处理。<a href="unofficial-notice/">查看完整声明</a>。</p>';
   if(kind==='privacy') return '<p>This site uses Firebase Anonymous Authentication to connect games. We process a randomly generated anonymous account ID, the nickname you enter, room state, and encrypted game actions. Your role-decryption private key, preferences, and private deduction notes stay in this browser’s localStorage.</p><p>Private notes are never uploaded to Firebase or shared with the host or other players. Anyone with access to this device and browser may still see them. Clear notes in the game or remove this site’s browser data when needed.</p><p>No email or real name is required, and the site has no advertising trackers. Do not use a real name or sensitive information as your nickname. New rooms carry a 72-hour expiry marker; completed games use a 24-hour marker. The host client removes expired rooms when it reconnects, and old data may also be deleted during maintenance.</p><p>Firebase and the font provider may process necessary network data such as IP addresses under their own policies. Report privacy or security issues privately through the repository’s GitHub Security page. <a href="privacy/">Read the full privacy notice</a>.</p>';
   return '<p>Play Avalon Now is a free, unofficial fan project. It is not affiliated with, authorized by, sponsored, or endorsed by the designers, publishers, or other rights holders of The Resistance: Avalon.</p><p>Game, character, and setting names belong to their respective owners. The code and interface were developed for this project; site images were generated with GPT, and no official card artwork is used. Please support the official board game.</p><p>The project helps players run online game nights. It does not claim ownership of the original intellectual property or provide an official replacement licence. Voluntary support only covers site and development costs and unlocks no gameplay.</p><p>Rights holders can contact the project through its GitHub repository. <a href="unofficial-notice/">Read the full notice</a>.</p>';
 }
-function infoContent(kind){const base=baseInfoContent(kind);return kind==='privacy'&&window.AvalonPrivacyPage?window.AvalonPrivacyPage(base,LANG):base;}
+// The pop-up already has its own title, so the page heading is dropped.
+function infoContent(kind){const base=baseInfoContent(kind);return String(kind==='privacy'&&window.AvalonPrivacyPage?window.AvalonPrivacyPage(base,LANG):base).replace(/<h1>[^<]*<\/h1>/,'');}
 function renderInfoModal(){
   const el=$('#infoModal'); if(!el) return;
   const kind=S.ui.infoOpen;
