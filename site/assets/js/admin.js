@@ -216,7 +216,9 @@
     html('lobby-fill',breakdown(Object.fromEntries([1,2,3,4,5].filter(k=>report.unfilled[k]).map(k=>[t(k===5?'seatsFive':'seatsValue').replace('{0}',k),report.unfilled[k]]))));
     html('stalled',breakdown(Object.fromEntries(Object.entries(report.stalled).sort(([,a],[,b])=>b-a).map(([key,n])=>[copy[lang]['phase_'+key]||t('unknown'),n]))));
     html('hours',bars(report.hours.map((a,h)=>({label:String(h).padStart(2,'0'),a})),'hours'));
-    html('modules',table(['moduleCombo','sample','goodRate'],Object.entries(report.combos).sort(([,a],[,b])=>b.games-a.games).map(([key,row])=>[esc(comboLabel(key)),num(row.games),esc(percent(row.good,row.done))])));
+    // One row per full line-up: the same chosen roles at a different table size is a different line-up.
+    const lineups=new Map();for(const g of report.games){const key=(Number(g.players)||0)+'|'+(typeof g.modules==='string'?M.combo(g):'?'),row=lineups.get(key)||{g,games:0,done:0,good:0};row.games++;if(g.status==='end'){row.done++;if(g.winner==='good')row.good++;}lineups.set(key,row);}
+    html('modules',table(['gameRulesLabel','sample','goodRate'],[...lineups.values()].sort((a,b)=>b.games-a.games||(Number(a.g.players)||0)-(Number(b.g.players)||0)).map(row=>[lineupHTML(row.g),num(row.games),esc(percent(row.good,row.done))])));
     const countries=Object.entries(visits.countries).sort(([a,x],[b,y])=>a==='ZZ'?1:b==='ZZ'?-1:y.sessions-x.sessions);
     const knownCountries=visits.sessions-(visits.countries.ZZ?.sessions||0);
     const warn=visits.sessions>=10&&(visits.countries.ZZ?.sessions||0)/visits.sessions>=.2?'<p class="coverage-warn">'+icon('warn')+'<span>'+esc(t('unknownWarn'))+'</span></p>':'';
@@ -280,7 +282,6 @@
       +'<span class="lineup-evil"><em>'+esc(t('lineupEvil').replace('{0}',num(l.evilCount)))+'</em>'+esc(list(l.evil,'minion',l.minions))+'</span>'
       +(l.extras.length?'<span><em>'+esc(t('lineupExtras'))+'</em>'+esc(l.extras.map(name).join(t('listSep')))+'</span>':'')+'</span>';
   }
-  function comboLabel(key){return key==='none'?t('unknown'):key.split(',').map(name=>copy[lang]['module_'+name]||name).join(' + ');}
   // Sessions reaching each step of the create or join path, with the share kept from the first step.
   function flow(title,steps,counts){
     const base=counts[0]||0;
@@ -326,8 +327,8 @@
     const r=(lastReport?.tables||[]).find(r=>r.key===key);if(!r)return;
     closeDetail();$('room-dialog').dataset.mode='table';
     $('detail-title').textContent=t('tableDetail').replace('{0}',r.code);
-    const h=health[r.code],rate=h?reconnectRate(h,[r]):null,fields=[['startTime',span(r)],['peopleLabel',num(r.people)],['gamesLabel',num(r.done)+' / '+num(r.games.length)],['totalPlay',r.timed?minutes(r.play):t('untimed')],['avgGame',minutes(r.avg)],['gapMedian',minutes(r.gapMedian)],['result',t('good')+' '+num(r.good)+' · '+t('evil')+' '+num(r.evil)],['reconnects',h?num(h.reconnect)+(rate!=null?' · '+t('perHour')+' '+num(Math.round(rate)):''):'—'],['rulesLabel',r.combos.map(comboLabel).join(' / ')||'—'],['sharedLabel',sharedText(r)]];
-    html('detail-summary','<div class="detail-grid">'+fields.map(([k,v])=>'<div><small>'+esc(t(k))+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><p class="note shared-note">'+esc(t('sharedNote'))+'</p>');
+    const h=health[r.code],rate=h?reconnectRate(h,[r]):null,fields=[['startTime',span(r)],['peopleLabel',num(r.people)],['gamesLabel',num(r.done)+' / '+num(r.games.length)],['totalPlay',r.timed?minutes(r.play):t('untimed')],['avgGame',minutes(r.avg)],['gapMedian',minutes(r.gapMedian)],['result',t('good')+' '+num(r.good)+' · '+t('evil')+' '+num(r.evil)],['reconnects',h?num(h.reconnect)+(rate!=null?' · '+t('perHour')+' '+num(Math.round(rate)):''):'—'],['gameRulesLabel',{html:[...new Map(r.games.map(g=>[(Number(g.players)||0)+'|'+(typeof g.modules==='string'?M.combo(g):'?'),g])).values()].map(lineupHTML).join('')}],['sharedLabel',sharedText(r)]];
+    html('detail-summary','<div class="detail-grid">'+fields.map(([k,v])=>v&&v.html?'<div class="detail-lineup"><small>'+esc(t(k))+'</small>'+v.html+'</div>':'<div><small>'+esc(t(k))+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><p class="note shared-note">'+esc(t('sharedNote'))+'</p>');
     html('table-gantt',gantt(r));
     html('table-games',table(['gameNumberLabel','startTime','gameRulesLabel','durationLabel','questsLabel','result','gapLabel','timeline'],r.games.map((g,i)=>{const prev=r.games[i-1],gap=prev&&prev.ended>0&&g.started>=prev.ended?minutes((g.started-prev.ended)/60000):'—';
       return [esc(t('gameNumber').replace('{0}',num(i+1))),esc(date(g.started))+(g.version==='0'?' <span class="pill recovered">'+esc(t('recovered'))+'</span>':''),lineupHTML(g),esc(gameDuration(g)),(validResults(g)?questMarks(g):esc(g.quest>=0?t('questsValue').replace('{0}',num((Number(g.quest)||0)+1)):'—')),'<span class="result '+esc(g.winner||'open')+'">'+esc(g.winner?t(g.winner):t(g.status))+'</span>',esc(gap),'<button class="row-action" data-phases="'+esc(g.code+'|'+g.gid)+'" aria-expanded="false">'+esc(t('phasesShow'))+'</button>'];}))+'<div id="phase-detail" class="phase-detail" aria-live="polite"></div>');
