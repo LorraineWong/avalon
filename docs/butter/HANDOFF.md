@@ -5,10 +5,10 @@
 
 - **更新时间**：2026-12-04
 - **上一次用的 AI 工具**：Claude Code
-- **正式网站版本**：v96 在线上；v97 在分支 `about-buttons-game-rules`，还没推送、没合并
+- **正式网站版本**：v96 在线上；v97 在 PR https://github.com/LorraineWong/avalon/pull/93，等合并
 
 ## 上次停在哪
-2026-12-04（Claude Code）续：负责人提了两点，在分支 `about-buttons-game-rules` 改好、已提交在本机，**还没推送、没开 PR**：
+2026-12-04（Claude Code）续：负责人提了两点，在分支 `about-buttons-game-rules` 改好，已推送并开 PR https://github.com/LorraineWong/avalon/pull/93，**还没合并上线**：
 - "关于"页侧栏的"写反馈"和"通过 PayPal 支持"两个按钮改成同一种浅金色主按钮，各带一个小图标（对话框、爱心）。图标加在 `site-shell.js` 的 `socialIcon('message')`。
 - 后台牌桌详情的每局列表加了一列"人数与规则"：写"6 人局"和这一局开了哪些角色和道具（例如"梅林 + 刺客 + 派西维尔 + 莫甘娜 + 湖中仙女"）。忠臣和爪牙每局都有，所以不列。原来只在牌桌摘要里把几局的规则用"/"挤在一起，看不出哪局是哪套。旧记录没存规则的显示"未知"。
 - 全站版本号 v96 → v97。离线测试全部通过；用后台演示数据在电脑和手机宽度截图看过，没有溢出。
