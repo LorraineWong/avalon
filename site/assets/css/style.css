@@ -528,6 +528,10 @@ button.me-id:hover,button.me-role:hover,button.me-id:focus-visible,button.me-rol
 .me-text em{flex:none;font-style:normal;color:#c8ab68;font-size:12px}
 .me-role .rb-ic{flex:none;width:40px;height:40px;border-radius:6px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#5c4728,#1d140d);border:1px solid rgba(210,176,104,.35)}
 .me-role.good{border-color:rgba(138,173,184,.6)}.me-role.evil{border-color:rgba(190,100,82,.6)}
+.spectator-bar{grid-template-columns:minmax(0,1fr)}
+.spectator-note{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 10px}
+.spectator-ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:#d6b566}
+.spectator-bar .me-text small{white-space:normal;overflow:visible;line-height:1.5}
 .know-card{padding:14px}
 .know-card .know:last-child{margin-bottom:0}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}

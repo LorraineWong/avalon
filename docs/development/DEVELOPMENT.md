@@ -16,7 +16,7 @@ dev/ui-preview.html?state=quest&n=10&lang=en&role=assassin
 dev/ui-preview.html?state=propose&n=7&lang=zh&tool=react
 ```
 
-Available states: `home`, `lobby`, `night`, `propose`, `wait`, `vote`, `quest`, `assassin`, `end`. Use `tool=history|notes|host|react`, `peek=1` or `long=1` for additional UI checks.
+Available states: `home`, `lobby`, `night`, `propose`, `wait`, `vote`, `quest`, `assassin`, `end`. Use `tool=history|notes|host|react`, `peek=1`, `long=1` or `spectator=1` (a visitor without a seat) for additional UI checks.
 
 The regular home page connects to the configured Firebase project. Use a separate project for development that needs a real backend.
 
