@@ -11,11 +11,11 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/css/style.css" />
-    <link rel="stylesheet" href="assets/css/site-shell.css?v=99" />
-    <link rel="stylesheet" href="assets/css/theme.css?v=99" />
-    <script src="assets/js/locales.js?v=99"></script>
-    <script src="assets/js/policy-copy.js?v=99"></script>
-    <script src="assets/js/site-shell.js?v=99"></script>
+    <link rel="stylesheet" href="assets/css/site-shell.css?v=100" />
+    <link rel="stylesheet" href="assets/css/theme.css?v=100" />
+    <script src="assets/js/locales.js?v=100"></script>
+    <script src="assets/js/policy-copy.js?v=100"></script>
+    <script src="assets/js/site-shell.js?v=100"></script>
     <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg" />
   </head>
   <body>
@@ -31,6 +31,7 @@
       /* Developer-only preview. Replaces Firebase with an in-memory tree so any screen
        * can be inspected without a network or a real room.
        *   dev/ui-preview.html?state=home|lobby|night|propose|wait|vote|quest|assassin|end
+       *   &spectator=1 views the same table as a visitor without a seat
        *   &n=5..10  &host=0|1  &lang=zh|en  &tool=history|notes|host|react  &peek=1  &long=1 (long nicknames) */
       (function(){
         const tree={}, subs=[];
@@ -63,10 +64,10 @@
       })();
     </script>
     <script src="vendor/qrcode.min.js"></script>
-    <script src="assets/js/game-base.js?v=99"></script>
-    <script src="assets/js/guide.js?v=99"></script>
-    <script src="assets/js/feedback-copy.js?v=99"></script>
-    <script src="assets/js/feedback.js?v=99"></script>
+    <script src="assets/js/game-base.js?v=100"></script>
+    <script src="assets/js/guide.js?v=100"></script>
+    <script src="assets/js/feedback-copy.js?v=100"></script>
+    <script src="assets/js/feedback.js?v=100"></script>
     <script>
       /* Feedback is kept in memory here: window.__previewFeedback lists what Send would store. */
       window.__previewFeedback=[];
@@ -128,7 +129,9 @@
         window.__previewWrite('rooms/'+code,room);
         if(q.get('tool')){ S.ui.tool=q.get('tool'); S.ui.notesOpen=S.ui.tool==='notes'; }
         if(q.get('peek')==='1') S.peek=true;
-        enterRoom(code);
+        // A spectator is a visitor whose id is not at the table: the seats stay as built above.
+        const watching=q.get('spectator')==='1'; if(watching) ME.pid='watcher';
+        enterRoom(code,watching);
         S.autoSeat=false;
         S.joinedAt=Date.now();
       })();

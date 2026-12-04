@@ -396,6 +396,8 @@
 :root[data-theme] .act{background:var(--surface);border-top:3px solid var(--accent)}
 :root[data-theme] .act h2{font-size:16px}
 :root[data-theme] .act h2>.ic{color:var(--accent)}
+:root[data-theme] .spectator-ic{border-color:var(--border-strong);color:var(--accent);background:var(--surface-inset)}
+:root[data-theme] .spectator-note{padding:10px}
 :root[data-theme] .act .hint{font-size:13px;line-height:1.7}
 :root[data-theme] .action-status{background:none;padding:12px 0 0;border-top-color:var(--border)}
 :root[data-theme] .wait-person{background:var(--surface-inset);border-color:var(--border)}
