@@ -253,5 +253,11 @@ window.AvalonAdminModel = (() => {
     }
     return quests;
   }
-  return {players,rejections,sharedPlayers,hourCountry,quantile,day,range,between,previous,setZone,zone:()=>ZONE,home:HOME,utcLabel,visitDay,report,traffic,errors,audience,origins,tables,roomFunnel,combo,lineup};
+  // The console runs on its own gated host; spectating must open the public game, not the console's origin.
+  function watchUrl(code,origin){
+    const host=new URL(origin).hostname;
+    const site=/(^|\.)playavalonnow\.com$/.test(host)?'https://playavalonnow.com':new URL(origin).origin;
+    return site+'/?watch=1#'+encodeURIComponent(code);
+  }
+  return {players,rejections,watchUrl,sharedPlayers,hourCountry,quantile,day,range,between,previous,setZone,zone:()=>ZONE,home:HOME,utcLabel,visitDay,report,traffic,errors,audience,origins,tables,roomFunnel,combo,lineup};
 })();
