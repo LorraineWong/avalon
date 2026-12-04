@@ -251,7 +251,7 @@ const LOBBY_REFRESH_MS = 15 * 60 * 1000;
 // Firebase, App Check and the QR library are not needed to draw the homepage, so the
 // page renders first and these load in the background (in order, downloaded in parallel).
 // Pages that already provide window.firebase (the offline preview) skip the download.
-const BACKEND_SCRIPTS=['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=99','assets/js/app-check.js?v=99','vendor/qrcode.min.js'];
+const BACKEND_SCRIPTS=['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=100','assets/js/app-check.js?v=100','vendor/qrcode.min.js'];
 let backendScripts=null;
 function loadScript(src){
   return new Promise((resolve,reject)=>{
@@ -313,6 +313,7 @@ const Net = {
     this.loaded=true;
     if(typeof window!=='undefined' && window.AvalonMonitor) window.AvalonMonitor.observe(this.db, code, v, ME.pid);
     if(v.game && !this.onlineRef) this.markOnline();
+    else if(this.onlineRef && !this.participant()){ this.onlineRef.onDisconnect().cancel().catch(()=>{}); this.onlineRef.remove().catch(()=>{}); this.onlineRef=null; }
     clearTimeout(this.reactionTimer); this.reactionTimer=null;
     const now=Date.now(); let nextExpiry=Infinity;
     for(const x of Object.values(v.seats||{})){
@@ -383,8 +384,13 @@ const Net = {
     if(this.onlineRef) jobs.push(this.onlineRef.remove());
     return Promise.all(jobs).then(()=>this.ref.child('game').remove()).catch(e=>{ console.warn('room cleanup failed', e); Net.monitor?.('write'); toast(t('writeFail')); });
   },
+  // Spectators never write presence, so they are not shown or counted as online.
+  participant(){
+    const g=this.get('game');
+    return !!g && (g.host===ME.pid || this.raw.has('seat/'+ME.pid) || (Array.isArray(g.order) && g.order.includes(ME.pid)));
+  },
   markOnline(){
-    if(!this.code || !this.conn || !ME.pid || !this.raw.has('game')) return;
+    if(!this.code || !this.conn || !ME.pid || !this.raw.has('game') || !this.participant()) return;
     const r=this.db.ref('rooms/'+this.code+'/online/'+ME.pid);
     this.onlineRef=r;
     r.onDisconnect().remove();
@@ -396,7 +402,7 @@ const Net = {
 
 /* ================= App state ================= */
 const S = {
-  view:'home', code:null, joinedAt:0, game:null, seats:{}, secrets:{},
+  view:'home', code:null, joinedAt:0, watch:false, game:null, seats:{}, secrets:{},
   mine:null, master:null, ladyMine:[], checksMine:[], ui:{nick:'', joinCode:'', homeMode:'create', pick:[], pickStep:'', myActs:{}, busy:false, excalibur:null, rulesOpen:false, guideTab:'rules', rulesInlineOpen:false, settingsOpen:false, infoOpen:null, qrOpen:false, privacyCover:false, questConfirm:null, confirm:null, hostSuccessor:'', confirmHostTransfer:false, lastReactionAt:0, notesOpen:false, tool:null, rename:null},
   ov:[], seen:null, notFoundTimer:null, lastGid:null,
 };
@@ -415,7 +421,7 @@ for(const type of ['pointerover','focusin','touchstart']) document.addEventListe
 },{passive:true});
 async function loadTutorial(){
   if(!tutorialEnabled()) return;
-  const [{createTutorial},{loadTutorialEntryStyles}]=await Promise.all([import('./tutorial.js?v=99'),import('./tutorial-entry.js?v=99')]);
+  const [{createTutorial},{loadTutorialEntryStyles}]=await Promise.all([import('./tutorial.js?v=100'),import('./tutorial-entry.js?v=100')]);
   await loadTutorialEntryStyles();
   tutorial=createTutorial({
     context:gameViewContext, buildRoles, presetSettings, privateRoleData, sizes:SIZES,
@@ -445,7 +451,8 @@ async function boot(){
   await loadIdentity(uid);
   S.ui.nick = LS.get('nick') || '';
   const h=(location.hash||'').slice(1).toUpperCase();
-  if(/^[A-Z0-9]{4,8}$/.test(h)) enterRoom(h);
+  // ?watch=1 opens a room to look on without taking a seat (used by the operator console).
+  if(/^[A-Z0-9]{4,8}$/.test(h)) enterRoom(h, new URL(location.search||'',location.origin||'https://playavalonnow.com').searchParams.get('watch')==='1');
   else if(h) toast(t('badCode'));
   render();
   setInterval(()=>{ if(S.code) sync(); }, 4000); // refresh online dots, retry engine
@@ -484,6 +491,8 @@ function sync(){
       else { toast(t('notFound',S.code)); goHome(true); }
       return;
     }
+    // A visitor who arrives during a game or after it ended is a spectator; a rematch must not seat them.
+    if(S.game && Net.loaded && S.autoSeat && (S.watch || S.game.status!=='lobby')) S.autoSeat=false;
     if(S.game && S.game.status==='lobby' && S.autoSeat && !S.seats[ME.pid] && Net.loaded){ S.autoSeat=false; takeSeat(); }
     if(S.game && S.game.step!==S.ui.pickStep){ S.ui.pick=[]; S.ui.excalibur=null; S.ui.questConfirm=null; S.ui.pickStep=S.game.step; }
     decryptSecrets().then(()=>{ detect(); render(); hostTick(); lobbyExpiry(); });
@@ -554,8 +563,8 @@ function validSeatNick(seat){
   return !!seat && typeof seat.nick==='string' && seat.nick.length<=12 && seat.nick.trim().length>0 && !/[\u0000-\u001f\u007f]/.test(seat.nick);
 }
 function cleanNick(){ return (S.ui.nick||'').trim().slice(0,12); }
-function enterRoom(code){
-  S.code=code; S.view='room'; S.joinedAt=Date.now(); S.autoSeat=true; S.seen=null;
+function enterRoom(code, watch=false){
+  S.code=code; S.view='room'; S.joinedAt=Date.now(); S.autoSeat=!watch; S.watch=!!watch; S.seen=null;
   S.game=null; S.seats={}; S.secrets={}; S.mine=null; S.master=null; S.ladyMine=[]; S.checksMine=[]; S.ov=[];
   Net.join(code);
   setTimeout(sync, 1600);
@@ -1096,7 +1105,7 @@ function topBar(){
   const conn=Net.connected();
   const st = !Net.everConnected ? t('connecting') : (conn ? t('online') : t('offline'));
   if(!S.code && typeof AvalonShell!=='undefined') return AvalonShell.header(LANG,'./','home','<span class="av-status '+(conn?'is-online':Net.everConnected?'is-offline':'is-connecting')+'" role="status" aria-label="'+esc(st)+'" title="'+esc(st)+'"><span class="status-dot" aria-hidden="true"></span>'+st+'</span>')+((Net.authFailed || (!Net.everConnected && S.bootAt && Date.now()-S.bootAt>15000))?'<div class="banner-off">'+t('noNet')+'</div>':'');
-  return '<div class="top"><button class="brand av-brand" data-a="home" aria-label="'+t('home')+'"><span class="av-mark"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=99" data-brand-mark="assets/" alt="'+brandAlt()+'" width="40" height="40"></span><span><b>AVALON</b><small>'+t('sub')+'</small></span></button>'
+  return '<div class="top"><button class="brand av-brand" data-a="home" aria-label="'+t('home')+'"><span class="av-mark"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=100" data-brand-mark="assets/" alt="'+brandAlt()+'" width="40" height="40"></span><span><b>AVALON</b><small>'+t('sub')+'</small></span></button>'
     +(!S.code?'<nav class="site-navigation" aria-label="Main navigation"><button data-a="home" aria-current="page">'+t('home')+'</button><a href="'+guideRoute()+'">'+t('guide')+'</a><a href="privacy/">'+t('privacy')+'</a><a href="unofficial-notice/">'+t('legal')+'</a></nav>':'')
     +'<div class="top-r">'+(S.code&&S.game?((S.game.status!=='lobby'?'<button class="chip btn privacy-cover-btn" data-a="privacyCover" aria-label="'+t('privacyCover')+'">'+ic('eyeoff')+'<span>'+t('privacyCover')+'</span></button>':'')+(S.game.status==='lobby'?'<button class="chip btn rules-access" data-a="rules" aria-label="'+t('rulesAnytime')+'">'+ic('book')+'<span>'+t('rulesAnytime')+'</span></button>':'')+'<span class="chip room-chip"><span class="dot '+(conn?'on':'')+'"></span><b style="letter-spacing:2px">'+esc(S.code)+'</b></span>'):'<span class="chip"><span class="dot '+(conn?'on':'')+'"></span>'+st+'</span>')
     +(typeof AvalonShell!=='undefined'?AvalonShell.themeControl(LANG)+AvalonShell.languageControl(LANG,'siteLanguage')+AvalonShell.menuControl(LANG,'./','',Boolean(S.code)):'')+'</div></div>'
@@ -1257,7 +1266,7 @@ function renderConfirmModal(){
 }
 function privacyCoverHtml(){
   if(!S.ui.privacyCover) return '';
-  return '<div class="privacy-cover" role="dialog" aria-modal="true"><div class="privacy-cover-crest"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=99" data-brand-mark="assets/" alt="'+brandAlt()+'" width="78" height="78"></div><h2>'+t('coveredTitle')+'</h2><p>'+t('coveredHint')+'</p><button class="btn pri big" data-a="privacyCover">'+t('revealScreen')+'</button></div>';
+  return '<div class="privacy-cover" role="dialog" aria-modal="true"><div class="privacy-cover-crest"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=100" data-brand-mark="assets/" alt="'+brandAlt()+'" width="78" height="78"></div><h2>'+t('coveredTitle')+'</h2><p>'+t('coveredHint')+'</p><button class="btn pri big" data-a="privacyCover">'+t('revealScreen')+'</button></div>';
 }
 function setHomeMode(mode){
   if(S.code || S.ui.busy || !['create','join'].includes(mode)) return;
@@ -1537,9 +1546,14 @@ function actionBlock(g, context=gameViewContext()){
   const me=ME.pid, inGame=g.order.includes(me), busy=S.ui.busy, mine=S.ui.myActs[g.step], L=g.order[g.leader];
   if(g.status==='end'){ const ass=assassinationResult(g,true,context); return '<div class="glass card act end-result"><h2>'+(g.winner==='good'?ic('shield')+' '+t('goodWin'):ic('sword')+' '+t('evilWin'))+'</h2>'+(ass||'<div class="hint">'+t(g.reason)+'</div>')
     +'<div class="row">'+(isHost()?'<button class="btn pri big" data-a="again">'+ic('refresh')+t('again')+'</button>':'<span class="muted">'+t('waitAgain')+'</span>')+'<button class="btn ghost big" data-a="showend">'+t('allRoles')+'</button></div></div>'; }
-  if(!inGame) return '<div class="glass card act"><h2>'+ic('eye')+' '+t('spectator')+'</h2><div class="hint">'+t('ph_'+g.phase)+'</div></div>';
   const prog=(list)=>{ const k=list.filter(acted).length; return '<div class="progress"><b style="width:'+(100*k/list.length)+'%"></b></div>'; };
   const chips=list=>'<div class="pickrow">'+list.map(u=>'<span class="tag" style="font-size:13px;padding:2px 10px">'+esc(nickOf(u))+'</span>').join('')+'</div>';
+  // Spectators see only public progress: the phase, the Leader's live draft and who has yet to act.
+  if(!inGame){
+    const draft=g.phase==='propose'?publicDraftTeam(g,context):[];
+    const body=g.phase==='propose' ? '<div class="hint">'+t('waitLeader',esc(nickOf(L)),g.quests[g.q].size)+'</div>'+(draft.length?'<div class="muted tiny" style="margin-bottom:5px">'+t('leaderDraft')+' · '+draft.length+'/'+g.quests[g.q].size+'</div>'+chips(draft):'') : actionStatus(g,context);
+    return '<div class="glass card act spectator-act"><h2>'+ic('eye')+' '+t('ph_'+g.phase)+'</h2>'+body+'</div>';
+  }
   let h='';
   if(g.phase==='propose'){
     const size=g.quests[g.q].size;
@@ -1588,13 +1602,16 @@ function actionBlock(g, context=gameViewContext()){
   }
   return '<div class="glass card act">'+h+(g.phase==='assassin'?assassinAllies(context):'')+actionStatus(g,context)+'</div>';
 }
+function spectatorBar(g){
+  return '<div class="glass card mebar spectator-bar" role="status"><div class="spectator-note"><span class="spectator-ic">'+ic('eye')+'</span><span class="me-text"><b><span>'+t('spectator')+'</span></b><small>'+extra(g.status==='end'?'spectatorEndHint':'spectatorPlayHint')+'</small></span></div></div>';
+}
 function roleBar(){
-  const g=S.game, me=ME.pid; if(!g.order.includes(me)) return '';
+  const g=S.game, me=ME.pid; if(!g.order.includes(me)) return spectatorBar(g);
   const s=S.mine ? (S.mine.allegiance||side(S.mine.role)) : '';
   // Who am I at this table: portrait, seat number and name, with rename one tap away.
   const id='<button class="me-id" data-a="editName" aria-label="'+t('editName')+'"><i class="player-avatar" style="'+avStyle(me)+'"></i><span class="me-text"><small>'+t('youAre')+' · '+t('seatNo', g.order.indexOf(me)+1)+'</small><b><span>'+esc(nickOf(me))+'</span><em>'+ic('pencil')+'</em></b></span></button>';
   const role=!S.mine ? '<span class="me-role muted small">'+t('loadingRole')+'</span>'
-    : '<button class="me-role '+(S.peek?s:'')+'" data-a="peek" aria-expanded="'+!!S.peek+'"><span class="rb-ic">'+(S.peek?roleArt(S.mine.role,'rolebar-art'):'<span class="card-seal"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=99" data-brand-mark="assets/" alt="'+brandAlt()+'" width="32" height="32"></span>')+'</span><span class="me-text"><small>'+t('myRole')+'</small><b>'+(S.peek?rName(S.mine.role):t('tapReveal'))+'</b></span></button>';
+    : '<button class="me-role '+(S.peek?s:'')+'" data-a="peek" aria-expanded="'+!!S.peek+'"><span class="rb-ic">'+(S.peek?roleArt(S.mine.role,'rolebar-art'):'<span class="card-seal"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=100" data-brand-mark="assets/" alt="'+brandAlt()+'" width="32" height="32"></span>')+'</span><span class="me-text"><small>'+t('myRole')+'</small><b>'+(S.peek?rName(S.mine.role):t('tapReveal'))+'</b></span></button>';
   return '<div class="glass card mebar">'+id+role+'</div>'
     +(S.peek&&S.mine?'<button class="sheet-backdrop" data-a="peek" aria-label="'+t('hideRole')+'"></button><div class="glass card know-card sheet"><div class="sheet-head"><b class="'+(s==='good'?'res-s':'res-f')+'">'+roleIcon(S.mine.role)+' '+rName(S.mine.role)+' · '+t(s)+'</b><button class="btn ghost sm sheet-close" data-a="peek">'+ic('eyeoff')+t('hideRole')+'</button></div><div class="identity-detail"><div class="identity-portrait '+s+'">'+roleArt(S.mine.role,'identity-art')+'<span>'+t(s)+'</span></div><div class="identity-knowledge">'+knowBlock()+'</div></div></div>':'');
 }
@@ -1665,7 +1682,7 @@ function gameOverlayContent(o,g,context=gameViewContext()){
     const m=S.mine; if(!m) return '';
     const s=m.allegiance||side(m.role);
     h='<h2>'+ic('moon')+' '+t('nightTitle')+'</h2><p class="lead">'+t('nightLead')+'</p>'
-      +'<button type="button" class="rolecard '+(o.flipped?'flip':'')+'" data-a="flipcard" aria-label="'+(o.flipped?rName(m.role):t('flip'))+'"><span class="in"><span class="face back"><span class="card-orbit" aria-hidden="true"></span><span class="card-seal large"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=99" data-brand-mark="assets/" alt="'+brandAlt()+'" width="72" height="72"></span><span class="card-wordmark">AVALON</span><span class="card-secret">'+ic('lock')+extra('secretIdentity')+'</span></span>'
+      +'<button type="button" class="rolecard '+(o.flipped?'flip':'')+'" data-a="flipcard" aria-label="'+(o.flipped?rName(m.role):t('flip'))+'"><span class="in"><span class="face back"><span class="card-orbit" aria-hidden="true"></span><span class="card-seal large"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=100" data-brand-mark="assets/" alt="'+brandAlt()+'" width="72" height="72"></span><span class="card-wordmark">AVALON</span><span class="card-secret">'+ic('lock')+extra('secretIdentity')+'</span></span>'
       +'<span class="face front '+s+'">'+roleArt(m.role,'rolecard-art')+'<span class="rolecard-caption"><span class="rs">'+ic(s==='good'?'shield':'sword')+t(s)+'</span><span class="rn">'+rName(m.role)+'</span></span></span></span></button>'
       +(o.flipped?knowBlock(context)+'<button class="btn pri big" style="width:100%" data-a="ovnext">'+t('gotIt')+'</button>':'<button class="btn pri big" style="width:100%" data-a="flipcard">'+t('flip')+'</button>');
   } else if(o.type==='vote'){

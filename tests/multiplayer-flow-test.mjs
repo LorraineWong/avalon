@@ -395,6 +395,31 @@ const cardsFor=(team,failers=[])=>Object.fromEntries(team.map(p=>[p,failers.incl
   problems.push(...host.errors);host.close();
 }
 
+// F. A visitor opens the room link during a game: a spectator who is never seated or counted online.
+{
+  const db=new FakeDB(), room=await setupRoom(db,5,'f'), {clients,host,code}=room;
+  await nightChecks(room);
+  const store=new Map([['lwav.nick',JSON.stringify('Watcher')]]);
+  const watcher=await openClient(db,{uid:'f-watch',store,hash:'#'+code});
+  await until(()=>watcher.g&&watcher.g.status==='play'&&watcher.html().includes('spectator-bar'),'F: the spectator sees the game with a spectator notice');
+  await sleep(300);
+  assert(!watcher.S.seats[watcher.uid]&&db.get('rooms/'+code+'/seats/f-watch')===null,'F: opening the link during a game does not take a seat');
+  assert(db.get('rooms/'+code+'/online/f-watch')===null,'F: the spectator writes no online marker');
+  assert(clients.every(c=>!c.app.Net.online.has('f-watch')),'F: players never see the spectator as online');
+  assert(!watcher.S.mine&&!watcher.S.master&&!watcher.html().includes('me-role'),'F: the spectator has no role and no role card');
+  assert(watcher.html().includes(watcher.app.t('spectator'))&&watcher.html().includes('spectator-act'),'F: the action panel explains the spectator view');
+  // A rematch returns the room to the lobby; the spectator must not be seated automatically.
+  await host.app.Net.pub('game',Object.assign({},host.g,{status:'lobby',gid:'',phase:'lobby'}));
+  await until(()=>watcher.g&&watcher.g.status==='lobby','F: the spectator follows the room back to the lobby');
+  await sleep(300);
+  assert(db.get('rooms/'+code+'/seats/f-watch')===null&&db.get('rooms/'+code+'/online/f-watch')===null,'F: a rematch does not seat the spectator or mark them online');
+  assert(watcher.has('a','seat'),'F: the spectator can still choose to take a seat');
+  watcher.click('a','seat');
+  await until(()=>db.get('rooms/'+code+'/seats/f-watch')!==null,'F: the spectator takes a seat when they choose to');
+  await until(()=>db.get('rooms/'+code+'/online/f-watch')!==null,'F: a seated player is marked online');
+  for(const c of [...clients,watcher]){ problems.push(...c.errors.map(e=>c.uid+' '+e)); c.close(); }
+}
+
 await sleep(20);
 assert(problems.length===0,'no console errors, warnings or unhandled rejections:\n'+problems.join('\n'));
 console.log(`Multiplayer flow test: ${passed} checks passed.`);
