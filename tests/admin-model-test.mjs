@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 import {validateMonitorPath} from '../scripts/monitor-route.mjs';
-const c={window:{},Intl,Date,Object,Array,Number,Math,Set};vm.runInNewContext(readFileSync(new URL('../site/assets/js/admin-model.js',import.meta.url),'utf8'),c);
+const c={window:{},Intl,Date,Object,Array,Number,Math,Set,URL};vm.runInNewContext(readFileSync(new URL('../site/assets/js/admin-model.js',import.meta.url),'utf8'),c);
 const {range,day,report}=c.window.AvalonAdminModel;
 const now=Date.parse('2026-11-28T17:00:00+08:00'),p=range(7,now);
 assert.equal(day(p.start),'2026-11-22');assert.equal(day(Date.parse('2026-11-27T16:00:00Z')),'2026-11-28');
@@ -54,4 +54,12 @@ assert.deepEqual(Object.keys(hostile.modules),['lady']);assert.equal(hostile.mod
   assert.deepEqual([...r.get('D_4').tables],[]);assert.equal(r.get('D_4').players,0,'unreported seats never match');
   assert.equal(r.get('A_5').players,1,'a repeated ID counts once');
   assert.equal(sharedPlayers([]).size,0);
+}
+
+{
+  const M=c.window.AvalonAdminModel;
+  assert.equal(M.watchUrl('EK76B','https://ops.playavalonnow.com'),'https://playavalonnow.com/?watch=1#EK76B','gated console links to the public game');
+  assert.equal(M.watchUrl('EK76B','https://playavalonnow.com'),'https://playavalonnow.com/?watch=1#EK76B');
+  assert.equal(M.watchUrl('EK76B','http://localhost:4173'),'http://localhost:4173/?watch=1#EK76B','local preview stays local');
+  assert.equal(M.watchUrl('EK76B','https://evilplayavalonnow.com'),'https://evilplayavalonnow.com/?watch=1#EK76B','only real subdomains map to the public site');
 }

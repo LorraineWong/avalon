@@ -560,7 +560,7 @@
     $('detail-title').textContent=code+' · '+t('details');
     const p=presence.get(code),current=!gid||rooms[code]?.gid===gid,fields=[['status',t(current?roomState(r):r.status)],['phase',phase(r)],['players',current&&p?.ready?p.uids.size+' / '+r.players:r.players],['phaseDuration',r.status==='end'?'—':phaseDuration(r)],['summaryUpdated',date(r.updatedAt)],['hostStatus',rooms[code]?.gid===r.gid&&p?.ready&&p.hostReady?t(p.uids.has(p.host)?'hostOnline':'hostOffline'):t('unknown')],['startTime',date(r.started||r.lobbyStarted||r.created)],['durationLabel',gameDuration(r)]];
     // A live room can be opened in watch mode: the game page skips the automatic seat and the online marker.
-    const watch=current&&rooms[code]&&['lobby','play','end'].includes(rooms[code].status)?'<p class="watch-row"><a class="text-action" href="'+esc(new URL('/?watch=1#'+code,location.origin).href)+'" target="_blank" rel="noopener">'+icon('eye')+'<span>'+esc(t('watchRoom'))+'</span></a><small>'+esc(t('watchHint'))+'</small></p>':'';
+    const watch=current&&rooms[code]&&['lobby','play','end'].includes(rooms[code].status)?'<p class="watch-row"><a class="text-action" href="'+esc(M.watchUrl(code,location.origin))+'" target="_blank" rel="noopener">'+icon('eye')+'<span>'+esc(t('watchRoom'))+'</span></a><small>'+esc(t('watchHint'))+'</small></p>':'';
     html('detail-summary','<div class="detail-grid">'+fields.map(([key,value])=>'<div><small>'+esc(t(key))+'</small><b>'+esc(value)+'</b></div>').join('')+'</div>'+watch);
     html('timeline',empty());if(!$('room-dialog').open)$('room-dialog').showModal();
     const scope=gid||'lobby-'+(r.lobbyStarted||r.created);
