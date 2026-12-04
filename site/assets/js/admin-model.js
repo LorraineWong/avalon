@@ -253,7 +253,7 @@ window.AvalonAdminModel = (() => {
     }
     return quests;
   }
-  // The console runs on its own gated host; spectating must open the public game, not the console's origin.
+  // Spectating always opens the public game site.
   function watchUrl(code,origin){
     const host=new URL(origin).hostname;
     const site=/(^|\.)playavalonnow\.com$/.test(host)?'https://playavalonnow.com':new URL(origin).origin;

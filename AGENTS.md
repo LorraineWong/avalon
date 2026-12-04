@@ -1,49 +1,5 @@
 # Avalon Online maintenance
 
-## Butter workflow (applies to every AI tool)
-
-Butter is the owner's project steward: a set of plain-language files that keep
-Claude Code, Codex and any later tool working from the same picture. The owner
-is not an engineer; everything written for the owner must be readable without
-technical background. A Chinese plain-language copy of these rules is in
-[docs/butter/README.md](docs/butter/README.md).
-
-Butter files live in two places because this repository is public:
-
-| File | Repository | Purpose |
-| --- | --- | --- |
-| `docs/butter/MODULES.md` | here | Plain-language module map: what each part does, what it connects to, what a change affects |
-| `docs/butter/HANDOFF.md` | here | Where the last session stopped, unfinished work, next step, which AI tool |
-| `docs/butter/LOG.md` | here | One line per working session: date, AI tool, what was done |
-| `docs/butter/STATUS.md` | `../avalon-ops` | Progress, known problems and risks |
-| `docs/butter/OPS.md` | `../avalon-ops` | GitHub, Cloudflare, Firebase, domain and search setup and status |
-| `docs/butter/IDEAS.md` | `../avalon-ops` | Idea inbox |
-| `docs/butter/DECISIONS.md` | `../avalon-ops` | Important decisions, why, and what was rejected |
-
-Anything that may not be public (see the disclosure rule below) goes only into
-the `../avalon-ops` files, never into the public ones. If `../avalon-ops` is not
-checked out, say so and ask the owner; do not recreate those files here.
-
-1. **Before starting:** read STATUS, HANDOFF and MODULES. State the one task
-   this session will do and confirm it with the owner if it is not already clear.
-   One session, one task.
-2. **New ideas:** when the owner mentions a new idea in passing, add it to
-   IDEAS.md and ask before starting it. Do not expand the current task.
-3. **Before finishing:** update STATUS, HANDOFF and LOG. If the module structure
-   changed, update MODULES. If deployment, hosting, domain or search setup
-   changed, update OPS. Commit Butter file changes with the work they describe.
-4. **Writing for the owner:** Butter files and replies to the owner use plain
-   Simplified Chinese. Explain each technical term in brackets the first time it
-   appears in a document. Be direct; report problems instead of reassurance.
-5. **Code:** code, identifiers and code comments are English only.
-6. **Ask first** before deleting files, changing deployment or hosting
-   configuration, changing domains or DNS, or changing database rules.
-7. **Secrets:** never write keys, passwords or tokens into any repository,
-   Butter files included. The public browser configuration in `site/config/`
-   (for example the Firebase web config) is not a secret.
-
-The project-specific rules below still apply in full.
-
 ## Project rules
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), [architecture](docs/development/ARCHITECTURE.md) and
