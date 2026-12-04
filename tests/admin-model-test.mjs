@@ -58,7 +58,7 @@ assert.deepEqual(Object.keys(hostile.modules),['lady']);assert.equal(hostile.mod
 
 {
   const M=c.window.AvalonAdminModel;
-  assert.equal(M.watchUrl('EK76B','https://ops.playavalonnow.com'),'https://playavalonnow.com/?watch=1#EK76B','gated console links to the public game');
+  assert.equal(M.watchUrl('EK76B','https://www.playavalonnow.com'),'https://playavalonnow.com/?watch=1#EK76B','other hosts on the domain link to the public game');
   assert.equal(M.watchUrl('EK76B','https://playavalonnow.com'),'https://playavalonnow.com/?watch=1#EK76B');
   assert.equal(M.watchUrl('EK76B','http://localhost:4173'),'http://localhost:4173/?watch=1#EK76B','local preview stays local');
   assert.equal(M.watchUrl('EK76B','https://evilplayavalonnow.com'),'https://evilplayavalonnow.com/?watch=1#EK76B','only real subdomains map to the public site');
