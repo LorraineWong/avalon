@@ -34,6 +34,12 @@ coverage, not proof of production multiplayer or browser/device coverage.
 These tests do not emulate a real iOS/Android software keyboard or the operating
 system share sheet. Use physical devices for final native keyboard/share review.
 
+- `home-static.cjs`: nine readable homepage languages, both themes and 320/1440px;
+  JavaScript-disabled FAQ keyboard interactions and localized guide navigation,
+  shared reading typography, plus create/join controls in the fake-backend preview.
+  It emulates the Worker's language selection from local packaged files and blocks
+  external requests. `AVALON_PREVIEW_URL` can override the local preview origin.
+
 - `admin.cjs`: 36 language/theme/phone/desktop cases for the synthetic monitoring
   preview, room tables with table detail, phase rows and paging, recent-window auto-refresh, four navigation panes, mobile room cards, filtering, details/Escape,
   Firebase isolation, mocked administrator claims, 501-record pagination with

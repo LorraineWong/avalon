@@ -813,7 +813,7 @@ html.menu-open{overflow:hidden}
 
 /* Public reading scale: guides, policies and About share the same hierarchy.
  * Keep branding and compact game controls independent of document typography. */
-:root[data-theme] main.wrap{
+:root[data-theme] :is(main.wrap,.static-main){
   --content-title:clamp(28px,3.5vw,38px);
   --content-title-font:var(--av-heading);
   --content-heading:clamp(22px,2.4vw,26px);
@@ -855,7 +855,7 @@ html.menu-open{overflow:hidden}
 :root[data-theme] main.wrap .project-details summary{min-height:36px}
 
 /* Cyrillic and Vietnamese titles use the UI family rather than a display-font fallback. */
-:root:lang(ru) main.wrap,:root:lang(vi) main.wrap{--content-title-font:var(--av-font)}
+:root:lang(ru) :is(main.wrap,.static-main),:root:lang(vi) :is(main.wrap,.static-main){--content-title-font:var(--av-font)}
 /* Dialog titles and rule subsections share a UI hierarchy; QR keeps its compact title. */
 :root[data-theme]{--dialog-title:20px;--dialog-subtitle:16px}
 :root[data-theme] .rules-head h2,
@@ -940,7 +940,7 @@ html.menu-open{overflow:hidden}
 :root:lang(ja){--av-font:"Inter","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;--sans:var(--av-font)}
 :root:lang(ko){--av-font:"Inter","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--sans:var(--av-font)}
 
-:root:lang(ja) main.wrap,:root:lang(ko) main.wrap{--content-title-font:var(--av-font)}
+:root:lang(ja) :is(main.wrap,.static-main),:root:lang(ko) :is(main.wrap,.static-main){--content-title-font:var(--av-font)}
 
 /* Type, weight and radius scale. New rules must use these values; tests/design-scale-test.mjs enforces it.
  * Text sizes: 10 11 12 13 14 15 16 18 20 24 28px (larger display sizes are per-component).
