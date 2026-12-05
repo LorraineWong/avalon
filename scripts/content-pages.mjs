@@ -2,6 +2,7 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import {localizeHome} from './home-content.mjs';
 function setMetadata(html,attribute,name,value){
   const tag='<meta '+attribute+'="'+name+'" content="'+value+'" />';
   const existing=new RegExp('<meta\\b[^>]*\\b'+attribute+'="'+name+'"[^>]*>');
@@ -15,6 +16,7 @@ export function writeContentPages(root,out){
   vm.runInContext(readFileSync(path.join(root,'site/assets/js/guide.js'),'utf8'),context);
   vm.runInContext(readFileSync(path.join(root,'site/assets/js/site-shell.js'),'utf8'),context);
   const searchCopy=JSON.parse(readFileSync(path.join(root,'site/language/seo-copy.json'),'utf8'));
+  const homeCopy=JSON.parse(readFileSync(path.join(root,'site/language/home-copy.json'),'utf8'));
   const escape=value=>value.replaceAll('&','&amp;').replaceAll('\"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   const {AvalonShell:shell,AvalonLocales:registry,AvalonPolicies:policies,AvalonProject:project}=context.window;
   const origin='https://playavalonnow.com/';
@@ -89,7 +91,7 @@ export function writeContentPages(root,out){
     const extra=registry.packs[id].extra,description=searchCopy[id]?.home?.description;
     if(!extra.pageTitle?.trim()||!description?.trim())throw Error('Missing homepage search copy: '+id);
     const title=escape(extra.pageTitle+' | Play Avalon Now'),url=origin+'?lang='+id;
-    let html=home.replace(/<html lang="[^"]*"/,'<html lang="'+tag+'"');
+    let html=localizeHome(home,language,homeCopy).replace(/<html lang="[^"]*"/,'<html lang="'+tag+'"');
     html=html.replace(/<title>[\s\S]*?<\/title>/,'<title>'+title+'</title>');
     html=html.replace(/<link rel="canonical"[^>]*>/,'<link rel="canonical" href="'+url+'" />');
     html=html.replace(/\s*<meta property="og:locale:alternate"[^>]*>/g,'');
