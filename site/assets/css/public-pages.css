@@ -12,7 +12,7 @@
   text-align:left;letter-spacing:0;color:var(--ink);max-width:24ch;text-wrap:balance;
 }
 :root[data-theme] main.wrap.document-page .document-header>p{
-  max-width:72ch;margin:12px 0 0;color:var(--ink-muted);font:400 16px/1.75 var(--av-font);
+  max-width:none;margin:12px 0 0;color:var(--ink-muted);font:400 16px/1.75 var(--av-font);
 }
 :root[data-theme] main.wrap.document-page .document-header :is(.document-meta,.document-byline){
   font:400 13px/1.6 var(--av-font)!important;color:var(--ink-dim);
@@ -47,7 +47,7 @@
 :root[data-theme] main.wrap.document-page .toc-number{font:400 11px/1.6 var(--av-font);color:var(--ink-muted)}
 :root[data-theme] main.wrap.document-page .policy-toc a:hover{background:var(--surface-raised);color:var(--accent)}
 :root[data-theme] main.wrap.document-page .policy-toc a[aria-current]{border-left-color:var(--accent);background:var(--surface-raised);color:var(--accent);font-weight:500}
-:root[data-theme] main.wrap.document-page .policy-body{min-width:0;width:100%;max-width:840px;margin:0;padding:0}
+:root[data-theme] main.wrap.document-page .policy-body{min-width:0;width:100%;max-width:none;margin:0;padding:0}
 :root[data-theme] main.wrap.document-page .policy-glance{
   margin:0 0 32px;padding:20px 24px;border:0;border-left:2px solid var(--accent);border-radius:0;background:var(--surface);
 }
@@ -106,7 +106,7 @@
 :root[data-theme] main.wrap.document-page{width:min(1208px,calc(100% - 32px));max-width:1208px!important;padding:32px 0 48px}
 :root[data-theme] main.wrap.document-page .document-header{padding:0;border-bottom:0}
 :root[data-theme] main.wrap.document-page h1{margin:8px 0 20px;max-width:900px;font:700 var(--content-title)/1.3 var(--content-title-font)!important}
-:root[data-theme] main.wrap.document-page .document-header>p{max-width:720px;margin:0 0 16px;font:400 14px/1.6 var(--av-font)}
+:root[data-theme] main.wrap.document-page .document-header>p{max-width:none;margin:0 0 16px;font:400 14px/1.6 var(--av-font)}
 :root[data-theme] main.wrap.document-page .document-header>:is(.document-meta,.document-byline){margin:0 0 16px;font:400 13px/1.6 var(--av-font)!important}
 :root[data-theme] main.wrap.document-page h2{margin:0 0 12px;font:600 var(--content-heading)/1.4 var(--av-font)}
 :root[data-theme] main.wrap.document-page .policy-layout{margin-top:24px}
