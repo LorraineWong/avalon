@@ -21,6 +21,7 @@ Thảo luận trực tiếp hoặc qua cuộc gọi thoại của nhóm. Mỗi n
 - 17 loại nhân vật, cấu hình vai trò và các mô-đun tùy chọn như Lady of the Lake và Excalibur.
 - Giao diện điện thoại và máy tính, chủ đề sáng và tối.
 - Mã hóa vai trò và hành động, ghi chú cục bộ, kết nối lại và chuyển chủ phòng chủ động.
+- Ván luyện tập hai phút, đăng nhập Google tùy chọn để lưu lịch sử ván chơi và hồ sơ, và quay lại chỗ ngồi từ thiết bị khác.
 
 ## Phát triển cục bộ
 

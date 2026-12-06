@@ -6,7 +6,7 @@ Use [GitHub private vulnerability reporting](https://github.com/LorraineWong/ava
 
 ## Trust boundary
 
-Firebase Anonymous Authentication identifies clients. Database rules restrict host writes and player-owned seats. Browser ECDH P-256 and AES-GCM encrypt roles and actions. The host browser remains trusted; compromised hosts, modified clients and malicious hosting-origin code are outside this protection. Host handoff requires explicit re-encryption; unexpected takeover is unsupported.
+Firebase Anonymous Authentication identifies clients. Players who choose to sign in with Google use a separate Firebase app for their profile and Game History only; it never holds seat keys or hidden roles. Database rules restrict host writes and player-owned seats. Browser ECDH P-256 and AES-GCM encrypt roles and actions. The host browser remains trusted; compromised hosts, modified clients and malicious hosting-origin code are outside this protection. Host handoff requires explicit re-encryption; unexpected takeover is unsupported.
 
 ## Configuration
 
