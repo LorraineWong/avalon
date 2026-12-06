@@ -1182,7 +1182,7 @@ html.menu-open{overflow:hidden}
 :root[data-theme] .game .table .seatp .b-pick-order{background:var(--pick-fill);color:var(--pick-text);border-color:var(--pick-outline);filter:none}
 @media(max-width:720px){:root[data-theme] .game .roundtable-card{padding:4px}}
 /* Generated Arthurian tabletop: the artwork is independent of player and quest data. */
-:root[data-theme] .game .table .disc{width:70%;height:auto;aspect-ratio:1;background:transparent url('../table/dark.webp?v=114') center/100% 100% no-repeat;border:0;box-shadow:none;gap:2cqw}
+:root[data-theme] .game .table .disc{width:70%;height:auto;aspect-ratio:1;background:transparent url('../table/dark.webp?v=115') center/100% 100% no-repeat;border:0;box-shadow:none;gap:2cqw}
 :root[data-theme] .game .disc .ph{color:#f3ead5}
 :root[data-theme] .game .disc .phs{color:#c9d2cc}
 :root[data-theme] .game .disc .table-kicker{color:#e4c890}
@@ -1195,7 +1195,7 @@ html.menu-open{overflow:hidden}
 :root[data-theme] .game .disc .rejs span{color:#d2d8cf}
 @media(max-width:500px){:root[data-theme] .game .disc .ql-short{font-size:10px;letter-spacing:0}}
 /* Light mode is a matching material variant, with its own legible interface colors. */
-:root[data-theme="light"] .game .table .disc{background-image:url('../table/light.webp?v=114')}
+:root[data-theme="light"] .game .table .disc{background-image:url('../table/light.webp?v=115')}
 :root[data-theme="light"] .game .disc .ph{color:#293542}
 :root[data-theme="light"] .game .disc .phs{color:#4b565d}
 :root[data-theme="light"] .game .disc .table-kicker{color:#71501e}
@@ -1237,13 +1237,17 @@ html.menu-open{overflow:hidden}
 :root[data-theme] .game .btn.quest-choice.fail:not(:disabled),:root[data-theme] .game .quest-confirm.fail{border-color:var(--evil-ink)}
 
 /* Room bar: the room code, privacy and account stay visible; language and theme move into the menu. */
-:root[data-theme] .top-r>.mobile-menu-toggle{display:inline-grid;place-items:center}
+/* Wide screens keep language and theme in the room bar; narrower ones move them into the menu. */
+@media(max-width:1200px){:root[data-theme] .top-r>:is(.compact-language,.theme-toggle){display:none}}
+@media(min-width:1201px){:root[data-theme] .top-r>.mobile-menu-toggle{display:none}}
 :root[data-theme] .top-r>.account-entry{box-sizing:border-box;width:40px;height:40px;min-height:40px;padding:0;justify-content:center;border-radius:8px}
 :root[data-theme] .top-r>.account-entry>span{display:none}
 :root[data-theme] .top-r>.account-entry svg{width:18px;height:18px}
 .mobile-menu-language{margin-top:24px}
 .mobile-menu-language+.mobile-menu-theme{margin-top:16px}
-:root[data-theme] .mobile-menu-language .compact-language select{height:40px;min-height:40px;padding:0 12px 0 10px;border-radius:8px;font:600 13px/1.2 var(--av-font)}
+:root[data-theme] .mobile-menu-language .compact-language{flex:none;width:150px;min-width:0}
+:root[data-theme] .mobile-menu-language .compact-language select{box-sizing:border-box;width:100%;max-width:100%;height:40px;min-height:40px;padding:0 12px 0 10px;border-radius:8px;font:600 13px/1.2 var(--av-font)}
+.mobile-menu{overflow-x:hidden}
 
 /* Guide and policy pages: account entry that opens My space on the home app. */
 :root[data-theme] .av-account-link{box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;flex:none;height:40px;padding:0 12px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface-raised);color:var(--ink);font:600 13px/1.2 var(--av-font);text-decoration:none;white-space:nowrap}
