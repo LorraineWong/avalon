@@ -11,6 +11,9 @@ const homes=[['zh','zh-CN'],['zh-TW','zh-TW'],['ru','ru'],['es','es'],['pt','pt'
 const homeAlternates=[['en',origin],...homes.map(([id,tag])=>[tag,origin+'?lang='+id]),['x-default',origin]];
 export const publicRoutes=['',...homes.map(([id])=>'?lang='+id),...families.flatMap(f=>languages.map(([route])=>f+'/'+route+'/'))];
 const source=file=>readFileSync(new URL('../'+file,import.meta.url));
+const searchCopy=JSON.parse(source('site/language/seo-copy.json').toString());
+const socialCopy=JSON.parse(source('site/language/social-copy.json').toString());
+const escape=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const requireCheck=(ok,message)=>{if(!ok)throw Error(message);};
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 function tags(html,name){
@@ -25,14 +28,18 @@ function pageCheck(route,html,headers,version){
   requireCheck(!/noindex|none/i.test((get('robots')||'')+' '+(headers.get('x-robots-tag')||'')),'public page is noindex');
   const titles=[...html.matchAll(/<title>([^<]+)<\/title>/g)];
   requireCheck(titles.length===1&&titles[0][1].trim()&&get('description')?.trim(),'title/description missing');
-  requireCheck(get('og:title')===titles[0][1]&&get('twitter:title')===titles[0][1],'social title differs');
-  requireCheck(get('og:description')===get('description')&&get('twitter:description')===get('description'),'social description differs');
   requireCheck(get('og:url')===origin+route&&get('og:site_name')==='Play Avalon Now','social URL/brand differs');
   for(const key of ['og:image','twitter:image'])requireCheck(get(key)===origin+'assets/social-preview.png?v='+version,'social image differs');
   requireCheck(get('twitter:card')==='summary_large_image'&&get('og:image:width')==='1200'&&get('og:image:height')==='630','social card dimensions/type differ');
   const home=!route||route.startsWith('?lang='),family=route.split('/')[0];
   const lang=home?(route?homes.find(([id])=>route==='?lang='+id)?.[1]:'en'):languages.find(([id])=>id===route.split('/')[1])?.[1];
   requireCheck(tags(html,'html')[0]?.lang===lang,'HTML language differs');
+  const id=({'zh-CN':'zh','zh-TW':'zh-TW'}[lang]||lang),kind=home?'home':({'how-to-play':'guide',about:'support','privacy-policy':'privacy',terms:'legal'}[family]);
+  const copy=searchCopy[id]?.[kind],share=socialCopy[id]?.[kind];
+  requireCheck(copy&&titles[0][1]===escape(copy.title)&&get('description')===escape(copy.description),'search title/description differs');
+  requireCheck(share&&get('og:title')===escape(share.title)&&get('twitter:title')===escape(share.title),'social title differs');
+  requireCheck(share&&get('og:description')===escape(share.description)&&get('twitter:description')===escape(share.description),'social description differs');
+
   const expected=home?homeAlternates:[...languages.map(([id,tag])=>[tag,origin+family+'/'+id+'/']),['x-default',origin+family+'/en/']];
   const actual=links.filter(l=>l.rel==='alternate'&&l.hreflang);
   requireCheck(actual.length===expected.length&&expected.every(([tag,url])=>actual.filter(l=>l.hreflang===tag&&l.href===url).length===1),'language alternates differ');
@@ -44,7 +51,6 @@ function pageCheck(route,html,headers,version){
   requireCheck(icons.every(l=>{const u=new URL(l.href,origin+route);return u.origin===new URL(origin).origin&&!u.search&&!u.hash;}),'icon URLs must be stable');
   for(const size of [48,96,192])requireCheck(icons.some(l=>l.type==='image/png'&&l.sizes===size+'x'+size&&new URL(l.href,origin+route).href===origin+'assets/favicon-'+size+'.png'),'PNG icon size missing: '+size);
   if(!route){
-    requireCheck(get('description')==='Free online Avalon for 5–10 players. Open a room, friends scan a QR code and join on their phones. No signup, no download, no ads. Play at the table or on a call.','home player-count wording differs');
     const data=[...html.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
     const game=data.find(d=>d['@type']==='VideoGame'),site=data.find(d=>d['@type']==='WebSite');
     requireCheck(site?.name==='Play Avalon Now'&&site.url===origin&&game?.url===origin&&game.isAccessibleForFree===true&&game.numberOfPlayers?.minValue===5&&game.numberOfPlayers?.maxValue===10&&game.inLanguage?.length===9,'structured data differs');

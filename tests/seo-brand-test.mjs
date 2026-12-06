@@ -11,16 +11,19 @@ try{
   const homes={zh:'zh-cn','zh-TW':'zh-tw',ru:'ru',es:'es',pt:'pt',vi:'vi',ja:'ja',ko:'ko'};
   const html=route=>read(route.startsWith('?lang=')?'_home/'+homes[route.slice(6)]+'/index.html':route+'index.html').toString();
   const version=read('service-worker.js').toString().match(/avalon-shell-v(\d+)/)[1];
-  const home=html(''),title='Avalon Online Free – Play The Resistance: Avalon with Friends';
+  const copy=JSON.parse(readFileSync(new URL('../site/language/seo-copy.json',import.meta.url),'utf8'));
+  const shares=JSON.parse(readFileSync(new URL('../site/language/social-copy.json',import.meta.url),'utf8'));
+  const home=html(''),title='Play Avalon Online with Friends for Free';
   for(const file of readdirSync(path.join(out,'dev')).filter(name=>name.endsWith('.html'))){
     const meta=elements(read('dev/'+file).toString(),'meta');
     assert.ok(meta.some(tag=>tag.name==='robots'&&tag.content.split(/[\s,]+/).includes('noindex')),'development page must not be indexed: '+file);
   }
   assert.ok(home.includes('<title>'+title+'</title>'));
-  assert.ok(home.includes('Play at the table or on a call'),'home explains that discussion happens in person or on a call');
-  const description='Free online Avalon for 5–10 players. Open a room, friends scan a QR code and join on their phones. No signup, no download, no ads. Play at the table or on a call.';
+  assert.match(copy.en.home.description,/in person or online/,'search description covers both gathering styles');
+  const description=copy.en.home.description;
   assert.ok(title.length<=65,'English title stays close to one search result line');
-  for(const field of ['description','og:description','twitter:description'])assert.equal(elements(home,'meta').find(m=>m.name===field||m.property===field)?.content,description,'home '+field);
+  assert.equal(elements(home,'meta').find(m=>m.name==='description')?.content,description);
+  for(const field of ['og:description','twitter:description'])assert.equal(elements(home,'meta').find(m=>m.name===field||m.property===field)?.content,shares.en.home.description,'home '+field);
   assert.ok(!home.includes('5–10 friends'),'player count includes the host');
   assert.match(home,/<p id="startup-status"[^>]*role="status">Loading game…<\/p>/);
   assert.match(home,/role="progressbar" aria-labelledby="startup-status"/);
@@ -44,15 +47,14 @@ try{
     assert.match(source,/Don Eskridge[\s\S]*?Indie Boards &amp; Cards/,'static credits: '+page);
     assert.doesNotMatch(source,/<img\b[^>]*\balt=""/,'descriptive alt text: '+page);
   }
-  assert.match(html('how-to-play/zh-cn/'), /<title>阿瓦隆玩法指南：规则、角色与 5–10 人配置 \| Play Avalon Now<\/title>/);
-  assert.match(html('how-to-play/en/'), /<title>How to Play Avalon: Rules, Roles &amp; 5–10 Players \| Play Avalon Now<\/title>/);
+  assert.match(html('how-to-play/zh-cn/'), /<title>阿瓦隆怎么玩？规则、角色与人数配置<\/title>/);
+  assert.match(html('how-to-play/en/'), /<title>How to Play Avalon: Rules, Roles and Setups<\/title>/);
   assert.doesNotMatch(html('how-to-play/en/'), /&amp;amp;|five minutes/);
   const data=[...home.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
   const website=data.find(item=>item['@type']==='WebSite'),game=data.find(item=>item['@type']==='VideoGame');
   assert.equal(website.name,'Play Avalon Now');assert.equal(website.url,origin);
   assert.equal(game.url,origin);assert.equal(game.playMode,'https://schema.org/MultiPlayer');
   assert.equal(game.numberOfPlayers.minValue,5);assert.equal(game.numberOfPlayers.maxValue,10);assert.equal(game.isAccessibleForFree,true);
-  const copy=JSON.parse(readFileSync(new URL('../site/language/seo-copy.json',import.meta.url),'utf8'));
   assert.equal(Object.keys(copy).length,9);
   const kinds={'how-to-play':'guide','about':'support','privacy-policy':'privacy','terms':'legal'};
   const escape=value=>value.replaceAll('&','&amp;').replaceAll('\"','&quot;');
@@ -62,9 +64,10 @@ try{
     assert.ok(!meta.some(tag=>tag.name==='robots'&&/noindex/i.test(tag.content)),'public canonical page remains indexable: '+route);
     if(route&&!route.startsWith('?')){
       const [family,language]=route.split('/'),id=({'zh-cn':'zh','zh-tw':'zh-TW'}[language]||language),expected=copy[id][kinds[family]];
-      assert.ok(source.includes('<title>'+escape(expected.title+' | Play Avalon Now')+'</title>'),route+' authored title');
-      for(const field of ['og:title','twitter:title'])assert.equal(meta.find(m=>m.name===field||m.property===field)?.content,escape(expected.title+' | Play Avalon Now'),route+' '+field);
-      for(const field of ['description','og:description','twitter:description'])assert.equal(meta.find(m=>m.name===field||m.property===field)?.content,escape(expected.description),route+' '+field);
+      assert.ok(source.includes('<title>'+escape(expected.title)+'</title>'),route+' authored title');
+      for(const field of ['og:title','twitter:title'])assert.equal(meta.find(m=>m.name===field||m.property===field)?.content,escape(shares[id][kinds[family]].title),route+' '+field);
+      assert.equal(meta.find(m=>m.name==='description')?.content,escape(expected.description),route+' search description');
+      for(const field of ['og:description','twitter:description'])assert.equal(meta.find(m=>m.name===field||m.property===field)?.content,escape(shares[id][kinds[family]].description),route+' '+field);
       const scripts=elements(source,'script').map(s=>s.src||'');
       if(family==='how-to-play')assert.ok(!scripts.some(src=>/\/(project|project-copy|policy-copy|policy-pages)\.js/.test(src)),route+' no unused content helpers');
       if(family==='about')assert.ok(scripts.some(src=>/\/project\.js/.test(src)),route+' project renderer retained');
@@ -97,5 +100,5 @@ try{
     const bytes=read('assets/'+name+'.png');assert.equal(bytes.readUInt32BE(16),size);assert.equal(bytes.readUInt32BE(20),size);
   }
   const ico=read('favicon.ico');assert.equal(ico.readUInt16LE(2),1);assert.equal(ico.readUInt16LE(4),3);
-  console.log('SEO brand: 37 pages, canonical reciprocal language families, JSON-LD, sharing and icon dimensions.');
+  console.log('SEO brand: 45 pages, canonical reciprocal language families, JSON-LD, sharing and icon dimensions.');
 }finally{rmSync(out,{recursive:true,force:true});}

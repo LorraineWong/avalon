@@ -14,6 +14,7 @@ const origin='https://playavalonnow.com/';
 const context={window:{}};vm.createContext(context);
 vm.runInContext(readFileSync(new URL('../site/language/locales.js',import.meta.url),'utf8'),context);
 const registry=context.window.AvalonLocales,copy=JSON.parse(readFileSync(new URL('../site/language/seo-copy.json',import.meta.url),'utf8'));
+const shares=JSON.parse(readFileSync(new URL('../site/language/social-copy.json',import.meta.url),'utf8'));
 const bodyCopy=JSON.parse(readFileSync(new URL('../site/language/home-copy.json',import.meta.url),'utf8'));
 const out=mkdtempSync(path.join(os.tmpdir(),'avalon-site-'));
 try{
@@ -23,10 +24,12 @@ try{
   const expected=[...registry.languages.map(l=>[l.tag,urlFor(l.id)]),['x-default',origin]].sort().join('\n');
   for(const {id,tag,route} of registry.languages){
     const html=id==='en'?read('index.html'):read('_home/'+route+'/index.html'),meta=elements(html,'meta'),links=elements(html,'link');
-    const title=id==='en'?registry.packs.en.extra.pageTitle:registry.packs[id].extra.pageTitle+' | Play Avalon Now';
+    const title=copy[id].home.title;
+    assert.equal(registry.packs[id].extra.pageTitle,title,id+' runtime title matches search title');
     assert.ok(html.includes('<html lang="'+tag+'"'),id+' html lang');
     assert.ok(html.includes('<title>'+title.replaceAll('&','&amp;')+'</title>'),id+' title');
-    for(const field of ['description','og:description','twitter:description'])assert.equal(meta.find(m=>m.name===field||m.property===field)?.content,copy[id].home.description,id+' '+field);
+    assert.equal(meta.find(m=>m.name==='description')?.content,copy[id].home.description,id+' description');
+    for(const field of ['og:description','twitter:description'])assert.equal(meta.find(m=>m.name===field||m.property===field)?.content,shares[id].home.description,id+' '+field);
     assert.equal(links.find(l=>l.rel==='canonical')?.href,urlFor(id),id+' canonical');
     assert.equal(meta.find(m=>m.property==='og:url')?.content,urlFor(id),id+' og:url');
     assert.equal(links.filter(l=>l.rel==='alternate').map(l=>[l.hreflang,l.href]).sort().join('\n'),expected,id+' reciprocal hreflang');

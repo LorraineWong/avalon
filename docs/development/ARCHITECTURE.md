@@ -260,3 +260,17 @@ older clients remain valid. Like the existing health counters, diagnostic writes
 are best effort, and an older cached reporter can replace a room's record without
 the optional diagnostics. The data cannot establish population-wide availability
 or diagnose the underlying network cause.
+
+### Search and link-preview copy
+
+`site/language/seo-copy.json` owns localized search titles and meta descriptions
+for the five public page families. Titles are complete strings; the build does
+not append a brand suffix. The English homepage source and the locale registry's
+`extra.pageTitle` agree with its search copy so the game cannot replace the title
+with older wording after JavaScript starts.
+
+`site/language/social-copy.json` independently preserves Open Graph and Twitter
+link-preview titles/descriptions. Search-only edits must not alter these fields
+or page bodies. The public-site checker validates each kind of metadata against
+its own authored copy, alongside canonical URLs, language alternates and sitemap
+coverage. Search engines may still choose their own title links and snippets.
