@@ -26,3 +26,15 @@ assert.equal(tester.headers.get('cache-control'), 'no-store');
 assert.equal(await tester.text(), '/_home/ja/');
 assert.equal(await (await visit('/how-to-play/en/')).text(), '/how-to-play/en/');
 assert.equal(await (await visit('/?lang=ja#ROOM1', {}, { ...env, AVALON_MAINTENANCE: '' })).text(), '/_home/ja/');
+
+const requestAccess=(secret, bindings=env)=>{
+  const body=new URLSearchParams({maintenance:secret}).toString();
+  return visit('/',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded','content-length':String(body.length)},body},bindings);
+};
+const granted=await requestAccess(key);
+assert.equal(granted.status,303);
+assert.equal(granted.headers.get('location'),'/');
+assert.match(granted.headers.get('set-cookie'),/; Secure; HttpOnly; SameSite=Lax;/);
+assert.equal((await requestAccess('wrong')).status,403);
+assert.equal((await requestAccess('x'.repeat(130))).status,403);
+assert.equal((await requestAccess(key,{...env,AVALON_MAINTENANCE:''})).headers.get('set-cookie'),null);

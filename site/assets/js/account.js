@@ -21,13 +21,16 @@ window.AvalonAccounts = (() => {
     if(!config?.allowedHosts.includes(location.hostname))throw Error('host');
     const app=sdk.apps.find(a=>a.name==='avalon-player-account')||sdk.initializeApp(options.config,'avalon-player-account');
     // Each named app needs its own attestation before accessing Auth or Database.
-    if(!attested.has(app)){app.appCheck().activate(new sdk.appCheck.ReCaptchaEnterpriseProvider(config.siteKey),true);attested.add(app);}
+    const appCheck=app.appCheck();
+    if(!attested.has(app)){appCheck.activate(new sdk.appCheck.ReCaptchaEnterpriseProvider(config.siteKey),true);attested.add(app);}
+    // Warm the verification token before the user opens the Google popup.
+    appCheck.getToken().catch(()=>{});
     const auth=app.auth(),db=app.database();
     const provider=()=>{const p=new sdk.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p;};
     const ref=()=>db.ref('playerAccounts/'+auth.currentUser.uid);
     return {
       onUser:cb=>auth.onAuthStateChanged(u=>cb(u?{uid:u.uid,name:u.displayName||''}:null)),
-      login:()=>auth.signInWithPopup(provider()),
+      async login(){await appCheck.getToken();return auth.signInWithPopup(provider());},
       logout:()=>auth.signOut(),
       watch(cb,fail){const r=ref();r.on('value',s=>cb(model.parse(s.val()?.j)),fail);return()=>r.off();},
       async update(change){const result=await ref().transaction(value=>({j:JSON.stringify(model.apply(model.parse(value?.j),change))}));if(!result.committed)throw Error('not committed');return model.parse(result.snapshot.val()?.j);},
@@ -69,7 +72,14 @@ window.AvalonAccounts = (() => {
     if(user){if(status!=='ready')throw Error('unavailable');const uid=user.uid,value=await session.update(change);if(user?.uid!==uid)throw Error('changed');cloud=value;}
     else {device=model.apply(device,change);if(!persist())throw Error('storage');}
   }
-  const failure=error=>['auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(error?.code)?'':error?.code==='auth/popup-blocked'?words().popupBlocked:error?.code==='auth/requires-recent-login'?words().deleteRecent:words().error;
+  function failure(error){
+    const code=error?.code||'';
+    if(code.startsWith('appCheck/')||code==='auth/firebase-app-check-token-is-invalid')return words().verificationFailed;
+    if(code==='auth/popup-closed-by-user'||code==='auth/cancelled-popup-request')return '';
+    if(code==='auth/popup-blocked')return words().popupBlocked;
+    if(code==='auth/requires-recent-login')return words().deleteRecent;
+    return words().error;
+  }
   async function run(work){
     if(busy)return;busy=true;message='';paint();
     try{const announce=await work();message=status==='error'?words().cloudUnavailable:announce===false?'':typeof announce==='string'?announce:words().saved;}catch(error){message=failure(error);}
@@ -149,7 +159,7 @@ window.AvalonAccounts = (() => {
     const c=words();
     if(user)return '<section class="account-profile"><span class="account-avatar" aria-hidden="true">'+avatarHTML(cloud.avatar)+'</span><div><p class="account-user">'+esc(cloud.profile?.nickname||user.name||c.title)+'</p><p class="account-profile-provider">'+googleIcon+' Google</p></div>'+'</section>';
     const mark=document.documentElement.dataset.theme==='dark'?'light':'dark';
-    return '<section class="account-welcome"><div class="account-intro"><div class="account-wordmark"><img src="assets/brand-mark-'+mark+'.svg?v=110" width="36" height="36" data-brand-mark="assets/" alt=""/><span>AVALON</span></div><h3>'+esc(c.welcomeTitle)+'</h3><p>'+esc(c.welcomeBody)+'</p><ul class="account-benefits">'+['history','profile'].map(k=>'<li>'+icon(k)+'<span>'+esc(c[k])+'</span></li>').join('')+'</ul></div><div class="account-signin"><span class="account-signin-symbol" aria-hidden="true">'+icon('guest')+'</span><p class="account-signin-hint">'+esc(c.guestHint)+'</p><button type="button" class="btn account-google" data-account="login"'+(!session||busy?' disabled':'')+'>'+googleIcon+'<span>'+esc(session?.preview?c.previewLogin:c.login)+'</span></button><button type="button" class="btn account-guest" data-account="guest">'+esc(c.continueGuest)+icon('arrow')+'</button><p class="account-first-signin">'+esc(c.firstSignIn)+'</p><p class="account-private">'+icon('data')+esc(c.privateLabel)+'</p></div></section>';
+    return '<section class="account-welcome"><div class="account-intro"><div class="account-wordmark"><img src="assets/brand-mark-'+mark+'.svg?v=111" width="36" height="36" data-brand-mark="assets/" alt=""/><span>AVALON</span></div><h3>'+esc(c.welcomeTitle)+'</h3><p>'+esc(c.welcomeBody)+'</p><ul class="account-benefits">'+['history','profile'].map(k=>'<li>'+icon(k)+'<span>'+esc(c[k])+'</span></li>').join('')+'</ul></div><div class="account-signin"><span class="account-signin-symbol" aria-hidden="true">'+icon('guest')+'</span><p class="account-signin-hint">'+esc(c.guestHint)+'</p><button type="button" class="btn account-google" data-account="login"'+(!session||busy?' disabled':'')+'>'+googleIcon+'<span>'+esc(session?.preview?c.previewLogin:c.login)+'</span></button><button type="button" class="btn account-guest" data-account="guest">'+esc(c.continueGuest)+icon('arrow')+'</button><p class="account-first-signin">'+esc(c.firstSignIn)+'</p><p class="account-private">'+icon('data')+esc(c.privateLabel)+'</p></div></section>';
   }
   function avatarHTML(value){
     if(model.AVATARS.includes(value)){const file=value.replace('Good','-good').replace('Evil','-evil');return '<img src="assets/roles/'+file+'.webp" alt="" width="72" height="72" loading="lazy"/>';}

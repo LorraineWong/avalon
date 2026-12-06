@@ -22,8 +22,21 @@ export default {
     if(/^\/ops-/.test(url.pathname))return new Response('Not found',{status:404,headers:{'content-type':'text/plain; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex'}});
     // Per-language homepages are build outputs addressed only as /?lang=<id>, never by their own path.
     if(url.pathname==='/_home'||url.pathname.startsWith('/_home/'))return new Response('Not found',{status:404,headers:{'content-type':'text/plain; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex'}});
+    const maintenance=url.hostname==='playavalonnow.com'&&env.AVALON_MAINTENANCE==='1';
+    if(maintenance&&url.pathname==='/'&&request.method==='POST'){
+      const headers={'cache-control':'no-store','referrer-policy':'no-referrer'};
+      const key=env.AVALON_MAINTENANCE_KEY;
+      const length=Number(request.headers.get('content-length'));
+      if(!/^[a-f0-9]{64}$/.test(key||'')||!(length>0&&length<=128)
+        ||!request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')){
+        return new Response(null,{status:403,headers});
+      }
+      const body=new URLSearchParams(await request.text());
+      if(body.get('maintenance')!==key)return new Response(null,{status:403,headers});
+      return new Response(null,{status:303,headers:{...headers,location:'/',
+        'set-cookie':'avalon_maintenance='+key+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=1800'}});
+    }
     if((url.pathname==='/'||url.pathname==='/index.html')&&['GET','HEAD'].includes(request.method)){
-      const maintenance=url.hostname==='playavalonnow.com'&&env.AVALON_MAINTENANCE==='1';
       if(maintenance){
         const key=env.AVALON_MAINTENANCE_KEY;
         const cookies=(request.headers.get('cookie')||'').split(';').map(cookie=>cookie.trim());
