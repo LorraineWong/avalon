@@ -15,16 +15,17 @@
     <meta property="og:description" content="Разберитесь в правилах «Авалона»: выбор команды, голосование, миссии и покушение на Мерлина. Изучите роли и состав на 5–10 игроков, затем создайте бесплатную комнату без регистрации." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://playavalonnow.com/how-to-play/ru/" />
-    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=117" />
-    <link rel="stylesheet" href="../assets/css/landing.css?v=117" />
-    <link rel="stylesheet" href="../assets/css/site-shell.css?v=117" />
-    <link rel="stylesheet" href="../assets/css/theme.css?v=117" />
-    <script src="../assets/js/locales.js?v=117"></script>
-    <script src="../assets/js/project-copy.js?v=117"></script>
-    <script src="../assets/js/policy-copy.js?v=117"></script>
-    <script src="../assets/js/policy-pages.js?v=117"></script>
-    <script src="../assets/js/project.js?v=117"></script>
-    <script src="../assets/js/site-shell.js?v=117"></script>
+    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=118" />
+    <link rel="stylesheet" href="../assets/css/landing.css?v=118" />
+    <link rel="stylesheet" href="../assets/css/site-shell.css?v=118" />
+    <link rel="stylesheet" href="../assets/css/theme.css?v=118" />
+    <link rel="stylesheet" href="../assets/css/guide-page.css?v=118" />
+    <script src="../assets/js/locales.js?v=118"></script>
+    <script src="../assets/js/project-copy.js?v=118"></script>
+    <script src="../assets/js/policy-copy.js?v=118"></script>
+    <script src="../assets/js/policy-pages.js?v=118"></script>
+    <script src="../assets/js/project.js?v=118"></script>
+    <script src="../assets/js/site-shell.js?v=118"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,7 +39,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:image"
-      content="https://playavalonnow.com/assets/social-preview.png?v=117"
+      content="https://playavalonnow.com/assets/social-preview.png?v=118"
     />
     <link rel="alternate" hreflang="en" href="https://playavalonnow.com/how-to-play/en/" />
     <link rel="alternate" hreflang="zh-CN" href="https://playavalonnow.com/how-to-play/zh-cn/" />
@@ -69,18 +70,21 @@
         ><a class="button" href="../">Создать комнату</a>
       </div>
     </nav>
-    <main class="wrap">
+    <main class="wrap guide-page">
+      <header class="guide-intro">
       <h1
         style="font-size:32px;line-height:1.3;margin:8px 0 24px;color:var(--text);background:none"
       >
         Как играть в Авалон
       </h1>
       <!-- guide:quick-start -->
+      <!-- guide:facts -->
+      </header>
       <nav class="guide-jump" aria-label="Как играть">
-        <div class="guide-sections"><a href="#rules">Правила</a><a href="#players">Количество игроков</a><a href="#roles">Персонажи</a
-          ><!-- guide:setups-link --><a href="#faq">Часто задаваемые вопросы</a></div>
+        <!-- guide:navigation -->
         <a class="guide-play" href="../">Играть в Авалон</a>
       </nav>
+      <!-- guide:start -->
       <section id="rules">
         <div class="kicker">КАК ИГРАТЬ</div>
         <h2>Четыре части каждой игры</h2>
@@ -88,37 +92,7 @@
           Гуду нужно выполнить три успешных квеста, а затем он должен пережить Убийцу. Зло
           побеждает, если выполнить три проваленных квеста или пять отклоненных предложений подряд.
         </p>
-        <div class="grid">
-          <article class="card">
-            <strong>1 · Создать команду</strong>
-            <p>
-              Лидер выбирает необходимое количество игроков и может включать себя. Лидерство
-              меняется.
-            </p>
-          </article>
-          <article class="card">
-            <strong>2 · Голосуйте вместе</strong>
-            <p>
-              Чтобы одобрить это, команде нужно больше половины таблицы. Каждый голос раскрывается
-              вместе.
-            </p>
-          </article>
-          <article class="card">
-            <strong>3 · Взять квест</strong>
-            <p>
-              Добро может играть только в Успех. Зло может сыграть Фейл. Раскрывается только общее
-              количество карт неудач.
-            </p>
-          </article>
-          <article class="card">
-            <strong>4 · Определите победителя</strong>
-            <p>
-              После трех успехов Ассасин все еще может идентифицировать Мерлина и украсть игру для
-              Зла.
-            </p>
-          </article>
-
-        </div>
+        <!-- guide:rules -->
       </section>
       <section id="players">
         <div class="kicker">КОЛИЧЕСТВО ИГРОКОВ</div>
@@ -218,7 +192,7 @@
         <p class="setup-footnote"><!-- guide:player-note --></p>
         </div>
       </section>
-      <!-- guide:facts -->
+      <!-- guide:setups -->
       <section id="roles">
         <div class="kicker">ГИД ПО РОЛЯМ</div>
         <h2>Ваша роль</h2>
@@ -240,12 +214,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
                     <path d="m8.5 11 2.5 3 4.5-5" /></svg
                   >Добро</span
-                >
+                ></div>
                 <h3>Мерлин</h3>
                 <p>
                   Вы знаете игроков Зла, кроме Мордреда. Не выдавайте себя: если Убийца найдёт вас,
@@ -262,12 +236,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
                     <path d="m8.5 11 2.5 3 4.5-5" /></svg
                   >Добро</span
-                >
+                ></div>
                 <h3>Персиваль</h3>
                 <p>
                   Вы видите Мерлина и Моргану, но не знаете, кто из них кто. Защитите настоящего
@@ -284,18 +258,96 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
                     <path d="m8.5 11 2.5 3 4.5-5" /></svg
                   >Добро</span
-                >
+                ></div>
                 <h3>Верный слуга</h3>
                 <p>У вас нет особых знаний. Ищите предателей по обсуждениям и голосованиям.</p>
               </div>
             </article>
 
-          </div>
+          <article class="character-card good" id="role-lancelot-good">
+              <img
+                src="../assets/roles/lancelot-good.webp"
+                alt="Иллюстрация персонажа: Добрый Ланселот"
+                loading="lazy"
+                width="240"
+                height="320"
+              />
+              <div class="character-copy">
+                <div class="character-meta"><span class="character-alignment"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
+                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
+                  >Добро</span
+                >
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Добрый Ланселот</h3>
+                <p>
+                  Вы на стороне Добра. В базовом варианте Ланселотов вы и Злой Ланселот знаете друг
+                  друга.
+                </p>
+              </div>
+            </article><article class="character-card good" id="role-cleric">
+              <img
+                src="../assets/roles/cleric.webp"
+                alt="Иллюстрация персонажа: Священник"
+                loading="lazy"
+                width="240"
+                height="320"
+              />
+              <div class="character-copy">
+                <div class="character-meta"><span class="character-alignment"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
+                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
+                  >Добро</span
+                >
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Священник</h3>
+                <p>В начале игры вы узнаёте, на чьей стороне первый Лидер: Добра или Зла.</p>
+              </div>
+            </article><article class="character-card good" id="role-troublemaker">
+              <img
+                src="../assets/roles/troublemaker.webp"
+                alt="Иллюстрация персонажа: Смутьян"
+                loading="lazy"
+                width="240"
+                height="320"
+              />
+              <div class="character-copy">
+                <div class="character-meta"><span class="character-alignment"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
+                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
+                  >Добро</span
+                >
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Смутьян</h3>
+                <p>Вы на стороне Добра, но при проверке верности обязаны показать Зло.</p>
+              </div>
+            </article><article class="character-card good" id="role-untrustworthy">
+              <img
+                src="../assets/roles/untrustworthy.webp"
+                alt="Иллюстрация персонажа: Ненадежный слуга"
+                loading="lazy"
+                width="240"
+                height="320"
+              />
+              <div class="character-copy">
+                <div class="character-meta"><span class="character-alignment"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
+                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
+                  >Добро</span
+                >
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Ненадежный слуга</h3>
+                <p>
+                  Вы на стороне Добра и знаете Убийцу, но Мерлин видит вас как игрока Зла. После
+                  трёх успешных заданий Убийца сначала пытается завербовать вас.
+                </p>
+              </div>
+            </article></div>
         </section>
         <section class="guide-camp">
           <h3>
@@ -314,12 +366,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Зло</span
-                >
+                ></div>
                 <h3>Убийца</h3>
                 <p>
                   После трёх успешных заданий Добра выберите игрока для убийства. Если это Мерлин,
@@ -336,12 +388,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Зло</span
-                >
+                ></div>
                 <h3>Моргана</h3>
                 <p>Для Персиваля вы выглядите как Мерлин.</p>
               </div>
@@ -355,12 +407,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Зло</span
-                >
+                ></div>
                 <h3>Мордред</h3>
                 <p>Мерлин не видит, что вы на стороне Зла.</p>
               </div>
@@ -374,12 +426,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Зло</span
-                >
+                ></div>
                 <h3>Оберон</h3>
                 <p>Вы и остальные игроки Зла не знаете друг друга. Мерлин видит вас.</p>
               </div>
@@ -393,98 +445,18 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Зло</span
-                >
+                ></div>
                 <h3>Миньон Мордреда</h3>
                 <p>Вы знаете союзников Зла, кроме Оберона. Мешайте выполнению заданий.</p>
               </div>
             </article>
 
-          </div>
-        </section>
-        <section class="guide-optional"><h3><!-- guide:optional-title --></h3><div class="role-list"><article class="character-card good" id="role-lancelot-good">
-              <img
-                src="../assets/roles/lancelot-good.webp"
-                alt="Иллюстрация персонажа: Добрый Ланселот"
-                loading="lazy"
-                width="240"
-                height="320"
-              />
-              <div class="character-copy">
-                <span class="character-alignment"
-                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
-                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
-                  >Добро</span
-                >
-                <h3>Добрый Ланселот</h3>
-                <p>
-                  Вы на стороне Добра. В базовом варианте Ланселотов вы и Злой Ланселот знаете друг
-                  друга.
-                </p>
-              </div>
-            </article><article class="character-card good" id="role-cleric">
-              <img
-                src="../assets/roles/cleric.webp"
-                alt="Иллюстрация персонажа: Священник"
-                loading="lazy"
-                width="240"
-                height="320"
-              />
-              <div class="character-copy">
-                <span class="character-alignment"
-                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
-                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
-                  >Добро</span
-                >
-                <h3>Священник</h3>
-                <p>В начале игры вы узнаёте, на чьей стороне первый Лидер: Добра или Зла.</p>
-              </div>
-            </article><article class="character-card good" id="role-troublemaker">
-              <img
-                src="../assets/roles/troublemaker.webp"
-                alt="Иллюстрация персонажа: Смутьян"
-                loading="lazy"
-                width="240"
-                height="320"
-              />
-              <div class="character-copy">
-                <span class="character-alignment"
-                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
-                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
-                  >Добро</span
-                >
-                <h3>Смутьян</h3>
-                <p>Вы на стороне Добра, но при проверке верности обязаны показать Зло.</p>
-              </div>
-            </article><article class="character-card good" id="role-untrustworthy">
-              <img
-                src="../assets/roles/untrustworthy.webp"
-                alt="Иллюстрация персонажа: Ненадежный слуга"
-                loading="lazy"
-                width="240"
-                height="320"
-              />
-              <div class="character-copy">
-                <span class="character-alignment"
-                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
-                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
-                  >Добро</span
-                >
-                <h3>Ненадежный слуга</h3>
-                <p>
-                  Вы на стороне Добра и знаете Убийцу, но Мерлин видит вас как игрока Зла. После
-                  трёх успешных заданий Убийца сначала пытается завербовать вас.
-                </p>
-              </div>
-            </article><article class="character-card evil" id="role-lancelot-evil">
+          <article class="character-card evil" id="role-lancelot-evil">
               <img
                 src="../assets/roles/lancelot-evil.webp"
                 alt="Иллюстрация персонажа: Злой Ланселот"
@@ -493,13 +465,13 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Зло</span
                 >
-                <h3>Злой Ланселот</h3>
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Злой Ланселот</h3>
                 <p>
                   Вы на стороне Зла. В базовом варианте Ланселотов вы и Добрый Ланселот знаете друг
                   друга.
@@ -514,13 +486,13 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Зло</span
                 >
-                <h3>Сумасшедший</h3>
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Сумасшедший</h3>
                 <p>
                   Вы на стороне Зла и обязаны выбирать «Провал» в каждом задании, в котором
                   участвуете.
@@ -535,13 +507,13 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Зло</span
                 >
-                <h3>Громила</h3>
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Громила</h3>
                 <p>Вы на стороне Зла, но можете выбирать «Провал» только в первых трёх заданиях.</p>
               </div>
             </article><article class="character-card evil" id="role-revealer">
@@ -553,13 +525,13 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Зло</span
                 >
-                <h3>Разоблачитель</h3>
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Разоблачитель</h3>
                 <p>
                   Вы на стороне Зла и обязаны раскрыть свою роль после второго проваленного задания.
                 </p>
@@ -573,47 +545,24 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Зло</span
                 >
-                <h3>Трикстер</h3>
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Трикстер</h3>
                 <p>Вы на стороне Зла. При проверке верности можете показать любую сторону.</p>
               </div>
-            </article></div><!-- guide:modules --></section>
+            </article></div>
+        </section>
+        <!-- guide:modules -->
       </section>
-      <!-- guide:setups -->
       <!-- guide:tips -->
       <section id="faq" class="faq">
         <div class="kicker">Часто задаваемые вопросы</div>
         <h2>Общие вопросы</h2>
-        <!-- guide:faq-players -->
-        <!-- guide:faq-accounts -->
-        <details>
-          <summary>Должны ли мы быть в одном месте?</summary>
-          <p>
-            Нет. Разговаривайте за реальным столом или оставляйте голосовой или видеозвонок открытым
-            для удаленной игры.
-          </p>
-        </details>
-        <details>
-          <summary>Может ли другой игрок прочитать мою роль?</summary>
-          <p>
-            Роли и действия зашифрованы в браузере. Это защищает от обычных клиентов и случайной
-            проверки базы данных, но не от скомпрометированного хост-браузера или намеренно
-            модифицированного клиента.
-          </p>
-        </details>
-        <details>
-          <summary>Это официальный продукт?</summary>
-          <p>
-            Нет. Это бесплатный неофициальный фанатский проект, не имеющий никакого отношения,
-            спонсорства или одобрения со стороны дизайнеров, издателей или правообладателей
-            оригинальной игры.
-          </p>
-        </details>
+        <!-- guide:faq -->
       </section>
     </main>
     <footer>
@@ -626,11 +575,11 @@
         </div>
       </div>
     </footer>
-    <script src="../assets/js/country-codes.js?v=117"></script>
-    <script src="../config/region.js?v=117"></script>
-    <script src="../assets/js/region.js?v=117"></script>
-    <script src="../config/firebase.js?v=117"></script>
-    <script src="../assets/js/traffic.js?v=117"></script>
-    <script src="../assets/js/public-ui.js?v=117"></script>
+    <script src="../assets/js/country-codes.js?v=118"></script>
+    <script src="../config/region.js?v=118"></script>
+    <script src="../assets/js/region.js?v=118"></script>
+    <script src="../config/firebase.js?v=118"></script>
+    <script src="../assets/js/traffic.js?v=118"></script>
+    <script src="../assets/js/public-ui.js?v=118"></script>
   </body>
 </html>

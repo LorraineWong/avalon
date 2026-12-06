@@ -1096,22 +1096,26 @@ html.menu-open{overflow:hidden}
 /* ===== Footer =====
    Row 1: the header's brand lockup and a one-line pitch | page links.
    Row 2: rights notice in small print, separated by space rather than a second rule. */
-:root[data-theme] .av-footer{display:block;margin-top:48px;padding:32px 0 40px;border-top:1px solid var(--border);color:var(--ink-muted)}
-:root[data-theme] .av-footer-main{display:flex;align-items:flex-start;justify-content:space-between;gap:24px 48px}
-:root[data-theme] .av-footer-brand{display:grid;gap:12px;max-width:420px;min-width:0}
+:root[data-theme] .av-footer{display:block;margin-top:32px;padding:28px 0 32px;border-top:1px solid var(--border);color:var(--ink-muted)}
+:root[data-theme] .av-footer-main{display:grid;grid-template-columns:minmax(240px,.85fr) minmax(0,1.15fr);align-items:start;gap:24px 48px}
+:root[data-theme] .av-footer-brand{display:grid;justify-items:start;gap:10px;max-width:none;min-width:0}
 :root[data-theme] .av-footer .av-footer-mark{flex:none;width:max-content;min-height:0}
 :root[data-theme] .av-footer .av-footer-mark b{color:var(--ink)}
-:root[data-theme] .av-footer-brand p{margin:0;max-width:none;font:400 13px/1.6 var(--av-font);color:var(--ink-muted)}
-:root[data-theme] .av-footer nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 24px;max-width:560px;padding-top:4px}
-:root[data-theme] .av-footer nav a{min-height:32px;font:500 13px/1.5 var(--av-font);color:var(--ink-muted);text-decoration:none}
+:root[data-theme] .av-footer-brand p{margin:0;max-width:none;font:400 13px/1.7 var(--av-font);color:var(--ink-muted)}
+:root[data-theme] .av-footer .av-studio-attribution a{display:inline;min-height:0;color:var(--accent)}
+:root[data-theme] .av-footer nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:start;gap:0 24px;max-width:none;padding:0}
+:root[data-theme] .av-footer nav a{min-height:44px;font:500 13px/1.6 var(--av-font);color:var(--ink-muted);text-decoration:none;white-space:normal;overflow-wrap:anywhere}
 :root[data-theme] .av-footer nav a:hover{color:var(--accent)}
-:root[data-theme] .av-footer .av-credits{margin:28px 0 0;padding:0;max-width:none;border:0;font:400 12px/1.6 var(--av-font);color:var(--ink-dim,var(--ink-muted))}
-@media(max-width:720px){
-  :root[data-theme] .av-footer{margin-top:32px;padding:24px 0 32px}
-  :root[data-theme] .av-footer-main{flex-direction:column;gap:16px}
-  :root[data-theme] .av-footer nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:start;gap:0 16px;max-width:none;width:100%;padding:0}
-  :root[data-theme] .av-footer nav a{min-height:40px;min-width:0;white-space:normal;overflow-wrap:anywhere}
-  :root[data-theme] .av-footer .av-credits{margin-top:16px}
+:root[data-theme] .av-footer .av-credits{margin:16px 0 0;padding:16px 0 0;max-width:100%;border:0;border-top:1px solid var(--border);font:400 12px/1.8 var(--av-font);color:var(--ink-muted)}
+@media(max-width:760px){
+  :root[data-theme] .av-footer-main{grid-template-columns:1fr;gap:20px}
+  :root[data-theme] .av-footer nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+}
+@media(max-width:600px){
+  :root[data-theme] .av-footer{margin-top:24px;padding:24px 0}
+  :root[data-theme] .av-footer-brand{display:grid;gap:12px}
+  :root[data-theme] .av-footer nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+  :root[data-theme] .av-footer nav a{min-width:0;overflow-wrap:anywhere}
 }
 
 /* Text navigation never inherits the outlined-button treatment. */
@@ -1182,7 +1186,7 @@ html.menu-open{overflow:hidden}
 :root[data-theme] .game .table .seatp .b-pick-order{background:var(--pick-fill);color:var(--pick-text);border-color:var(--pick-outline);filter:none}
 @media(max-width:720px){:root[data-theme] .game .roundtable-card{padding:4px}}
 /* Generated Arthurian tabletop: the artwork is independent of player and quest data. */
-:root[data-theme] .game .table .disc{width:70%;height:auto;aspect-ratio:1;background:transparent url('../table/dark.webp?v=117') center/100% 100% no-repeat;border:0;box-shadow:none;gap:2cqw}
+:root[data-theme] .game .table .disc{width:70%;height:auto;aspect-ratio:1;background:transparent url('../table/dark.webp?v=118') center/100% 100% no-repeat;border:0;box-shadow:none;gap:2cqw}
 :root[data-theme] .game .disc .ph{color:#f3ead5}
 :root[data-theme] .game .disc .phs{color:#c9d2cc}
 :root[data-theme] .game .disc .table-kicker{color:#e4c890}
@@ -1195,7 +1199,7 @@ html.menu-open{overflow:hidden}
 :root[data-theme] .game .disc .rejs span{color:#d2d8cf}
 @media(max-width:500px){:root[data-theme] .game .disc .ql-short{font-size:10px;letter-spacing:0}}
 /* Light mode is a matching material variant, with its own legible interface colors. */
-:root[data-theme="light"] .game .table .disc{background-image:url('../table/light.webp?v=117')}
+:root[data-theme="light"] .game .table .disc{background-image:url('../table/light.webp?v=118')}
 :root[data-theme="light"] .game .disc .ph{color:#293542}
 :root[data-theme="light"] .game .disc .phs{color:#4b565d}
 :root[data-theme="light"] .game .disc .table-kicker{color:#71501e}

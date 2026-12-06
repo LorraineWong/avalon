@@ -1,0 +1,75 @@
+/* The guide keeps the shared site frame and a single, predictable text boundary. */
+:root[data-theme] main.wrap.guide-page{width:min(1208px,calc(100% - 32px));max-width:1208px!important;--content-body:15px}
+:root[data-theme] main.wrap.guide-page :is(p,.lead,.faq p,.guide-quick-start){max-width:none;font:400 15px/1.8 var(--av-font);color:var(--ink-muted)}
+:root[data-theme] main.wrap.guide-page>p.guide-quick-start{margin:0 0 20px}
+:root[data-theme] main.wrap.guide-page>section{padding:32px 0;border-top:1px solid var(--border)}
+:root[data-theme] main.wrap.guide-page>section>h2{margin:0 0 16px;font:600 24px/1.5 var(--av-font);text-wrap:pretty}
+:root[data-theme] main.wrap.guide-page .kicker{margin:0 0 8px;font:600 11px/1.5 var(--av-font);letter-spacing:.12em;color:var(--accent)}
+:root[data-theme] main.wrap.guide-page .facts{margin:0 0 24px;box-shadow:none}
+:root[data-theme] main.wrap.guide-page .facts div{padding:14px 16px}
+:root[data-theme] main.wrap.guide-page .facts b{font:500 14px/1.6 var(--av-font)}
+:root[data-theme] main.wrap.guide-page .guide-start{border:0}
+:root[data-theme] main.wrap.guide-page .guide-start ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:start;margin:0;padding:0;list-style:none}
+:root[data-theme] main.wrap.guide-page .guide-start li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;counter-increment:start;min-width:0;margin:0;font:400 14px/1.8 var(--av-font);color:var(--ink-muted)}
+:root[data-theme] main.wrap.guide-page .guide-start li::before{content:counter(start,decimal-leading-zero);font:600 12px/1.8 var(--av-font);color:var(--accent)}
+:root[data-theme] main.wrap.guide-page :is(.guide-rule-steps,#tips>.grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+:root[data-theme] main.wrap.guide-page :is(.guide-rule-steps,#tips>.grid)>.card{min-width:0;margin:0;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:none}
+:root[data-theme] main.wrap.guide-page .card strong{margin:0 0 8px;font:600 16px/1.5 var(--av-font);color:var(--ink)}
+:root[data-theme] main.wrap.guide-page .card p{margin:0}
+:root[data-theme] main.wrap.guide-page #tips>.grid>.card:last-child:nth-child(odd){grid-column:1/-1}
+:root[data-theme] main.wrap.guide-page .guide-player-summary p{font:400 15px/1.8 var(--av-font)}
+:root[data-theme] main.wrap.guide-page :is(.guide-optional,.guide-modules){margin-top:28px}
+:root[data-theme] main.wrap.guide-page .guide-camp>h3{margin-bottom:16px}
+
+/* FAQs are grouped by the moment a player needs them, not by data source. */
+:root[data-theme] main.wrap.guide-page .guide-faq-groups{margin-top:8px}
+:root[data-theme] main.wrap.guide-page .guide-faq-group{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;margin:0;padding:24px 0;border-top:1px solid var(--border)}
+:root[data-theme] main.wrap.guide-page .guide-faq-group>h3{margin:0;padding:12px 0;font:600 16px/1.6 var(--av-font);color:var(--ink)}
+:root[data-theme] main.wrap.guide-page .guide-faq-list{min-width:0}
+:root[data-theme] main.wrap.guide-page .guide-faq-list details{margin:0;padding:0;border:0;border-bottom:1px solid var(--border);border-radius:0;background:none;box-shadow:none;scroll-margin-top:var(--guide-nav-offset,100px)}
+:root[data-theme] main.wrap.guide-page .guide-faq-list details:last-child{border-bottom:0}
+:root[data-theme] main.wrap.guide-page .guide-faq-list summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;gap:16px;min-height:56px;box-sizing:border-box;padding:14px 0;list-style:none;font:500 15px/1.7 var(--av-font);color:var(--ink);cursor:pointer}
+:root[data-theme] main.wrap.guide-page .guide-faq-list summary::-webkit-details-marker{display:none}
+:root[data-theme] main.wrap.guide-page .guide-faq-list summary::after{content:'+';justify-self:center;font:400 20px/1 var(--av-font);color:var(--accent)}
+:root[data-theme] main.wrap.guide-page .guide-faq-list details[open]>summary::after{content:'−'}
+:root[data-theme] main.wrap.guide-page .guide-faq-list details[open]>summary{color:var(--accent)}
+:root[data-theme] main.wrap.guide-page .guide-faq-list details p{margin:0;padding:0 0 18px;max-width:none}
+:root[data-theme] main.wrap.guide-page .guide-faq-list summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media(max-width:760px){
+  :root[data-theme] main.wrap.guide-page>section{padding:28px 0}
+  :root[data-theme] main.wrap.guide-page>section>h2{font-size:20px}
+  :root[data-theme] main.wrap.guide-page .guide-start ol{grid-template-columns:1fr;gap:14px}
+  :root[data-theme] main.wrap.guide-page :is(.guide-rule-steps,#tips>.grid){grid-template-columns:1fr;gap:12px}
+  :root[data-theme] main.wrap.guide-page .guide-faq-group{grid-template-columns:1fr;gap:4px;padding:20px 0}
+  :root[data-theme] main.wrap.guide-page .guide-faq-group>h3{padding:0 0 6px}
+  :root[data-theme] main.wrap.guide-page .guide-faq-list summary{font-size:14px}
+  :root[data-theme] main.wrap.guide-page .guide-faq-list details p{padding-right:0;font-size:14px}
+}
+
+/* A single introduction leads into the reading navigation. */
+:root[data-theme] main.wrap.guide-page .guide-intro{margin:0 0 24px;padding:0}
+:root[data-theme] main.wrap.guide-page .guide-intro h1{margin:8px 0 16px!important}
+:root[data-theme] main.wrap.guide-page .guide-intro .guide-quick-start{margin:0 0 16px}
+:root[data-theme] main.wrap.guide-page .guide-intro .facts{gap:8px 20px;margin:0;padding:0}
+:root[data-theme] main.wrap.guide-page .guide-intro .facts div{gap:6px;padding:0}
+:root[data-theme] main.wrap.guide-page .guide-intro .facts .ic{display:inline-block;width:15px;height:15px;flex:none;color:var(--ink-muted)}
+:root[data-theme] main.wrap.guide-page .guide-intro .facts b{font:500 12px/1.5 var(--av-font)}
+:root[data-theme] main.wrap.guide-page .guide-start{margin:0;padding:32px 0;background:none;border:0;border-radius:0}
+:root[data-theme] main.wrap.guide-page .guide-start h2{margin:0 0 16px;font:600 24px/1.5 var(--av-font)}
+:root[data-theme] main.wrap.guide-page .guide-start ol{gap:24px}
+:root[data-theme] main.wrap.guide-page .guide-jump{box-shadow:none;margin-bottom:0}
+:root[data-theme] main.wrap.guide-page .role-level{display:inline-flex;align-items:center;gap:5px;margin:0;padding:0;border:0;background:none;color:var(--ink-muted);font:500 11px/1.5 var(--av-font)}
+:root[data-theme] main.wrap.guide-page .character-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:0 0 6px;padding:0;border:0;background:none}
+:root[data-theme] main.wrap.guide-page .character-meta .character-alignment{margin:0}
+:root[data-theme] main.wrap.guide-page .role-level::before{content:"";width:5px;height:5px;border:1px solid var(--accent);transform:rotate(45deg);box-sizing:border-box}
+@media(max-width:760px){
+ :root[data-theme] main.wrap.guide-page .guide-intro .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+ :root[data-theme] main.wrap.guide-page .guide-start{padding:28px 0;margin:0}
+ :root[data-theme] main.wrap.guide-page .guide-start ol{gap:14px}
+}
+:root[data-theme] main.wrap.guide-page .guide-intro{text-align:left}
+:root[data-theme] main.wrap.guide-page .guide-intro h1{font:700 var(--content-title,40px)/1.3 var(--content-title-font,var(--av-heading))!important;text-align:left;color:var(--ink)}
+:root[data-theme] main.wrap.guide-page .guide-intro :is(h2,p,li){text-align:left}
+:root[data-theme] main.wrap.guide-page .guide-intro .guide-quick-start{margin-left:0;margin-right:0}
+:root[data-theme] main.wrap.guide-page>section{border-top:0}
+@media(max-width:760px){:root[data-theme] main.wrap.guide-page .guide-start h2{font-size:20px}}

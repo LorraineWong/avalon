@@ -46,14 +46,21 @@ export function writeContentPages(root,out){
         const guide=context.window.AvalonGuide, extra=registry.packs[id].extra;
         html=html.replace('<!-- guide:quick-start -->','<p class="lead guide-quick-start">'+escape(extra.quickStart)+'</p>');
         html=html.replace('<!-- guide:optional-title -->','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/></svg>'+escape(extra.optionalGuide));
+        html=html.replaceAll('<!-- guide:advanced-label -->',escape(copy.advancedLabel));
         html=html.replace('<!-- guide:roles-intro -->',escape(extra.guideRoleIntro));
         html=html.replace('<!-- guide:modules -->',guide.modules(id));
         html=html.replace('<!-- guide:players -->',guide.players(id));
         html=html.replace('<!-- guide:player-note -->',guide.copy(id).hint);
-        const faq=copy.faqPlayers;if(!faq?.question?.trim()||!faq?.answer?.trim())throw Error('Missing player-count FAQ: '+id);
-        html=html.replace('<!-- guide:faq-players -->','<details id="faq-players"><summary>'+escape(faq.question)+'</summary><p>'+escape(faq.answer)+'</p></details>');
-        const accountFaq=copy.faqAccounts;if(!Array.isArray(accountFaq)||accountFaq.length<5||accountFaq.some(x=>!x?.question?.trim()||!x?.answer?.trim()))throw Error('Missing account FAQ: '+id);
-        html=html.replace('<!-- guide:faq-accounts -->',accountFaq.map((x,i)=>'<details'+(i?'':' id="faq-account"')+'><summary>'+escape(x.question)+'</summary><p>'+escape(x.answer)+'</p></details>').join('\n        '));
+        const faq=copy.faqPlayers,groups=copy.faqGroups;
+        if(!faq?.question?.trim()||!faq?.answer?.trim()||groups?.length!==3||groups.some(g=>!g.title?.trim()||!g.questions?.length||g.questions.some(q=>!q.question?.trim()||!q.answer?.trim())))throw Error('Missing grouped guide FAQ: '+id);
+        html=html.replace('<!-- guide:faq -->','<div class="guide-faq-groups">'+groups.map((group,i)=>{
+          const questions=i===0?[{...faq,id:'faq-players'},...group.questions]:group.questions;
+          return '<section class="guide-faq-group" aria-labelledby="faq-group-'+i+'"><h3 id="faq-group-'+i+'">'+escape(group.title)+'</h3><div class="guide-faq-list">'+questions.map((q,j)=>'<details'+(q.id?' id="'+q.id+'"':i===2&&j===0?' id="faq-account"':'')+'><summary>'+escape(q.question)+'</summary><p>'+escape(q.answer)+'</p></details>').join('')+'</div></section>';
+        }).join('')+'</div>');
+        if(copy.rulesSteps?.length!==4||copy.startSteps?.length!==3||copy.navigation?.length!==6)throw Error('Missing guide flow: '+id);
+        html=html.replace('<!-- guide:rules -->','<div class="grid guide-rule-steps">'+copy.rulesSteps.map(step=>'<article class="card"><strong>'+escape(step.title)+'</strong><p>'+escape(step.text)+'</p></article>').join('')+'</div>');
+        html=html.replace('<!-- guide:start -->','<section id="getting-started" class="guide-start"><h2>'+escape(copy.startTitle)+'</h2><ol>'+copy.startSteps.map(step=>'<li>'+escape(step)+'</li>').join('')+'</ol></section>');
+        html=html.replace('<!-- guide:navigation -->','<div class="guide-sections">'+['getting-started','rules','players','setups','roles','faq'].map((target,i)=>'<a href="#'+target+'">'+escape(copy.navigation[i])+'</a>').join('')+'</div>');
         // First-game tips render as cards, like the four rule steps above them.
         {
           const base=context.__base, rules=context.__rules, words=Object.assign({},base.I18N.en,base.I18N[id]||{},registry.packs[id]?.messages||{}), roles=Object.assign({},base.ROLE_TXT.en,base.ROLE_TXT[id]||{},registry.packs[id]?.roles||{});

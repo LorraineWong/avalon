@@ -33,9 +33,12 @@ try{
    assert.deepEqual([...facts[0].matchAll(/<b>([\s\S]*?)<\/b>/g)].map(m=>m[1].replaceAll('&amp;','&')),[words.feat1,words.feat2,words.feat3,pack.extra.homeAccess],route+' fact strip matches the homepage hero');
   }
   if(page==='privacy-policy'||page==='terms'){
-   const toc=elements(html,'details').filter(node=>node.class==='policy-toc');
-   assert.equal(toc.length,1,'one native, script-independent contents disclosure');
-   assert.equal(toc[0].open,undefined,'contents start collapsed without scripts');
+   const toc=elements(html,'aside').filter(node=>node.class==='policy-toc');
+   assert.equal(toc.length,1,'one persistent contents navigation');
+   assert.doesNotMatch(html,/<details class="policy-toc"/,'contents navigation has no collapse control');
+   const mobile=elements(html,'button').find(node=>node.class==='policy-mobile-nav');
+   assert.equal(mobile?.['aria-haspopup'],'dialog','mobile contents opens a section sheet');
+   assert.equal(mobile?.['aria-expanded'],'false','mobile contents starts closed');
    const headings=elements(html,'h2').filter(node=>node.id!=='privacy-glance');
    const targets=anchors.filter(node=>/^#section-\d+$/.test(node.href));
    assert.equal(targets.length,headings.length,'every policy section is reachable');
@@ -49,6 +52,8 @@ try{
    if(page==='privacy-policy'){
     assert.ok(html.indexOf('class="policy-glance"')<html.indexOf('class="policy-section"'),'summary precedes the full policy');
     assert.ok(!targets.some(node=>node.href==='#privacy-glance'),'summary is not duplicated in the contents');
+    assert.equal((main.match(/id="account-privacy"/g)||[]).length,1,'account disclosures keep one anchor');
+    assert.doesNotMatch(main,/<section id="account-privacy"/,'account wrapper cannot nest later reading sections');
    }
   }
   if(page!=='how-to-play'){

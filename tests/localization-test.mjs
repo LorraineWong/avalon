@@ -37,7 +37,8 @@ for(const language of registry.languages){
  assert.equal((guide.match(/class="character-card /g)||[]).length,17,id+' guide roles');
  for(const other of registry.languages)assert.ok(links.some(link=>link.hreflang===other.tag&&link.href==='https://playavalonnow.com/how-to-play/'+other.route+'/'),id+' alternate '+other.id);
  assert.ok(guide.includes('assets/js/locales.js?v='+shellVersion),id+' locale script matches cache version');
- assert.ok(registry.credits[id]?.text.includes('Claude Code')&&registry.credits[id].text.includes('Codex')&&registry.credits[id].text.includes('GPT'),id+' creation credits');
+ assert.ok(registry.credits[id]?.text.trim(),id+' localized artwork credits');
+ assert.doesNotMatch(registry.credits[id].text,/Claude Code|Codex|GPT/,id+' creation credits omit tool names');
  assert.ok(read('sitemap.xml').includes('/'+route+'/</loc>'),id+' sitemap');
 }
 assert.ok(read('service-worker.js').includes('./assets/js/locales.js?v='+shellVersion),'offline locale data');
