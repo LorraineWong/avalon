@@ -36,14 +36,14 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="zh_CN" />
     <meta property="og:url" content="https://playavalonnow.com/" />
-    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=113" />
+    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=114" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Avalon Online Free – Play The Resistance: Avalon with Friends" />
     <meta name="twitter:description" content="Free online Avalon for 5–10 players. Open a room, friends scan a QR code and join on their phones. No signup, no download, no ads. Play at the table or on a call." />
     <meta
       name="twitter:image"
-      content="https://playavalonnow.com/assets/social-preview.png?v=113"
+      content="https://playavalonnow.com/assets/social-preview.png?v=114"
     />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png" />
@@ -58,12 +58,12 @@
     />
     <link rel="preload" as="image" href="assets/roles/merlin.webp" />
     <link rel="preload" as="image" href="assets/roles/morgana.webp" />
-    <link rel="stylesheet" href="assets/css/style.css?v=113" />
+    <link rel="stylesheet" href="assets/css/style.css?v=114" />
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"VideoGame","name":"Play Avalon Now","alternateName":["Avalon Online","阿瓦隆在线版"],"url":"https://playavalonnow.com/","description":"A free, unofficial browser adaptation for 5–10 players with encrypted hidden roles and no account required.","applicationCategory":"Game","gamePlatform":"Web browser","operatingSystem":"Any modern web browser","playMode":"https://schema.org/MultiPlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":5,"maxValue":10},"inLanguage":["en","zh-CN","zh-TW","ru","es","pt","vi","ja","ko"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Private rooms joined by link, room code or QR code","Hidden roles dealt to each phone","Practice game to learn the rules in two minutes","Optional Google sign-in to keep game history and a profile","Rejoin a seat from another device","Nine languages"],"image":"https://playavalonnow.com/assets/social-preview.png?v=113"}
+      {"@context":"https://schema.org","@type":"VideoGame","name":"Play Avalon Now","alternateName":["Avalon Online","阿瓦隆在线版"],"url":"https://playavalonnow.com/","description":"A free, unofficial browser adaptation for 5–10 players with encrypted hidden roles and no account required.","applicationCategory":"Game","gamePlatform":"Web browser","operatingSystem":"Any modern web browser","playMode":"https://schema.org/MultiPlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":5,"maxValue":10},"inLanguage":["en","zh-CN","zh-TW","ru","es","pt","vi","ja","ko"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Private rooms joined by link, room code or QR code","Hidden roles dealt to each phone","Practice game to learn the rules in two minutes","Optional Google sign-in to keep game history and a profile","Rejoin a seat from another device","Nine languages"],"image":"https://playavalonnow.com/assets/social-preview.png?v=114"}
     </script>
-    <link rel="stylesheet" href="assets/css/site-shell.css?v=113" />
-    <link rel="stylesheet" href="assets/css/theme.css?v=113" />
+    <link rel="stylesheet" href="assets/css/site-shell.css?v=114" />
+    <link rel="stylesheet" href="assets/css/theme.css?v=114" />
     <!-- <meta name="google-site-verification" content="PASTE_CODE_HERE"> -->
     <!-- <meta name="msvalidate.01" content="PASTE_CODE_HERE"> -->
     <meta property="og:site_name" content="Play Avalon Now" />
@@ -126,7 +126,7 @@
         <div class="startup-art" aria-hidden="true">
           <img class="startup-role startup-merlin" src="assets/roles/merlin.webp" alt="Merlin character illustration" width="180" height="240" fetchpriority="high" />
           <img class="startup-role startup-morgana" src="assets/roles/morgana.webp" alt="Morgana character illustration" width="180" height="240" fetchpriority="high" />
-          <span class="startup-crest"><img id="startup-logo" src="assets/brand-mark-dark.svg?v=113" data-brand-mark="assets/" alt="Play Avalon Now logo" width="80" height="80" /></span>
+          <span class="startup-crest"><img id="startup-logo" src="assets/brand-mark-dark.svg?v=114" data-brand-mark="assets/" alt="Play Avalon Now logo" width="80" height="80" /></span>
         </div>
         <p id="startup-title">AVALON <span>ONLINE</span></p>
         <p id="startup-status" role="status">Loading game…</p>
@@ -180,10 +180,10 @@
         let theme; try { theme=JSON.parse(localStorage.getItem('lwav.theme')||'null'); } catch {}
         theme=['light','dark'].includes(theme)?theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
         document.documentElement.dataset.theme=theme;
-        document.getElementById('startup-logo').src='assets/brand-mark-'+(theme==='dark'?'light':'dark')+'.svg?v=113';
+        document.getElementById('startup-logo').src='assets/brand-mark-'+(theme==='dark'?'light':'dark')+'.svg?v=114';
       })();
     </script>
-    <script src="assets/js/locales.js?v=113"></script>
+    <script src="assets/js/locales.js?v=114"></script>
     <script>
       (() => {
         let saved; try { saved=JSON.parse(localStorage.getItem('lwav.lang')||'null'); } catch {}
@@ -194,8 +194,8 @@
         document.getElementById('startup-status').textContent=registry?.packs[language?.id]?.extra.loadingGame||'Loading game…';
       })();
     </script>
-    <script src="assets/js/policy-copy.js?v=113"></script>
-    <script src="assets/js/site-shell.js?v=113"></script>
+    <script src="assets/js/policy-copy.js?v=114"></script>
+    <script src="assets/js/site-shell.js?v=114"></script>
     <div id="ov"></div>
     <div id="rulesModal"></div>
     <div id="infoModal"></div>
@@ -203,20 +203,20 @@
     <div id="confirmModal"></div>
     <div id="nameModal"></div>
     <div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div>
-    <script src="assets/js/game-base.js?v=113"></script>
-    <script src="assets/js/guide.js?v=113"></script>
-    <script src="assets/js/country-codes.js?v=113"></script>
-    <script src="config/region.js?v=113"></script>
-    <script src="assets/js/region.js?v=113"></script>
-    <script src="config/firebase.js?v=113"></script>
-    <script src="assets/js/traffic.js?v=113"></script>
-    <script src="assets/js/feedback-copy.js?v=113"></script>
-    <script src="assets/js/feedback.js?v=113"></script>
-    <script src="assets/js/monitor.js?v=113"></script>
-    <link rel="stylesheet" href="assets/css/account.css?v=113" />
-    <script src="assets/js/account-copy.js?v=113"></script>
-    <script src="assets/js/account-model.js?v=113"></script>
-    <script src="assets/js/account.js?v=113"></script>
-    <script src="assets/js/app.js?v=113"></script>
+    <script src="assets/js/game-base.js?v=114"></script>
+    <script src="assets/js/guide.js?v=114"></script>
+    <script src="assets/js/country-codes.js?v=114"></script>
+    <script src="config/region.js?v=114"></script>
+    <script src="assets/js/region.js?v=114"></script>
+    <script src="config/firebase.js?v=114"></script>
+    <script src="assets/js/traffic.js?v=114"></script>
+    <script src="assets/js/feedback-copy.js?v=114"></script>
+    <script src="assets/js/feedback.js?v=114"></script>
+    <script src="assets/js/monitor.js?v=114"></script>
+    <link rel="stylesheet" href="assets/css/account.css?v=114" />
+    <script src="assets/js/account-copy.js?v=114"></script>
+    <script src="assets/js/account-model.js?v=114"></script>
+    <script src="assets/js/account.js?v=114"></script>
+    <script src="assets/js/app.js?v=114"></script>
   </body>
 </html>

@@ -11,11 +11,11 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/css/style.css" />
-    <link rel="stylesheet" href="assets/css/site-shell.css?v=113" />
-    <link rel="stylesheet" href="assets/css/theme.css?v=113" />
-    <script src="assets/js/locales.js?v=113"></script>
-    <script src="assets/js/policy-copy.js?v=113"></script>
-    <script src="assets/js/site-shell.js?v=113"></script>
+    <link rel="stylesheet" href="assets/css/site-shell.css?v=114" />
+    <link rel="stylesheet" href="assets/css/theme.css?v=114" />
+    <script src="assets/js/locales.js?v=114"></script>
+    <script src="assets/js/policy-copy.js?v=114"></script>
+    <script src="assets/js/site-shell.js?v=114"></script>
     <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg" />
   </head>
   <body>
@@ -69,20 +69,20 @@
       })();
     </script>
     <script src="vendor/qrcode.min.js"></script>
-    <script src="assets/js/game-base.js?v=113"></script>
-    <script src="assets/js/guide.js?v=113"></script>
-    <script src="assets/js/feedback-copy.js?v=113"></script>
-    <script src="assets/js/feedback.js?v=113"></script>
+    <script src="assets/js/game-base.js?v=114"></script>
+    <script src="assets/js/guide.js?v=114"></script>
+    <script src="assets/js/feedback-copy.js?v=114"></script>
+    <script src="assets/js/feedback.js?v=114"></script>
     <script>
       /* Feedback is kept in memory here: window.__previewFeedback lists what Send would store. */
       window.__previewFeedback=[];
       window.AvalonFeedbackTransport={uid:'me',key:()=>'preview'+String(window.__previewFeedback.length).padStart(13,'0'),
         send:(id,record,image)=>new Promise(resolve=>setTimeout(()=>{window.__previewFeedback.push({id,...record,imageLength:image?image.length:0});resolve();},300))};
     </script>
-    <link rel="stylesheet" href="assets/css/account.css?v=113" />
-    <script src="assets/js/account-copy.js?v=113"></script>
-    <script src="assets/js/country-codes.js?v=113"></script>
-    <script src="assets/js/account-model.js?v=113"></script>
+    <link rel="stylesheet" href="assets/css/account.css?v=114" />
+    <script src="assets/js/account-copy.js?v=114"></script>
+    <script src="assets/js/country-codes.js?v=114"></script>
+    <script src="assets/js/account-model.js?v=114"></script>
     <script>
       /* Account previews use memory only and never create a real Google/Firebase session. */
       (()=>{
@@ -132,8 +132,8 @@
         };
       })();
     </script>
-    <script src="assets/js/account.js?v=113"></script>
-    <script src="assets/js/app.js?v=113" defer></script>
+    <script src="assets/js/account.js?v=114"></script>
+    <script src="assets/js/app.js?v=114" defer></script>
     <script>
       document.addEventListener('DOMContentLoaded',async function(){
         const q=new URL(window.__uiPreviewURL).searchParams, state=q.get('state')||'propose', n=Math.max(1,Math.min(10,+q.get('n')||5));
