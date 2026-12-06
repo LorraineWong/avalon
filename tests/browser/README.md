@@ -91,3 +91,7 @@ ownership and cleanup.
 
   Use `dev/ui-preview.html?state=home&lang=en&view=account` to inspect the
   sign-in page; `&account=records` supplies four clearly simulated records.
+
+- `roundtable.cjs`: both tabletop illustrations, nine languages, 320px and desktop,
+  five and ten seats, keyboard nomination, selected names and badges, incomplete
+  proposals and vote, Quest, assassination and result states in the offline room preview.

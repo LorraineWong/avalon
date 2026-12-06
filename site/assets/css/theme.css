@@ -1169,3 +1169,69 @@ html.menu-open{overflow:hidden}
   :root[data-theme] .room-notice-actions{grid-column:1/-1}
   :root[data-theme] .room-notice-actions .btn{flex:1;justify-content:center}
 }
+
+/* Illustrated roundtable shared by live rooms, spectators and Practice. */
+:root[data-theme] .game .roundtable-card{padding:10px;overflow:hidden}
+:root[data-theme] .game .tablewrap{max-width:700px}
+:root[data-theme] .game .table .seatp .pav{border:2px solid var(--surface);box-shadow:0 0 0 1px var(--border-strong),0 5px 12px color-mix(in srgb,var(--ink) 12%,transparent)}
+:root[data-theme] .game .table .seatp.pick:hover .pav{box-shadow:0 0 0 2px var(--accent),0 5px 18px color-mix(in srgb,var(--accent) 18%,transparent)}
+:root[data-theme] .game .table .seatp.team:not(.picked) .pav{box-shadow:0 0 0 2px var(--good-ink),0 0 0 5px color-mix(in srgb,var(--good-ink) 12%,transparent)}
+:root[data-theme] .game .table .seatp .pn{border-radius:8px;border-color:var(--border);background:var(--surface);color:var(--ink)}
+:root[data-theme] .game .table .seatp.me:not(.picked) .pn{background:var(--accent-wash);border-color:var(--accent-border)}
+:root[data-theme] .game .table .seatp .b-crown{background:var(--accent-wash);color:var(--accent);border-color:var(--accent-border)}
+:root[data-theme] .game .table .seatp .b-pick-order{background:var(--pick-fill);color:var(--pick-text);border-color:var(--pick-outline);filter:none}
+@media(max-width:720px){:root[data-theme] .game .roundtable-card{padding:4px}}
+/* Generated Arthurian tabletop: the artwork is independent of player and quest data. */
+:root[data-theme] .game .table .disc{width:70%;height:auto;aspect-ratio:1;background:transparent url('../table/dark.webp?v=112') center/100% 100% no-repeat;border:0;box-shadow:none;gap:2cqw}
+:root[data-theme] .game .disc .ph{color:#f3ead5}
+:root[data-theme] .game .disc .phs{color:#c9d2cc}
+:root[data-theme] .game .disc .table-kicker{color:#e4c890}
+:root[data-theme] .game .disc .score-good{color:#b1d9e8}
+:root[data-theme] .game .disc .score-evil{color:#edb3a5}
+:root[data-theme] .game .disc .scoreline i{color:#d1c8b6}
+:root[data-theme] .game .disc .qt:not(.S):not(.F){background:#253b41;border-color:#9d8a61;color:#f0e9d8;box-shadow:inset 0 1px 0 #506063,0 3px 6px #10262b}
+:root[data-theme] .game .disc .qt.cur{outline-color:#d2b377}
+:root[data-theme] .game .disc .qt small{color:#d2d8cf}
+:root[data-theme] .game .disc .rejs span{color:#d2d8cf}
+@media(max-width:500px){:root[data-theme] .game .disc .ql-short{font-size:10px;letter-spacing:0}}
+/* Light mode is a matching material variant, with its own legible interface colors. */
+:root[data-theme="light"] .game .table .disc{background-image:url('../table/light.webp?v=112')}
+:root[data-theme="light"] .game .disc .ph{color:#293542}
+:root[data-theme="light"] .game .disc .phs{color:#4b565d}
+:root[data-theme="light"] .game .disc .table-kicker{color:#71501e}
+:root[data-theme="light"] .game .disc .score-good{color:#235e78}
+:root[data-theme="light"] .game .disc .score-evil{color:#963e36}
+:root[data-theme="light"] .game .disc .scoreline i{color:#696151}
+:root[data-theme="light"] .game .disc .qt:not(.S):not(.F){background:#fffaf0;border-color:#9b845b;color:#293542;box-shadow:inset 0 1px 0 #fff,0 2px 4px #c5bda9}
+:root[data-theme="light"] .game .disc .qt.cur{outline-color:#78551d}
+:root[data-theme="light"] .game .disc .qt small,:root[data-theme="light"] .game .disc .rejs span{color:#4b565d}
+
+/* Explicit state colors prevent old game styling from leaking into the concept. */
+:root[data-theme="light"] .game{--pick-fill:#f4dfa6;--pick-text:#352408;--pick-wash:#fff4d5;--pick-name:#352408;--pick-outline:#98722e;--table-track:#887044;--table-stop:#963e36}
+:root[data-theme="dark"] .game{--pick-fill:#edcc86;--pick-text:#241b0b;--pick-wash:#3e3829;--pick-name:#f4e9cc;--pick-outline:#e7c77f;--table-track:#d2b77c;--table-stop:#f3ae9d}
+:root[data-theme] .game .table .seatp.picked .pn{background:var(--pick-wash);color:var(--pick-name);border-color:var(--pick-outline);box-shadow:0 2px 5px color-mix(in srgb,var(--ink) 8%,transparent)}
+:root[data-theme] .game .table .seatp.picked .pav{outline:0;box-shadow:0 0 0 3px var(--pick-outline),0 0 0 6px color-mix(in srgb,var(--pick-outline) 14%,transparent)}
+:root[data-theme] .game .selected-order{background:var(--pick-fill);color:var(--pick-text);border-color:var(--pick-outline)}
+:root[data-theme] .game .selected-team-review{background:var(--surface-inset);border-color:var(--border);border-left:3px solid var(--pick-outline)}
+:root[data-theme] .game .selected-team-head b{color:var(--ink)}
+:root[data-theme] .game .selected-person{background:var(--surface);color:var(--ink);border-color:var(--border-strong)}
+:root[data-theme] .game .selected-person:hover,:root[data-theme] .game .selected-person:focus-visible{background:var(--pick-wash);color:var(--pick-name);border-color:var(--pick-outline)}
+:root[data-theme] .game .selected-person em{color:var(--ink-muted)}
+:root[data-theme] .game .seatp .b-wait{background:var(--surface-raised);color:var(--ink-muted);border-color:var(--surface);animation:none;opacity:1;filter:none}
+:root[data-theme] .game .seatp .b-act{background:var(--success-wash);color:var(--success);border-color:var(--surface);filter:none}
+:root[data-theme] .game .seatp .b-vote.y{background:var(--good-wash);color:var(--good-ink);border:1px solid var(--good-ink)}
+:root[data-theme] .game .seatp .b-vote.n{background:var(--evil-wash);color:var(--evil-ink);border:1px solid var(--evil-ink)}
+:root[data-theme] .game .disc .qt.S{background:var(--good-wash);color:var(--good-ink);border-color:var(--good-ink);box-shadow:none}
+:root[data-theme] .game .disc .qt.F{background:var(--evil-wash);color:var(--evil-ink);border-color:var(--evil-ink);box-shadow:none}
+:root[data-theme] .game .disc .rejs i{border-color:var(--table-track);opacity:1}
+:root[data-theme] .game .disc .rejs i.x{background:var(--table-track);border-color:var(--table-track)}
+:root[data-theme] .game .disc .rejs i.last{border-color:var(--table-stop)}
+/* Keep success/failure blue/red, while using the surrounding theme's surface depth. */
+:root[data-theme] .game{--quest-blue-bg:var(--good-wash);--quest-blue-ink:var(--good-ink);--quest-red-bg:var(--evil-wash);--quest-red-ink:var(--evil-ink)}
+:root[data-theme] .game .selected-team-review{box-shadow:none}
+:root[data-theme] .game .act .btn[data-vote="1"]:not(:disabled){background:var(--good-wash);color:var(--good-ink);border-color:var(--good-ink)}
+:root[data-theme] .game .act .btn[data-vote="0"]:not(:disabled){background:var(--evil-wash);color:var(--evil-ink);border-color:var(--evil-ink)}
+:root[data-theme] .game .act .btn[data-vote][aria-pressed="true"]{border-width:2px;box-shadow:inset 0 0 0 1px currentColor}
+:root[data-theme] .game .act .btn[data-vote]:hover:not(:disabled){box-shadow:0 0 0 2px currentColor}
+:root[data-theme] .game .btn.quest-choice.success:not(:disabled),:root[data-theme] .game .quest-confirm.success{border-color:var(--good-ink)}
+:root[data-theme] .game .btn.quest-choice.fail:not(:disabled),:root[data-theme] .game .quest-confirm.fail{border-color:var(--evil-ink)}

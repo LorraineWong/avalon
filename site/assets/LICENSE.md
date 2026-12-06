@@ -19,3 +19,5 @@ round-table/sword mark. Its editable layout is `dev/social-preview.html`.
 The light/dark marks and favicon/Apple/PWA raster exports derive from that
 existing mark; no new character artwork or replacement logo was introduced.
 These derivative image assets retain the same image exclusion.
+
+The light and dark tabletop illustrations in `table/` were generated with GPT for this project and follow the same image exclusion.
