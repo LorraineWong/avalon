@@ -130,7 +130,8 @@
  .account-empty{padding:20px 0}
  .account-avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
  .account-entry span{display:none}
- .account-entry{width:40px;padding:8px;justify-content:center}
+ :root[data-theme] .account-entry{box-sizing:border-box;flex:none;width:40px;height:40px;min-height:40px;padding:0;justify-content:center;border-radius:8px}
+ .account-entry img{display:block;flex:none}
 }
 
 /* Account entry stays secondary to the room action. */
