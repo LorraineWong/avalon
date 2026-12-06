@@ -9,6 +9,10 @@ const out=mkdtempSync(path.join(os.tmpdir(),'avalon-site-routes-'));
 const policies={window:{}};
 vm.createContext(policies);
 for(const name of ['policy-copy','policy-pages'])vm.runInContext(readFileSync(new URL('../site/language/'+name+'.js',import.meta.url),'utf8'),policies);
+const homeText={window:{}};
+vm.createContext(homeText);
+vm.runInContext(readFileSync(new URL('../site/language/game-base.js',import.meta.url),'utf8')+';window.I18N=I18N;',homeText);
+vm.runInContext(readFileSync(new URL('../site/language/locales.js',import.meta.url),'utf8'),homeText);
 const paragraphs=html=>[...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(match=>match[1]).filter(text=>text!=='Play Avalon Now').sort();
 try{
  prepareSite(out);
@@ -22,6 +26,12 @@ try{
   assert.equal((html.match(/id="privacy-additions"/g)||[]).length,page==='privacy-policy'?1:0,'no duplicate privacy content');
   assert.equal((html.match(/id="project-credits"/g)||[]).length,page==='about'?1:0,'credits live only on About');
   const anchors=elements(html,'a');
+  if(page==='how-to-play'){
+   const id=lang==='zh-cn'?'zh':lang==='zh-tw'?'zh-TW':lang,{I18N,AvalonLocales:locales}=homeText.window,pack=locales.packs[id]||{},words=Object.assign({},I18N.en,I18N[id]||{},pack.messages||{});
+   const facts=html.match(/<div class="facts">([\s\S]*?)<\/div><\/div>/);
+   assert.ok(facts&&!html.includes('guide:facts'),route+' fact strip is built');
+   assert.deepEqual([...facts[0].matchAll(/<b>([\s\S]*?)<\/b>/g)].map(m=>m[1].replaceAll('&amp;','&')),[words.feat1,words.feat2,words.feat3,pack.extra.homeAccess],route+' fact strip matches the homepage hero');
+  }
   if(page==='privacy-policy'||page==='terms'){
    const toc=elements(html,'details').filter(node=>node.class==='policy-toc');
    assert.equal(toc.length,1,'one native, script-independent contents disclosure');

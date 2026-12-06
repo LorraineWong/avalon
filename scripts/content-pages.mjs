@@ -56,6 +56,16 @@ export function writeContentPages(root,out){
         // First-game tips render as cards, like the four rule steps above them.
         {
           const base=context.__base, rules=context.__rules, words=Object.assign({},base.I18N.en,base.I18N[id]||{},registry.packs[id]?.messages||{}), roles=Object.assign({},base.ROLE_TXT.en,base.ROLE_TXT[id]||{},registry.packs[id]?.roles||{});
+          // The fact strip reuses the homepage hero's own words, so the two never drift apart.
+          const factIcon=d=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
+          const facts=[
+            [factIcon('<circle cx="9" cy="8.5" r="3.2" /><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5" /><path d="M16 5.6a3.2 3.2 0 0 1 0 5.8M18 14.9c1.7.7 2.7 2.3 3 4.6" />'),words.feat1],
+            [factIcon('<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z" />'),words.feat2],
+            [factIcon('<rect x="3" y="4" width="14" height="11" rx="2" /><path d="M7 20h6M10 15v5" /><rect x="16" y="10" width="5" height="10" rx="1" />'),words.feat3],
+            [factIcon('<circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" />'),extra.homeAccess]
+          ];
+          if(facts.some(([,text])=>!text?.trim()))throw Error('Missing guide fact copy: '+id);
+          html=html.replace('<!-- guide:facts -->','<div class="facts">'+facts.map(([icon,text])=>'<div>'+icon+'<b>'+escape(text)+'</b></div>').join('')+'</div>');
           const setups=searchCopy[id]?.guide?.setups; if(!setups?.title||!setups?.intro||!setups?.link)throw Error('Missing setup guide copy: '+id);
           const side=r=>/^(assassin|morgana|mordred|oberon|minion|lancelotEvil|lunatic|brute|revealer|trickster)$/.test(r)?'evil':'good';
           const art=r=>'../assets/roles/'+({lancelotGood:'lancelot-good',lancelotEvil:'lancelot-evil'}[r]||r)+'.webp';
