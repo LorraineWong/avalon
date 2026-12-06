@@ -1,0 +1,200 @@
+{
+  "en": {
+    "home": {
+      "title": "Avalon Online Free – Play The Resistance: Avalon with Friends",
+      "description": "Free online Avalon for 5–10 players. Open a room, friends scan a QR code and join on their phones. No signup, no download, no ads. Play at the table or on a call."
+    },
+    "guide": {
+      "title": "How to Play Avalon: Rules, Roles & 5–10 Players | Play Avalon Now",
+      "description": "Learn Avalon’s team proposals, voting, quests and assassination rules. Explore roles and setups for 5–10 players, then create a free private room. No signup or download."
+    },
+    "support": {
+      "title": "About This Free Online Avalon Game | Play Avalon Now",
+      "description": "Discover the story behind Play Avalon Now, a free browser game for friends. Meet the creator, view project credits, share feedback or support the project."
+    },
+    "privacy": {
+      "title": "Privacy Policy | Play Avalon Now",
+      "description": "Learn how Play Avalon Now uses anonymous sign-in, room data, browser storage and external services to provide its free online Avalon game."
+    },
+    "legal": {
+      "title": "Terms of Use & Fan-Project Notice | Play Avalon Now",
+      "description": "Read Play Avalon Now’s terms covering acceptable use, service availability, its unofficial fan-project status and rights to the site’s code and artwork."
+    }
+  },
+  "zh": {
+    "home": {
+      "title": "阿瓦隆在线玩：免费、免注册，和朋友用手机开局 | Play Avalon Now",
+      "description": "免费在线玩阿瓦隆，5–10 人。开个房间，朋友扫二维码就能用手机加入。无需注册、无需下载、没有广告。同桌面对面或语音通话都能玩。"
+    },
+    "guide": {
+      "title": "阿瓦隆玩法指南：规则、角色与 5–10 人配置 | Play Avalon Now",
+      "description": "了解阿瓦隆的组队、投票、任务与刺杀规则，查看角色能力和 5–10 人阵容配置。读完即可在 Play Avalon Now 免费创建好友房，无需注册或下载。"
+    },
+    "support": {
+      "title": "关于这款免费在线阿瓦隆 | Play Avalon Now",
+      "description": "了解 Play Avalon Now 的创作缘起与维护者，查看制作说明、反馈渠道和自愿支持方式。与朋友在浏览器中免费玩阿瓦隆，无需注册或下载。"
+    },
+    "privacy": {
+      "title": "隐私政策 | Play Avalon Now",
+      "description": "了解 Play Avalon Now 在提供在线阿瓦隆游戏时使用的匿名登录、房间数据、本机存储和第三方服务，以及相关隐私说明。"
+    },
+    "legal": {
+      "title": "使用条款与非官方项目声明 | Play Avalon Now",
+      "description": "阅读 Play Avalon Now 的使用条款，了解用户行为要求、服务可用性、非官方粉丝项目性质，以及网站代码和图片的权利说明。"
+    }
+  },
+  "zh-TW": {
+    "home": {
+      "title": "阿瓦隆線上玩：免費、免註冊，和朋友用手機開局 | Play Avalon Now",
+      "description": "免費線上玩阿瓦隆，5–10 人。開個房間，朋友掃 QR code 就能用手機加入。無需註冊、無需下載、沒有廣告。同桌面對面或語音通話都能玩。"
+    },
+    "guide": {
+      "title": "阿瓦隆玩法指南：規則、角色與 5–10 人配置 | Play Avalon Now",
+      "description": "了解阿瓦隆的組隊、投票、任務與刺殺規則，查看角色能力和 5–10 人陣容配置。讀完即可在 Play Avalon Now 免費建立好友房，無需註冊或下載。"
+    },
+    "support": {
+      "title": "關於這款免費線上阿瓦隆 | Play Avalon Now",
+      "description": "了解 Play Avalon Now 的創作緣起與維護者，查看製作說明、意見回饋管道和自願支持方式。與朋友在瀏覽器中免費玩阿瓦隆，無需註冊或下載。"
+    },
+    "privacy": {
+      "title": "隱私政策 | Play Avalon Now",
+      "description": "了解 Play Avalon Now 提供線上阿瓦隆遊戲時使用的匿名登入、房間資料、本機儲存和第三方服務，以及相關隱私說明。"
+    },
+    "legal": {
+      "title": "使用條款與非官方專案聲明 | Play Avalon Now",
+      "description": "閱讀 Play Avalon Now 的使用條款，了解使用者行為要求、服務可用性、非官方粉絲專案性質，以及網站程式碼和圖片的權利說明。"
+    }
+  },
+  "ru": {
+    "home": {
+      "title": "Авалон онлайн бесплатно — без регистрации, с друзьями | Play Avalon Now",
+      "description": "Бесплатный «Авалон» онлайн для 5–10 игроков. Создайте комнату — друзья сканируют QR-код и входят с телефона. Без регистрации, загрузки и рекламы. За одним столом или по звонку."
+    },
+    "guide": {
+      "title": "Как играть в «Авалон»: правила, роли и состав на 5–10 игроков | Play Avalon Now",
+      "description": "Разберитесь в правилах «Авалона»: выбор команды, голосование, миссии и покушение на Мерлина. Изучите роли и состав на 5–10 игроков, затем создайте бесплатную комнату без регистрации."
+    },
+    "support": {
+      "title": "Об онлайн-игре «Авалон» | Play Avalon Now",
+      "description": "Узнайте, как появился Play Avalon Now — бесплатный «Авалон» в браузере для игры с друзьями. Информация об авторе, участниках проекта, обратной связи и добровольной поддержке."
+    },
+    "privacy": {
+      "title": "Политика конфиденциальности | Play Avalon Now",
+      "description": "Узнайте, как Play Avalon Now использует анонимный вход, данные комнат, хранилище браузера и сторонние сервисы для работы онлайн-игры «Авалон»."
+    },
+    "legal": {
+      "title": "Условия использования и статус фан-проекта | Play Avalon Now",
+      "description": "Ознакомьтесь с условиями Play Avalon Now: правила поведения, доступность сервиса, неофициальный статус проекта и права на код и изображения сайта."
+    }
+  },
+  "es": {
+    "home": {
+      "title": "Avalon online gratis: juega con amigos sin registro | Play Avalon Now",
+      "description": "Avalon online gratis para 5–10 jugadores. Crea una sala y tus amigos se unen desde el móvil escaneando un código QR. Sin registro, sin descargas, sin anuncios. En la misma mesa o por llamada."
+    },
+    "guide": {
+      "title": "Cómo jugar a Avalon (juego de mesa): reglas, roles y 5–10 jugadores | Play Avalon Now",
+      "description": "Aprende las reglas de Avalon: formar equipos, votar, realizar misiones y asesinar a Merlín. Consulta roles y partidas para 5–10 jugadores y crea una sala gratis, sin registrarte."
+    },
+    "support": {
+      "title": "Acerca de este Avalon online gratuito | Play Avalon Now",
+      "description": "Conoce la historia de Play Avalon Now, un Avalon gratuito para jugar con amigos en el navegador. Descubre quién lo creó, consulta los créditos y envía tus comentarios."
+    },
+    "privacy": {
+      "title": "Política de privacidad | Play Avalon Now",
+      "description": "Consulta cómo Play Avalon Now utiliza el acceso anónimo, los datos de las salas, el almacenamiento del navegador y servicios externos para ofrecer Avalon online."
+    },
+    "legal": {
+      "title": "Condiciones de uso y aviso de proyecto de fans | Play Avalon Now",
+      "description": "Consulta las condiciones de Play Avalon Now: normas de conducta, disponibilidad del servicio, carácter no oficial del proyecto y derechos sobre el código y las imágenes."
+    }
+  },
+  "pt": {
+    "home": {
+      "title": "Avalon online grátis: jogue com amigos sem cadastro | Play Avalon Now",
+      "description": "Avalon online grátis para 5–10 jogadores. Crie uma sala e seus amigos entram pelo celular lendo um QR code. Sem cadastro, sem download, sem anúncios. Na mesma mesa ou por chamada."
+    },
+    "guide": {
+      "title": "Como jogar Avalon: regras, papéis e 5–10 jogadores | Play Avalon Now",
+      "description": "Aprenda as regras de Avalon: formar equipes, votar, cumprir missões e assassinar Merlin. Veja os papéis e as configurações para 5–10 jogadores e crie uma sala grátis, sem cadastro."
+    },
+    "support": {
+      "title": "Sobre este Avalon online gratuito | Play Avalon Now",
+      "description": "Conheça a história do Play Avalon Now, um Avalon gratuito para jogar com amigos no navegador. Descubra quem o criou, veja os créditos e envie sugestões."
+    },
+    "privacy": {
+      "title": "Política de privacidade | Play Avalon Now",
+      "description": "Saiba como o Play Avalon Now usa o acesso anônimo, os dados das salas, o armazenamento do navegador e serviços externos para oferecer Avalon online."
+    },
+    "legal": {
+      "title": "Termos de uso e aviso de projeto de fãs | Play Avalon Now",
+      "description": "Veja os termos do Play Avalon Now: regras de conduta, disponibilidade do serviço, natureza não oficial do projeto e direitos sobre o código e as imagens."
+    }
+  },
+  "vi": {
+    "home": {
+      "title": "Avalon online miễn phí: chơi với bạn bè, không cần đăng ký | Play Avalon Now",
+      "description": "Chơi Avalon online miễn phí cho 5–10 người. Tạo phòng, bạn bè quét mã QR để vào bằng điện thoại. Không cần đăng ký, không tải về, không quảng cáo. Chơi cùng bàn hoặc qua cuộc gọi."
+    },
+    "guide": {
+      "title": "Cách chơi Avalon: luật, vai trò và đội hình 5–10 người | Play Avalon Now",
+      "description": "Tìm hiểu cách chọn đội, biểu quyết, làm nhiệm vụ và ám sát Merlin trong Avalon. Xem vai trò và đội hình cho 5–10 người, rồi tạo phòng miễn phí, không cần đăng ký."
+    },
+    "support": {
+      "title": "Giới thiệu trò chơi Avalon trực tuyến miễn phí | Play Avalon Now",
+      "description": "Tìm hiểu câu chuyện đằng sau Play Avalon Now, trò chơi Avalon miễn phí trên trình duyệt dành cho bạn bè. Xem thông tin tác giả, ghi nhận đóng góp và gửi phản hồi."
+    },
+    "privacy": {
+      "title": "Chính sách quyền riêng tư | Play Avalon Now",
+      "description": "Tìm hiểu cách Play Avalon Now sử dụng đăng nhập ẩn danh, dữ liệu phòng, bộ nhớ trình duyệt và dịch vụ bên ngoài để vận hành trò chơi Avalon trực tuyến."
+    },
+    "legal": {
+      "title": "Điều khoản sử dụng và thông báo dự án người hâm mộ | Play Avalon Now",
+      "description": "Đọc điều khoản của Play Avalon Now về quy tắc ứng xử, khả năng cung cấp dịch vụ, tính chất dự án không chính thức và quyền đối với mã nguồn, hình ảnh."
+    }
+  },
+  "ja": {
+    "home": {
+      "title": "アヴァロンを無料でオンラインプレイ｜登録不要・友だちとスマホで | Play Avalon Now",
+      "description": "5〜10人で遊べる無料のオンライン版アヴァロン。部屋を作れば、友だちはQRコードを読み取ってスマホで参加。登録・ダウンロード不要、広告なし。同じテーブルでも通話でもOK。"
+    },
+    "guide": {
+      "title": "アヴァロンの遊び方｜ルール・役職・5〜10人の構成 | Play Avalon Now",
+      "description": "アヴァロンのチーム編成、投票、クエスト、マーリンの暗殺ルールを解説。役職と5〜10人の構成を確認し、友だちと無料のオンライン部屋で遊べます。登録・ダウンロード不要。"
+    },
+    "support": {
+      "title": "無料オンライン・アヴァロンについて | Play Avalon Now",
+      "description": "友だちとブラウザで遊べる無料のアヴァロン、Play Avalon Nowの制作背景を紹介。制作者、制作クレジット、フィードバック窓口や任意の支援方法を確認できます。"
+    },
+    "privacy": {
+      "title": "プライバシーポリシー | Play Avalon Now",
+      "description": "Play Avalon Nowのオンラインゲームで使用する匿名ログイン、部屋のデータ、ブラウザ内の保存情報、外部サービスについて説明します。"
+    },
+    "legal": {
+      "title": "利用規約・非公式ファン作品について | Play Avalon Now",
+      "description": "Play Avalon Nowの利用ルール、サービスの提供、非公式ファン作品としての位置づけ、コードと画像の権利に関する説明をご確認ください。"
+    }
+  },
+  "ko": {
+    "home": {
+      "title": "아발론 온라인 무료 플레이｜가입 없이 친구와 휴대폰으로 | Play Avalon Now",
+      "description": "5–10명이 즐기는 무료 온라인 아발론. 방을 만들면 친구들은 QR 코드를 스캔해 휴대폰으로 참여합니다. 가입·다운로드 없음, 광고 없음. 한자리에서도, 통화로도 OK."
+    },
+    "guide": {
+      "title": "아발론 게임 방법｜규칙·역할·5–10인 구성 | Play Avalon Now",
+      "description": "아발론의 팀 구성, 투표, 퀘스트과 멀린 암살 규칙을 알아보세요. 역할과 5–10인 구성을 확인하고 친구들과 무료 비공개 방에서 플레이할 수 있습니다. 가입이나 다운로드가 필요 없습니다."
+    },
+    "support": {
+      "title": "무료 온라인 아발론 소개 | Play Avalon Now",
+      "description": "친구들과 브라우저에서 즐기는 무료 아발론, Play Avalon Now의 제작 배경을 소개합니다. 제작자와 제작 참여 내역, 의견을 보내는 방법과 자발적인 후원 안내를 확인하세요."
+    },
+    "privacy": {
+      "title": "개인정보 처리방침 | Play Avalon Now",
+      "description": "Play Avalon Now가 온라인 아발론 게임을 제공하기 위해 사용하는 익명 로그인, 방 데이터, 브라우저 저장소와 외부 서비스에 대해 알아보세요."
+    },
+    "legal": {
+      "title": "이용약관 및 비공식 팬 프로젝트 안내 | Play Avalon Now",
+      "description": "Play Avalon Now의 이용 수칙, 서비스 제공, 비공식 팬 프로젝트의 성격과 웹사이트 코드 및 이미지의 권리에 관한 내용을 확인하세요."
+    }
+  }
+}

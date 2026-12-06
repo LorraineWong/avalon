@@ -34,13 +34,16 @@ try{
   assert.equal(good.failed,0,JSON.stringify(good.results.filter(r=>!r.ok)));
   assert.equal(publicRoutes.length,45);assert.ok(good.total>=70);
   for(const [target,change,message] of [
+    ['/',async r=>new Response((await r.text()).replace('Play Avalon Online with Friends for Free</title>','Wrong title</title>'),{headers:r.headers}),'search title/description'],
+    ['/about/en/',async r=>new Response((await r.text()).replace(/(<meta property="og:description" content=")[^"]*/, '$1Wrong share copy'),{headers:r.headers}),'social description'],
+
     ['/how-to-play/ja/',r=>new Response(r.body,{headers:{...Object.fromEntries(r.headers),'x-robots-tag':'noindex'}}),'noindex'],
     ['/',async r=>new Response((await r.text()).replace('href="https://playavalonnow.com/" />','href="https://example.invalid/" />'),{headers:r.headers}),'alternates'],
     ['/about/zh-cn/',async r=>new Response((await r.text()).replace('<html lang="zh-CN">','<html lang="en">'),{headers:r.headers}),'language'],
     ['/robots.txt',r=>new Response('User-agent: *\nDisallow: /\nSitemap: https://playavalonnow.com/sitemap.xml'),'blocks root'],
     ['/sitemap.xml',async r=>new Response((await r.text()).replace('<loc>https://playavalonnow.com/</loc>','<loc>https://example.invalid/</loc>')),'sitemap'],
     ['/dev/render-stability.html',async r=>new Response((await r.text()).replace('content="noindex"','content="index"')),'noindex'],
-    ['/',async r=>new Response((await r.text()).replaceAll('5–10 players','5–10 friends'),{headers:r.headers}),'player-count'],
+    ['/',async r=>new Response((await r.text()).replaceAll('5–10 players','5–10 friends'),{headers:r.headers}),'search title/description'],
     ['/about/en/',async r=>new Response((await r.text()).replace('assets/favicon-192.png"','assets/favicon-192.png?cache=old"'),{headers:r.headers}),'icon URLs'],
     ['/how-to-play/en/',async r=>new Response((await r.text()).replace('sizes="96x96"','sizes="32x32"'),{headers:r.headers}),'primary icon'],
     ['/service-worker.js',async r=>new Response((await r.text()).replace(/avalon-shell-v\d+/,'avalon-shell-v0'),{headers:r.headers}),'asset differs'],

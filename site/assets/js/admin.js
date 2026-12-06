@@ -230,7 +230,11 @@
     html('health-metrics',metric('readErrors',totals('read'))+metric('writeErrors',totals('write'))+metric('reconnects',totals('reconnect'))+metric('reportingRooms',num(errors.length)));
     const clientErrors=M.errors(history.errors.items,period);
     html('client-errors',history.errors.unavailable?'<p class="empty">'+esc(t('errorsUnavailable'))+'</p>':clientErrors.total?'<p class="note">'+esc(t('clientErrors')+' · '+num(clientErrors.total))+'</p>'+table(['versionLabel','errorKind','screenLabel','number','lastSeen'],clientErrors.groups.map(g=>['<code>'+esc(g.version)+'</code>',esc(t('error_'+g.kind)),esc(t(g.screen)),num(g.count),esc(date(g.last))])):empty());
-    html('health',table(['room','readErrors','writeErrors','reconnects','perHour','time'],errors.sort((a,b)=>b.updatedAt-a.updatedAt).map(h=>{const rate=reconnectRate(h,report.tables);return ['<code>'+esc(h.code)+'</code>',num(h.read),num(h.write),num(h.reconnect),rate==null?'—':num(rate),esc(date(h.updatedAt))];})));
+    html('health','<p class="note">'+esc(t('reconnectDiagnosticsNote'))+'</p>'+table(['room','readErrors','writeErrors','reconnects','foregroundReconnects','backgroundReconnects','unknownReconnects','foregroundLong','returnedVisible','disconnectTotal','disconnectMax','time'],errors.sort((a,b)=>b.updatedAt-a.updatedAt).map(h=>{
+      const d=h.diagnostics, count=k=>d?num(d[k]):'—', duration=k=>d?num(d[k])+' '+t('secondsUnit'):'—';
+      return ['<code>'+esc(h.code)+'</code>',num(h.read),num(h.write),num(h.reconnect),count('foreground'),count('background'),count('unknown'),count('foregroundLong'),count('returnedVisible'),duration('totalSeconds'),duration('maxSeconds'),esc(date(h.updatedAt))];
+    })));
+
     renderGrowth(report,visits,gs,seats);
     lastReport=report;
   }
@@ -270,8 +274,6 @@
     const axis=[0,3,6,9,12,15,18,21].map(h=>'<text x="'+(left+h*size+(size-gap)/2)+'" y="'+(height-6)+'" text-anchor="middle">'+String(h).padStart(2,'0')+'</text>').join('');
     return '<div class="heat-wrap"><svg class="chart heat" viewBox="0 0 '+width+' '+height+'" role="group" aria-label="'+esc(t('heatTitle')+' · '+t('chartKeyboard'))+'">'+cells+axis+'</svg></div>';
   }
-  // Reconnects per hour of play at the table that reported them (the report is cumulative per room).
-  function reconnectRate(h,tables){const r=tables.find(r=>r.code===h.code&&r.last>r.first);if(!r||!h.reconnect)return null;return h.reconnect/Math.max(.25,(r.last-r.first)/3600000);}
   // "7-player game", then every seat by side: chosen roles plus plain Servants / Minions.
   function lineupHTML(g){
     const head='<b>'+esc(t('sizeGame').replace('{0}',num(Number(g.players)||0)))+'</b>',l=M.lineup(g);
@@ -298,7 +300,7 @@
     if(visits.joinTried)items.push(['cursor',t('insight_join').replace('{0}',num(visits.joinTries)).replace('{1}',num(visits.joinTried)).replace('{2}',num(visits.joinTriedOk))]);
     const unknownVisits=visits.countries.ZZ?.sessions||0,unknownSeats=seatOrigins.total-seatOrigins.known;
     if(visits.sessions+seatOrigins.total>=10&&(unknownVisits/Math.max(1,visits.sessions)>=.2||unknownSeats/Math.max(1,seatOrigins.total)>=.2))items.push(['globe',t('insight_unknown').replace('{0}',visits.sessions?pct(unknownVisits/visits.sessions):'—').replace('{1}',seatOrigins.total?pct(unknownSeats/seatOrigins.total):'—')]);
-    for(const h of Object.values(health)){const rate=reconnectRate(h,report.tables);if(rate!=null&&rate>=5)items.push(['health',t('insight_reconnect').replace('{0}',h.code).replace('{1}',num(Math.round(rate)))]);}
+    for(const h of Object.values(health)){if(h.diagnostics?.foregroundLong>0)items.push(['health',t('insight_foregroundReconnect').replace('{0}',h.code).replace('{1}',num(h.diagnostics.foregroundLong))]);}
     return items.length?'<ul class="insights">'+items.map(([glyph,text])=>'<li>'+icon(glyph)+'<span>'+esc(text)+'</span></li>').join('')+'</ul>':'<p class="empty">'+esc(t('insight_none'))+'</p>';
   }
   function winStrip(games){return '<span class="win-strip" aria-hidden="true">'+games.map(g=>'<i class="'+(g.status!=='end'?'open':g.winner==='good'?'good':g.winner==='evil'?'evil':'open')+'"></i>').join('')+'</span>';}
@@ -328,7 +330,7 @@
     const r=(lastReport?.tables||[]).find(r=>r.key===key);if(!r)return;
     closeDetail();$('room-dialog').dataset.mode='table';
     $('detail-title').textContent=t('tableDetail').replace('{0}',r.code);
-    const h=health[r.code],rate=h?reconnectRate(h,[r]):null,fields=[['startTime',span(r)],['peopleLabel',num(r.people)],['gamesLabel',num(r.done)+' / '+num(r.games.length)],['totalPlay',r.timed?minutes(r.play):t('untimed')],['avgGame',minutes(r.avg)],['gapMedian',minutes(r.gapMedian)],['result',t('good')+' '+num(r.good)+' · '+t('evil')+' '+num(r.evil)],['reconnects',h?num(h.reconnect)+(rate!=null?' · '+t('perHour')+' '+num(Math.round(rate)):''):'—'],['gameRulesLabel',{html:[...new Map(r.games.map(g=>[(Number(g.players)||0)+'|'+(typeof g.modules==='string'?M.combo(g):'?'),g])).values()].map(lineupHTML).join('')}],['sharedLabel',sharedText(r)]];
+    const h=health[r.code],fields=[['startTime',span(r)],['peopleLabel',num(r.people)],['gamesLabel',num(r.done)+' / '+num(r.games.length)],['totalPlay',r.timed?minutes(r.play):t('untimed')],['avgGame',minutes(r.avg)],['gapMedian',minutes(r.gapMedian)],['result',t('good')+' '+num(r.good)+' · '+t('evil')+' '+num(r.evil)],['reconnects',h?num(h.reconnect):'—'],['gameRulesLabel',{html:[...new Map(r.games.map(g=>[(Number(g.players)||0)+'|'+(typeof g.modules==='string'?M.combo(g):'?'),g])).values()].map(lineupHTML).join('')}],['sharedLabel',sharedText(r)]];
     html('detail-summary','<div class="detail-grid">'+fields.map(([k,v])=>v&&v.html?'<div class="detail-lineup"><small>'+esc(t(k))+'</small>'+v.html+'</div>':'<div><small>'+esc(t(k))+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><p class="note shared-note">'+esc(t('sharedNote'))+'</p>');
     html('table-gantt',gantt(r));
     html('table-games',table(['gameNumberLabel','startTime','gameRulesLabel','durationLabel','questsLabel','result','gapLabel','timeline'],r.games.map((g,i)=>{const prev=r.games[i-1],gap=prev&&prev.ended>0&&g.started>=prev.ended?minutes((g.started-prev.ended)/60000):'—';

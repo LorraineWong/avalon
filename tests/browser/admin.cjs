@@ -48,6 +48,15 @@ const base='http://localhost:4173/'+privatePath+'/';
   assert.equal(await page.evaluate(()=>document.activeElement.dataset.tip),focused,'unchanged render preserves chart keyboard focus');
   await page.keyboard.press('Escape');assert.equal(await page.locator('#chart-tooltip').isVisible(),false);
   await page.locator('[data-pane=health]').click();assert.equal(await page.locator('.technical').getAttribute('open'),null);
+  assert.ok((await page.locator('#health-metrics').innerText()).includes(lang==='zh'?'房主累计重连':'Host reconnections · cumulative'));
+  await page.locator('.technical summary').click();
+  assert.equal(await page.locator('#health thead').innerText().then(text=>/per hour|每小时/i.test(text)),false);
+  assert.ok((await page.locator('#health tbody').innerText()).includes('—'),'legacy records have unavailable diagnostics');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,`${lang} ${theme} ${width} health overflow`);
+  if(lang==='zh'&&theme==='light')await page.screenshot({path:`/tmp/avalon-tuning-health-${width}.png`,fullPage:true});
+
+  await page.locator('.technical summary').click();
+
   await page.locator('[data-pane=rooms]').click();
   assert.equal(await page.locator('#rooms tbody tr').count(),3);
   assert.equal(await page.locator('#rooms tbody tr:has(code:text-is("MINE")) .pill.own').count(),1,'own room listed with a label');
@@ -154,6 +163,11 @@ const base='http://localhost:4173/'+privatePath+'/';
 
  await page.evaluate(()=>window.__listeners.get('monitor/rooms').handler({val:()=>({EVIL:{code:'<img src=x onerror=alert(1)>',status:'play',phase:'<script>bad</script>',expires:Date.now()+100000,started:Date.now(),players:7,updatedAt:Date.now(),progressedAt:Date.now()}})}));
  assert.equal(await page.locator('#rooms img, #rooms script').count(),0,'remote content escaped');
+ await page.evaluate(()=>window.__listeners.get('monitor/health').handler({val:()=>({DEMO:{code:'DEMO',read:0,write:0,reconnect:92,updatedAt:Date.now(),diagnostics:{foreground:2,background:3,unknown:1,foregroundLong:1,returnedVisible:4,totalSeconds:77,maxSeconds:60}}})}));
+ await page.locator('[data-pane=health]').click();await page.locator('.technical summary').click();
+ assert.deepEqual(await page.locator('#health tbody tr').first().locator('td').allTextContents(),['DEMO','0','0','92','2','3','1','1','4','77 seconds','60 seconds',await page.locator('#health tbody tr td').last().textContent()]);
+ await page.locator('[data-pane=overview]').click();
+ assert.match(await page.locator('#insights').innerText(),/foreground disconnections/);
  await page.evaluate(()=>window.__listeners.get('monitor/health').cancel(Error('permission denied')));
  assert.equal(await page.locator('#dashboard').isVisible(),false);
  assert.equal(await page.locator('#rooms').textContent(),'','permission failure clears sensitive content');

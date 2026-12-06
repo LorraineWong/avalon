@@ -23,6 +23,7 @@ export function writeContentPages(root,out){
   if(!rulesBlock.includes('const PRESETS'))throw Error('Rules block with PRESETS not found in app.js');
   vm.runInContext('(function(){const t=k=>k;'+rulesBlock+';globalThis.__rules={PRESETS,presetSettings,buildRoles,ROLE_META:typeof ROLE_META==="undefined"?null:ROLE_META};})();',context);
   const searchCopy=JSON.parse(readFileSync(path.join(root,'site/language/seo-copy.json'),'utf8'));
+  const socialCopy=JSON.parse(readFileSync(path.join(root,'site/language/social-copy.json'),'utf8'));
   const homeCopy=JSON.parse(readFileSync(path.join(root,'site/language/home-copy.json'),'utf8'));
   const escape=value=>value.replaceAll('&','&amp;').replaceAll('\"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   const {AvalonShell:shell,AvalonLocales:registry,AvalonPolicies:policies,AvalonProject:project}=context.window;
@@ -38,7 +39,7 @@ export function writeContentPages(root,out){
       html=html.replace(/<script\b[^>]*src="[^"]*\/([^/"]+)\.js(?:\?[^"]*)?"[^>]*><\/script>\s*/g,(tag,file)=>unused.includes(file)?'':tag);
       const copy=searchCopy[id]?.[kind];
       if(!copy?.title?.trim()||!copy?.description?.trim())throw Error('Missing search copy: '+id+'/'+kind);
-      const title=escape(copy.title+' | Play Avalon Now'), description=escape(copy.description);
+      const title=escape(copy.title), description=escape(copy.description);
       html=html.replace(/<title>[\s\S]*?<\/title>/,'<title>'+title+'</title>');
       html=setMetadata(html,'name','description',description);
       if(kind==='guide'){
@@ -97,7 +98,9 @@ export function writeContentPages(root,out){
       }
       html=html.replace(/<html lang="[^"]*">/,'<html lang="'+tag+'">');
       html=html.replace(/<link rel="canonical"[^>]*>/,'<link rel="canonical" href="'+origin+dest+'" />');
-      const socialTitle=title, socialDescription=description;
+      const share=socialCopy[id]?.[kind];
+      if(!share?.title?.trim()||!share?.description?.trim())throw Error('Missing share copy: '+id+'/'+kind);
+      const socialTitle=escape(share.title),socialDescription=escape(share.description);
       for(const [attribute,name,value] of [
         ['property','og:site_name','Play Avalon Now'],['property','og:locale',({en:'en_US','zh-CN':'zh_CN','zh-TW':'zh_TW',ru:'ru_RU',es:'es_ES',pt:'pt_BR',vi:'vi_VN',ja:'ja_JP',ko:'ko_KR'}[tag])],['property','og:url',origin+dest],['property','og:title',socialTitle],
         ['property','og:description',socialDescription],['name','twitter:title',socialTitle],
@@ -126,14 +129,15 @@ export function writeContentPages(root,out){
   const locales={en:'en_US','zh-CN':'zh_CN','zh-TW':'zh_TW',ru:'ru_RU',es:'es_ES',pt:'pt_BR',vi:'vi_VN',ja:'ja_JP',ko:'ko_KR'};
   for(const language of registry.languages){
     const {id,tag,route}=language;if(id==='en')continue;
-    const extra=registry.packs[id].extra,description=searchCopy[id]?.home?.description;
-    if(!extra.pageTitle?.trim()||!description?.trim())throw Error('Missing homepage search copy: '+id);
-    const title=escape(extra.pageTitle+' | Play Avalon Now'),url=origin+'?lang='+id;
+    const copy=searchCopy[id]?.home,share=socialCopy[id]?.home,description=copy?.description;
+    if(!copy?.title?.trim()||!description?.trim())throw Error('Missing homepage search copy: '+id);
+    if(!share?.title?.trim()||!share?.description?.trim())throw Error('Missing homepage share copy: '+id);
+    const title=escape(copy.title),socialTitle=escape(share.title),socialDescription=escape(share.description),url=origin+'?lang='+id;
     let html=localizeHome(home,language,homeCopy).replace(/<html lang="[^"]*"/,'<html lang="'+tag+'"');
     html=html.replace(/<title>[\s\S]*?<\/title>/,'<title>'+title+'</title>');
     html=html.replace(/<link rel="canonical"[^>]*>/,'<link rel="canonical" href="'+url+'" />');
     html=html.replace(/\s*<meta property="og:locale:alternate"[^>]*>/g,'');
-    for(const [attribute,name,value] of [['name','description',escape(description)],['property','og:title',title],['property','og:description',escape(description)],['property','og:locale',locales[tag]],['property','og:url',url],['name','twitter:title',title],['name','twitter:description',escape(description)]])html=setMetadata(html,attribute,name,value);
+    for(const [attribute,name,value] of [['name','description',escape(description)],['property','og:title',socialTitle],['property','og:description',socialDescription],['property','og:locale',locales[tag]],['property','og:url',url],['name','twitter:title',socialTitle],['name','twitter:description',socialDescription]])html=setMetadata(html,attribute,name,value);
     const header=shell.header(id,'./','home').replace(/<div class="av-controls">[\s\S]*?<\/div><\/header>$/,'</header>');
     html=html.replace('<!-- home:header -->',header).replace('<!-- home:footer -->',shell.footer(id,'./'));
     const target=path.join(out,'_home',route,'index.html');mkdirSync(path.dirname(target),{recursive:true});writeFileSync(target,html);
