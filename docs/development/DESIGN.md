@@ -88,6 +88,10 @@ Language, display theme, online status and in-game privacy controls share a 40px
 
 Long translated headings wrap inside their component. Russian and Vietnamese headings use the interface font for consistent character coverage. Changes to language or theme preserve the current form values and selected team.
 
+Inside a room the bar keeps only what players use mid-game: Hide screen, the room code, the account entry (avatar only) and the menu. Language and theme move into the menu at every width, so the bar no longer crowds the room code.
+
+Guide and policy pages carry the same account entry as a link to the home page's My space (`?view=account`). They do not load Firebase: `account.js` stores a small `lwav.account.badge` (signed-in flag and avatar file) that `site-shell.js` reads to choose between “Sign in” and the player's avatar.
+
 ## Guide section navigation
 
 The guide uses a sticky, compact section rail with `aria-current="location"` and a separate Play action. On narrow screens the section links scroll horizontally while Play stays visible. All targets are at least 40px high, use the shared theme tokens, and have inset keyboard focus. Sections reserve space below the sticky bar when reached by an anchor link.

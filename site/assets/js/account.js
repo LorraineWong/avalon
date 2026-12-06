@@ -1,7 +1,7 @@
 /* Optional player accounts use a separate Firebase app; game identity never changes. */
 window.AvalonAccounts = (() => {
   'use strict';
-  const model=window.AvalonAccountModel, KEY='lwav.account.device', SEEN='lwav.account.used', IGNORED='lwav.account.ignored';
+  const model=window.AvalonAccountModel, KEY='lwav.account.device', SEEN='lwav.account.used', IGNORED='lwav.account.ignored', BADGE='lwav.account.badge';
   const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const load=key=>{try{return JSON.parse(localStorage.getItem(key)||'null');}catch{return null;}};
   let device=model.parse(load(KEY)),cloud=model.empty(),options=null,session=null,connecting=null,stopData=null,user=null;
@@ -13,7 +13,9 @@ window.AvalonAccounts = (() => {
   const state=()=>options?.state?.()||{language:'en'};
   const words=()=>window.AvalonAccountCopy?.[state().language]||window.AvalonAccountCopy?.en;
   function persist(){try{localStorage.setItem(KEY,JSON.stringify(device));deviceUnavailable=false;return true;}catch{deviceUnavailable=true;message=words().storageError;return false;}}
-  function changed(){paint();window.dispatchEvent(new CustomEvent('avalon-account'));savePendingRecord();}
+  // A small sign-in badge lets the static guide and policy pages show the right account entry without Firebase.
+  function rememberBadge(){if(!authKnown)return;try{if(user){const a=model.AVATARS.includes(cloud.avatar)?cloud.avatar.replace('Good','-good').replace('Evil','-evil'):null;localStorage.setItem(BADGE,JSON.stringify({avatar:a}));}else localStorage.removeItem(BADGE);}catch{}}
+  function changed(){rememberBadge();paint();window.dispatchEvent(new CustomEvent('avalon-account'));savePendingRecord();}
   function source(){return user?cloud:device;}
   function forgetCurrent(){const id=state().game&&state().game.code+'_'+state().game.gid;if(id)ignored.add(id);try{localStorage.setItem(IGNORED,JSON.stringify([...ignored].slice(-50)));}catch{}}
   function firebaseSession(sdk){
@@ -159,7 +161,7 @@ window.AvalonAccounts = (() => {
     const c=words();
     if(user)return '<section class="account-profile"><span class="account-avatar" aria-hidden="true">'+avatarHTML(cloud.avatar)+'</span><div><p class="account-user">'+esc(cloud.profile?.nickname||user.name||c.title)+'</p><p class="account-profile-provider">'+googleIcon+' Google</p></div>'+'</section>';
     const mark=document.documentElement.dataset.theme==='dark'?'light':'dark';
-    return '<section class="account-welcome"><div class="account-intro"><div class="account-wordmark"><img src="assets/brand-mark-'+mark+'.svg?v=112" width="36" height="36" data-brand-mark="assets/" alt=""/><span>AVALON</span></div><h3>'+esc(c.welcomeTitle)+'</h3><p>'+esc(c.welcomeBody)+'</p><ul class="account-benefits">'+['history','profile'].map(k=>'<li>'+icon(k)+'<span>'+esc(c[k])+'</span></li>').join('')+'</ul></div><div class="account-signin"><span class="account-signin-symbol" aria-hidden="true">'+icon('guest')+'</span><p class="account-signin-hint">'+esc(c.guestHint)+'</p><button type="button" class="btn account-google" data-account="login"'+(!session||busy?' disabled':'')+'>'+googleIcon+'<span>'+esc(session?.preview?c.previewLogin:c.login)+'</span></button><button type="button" class="btn account-guest" data-account="guest">'+esc(c.continueGuest)+icon('arrow')+'</button><p class="account-first-signin">'+esc(c.firstSignIn)+'</p><p class="account-private">'+icon('data')+esc(c.privateLabel)+'</p></div></section>';
+    return '<section class="account-welcome"><div class="account-intro"><div class="account-wordmark"><img src="assets/brand-mark-'+mark+'.svg?v=113" width="36" height="36" data-brand-mark="assets/" alt=""/><span>AVALON</span></div><h3>'+esc(c.welcomeTitle)+'</h3><p>'+esc(c.welcomeBody)+'</p><ul class="account-benefits">'+['history','profile'].map(k=>'<li>'+icon(k)+'<span>'+esc(c[k])+'</span></li>').join('')+'</ul></div><div class="account-signin"><span class="account-signin-symbol" aria-hidden="true">'+icon('guest')+'</span><p class="account-signin-hint">'+esc(c.guestHint)+'</p><button type="button" class="btn account-google" data-account="login"'+(!session||busy?' disabled':'')+'>'+googleIcon+'<span>'+esc(session?.preview?c.previewLogin:c.login)+'</span></button><button type="button" class="btn account-guest" data-account="guest">'+esc(c.continueGuest)+icon('arrow')+'</button><p class="account-first-signin">'+esc(c.firstSignIn)+'</p><p class="account-private">'+icon('data')+esc(c.privateLabel)+'</p></div></section>';
   }
   function avatarHTML(value){
     if(model.AVATARS.includes(value)){const file=value.replace('Good','-good').replace('Evil','-evil');return '<img src="assets/roles/'+file+'.webp" alt="" width="72" height="72" loading="lazy"/>';}
