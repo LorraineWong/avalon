@@ -1,0 +1,116 @@
+// Optional isolated Chrome checks; all Firebase and account operations use the preview's memory transport.
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const assert=require('node:assert/strict');
+const base=process.env.AVALON_PREVIEW_URL||'http://localhost:4173';
+const languages=['en','zh','zh-TW','ru','es','pt','vi','ja','ko'];
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',headless:true});
+ let checks=0;
+ try{
+  for(const theme of (process.env.AVALON_ACCOUNT_JOURNEYS_ONLY?[]:['light','dark'])){
+   const context=await browser.newContext({serviceWorkers:'block'});
+   await context.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+   await context.addInitScript(theme=>localStorage.setItem('lwav.theme',JSON.stringify(theme)),theme);
+   for(const language of languages)for(const width of [320,844,1440]){
+    const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.setViewportSize({width,height:900});
+    await page.goto(base+'/dev/ui-preview.html?state=home&lang='+language);
+    await page.locator('[data-account-open]').first().waitFor().catch(async error=>{console.error({language,theme,width,errors,state:await page.evaluate(()=>({ready:document.readyState,buttons:document.querySelectorAll('[data-account-open]').length,text:document.body.innerText.slice(0,350)}))});throw error;});
+    assert.equal(await page.locator('dialog[open]').count(),0,'the sign-in choice is part of the page, not a dialog');
+    await page.locator('.home-gate [data-account-home="login"]').waitFor();
+    assert.equal(await page.locator('#homeTab-create').count(),0,'the room form waits for the sign-in choice');
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),language+' '+theme+' '+width+' gate overflow');
+    await page.locator('.home-gate [data-account-home="guest"]').click();await page.locator('#homeTab-create').waitFor();
+    assert.ok(await page.evaluate(()=>{const h=document.querySelector('.av-header'),n=h.querySelector('.av-nav'),c=h.querySelector('.av-controls');if(!n||getComputedStyle(n).display==='none')return true;const a=[...n.querySelectorAll('a')].at(-1);return !a||a.getBoundingClientRect().right<=c.getBoundingClientRect().left+1;}),language+' header navigation and account controls do not overlap');
+    assert.equal(await page.locator('#homeTab-create').count(),1);
+    await page.locator('#homeTab-join').click();assert.equal(await page.locator('#joinCode').count(),1);
+    await page.locator('[data-account-open]').first().click();
+    await page.locator('.account-center:not([hidden])').waitFor();
+    assert.equal(await page.locator('dialog[open]').count(),0,'account center is a page');
+    assert.equal(new URL(page.url()).searchParams.get('view'),'account');
+    assert.equal(await page.locator('.account-tabs').count(),0,'guest cannot browse account features');
+    assert.equal(await page.locator('.account-record').count(),0,'guest sees no personal records');
+    await page.locator('[data-account="guest"]').click();await page.locator('#app').waitFor({state:'visible'});
+    assert.ok(await page.evaluate(()=>document.activeElement.matches('[data-account-open]')),'focus returns to entry');
+    await page.locator('[data-account-open]').first().click();
+    await page.locator('[data-account="login"]').click();await page.locator('.account-tabs').waitFor();
+    for(const panel of ['history','profile']){
+     await page.locator('[data-account="tab-'+panel+'"]').click();
+     assert.ok(await page.evaluate(()=>{const d=document.querySelector('.account-center');return document.documentElement.scrollWidth<=innerWidth+1&&d.scrollWidth<=d.clientWidth+1;}),language+' '+theme+' '+width+' '+panel+' overflow');
+    }
+    await page.locator('[data-account="close"]').click();await page.locator('#app').waitFor({state:'visible'});
+    assert.deepEqual(errors,[],language+' '+theme+' page errors');
+    await page.close();checks++;
+   }
+   await context.close();
+  }
+  const context=await browser.newContext({serviceWorkers:'block'});
+  await context.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base+'/dev/ui-preview.html?state=end&n=7&lang=zh');
+  await page.locator('.end-result').waitFor();
+  const identity=await page.evaluate(()=>({pid:ME.pid,key:JSON.stringify(ME.pub),seat:document.querySelector('.seatp.me .pn').textContent}));
+  await page.locator('[data-account-open]').first().click();
+  assert.equal(await page.locator('.account-record').count(),0,'completed guest records stay hidden before login');
+  const count=await page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('lwav.account.device')).history).length);assert.ok(count>0);
+  await page.locator('[data-account="login"]').click();await page.locator('[data-account="upload"]').waitFor();
+  await page.locator('[data-account="upload"]').click();await page.locator('.account-record').first().waitFor();
+  assert.equal(await page.locator('.account-record').count(),count,'explicitly imports device history');
+  await page.locator('.account-record summary').first().click();assert.ok(await page.locator('.account-record li').count()>0);
+  assert.deepEqual(await page.evaluate(()=>({pid:ME.pid,key:JSON.stringify(ME.pub),seat:document.querySelector('.seatp.me .pn').textContent})),identity,'account login preserves the anonymous game identity and role key');
+  await page.locator('[data-account="tab-profile"]').click();await page.locator('[data-account="avatar-picker"]').click();
+  assert.equal(await page.locator('.account-avatar-modal [role="dialog"]').count(),1,'avatar choice opens a dialog');
+  assert.equal(await page.locator('[data-account="avatar-save"]').isEnabled(),false,'nothing to save before a new choice');
+  await page.locator('[data-account="pick-merlin"]').click();assert.equal(await page.evaluate(()=>window.__previewAccount.data.avatar),null,'choosing does not save yet');
+  await page.locator('[data-account="avatar-save"]').click();await page.locator('.account-avatar-modal').waitFor({state:'detached'});
+  await page.locator('.account-avatar img').first().waitFor();assert.equal(await page.evaluate(()=>window.__previewAccount.data.avatar),'merlin');
+  assert.deepEqual(await page.evaluate(()=>({pid:ME.pid,key:JSON.stringify(ME.pub),seat:document.querySelector('.seatp.me .pn').textContent})),identity,'profile avatar does not change game identity or role');
+  await page.locator('[data-account="logout"]').click();await page.locator('[data-account="login"]').waitFor();
+  assert.deepEqual(await page.evaluate(()=>({pid:ME.pid,key:JSON.stringify(ME.pub),seat:document.querySelector('.seatp.me .pn').textContent})),identity,'sign-out preserves the game identity');
+  await page.locator('[data-account="close"]').click();
+  await page.goto(base+'/dev/ui-preview.html?state=lobby&n=7&lang=zh');await page.locator('.rt[data-set="morgana"]').waitFor({state:'attached'});
+  await page.locator('[data-account-open]').first().click();await page.locator('[data-account="login"]').click();await page.locator('[data-account="tab-profile"]').click();
+  await page.locator('[name="nickname"]').fill('Alex');await page.locator('[name="country"]').selectOption('MY');await page.locator('[name="language"]').selectOption('en');await page.locator('.account-profile-form button[type="submit"]').click();
+  await page.waitForFunction(()=>window.__previewAccount.data.profile?.country==='MY');
+  assert.equal(await page.evaluate(()=>window.__previewAccount.data.profile.nickname),'Alex');
+  await page.locator('[name="nickname"]').fill('Unsaved');await page.locator('[data-account="avatar-picker"]').click();await page.locator('[data-account="pick-percival"]').click();
+  await page.keyboard.press('Escape');await page.locator('.account-avatar-modal').waitFor({state:'detached'});assert.notEqual(await page.evaluate(()=>window.__previewAccount.data.avatar),'percival','Escape cancels the choice');
+  await page.locator('[data-account="avatar-picker"]').click();await page.locator('[data-account="pick-percival"]').click();await page.locator('[data-account="avatar-save"]').click();await page.waitForFunction(()=>window.__previewAccount.data.avatar==='percival');
+  assert.equal(await page.locator('[name="nickname"]').inputValue(),'Unsaved','avatar updates preserve unsaved profile draft');
+  assert.equal(await page.locator('[data-account="delete"],[data-account="clear"],[data-account="tab-data"],[data-account="tab-presets"]').count(),0);
+  await page.locator('[data-account="close"]').click();
+  await page.goto(base+'/dev/ui-preview.html?state=home&lang=zh&accountError=1');await page.locator('[data-account-open]').first().click();await page.locator('[data-account="login"]').click();await page.locator('[data-account="retry"]').waitFor();
+  assert.ok((await page.locator('.account-cloud-notice').innerText()).includes('云端'),'cloud failure shows a notice card');assert.equal(await page.locator('.account-cloud-notice [data-account="retry"]').count(),1,'reconnect lives inside the notice');
+  assert.equal(await page.locator('[data-account="upload"]').count(),0,'failed cloud access offers no upload');
+  await page.goto(base+'/dev/ui-preview.html?state=propose&n=7&host=0&lang=en');await page.locator('.seatp.me').waitFor();
+  const room=await page.evaluate(()=>({pid:ME.pid,key:JSON.stringify(ME.pub),code:S.code,phase:S.game.phase,hash:location.hash,origin:performance.timeOrigin}));
+  await page.locator('[data-account-open]').first().click();await page.goBack();await page.locator('#app').waitFor({state:'visible'});
+  await page.goForward();await page.locator('.account-center:not([hidden])').waitFor();await page.locator('[data-account="login"]').click();
+  await page.locator('[data-account="tab-profile"]').click();await page.locator('[name="nickname"]').fill('New name');await page.locator('.account-profile-form button[type="submit"]').click();
+  await page.locator('.account-center .av-header .av-brand').click();await page.locator('#app').waitFor({state:'visible'});
+  assert.deepEqual(await page.evaluate(()=>({pid:ME.pid,key:JSON.stringify(ME.pub),code:S.code,phase:S.game.phase,hash:location.hash,origin:performance.timeOrigin})),room,'back, forward and home link preserve the running room without reload');
+  assert.equal(await page.locator('meta[data-account-robots]').count(),0);
+  await page.goto(base+'/dev/ui-preview.html?state=home&lang=en&view=account');await page.locator('.account-center:not([hidden])').waitFor();
+  assert.equal(await page.locator('.account-tabs').count(),0,'direct unauthenticated entry stays gated');
+  assert.equal(await page.locator('meta[data-account-robots]').getAttribute('content'),'noindex');
+  await page.locator('[data-account="guest"]').click();await page.locator('#app').waitFor({state:'visible'});
+  await page.goto(base+'/dev/ui-preview.html?state=end&n=7&lang=en');await page.locator('[data-fb-skip]').waitFor();
+  assert.equal(await page.locator('.account-end').count(),0,'the save offer waits for the rating card');
+  await page.locator('[data-fb-skip]').click();await page.locator('.account-end [data-account-save="current"]').waitFor();
+  const currentId=await page.evaluate(()=>{const data=JSON.parse(localStorage.getItem('lwav.account.device')),id=window.AvalonAccountModel.fromGame(S.game,ME.pid).id;data.history.OLD01_old1={...data.history[id],id:'OLD01_old1',ended:data.history[id].ended-86400000};localStorage.setItem('lwav.account.device',JSON.stringify(data));return id;});
+  await page.reload();await page.locator('[data-fb-skip]').click();await page.locator('.account-end [data-account-save="current"]').click();
+  await page.waitForFunction(id=>Object.keys(window.__previewAccount.data.history).includes(id),currentId);
+  assert.deepEqual(await page.evaluate(()=>Object.keys(window.__previewAccount.data.history)),[currentId],'end-game save imports only the specifically selected game');
+  assert.equal(await page.locator('.account-center:not([hidden])').count(),0,'saving from the end screen stays in the room');
+  await page.locator('.account-end-saved').waitFor();
+  assert.equal(await page.locator('.account-end [data-account-save="current"]').count(),0,'saved game uses a confirmation and history link');
+  await page.goto(base+'/dev/ui-preview.html?state=end&n=7&lang=en');await page.locator('[data-fb-skip]').click();await page.locator('[data-account-dismiss]').click();assert.equal(await page.locator('.account-end').count(),0);
+  await page.locator('[data-account-open]').first().click();await page.locator('[data-account="login"]').click();await page.locator('.account-tabs').waitFor();assert.equal(await page.locator('.account-record').count(),0,'sign-in alone never imports old device games');
+  await page.goto(base+'/dev/ui-preview.html?state=end&n=7&lang=en&accountError=1');await page.locator('[data-fb-skip]').click();await page.locator('.account-end [data-account-save="current"]').click();await page.locator('.account-end [data-account-retry]').waitFor();
+  assert.equal(await page.locator('.account-end [data-account-save="current"]').isEnabled(),false,'no save while the cloud is unavailable');
+  await page.evaluate(()=>window.__previewAccount.fail=false);await page.locator('.account-end [data-account-retry]').click();await page.locator('.account-end-saved').waitFor();
+  assert.equal(Object.keys(await page.evaluate(()=>window.__previewAccount.data.history)).length,1);
+  assert.deepEqual(errors,[],'journeys have no page errors');await context.close();
+  console.log(`Accounts: ${checks} language/theme/viewport cases; guest entry, sign-in gating, full-page navigation, focus, explicit history upload, profile avatars, stable game identity, profile fields, current-game save/dismissal and cloud-error recovery passed.`);
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

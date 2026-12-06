@@ -17,7 +17,7 @@ fs.mkdirSync(output,{recursive:true});
   const action=async selector=>{await page.locator(selector).first().click();};
   const next=()=>action('#tutorial [data-a=ovnext]');
   async function home(lang='en',hash=''){
-   await page.goto(`${base}/dev/ui-preview.html?state=home&lang=${lang}${hash}`);
+   await page.goto(`${base}/dev/ui-preview.html?state=home&homeGate=guest&lang=${lang}${hash}`);
    await page.waitForFunction(()=>typeof ME!=='undefined'&&!!ME.pid);
    if(!hash)await page.locator('[data-tutorial=start]').waitFor();
   }
@@ -46,7 +46,7 @@ fs.mkdirSync(output,{recursive:true});
    for(const theme of ['light','dark'])
     for(const [width,height] of [[320,720],[1440,1000]]){
      await page.setViewportSize({width,height});await home(lang);
-     assert.ok(await page.locator('[data-tutorial=start]').evaluate(el=>el.getBoundingClientRect().top<document.querySelector('#nick').getBoundingClientRect().top),'entry precedes nickname');
+     assert.ok(await page.locator('[data-tutorial=start]').evaluate(el=>!!(el.compareDocumentPosition(document.querySelector('#nick'))&Node.DOCUMENT_POSITION_FOLLOWING)),'entry precedes nickname in reading order');
      await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
      await start();await fits(lang+' identity');
      assert.equal(await page.locator('.rolecard .back').evaluate(el=>getComputedStyle(el).visibility),'hidden','revealed card never displays the back logo');
@@ -112,16 +112,17 @@ fs.mkdirSync(output,{recursive:true});
   const fresh=await browser.newContext({serviceWorkers:'block'});
   await fresh.route('https://**',route=>route.abort());
   const cold=await fresh.newPage();
-  await cold.goto(`${base}/dev/ui-preview.html?state=home&lang=en`);
+  await cold.goto(`${base}/dev/ui-preview.html?state=home&homeGate=guest&lang=en`);
   await cold.locator('[data-tutorial=start]').waitFor();
   await cold.evaluate(()=>{
    for(const name of ['attach','pub','act','draftTeam','markOnline','takeSeat','dropRoom']) Net[name]=()=>{throw Error('Unexpected tutorial backend call: '+name);};
    window.AvalonAnalytics={track:()=>{throw Error('Unexpected tutorial analytics');}};
   });
   const coldErrors=[];cold.on('pageerror',error=>coldErrors.push(error.message));
+  await cold.waitForFunction(()=>performance.getEntriesByType('resource').some(e=>e.name.includes('/roles/servant.webp')),null,{timeout:8000});
   await fresh.setOffline(true);
   await cold.locator('[data-tutorial=start]').click();await cold.locator('.rolecard').click();
-  assert.ok(await cold.locator('.rolecard-art').evaluate(img=>img.complete&&img.naturalWidth>0),'identity art available on first offline practice');
+  assert.ok(await cold.locator('.rolecard-art').evaluate(img=>img.complete&&img.naturalWidth>0?true:new Promise(done=>{img.addEventListener('load',()=>done(img.naturalWidth>0),{once:true});img.addEventListener('error',()=>done(false),{once:true});setTimeout(()=>done(false),3000);})),'identity art available on first offline practice');
   await cold.locator('#tutorial [data-a=ovnext]').click();
   for(const id of ['you','arthur'])await cold.locator('#tutorial .seatp[data-pick='+id+']').click();
   await cold.locator('#tutorial [data-a=propose]').click();await cold.locator('#tutorial [data-vote="1"]').click();await cold.locator('#tutorial [data-a=ovnext]').click();

@@ -20,7 +20,7 @@
 | `.github/`                                                              | CI, Pages publication, issue/PR templates, sponsorship and private security reporting                                  |
 
 The root English README stays at `README.md`; eight translated introductions
-are grouped in `docs/readme/`. CONTRIBUTING, AGENTS, CLAUDE, LICENSE, NOTICE and editor/Git control
+are grouped in `docs/readme/`. CONTRIBUTING, LICENSE, NOTICE and editor/Git control
 files stay at their conventional locations so GitHub and development tools can
 find them. There are no individual language directories or runtime assets left
 in the repository root. Generated `dist/` is ignored and never edited by hand.
@@ -156,7 +156,7 @@ player summary and the note below the table.
 Do not replace the slots with a second independent copy of the instructions.
 The public guide places the expanded player-count table before the rules. Classic
 roles stay expanded; expansion roles and optional modules use one native `details`
-disclosure. Its content is still published in static HTML and readable without JS. The in-room guide has three tabs: this game's roles, a
+disclosure that is open by default. Its content is still published in static HTML and readable without JS. The in-room guide has three tabs: this game's roles, a
 quick guide (objective, four steps, player-count table and the Quest 4 note) and
 all roles (both factions plus optional modules). Keep the quick guide to about
 one and a half phone screens; role detail belongs in the roles tabs. Modules reuse the same role-card layout

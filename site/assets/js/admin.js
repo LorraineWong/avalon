@@ -6,7 +6,7 @@
   const languageFlags={en:'🇬🇧',zh:'🇨🇳','zh-TW':'🇹🇼',ru:'🇷🇺',es:'🇪🇸',pt:'🇵🇹',vi:'🇻🇳',ja:'🇯🇵',ko:'🇰🇷'},C=window.AvalonCountries;
   const demo=params.get('demo')==='1'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   let lang=Object.hasOwn(copy,params.get('lang'))?params.get('lang'):'zh',pane='overview',rooms={},health={},presence=new Map(),stops=[],roomStops=new Map();
-  let auth=null,db=null,connected=false,loaded=false,epoch=0,historyEpoch=0,updated=0,busy=false,dialogStop=null,dialogEpoch=0,messageKey='',lastReport=null,lastShared=new Map(),pages={tables:1,rooms:1},fullAt=0;
+  let auth=null,db=null,connected=false,loaded=false,epoch=0,historyEpoch=0,updated=0,busy=false,dialogStop=null,dialogEpoch=0,messageKey='',lastReport=null,lastShared=new Map(),pages={tables:1,rooms:1,members:1,feedback:1,visitCountries:1,gameCountries:1},fullAt=0;
   // Time zone for dates and reporting days: Malaysia (the project's home) or this device.
   const deviceZone=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||M.home;}catch{return M.home;}})();
   const homeDay=new Intl.DateTimeFormat('en-CA',{timeZone:M.home,year:'numeric',month:'2-digit',day:'2-digit'});
@@ -16,6 +16,7 @@
   function pageState(){return {items:{},cursor:null,more:false,pages:0};}
   let feedback=feedbackState();
   function feedbackState(){return {items:{},done:{},ready:false,unavailable:false};}
+  let members={items:{},ready:false,unavailable:false};
   const paths={
     growth:'<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7Z"/><path d="M12 14c0-3-2-5-7-5 0 3 2 5 7 5Z"/>',
     globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
@@ -103,10 +104,10 @@
     const code=C.normalize(value),name=countryName(code);
     return '<span class="country-label"><span aria-hidden="true">'+(C.flag(code)||icon('globe'))+'</span>'+esc(name)+'</span>';
   }
-  function countryList(result,label){
+  function countryList(result,label,pageName){
     if(!result.total)return empty();
     const rows=Object.entries(result.counts).sort(([a,x],[b,y])=>a==='ZZ'?1:b==='ZZ'?-1:y-x);
-    return '<p class="note">'+esc(t('knownCoverage'))+' · '+esc(percent(result.known,result.total))+'</p>'+table(['country',label,'gameShare'],rows.map(([code,n])=>[countryLabel(code),num(n),esc(percent(n,result.total))]))+(result.known===0?'<p class="note">'+esc(t('countryEmpty'))+'</p>':'');
+    return '<p class="note">'+esc(t('knownCoverage'))+' · '+esc(percent(result.known,result.total))+'</p>'+(p=>table(['country',label,'gameShare'],p.slice.map(([code,n])=>[countryLabel(code),num(n),esc(percent(n,result.total))]))+p.nav)(pageName?paged(pageName,rows):{slice:rows,nav:''})+(result.known===0?'<p class="note">'+esc(t('countryEmpty'))+'</p>':'');
   }
   function onlineOrigins(code){const state=presence.get(code);return M.audience(state?.audience||{},state?.uids.size||0,state?.uids||new Set());}
   function originBadges(code){const data=onlineOrigins(code);return Object.entries(data.counts).sort(([,a],[,b])=>b-a).map(([country,n])=>'<span class="origin-badge">'+countryLabel(country)+' <b>'+num(n)+'</b></span>').join('')||'—';}
@@ -137,7 +138,7 @@
     document.querySelectorAll('[data-pane]').forEach(el=>{if(el.dataset.pane===pane)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
     document.querySelectorAll('[data-panel]').forEach(el=>el.hidden=el.dataset.panel!==pane);
     // Live rooms ignore the date range, so the date controls are hidden there.
-    $('toolbar').hidden=pane==='rooms'||pane==='feedback';$('coverage-row').hidden=pane==='rooms'||pane==='feedback';renderFeedback();
+    $('toolbar').hidden=['rooms','feedback','members'].includes(pane);$('coverage-row').hidden=['rooms','feedback','members'].includes(pane);renderFeedback();renderMembers();
     // Date fields appear only for a custom range; presets need one control.
     $('toolbar').classList.toggle('custom',$('range').value==='custom');
     const zoneName=z=>z===M.home?t('zoneMalaysia'):z.replace(/_/g,' ');
@@ -222,8 +223,8 @@
     const countries=Object.entries(visits.countries).sort(([a,x],[b,y])=>a==='ZZ'?1:b==='ZZ'?-1:y.sessions-x.sessions);
     const knownCountries=visits.sessions-(visits.countries.ZZ?.sessions||0);
     const warn=visits.sessions>=10&&(visits.countries.ZZ?.sessions||0)/visits.sessions>=.2?'<p class="coverage-warn">'+icon('warn')+'<span>'+esc(t('unknownWarn'))+'</span></p>':'';
-    html('visit-origins',visits.sessions?warn+'<p class="note">'+esc(t('knownCoverage'))+' · '+esc(percent(knownCountries,visits.sessions))+'</p>'+table(['country','sessions','pageViews','clicks'],countries.map(([code,r])=>[countryLabel(code),num(r.sessions),num(r.views),num(r.clicks)]))+(knownCountries===0?'<p class="note">'+esc(t('countryEmpty'))+'</p>':''):empty());
-    html('game-origins',countryList(M.origins(report.games,seats),'gameSeats'));
+    html('visit-origins',visits.sessions?warn+'<p class="note">'+esc(t('knownCoverage'))+' · '+esc(percent(knownCountries,visits.sessions))+'</p>'+(p=>table(['country','sessions','pageViews','clicks'],p.slice.map(([code,r])=>[countryLabel(code),num(r.sessions),num(r.views),num(r.clicks)]))+p.nav)(paged('visitCountries',countries))+(knownCountries===0?'<p class="note">'+esc(t('countryEmpty'))+'</p>':''):empty());
+    html('game-origins',countryList(M.origins(report.games,seats),'gameSeats','gameCountries'));
     html('live-origins',countryList(M.audience(people,Object.keys(people).length),'online'));
     const errors=Object.values(health),totals=kind=>errors.length?num(errors.reduce((sum,h)=>sum+(h[kind]||0),0)):'—';
     html('health-metrics',metric('readErrors',totals('read'))+metric('writeErrors',totals('write'))+metric('reconnects',totals('reconnect'))+metric('reportingRooms',num(errors.length)));
@@ -349,7 +350,7 @@
     catch{if(generation===dialogEpoch)target.innerHTML=head+'<p class="empty">'+esc(t('timelineError'))+'</p>';}
   }
   // One page of a long list, with previous/next controls; the page is clamped when the list shrinks.
-  const pageSize={tables:12,rooms:20};
+  const pageSize={tables:12,rooms:20,members:20,feedback:20,visitCountries:15,gameCountries:15};
   function paged(name,items){
     const size=pageSize[name],count=Math.max(1,Math.ceil(items.length/size));pages[name]=Math.min(Math.max(1,pages[name]),count);
     const page=pages[name],slice=items.slice((page-1)*size,page*size);
@@ -365,6 +366,29 @@
   // Player feedback, newest first. Player text is escaped and shown as written.
   const feedbackId=id=>/^[A-Za-z0-9_-]{20}$/.test(id);
   const pictures=new Map();
+  // Members: owner-only summary written by each signed-in player (no email, gender, birthday or game content).
+  const DAY=86400000;
+  function memberStatus(m){const age=Date.now()-(Number(m.lastSeen)||0);return age<DAY?'memberToday':age<7*DAY?'memberWeek':age<30*DAY?'memberMonth':'memberDormant';}
+  function memberItems(){return Object.entries(members.items||{}).filter(([id,m])=>/^[A-Za-z0-9_-]{6,128}$/.test(id)&&m&&typeof m==='object').sort((a,b)=>(b[1].lastSeen||0)-(a[1].lastSeen||0));}
+  function memberAvatar(m){const role=typeof m.avatar==='string'&&/^[a-z]+$/.test(m.avatar)?m.avatar:'';const name=String(m.nickname||'?');
+    return role?'<img class="member-avatar" src="../assets/roles/'+esc({lancelotGood:'lancelot-good',lancelotEvil:'lancelot-evil'}[role]||role)+'.webp" alt="" loading="lazy">':'<span class="member-avatar">'+esc(name.slice(0,1).toUpperCase())+'</span>';}
+  function memberCard([id,m],openMembers){
+    const st=memberStatus(m),games=Number(m.games)||0,wins=Number(m.wins)||0,name=typeof m.nickname==='string'&&m.nickname?m.nickname:t('memberNoName');
+    const lang=languages[m.language]?(languageFlags[m.language]||'')+' '+languages[m.language]:'—',country=typeof m.country==='string'&&/^[A-Z]{2}$/.test(m.country)?countryName(m.country):'—';
+    const rate=games?new Intl.NumberFormat(document.documentElement.lang,{style:'percent',maximumFractionDigits:0}).format(wins/games):'—';
+    const row=(k,v)=>'<div><dt>'+esc(t(k))+'</dt><dd>'+v+'</dd></div>';
+    return '<li class="member-item"><details data-member="'+esc(id)+'"'+(openMembers.has(id)?' open':'')+'><summary>'+memberAvatar(m)+'<span class="member-name"><b>'+esc(name)+'</b><small>'+esc(t('memberLastSeen'))+' '+esc(date(m.lastSeen))+'</small></span><span class="pill member-'+st+'">'+esc(t(st))+'</span><span class="member-games">'+esc(num(games))+' '+esc(t('memberGamesShort'))+'</span></summary>'
+      +'<dl class="member-detail">'+row('memberJoined',esc(date(m.createdAt)))+row('memberLastSeen',esc(date(m.lastSeen)))+row('memberSignIns',esc(num(Number(m.signIns)||0)))+row('memberGames',esc(num(games)))+row('memberWins',esc(num(wins))+' · '+esc(rate))+row('memberLastGame',m.lastGame?esc(date(m.lastGame)):'—')+row('memberLanguage',esc(lang))+row('memberCountry',esc(country))+row('memberId','<code>'+esc(id.slice(0,8))+'…</code>')+'</dl></details></li>';
+  }
+  function renderMembers(){
+    if(pane!=='members')return;
+    const all=memberItems(),age=m=>Date.now()-(Number(m.lastSeen)||0),week=all.filter(([,m])=>age(m)<7*DAY).length,fresh=all.filter(([,m])=>Date.now()-(Number(m.createdAt)||0)<7*DAY).length,games=all.reduce((n,[,m])=>n+(Number(m.games)||0),0);
+    html('member-metrics',metric('membersTotal',num(all.length))+metric('membersActive',num(week),t('membersActiveNote'))+metric('membersNew',num(fresh),t('membersActiveNote'))+metric('membersGames',num(games)));
+    const q=$('member-search').value.trim().toLowerCase(),filter=$('member-filter').value;
+    const list=all.filter(([,m])=>(!q||String(m.nickname||'').toLowerCase().includes(q))&&(filter==='all'||memberStatus(m)===filter));
+    const openMembers=new Set([...document.querySelectorAll('#member-list details[open]')].map(d=>d.dataset.member));
+    html('member-list',!members.ready?'<p class="empty">'+esc(t('loading'))+'</p>':members.unavailable?'<p class="empty">'+esc(t('membersUnavailable'))+'</p>':list.length?(p=>'<ul class="member-list">'+p.slice.map(e=>memberCard(e,openMembers)).join('')+'</ul>'+p.nav)(paged('members',list)):'<p class="empty">'+esc(t('membersEmpty'))+'</p>');
+  }
   function feedbackItems(){return Object.entries(feedback.items||{}).filter(([id,f])=>feedbackId(id)&&f&&typeof f==='object').sort((a,b)=>(b[1].at||0)-(a[1].at||0));}
   function feedbackCard([id,f]){
     const done=!!feedback.done[id],rating=Number(f.rating)||0,email=typeof f.email==='string'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)?f.email:'';
@@ -387,7 +411,7 @@
     if(pane!=='feedback')return;
     html('feedback-metrics',metric('feedbackCount',num(all.length))+metric('feedbackUnread',num(unread.length))+metric('feedbackAverage',average==null?'—':num(Math.round(average*10)/10)+' ★',t('feedbackRated')+' · '+num(rated.length)));
     const list=$('feedback-filter').value==='all'?all:unread;
-    html('feedback-list',!feedback.ready?'<p class="empty">'+esc(t('loading'))+'</p>':feedback.unavailable?'<p class="empty">'+esc(t('feedbackUnavailable'))+'</p>':list.length?'<ul class="feedback-list">'+list.map(feedbackCard).join('')+'</ul>':'<p class="empty">'+esc(t('feedbackEmpty'))+'</p>');
+    html('feedback-list',!feedback.ready?'<p class="empty">'+esc(t('loading'))+'</p>':feedback.unavailable?'<p class="empty">'+esc(t('feedbackUnavailable'))+'</p>':list.length?(p=>'<ul class="feedback-list">'+p.slice.map(feedbackCard).join('')+'</ul>'+p.nav)(paged('feedback',list)):'<p class="empty">'+esc(t('feedbackEmpty'))+'</p>');
   }
   // Pictures load only when asked for, so the list stays light on the free download quota.
   function showPicture(id){
@@ -514,6 +538,10 @@
       const onDone=s=>{if(epoch===generation){feedback.done=s.val()||{};render();}};
       stops.push(()=>{feedbackQuery.off('value',onFeedback);doneRef.off('value',onDone);});
       feedbackQuery.on('value',onFeedback,()=>{if(epoch===generation){feedback.ready=true;feedback.unavailable=true;render();}});doneRef.on('value',onDone,()=>{});
+      // Members are optional too: before the account rules are published the list stays empty.
+      const membersQuery=db.ref('playerMembers').orderByChild('lastSeen').limitToLast(500);
+      const onMembers=v=>{if(epoch===generation){members={items:v.val()||{},ready:true,unavailable:false};render();}};
+      stops.push(()=>membersQuery.off('value',onMembers));membersQuery.on('value',onMembers,()=>{if(epoch===generation){members={items:{},ready:true,unavailable:true};render();}});
       const ref=db.ref('.info/connected'),fn=s=>{if(generation===epoch){connected=!!s.val();render();}};stops.push(()=>ref.off('value',fn));ref.on('value',fn);
       await loadHistory(true);
     }catch{if(generation===epoch)failed();}
@@ -591,6 +619,7 @@
   $('range').onchange=()=>{if($('range').value==='custom'){render();return;}presetDates();loadHistory(true);};
   for(const id of ['date-start','date-end'])$(id).oninput=()=>{$('range').value='custom';render();};
   $('apply-dates').onclick=()=>loadHistory(true);
+  for(const id of ['member-search','member-filter'])$(id).addEventListener('input',()=>{pages.members=1;renderMembers();});
   $('refresh').onclick=()=>{if(!demo&&db&&loaded)watchPresence();const applied=$('date-start').value===M.day(period.start)&&$('date-end').value===M.day(period.end);if(applied&&$('range').value!=='custom'){presetDates();loadHistory(true);}else loadHistory(true,false);};$('more').onclick=()=>loadHistory();
   document.addEventListener('click',event=>{
     const tab=event.target.closest('[data-pane],[data-go]');if(tab){pane=tab.dataset.pane||tab.dataset.go;render();$('page-title').focus({preventScroll:true});document.querySelector('[data-pane="'+pane+'"]')?.scrollIntoView?.({block:'nearest',inline:'center'});if(tab.dataset.go)scrollTo(0,0);}
@@ -601,7 +630,7 @@
     const toggle=event.target.closest('[data-fb-toggle]');if(toggle)changeFeedback(toggle.dataset.fbToggle,false);
     const pic=event.target.closest('[data-fb-picture]');if(pic)showPicture(pic.dataset.fbPicture);
     const remove=event.target.closest('[data-fb-remove]');if(remove&&confirm(t('feedbackDeleteConfirm')))changeFeedback(remove.dataset.fbRemove,true);
-    const turn=event.target.closest('[data-page]');if(turn&&!turn.disabled){pages[turn.dataset.page]+=Number(turn.dataset.step);render();(turn.dataset.page==='tables'?$('tables'):$('rooms')).closest('.panel').scrollIntoView({block:'start'});}
+    const turn=event.target.closest('[data-page]');if(turn&&!turn.disabled){const panel=turn.closest('.panel');pages[turn.dataset.page]+=Number(turn.dataset.step);render();panel?.scrollIntoView({block:'start'});}
   });
   function tip(target,event){
     const node=target.closest?.('[data-tip]'),el=$('chart-tooltip');
@@ -626,9 +655,11 @@
   $('close-dialog').onclick=()=>$('room-dialog').close();$('room-dialog').addEventListener('close',closeDetail);
   $('logout').onclick=async()=>{stop();try{await auth.signOut();}catch{message('accessError');}};
   $('login').onclick=async()=>{if(!auth)return;message('authLoading');$('login').disabled=true;$('login').setAttribute('aria-busy','true');try{const generation=epoch,result=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());if(generation===epoch&&result?.user)await signedIn(result.user);}catch{message('accessError');}finally{$('login').disabled=false;$('login').removeAttribute('aria-busy');}};
-  $('feedback-filter').onchange=()=>render();
+  $('feedback-filter').onchange=()=>{pages.feedback=1;render();};
   render();
   if(demo){
+    {const now=Date.now(),h=3600000,m=(id,o)=>[id,Object.assign({createdAt:now-40*24*h,lastSeen:now-2*h,signIns:12,games:9,wins:5,lastGame:now-3*h,nickname:'',avatar:'',language:'zh',country:''},o)];
+      members={ready:true,unavailable:false,items:Object.fromEntries([m('demoMemberAlex01',{nickname:'Alex',avatar:'merlin',country:'MY'}),m('demoMemberMira02',{nickname:'Mira',avatar:'morgana',lastSeen:now-3*24*h,signIns:4,games:3,wins:1,language:'en',country:'SG'}),m('demoMemberKai003',{nickname:'Kai',createdAt:now-2*24*h,lastSeen:now-20*h,signIns:2,games:1,wins:1,language:'ja'}),m('demoMemberLuna04',{nickname:'Luna',avatar:'percival',lastSeen:now-45*24*h,createdAt:now-90*24*h,signIns:30,games:42,wins:20,language:'zh-TW',country:'TW'}),...Array.from({length:24},(_,k)=>m('demoMemberGuest'+String(k).padStart(2,'0'),{nickname:'Player '+(k+1),avatar:['servant','minion','oberon',''][k%4],lastSeen:now-(k+1)*26*h,createdAt:now-(k+10)*24*h,signIns:1+k%6,games:k%11,wins:k%5,language:['zh','en','ja','zh-TW','es'][k%5],country:['','MY','SG','JP','US'][k%5]}))])};}
     {const now=Date.now(),sample=(n,f)=>['demoFeedback'+String(n).padStart(8,'0'),Object.assign({uid:'demo'+n,at:now-n*5400000,source:'game',rating:0,kind:'other',message:'',name:'',email:'',language:'zh',version:'96',players:7,device:'',image:false},f)];
       feedback={ready:true,unavailable:false,done:{demoFeedback00000003:true},items:Object.fromEntries([
         sample(1,{image:true,rating:5,message:'很好玩！希望可以加一个计时器，讨论太久的时候提醒一下。',name:'小明',email:'xiaoming@example.com',device:'phone'}),
@@ -657,7 +688,7 @@
     for(let i=0;i<56;i++){
       const at=period.start+(i%7)*86400000+3600000*(8+i%12);if(at>now)continue;
       const made=i%4===0;
-      history.traffic.items['sample'+i]={uid:'synthetic'+i%20,sid:'tab'+i,day:M.day(at),firstAt:at,country:['MY','SG','CN','US','JP','ZZ'][i%6],source:['direct','search','social','internal','invite'][i%5],screen:i%3?'small':'large',language:['zh','en','zh','ja','zh-TW'][i%5],views:{home:2+i%3,guide:i%2,about:i%5===0?1:0},clicks:{create_tab:1,join_tab:i%2,create_submit:made?1:0,guide_open:i%2,tutorial_open:i%3===0?1:0},events:{tutorial_completed:i%6===0?1:0,tutorial_to_room:i%12===0?1:0,room_created:made?1:0,room_joined:i%3===0?1:0,game_started:made||i%3===0?1:0,game_completed:(made||i%3===0)&&i%5!==1?1:0,rematch:made&&i%8===0?1:0,invite_shared:made?1:0}};
+      history.traffic.items['sample'+i]={uid:'synthetic'+i%20,sid:'tab'+i,day:M.day(at),firstAt:at,country:['MY','SG','CN','US','JP','ZZ'][i%6],source:['direct','search','social','internal','invite'][i%5],screen:i%3?'small':'large',language:['zh','en','zh','ja','zh-TW'][i%5],views:{home:2+i%3,guide:i%2,about:i%5===0?1:0},clicks:{create_tab:1,join_tab:i%2,create_submit:made?1:0,guide_open:i%2,tutorial_open:i%3===0?1:0,account_signin:i%4===0?1:0,account_guest:i%4===1?1:0,invite_signin:i%15===0?1:0,game_save:made&&i%3===0?1:0,game_save_later:made&&i%3===1?1:0,rating_skip:i%7===0?1:0},events:{tutorial_completed:i%6===0?1:0,tutorial_to_room:i%12===0?1:0,room_created:made?1:0,room_joined:i%3===0?1:0,game_started:made||i%3===0?1:0,game_completed:(made||i%3===0)&&i%5!==1?1:0,rematch:made&&i%8===0?1:0,invite_shared:made?1:0}};
     }
     history.lobbies.items.waiting={code:'TEST',created:now-600000,updatedAt:now,readyAt:0,started:0,ended:0,peak:3};
     for(let i=0;i<14;i++){const at=period.start+(i%7)*86400000+3600000*(9+i);if(at<now-1800000)history.lobbies.items['empty'+i]={code:'IDLE',created:at,updatedAt:at+60000,readyAt:0,started:0,ended:0,peak:[1,1,1,2,2,3,4][i%7]};}

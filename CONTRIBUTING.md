@@ -17,6 +17,8 @@ site or its offline tests.
    replacements where possible. Preserve public URLs and image licence notices.
 4. Run `node tests/run-all.mjs` and `git diff --check`. For UI work also check
    narrow phones (including 320px), desktop, both themes and affected languages.
+   Follow [design conventions](docs/development/DESIGN.md) and compare default,
+   hover, keyboard focus, selected and disabled control states.
 5. Open a PR describing the resulting behaviour and checks actually performed.
    Do not report offline simulations as live multiplayer or visual coverage.
 
@@ -48,4 +50,4 @@ or weaken behaviour assertions merely to make a formatter pass. See the
 先检查工作区并同步远端，再建分支。项目是原生静态网站，无需安装运行依赖。
 界面开发请用 `dev/ui-preview.html`，不要误连真实房间。提交前运行离线检查，
 涉及界面时检查九语言、双主题及手机布局。格式整理与玩法改动尽量分开；
-代码与文档采用 AGPL-3.0，图片不包含在该许可中。AI 开发工具共用的维护规则在 [AGENTS.md](AGENTS.md)。
+代码与文档采用 AGPL-3.0，图片不包含在该许可中。

@@ -31,7 +31,7 @@ try{
   assert.equal((home.match(/<main\b/g)||[]).length,1,'homepage has exactly one main landmark');
   const staticHome=home.match(/<div class="static-home">([\s\S]*?)<\/footer>\s*<\/div>/)?.[1]||'';
   assert.match(staticHome,/social deduction[\s\S]*?5–10/);
-  assert.match(staticHome,/<h2>How it works<\/h2>\s*<ol\b[^>]*>(?:\s*<li>[\s\S]*?<\/li>){3}\s*<\/ol>/);
+  assert.match(staticHome,/<h2\b[^>]*>How it works<\/h2>\s*<ol\b[^>]*>(?:\s*<li>[\s\S]*?<\/li>){3}\s*<\/ol>/);
   assert.match(staticHome,/app or an account[\s\S]*?face to face[\s\S]*?official Avalon/);
   assert.match(staticHome,/<footer class="av-footer">/,'homepage footer is static HTML');
   assert.match(staticHome,/<header class="av-header">[\s\S]*?<\/header>/,'homepage header is static HTML');

@@ -33,7 +33,8 @@ let activeCase = 'initialization';
         ]) {
           activeCase = `home ${lang} ${theme} ${width}`;
           await page.setViewportSize({ width, height });
-          await page.goto(`http://localhost:4173/dev/ui-preview.html?state=home&lang=${lang}`);
+          // homeGate=guest opens the room form; the sign-in choice is covered by home-static.cjs.
+          await page.goto(`http://localhost:4173/dev/ui-preview.html?state=home&homeGate=guest&lang=${lang}`);
           await page.waitForFunction(
             () =>
               typeof ME !== 'undefined' &&
@@ -163,13 +164,8 @@ let activeCase = 'initialization';
           await page.evaluate((theme) => {
             document.documentElement.dataset.theme = theme;
           }, theme);
-          const details = page.locator('details.guide-optional'),
-            summary = details.locator('summary');
-          await summary.focus();
-          await summary.press('Enter');
-          assert.equal(await details.getAttribute('open'), '');
-          await summary.press('Enter');
-          assert.equal(await details.getAttribute('open'), null);
+          assert.equal(await page.locator('details.guide-optional').count(),0);
+          assert.ok(await page.locator('.guide-optional [src$="cleric.webp"]').isVisible());
           assert.ok(
             await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
             `${route} ${theme} ${width} guide overflow`,
@@ -185,7 +181,7 @@ let activeCase = 'initialization';
     const staticPage = await nojs.newPage();
     await staticPage.goto('http://localhost:4173/how-to-play/en/');
     assert.equal(await staticPage.locator('.setup-table tbody tr').count(), 6);
-    await staticPage.locator('.guide-optional summary').click();
+    assert.equal(await staticPage.locator('.guide-optional summary').count(),0);
     assert.ok(await staticPage.locator('.guide-optional [src$="cleric.webp"]').isVisible());
     await page.goto('http://localhost:4173/how-to-play/');
     await page.waitForURL('**/how-to-play/en/');

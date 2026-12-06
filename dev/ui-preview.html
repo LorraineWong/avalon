@@ -11,11 +11,11 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/css/style.css" />
-    <link rel="stylesheet" href="assets/css/site-shell.css?v=102" />
-    <link rel="stylesheet" href="assets/css/theme.css?v=102" />
-    <script src="assets/js/locales.js?v=102"></script>
-    <script src="assets/js/policy-copy.js?v=102"></script>
-    <script src="assets/js/site-shell.js?v=102"></script>
+    <link rel="stylesheet" href="assets/css/site-shell.css?v=110" />
+    <link rel="stylesheet" href="assets/css/theme.css?v=110" />
+    <script src="assets/js/locales.js?v=110"></script>
+    <script src="assets/js/policy-copy.js?v=110"></script>
+    <script src="assets/js/site-shell.js?v=110"></script>
     <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg" />
   </head>
   <body>
@@ -32,8 +32,13 @@
        * can be inspected without a network or a real room.
        *   dev/ui-preview.html?state=home|lobby|night|propose|wait|vote|quest|assassin|end
        *   &spectator=1 views the same table as a visitor without a seat
+       *   &feedback=keep keeps an earlier rating answer on the end screen
        *   &n=5..10  &host=0|1  &lang=zh|en  &tool=history|notes|host|react  &peek=1  &long=1 (long nicknames) */
       (function(){
+        window.__uiPreviewURL=location.href;
+        // End scenes always start with a fresh rating card; a real visitor's earlier answer
+        // (rated this week, or "Don't ask again") would otherwise hide it. Keep it with &feedback=keep.
+        { const q=new URLSearchParams(location.search); if(q.get('state')==='end'&&q.get('feedback')!=='keep') try{ localStorage.removeItem('lwav.feedback'); }catch(e){} }
         const tree={}, subs=[];
         const parts=p=>p.split('/').filter(Boolean);
         const read=p=>parts(p).reduce((o,k)=>(o==null?o:o[k]),tree);
@@ -54,7 +59,7 @@
             remove(){ write(path,null); return Promise.resolve(); },
             update(obj){ for(const [k,v] of Object.entries(obj)) write(path+'/'+k,v); return Promise.resolve(); },
             transaction(fn){ const cur=read(path), next=fn(cur==null?null:cur); if(next!==undefined) write(path,next); return Promise.resolve(); },
-            onDisconnect(){ return {remove(){}, cancel(){}}; }
+            onDisconnect(){ return {remove(){return Promise.resolve();}, cancel(){return Promise.resolve();}}; }
           };
         }
         const database=()=>({ref});
@@ -64,24 +69,79 @@
       })();
     </script>
     <script src="vendor/qrcode.min.js"></script>
-    <script src="assets/js/game-base.js?v=102"></script>
-    <script src="assets/js/guide.js?v=102"></script>
-    <script src="assets/js/feedback-copy.js?v=102"></script>
-    <script src="assets/js/feedback.js?v=102"></script>
+    <script src="assets/js/game-base.js?v=110"></script>
+    <script src="assets/js/guide.js?v=110"></script>
+    <script src="assets/js/feedback-copy.js?v=110"></script>
+    <script src="assets/js/feedback.js?v=110"></script>
     <script>
       /* Feedback is kept in memory here: window.__previewFeedback lists what Send would store. */
       window.__previewFeedback=[];
       window.AvalonFeedbackTransport={uid:'me',key:()=>'preview'+String(window.__previewFeedback.length).padStart(13,'0'),
         send:(id,record,image)=>new Promise(resolve=>setTimeout(()=>{window.__previewFeedback.push({id,...record,imageLength:image?image.length:0});resolve();},300))};
     </script>
-    <script src="assets/js/app.js"></script>
+    <link rel="stylesheet" href="assets/css/account.css?v=110" />
+    <script src="assets/js/account-copy.js?v=110"></script>
+    <script src="assets/js/country-codes.js?v=110"></script>
+    <script src="assets/js/account-model.js?v=110"></script>
     <script>
-      (async function(){
-        const q=new URLSearchParams(location.search), state=q.get('state')||'propose', n=Math.max(1,Math.min(10,+q.get('n')||5));
+      /* Account previews use memory only and never create a real Google/Firebase session. */
+      (()=>{
+        let user=null,data={history:{},profile:null,avatar:null},onUser=()=>{},onData=()=>{};
+        // Optional populated account fixture. No real accounts, rooms or player names are used.
+        if(new URLSearchParams(location.search).get('account')==='records'){
+          user={uid:'preview-account',name:'Preview player'};
+          const fixtures=[
+            {n:7,role:'percival',side:'good',winner:'good',results:['S','F','S','S']},
+            {n:8,role:'morgana',side:'evil',winner:'good',results:['S','S','S']},
+            {n:7,role:'merlin',side:'good',winner:'evil',results:['S','F','S','F','S']},
+            {n:5,role:'assassin',side:'evil',winner:'evil',results:['F','S','F','F']}
+          ];
+          const sizes={5:[2,3,2,3,3],7:[2,3,3,4,4],8:[3,4,4,5,5]};
+          for(const [i,f] of fixtures.entries()){
+            const record={started:Date.now()-i*86400000-3600000-(24+i*7)*60000,players:Array.from({length:f.n},(_,j)=>({seat:j+1,nickname:['Alex','Mira','Kai','Luna','Tom','Ana','Jun','Leo','Noah','Sam'][j],self:j===0})),id:'DEMO'+(i+1)+'_game'+i,ended:Date.now()-i*86400000-3600000,n:f.n,role:f.role,side:f.side,winner:f.winner,settings:{merlin:true,percival:true,morgana:true,lady:f.n>=7},quests:f.results.map((result,q)=>({result,fails:result==='F'?(f.n>=7&&q===3?2:1):0})),rounds:[]};
+            f.results.forEach((result,q)=>{
+              const leader=(q+i)%f.n+1,team=Array.from({length:sizes[f.n][q]},(_,j)=>(leader+j-1)%f.n+1);
+              if(q===1)record.rounds.push({q,att:1,leader,team,votes:Array.from({length:f.n},(_,j)=>j<2),ok:false});
+              record.rounds.push({q,att:q===1?2:1,leader,team,votes:Array.from({length:f.n},(_,j)=>j<f.n-2),ok:true});
+            });
+            data.history[record.id]=record;
+          }
+          const historyCount=Math.min(50,Math.max(4,Number(new URLSearchParams(location.search).get('historyCount'))||4));
+          const samples=Object.values(data.history);
+          for(let i=4;i<historyCount;i++){const record={...samples[i%4],id:'ROOM'+String(i+1).padStart(2,'0')+'_demo'+i,ended:Date.now()-i*86400000,started:Date.now()-i*86400000-1800000};data.history[record.id]=record;}
+          data.profile={nickname:'Alex',language:new URLSearchParams(location.search).get('lang')||'en',country:''};
+          data=window.AvalonAccountModel.normalize(data);
+        }
+        const params=new URLSearchParams(location.search);
+        // homeGate=fresh shows the first-visit sign-in choice; homeGate=guest the guest room form.
+        try{if(params.get('homeGate')==='fresh')sessionStorage.removeItem('lwav.account.guest');if(params.get('homeGate')==='guest')sessionStorage.setItem('lwav.account.guest','1');}catch{}
+        if(params.get('account')==='signed'){user={uid:'preview-account',name:'Preview player'};data.profile={nickname:'Alex',language:params.get('lang')||'en',country:''};data=window.AvalonAccountModel.normalize(data);}
+        // deviceGames=N keeps N guest games on this device that are not in the account yet.
+        const deviceGames=Math.min(4,Number(params.get('deviceGames'))||0);
+        try{localStorage.removeItem('lwav.account.device');if(deviceGames&&Object.keys(data.history).length){const records=Object.fromEntries(Object.values(data.history).slice(0,deviceGames).map((r,i)=>{const copy={...r,id:'GUEST'+(i+1)+'_device'+i,room:'GST'+(i+1),ended:r.ended-3600000*(i+2)};return [copy.id,copy];}));localStorage.setItem('lwav.account.device',JSON.stringify(window.AvalonAccountModel.apply(window.AvalonAccountModel.empty(),{type:'history',records})));}}catch{}
+        window.__previewAccount={get data(){return data;},get user(){return user;},fail:new URLSearchParams(location.search).get('accountError')==='1'};
+        window.AvalonAccountTransport={preview:true,
+          onUser(cb){onUser=cb;queueMicrotask(()=>cb(user));return()=>{onUser=()=>{};};},
+          async login(){user={uid:'preview-account',name:'Preview player'};onUser(user);},
+          async logout(){user=null;onUser(null);},
+          watch(cb,fail){onData=cb;if(window.__previewAccount.fail)queueMicrotask(()=>fail(Error('unavailable')));else queueMicrotask(()=>cb(data));return()=>{onData=()=>{};};},
+          async update(change){if(window.__previewAccount.fail)throw Error('unavailable');data=window.AvalonAccountModel.apply(data,change);onData(data);return data;},
+          members:{},
+          async member(summary,signIn){const v=this.members[user.uid]||{},now=Date.now();this.members[user.uid]=Object.assign({},summary,{createdAt:v.createdAt||now,lastSeen:now,signIns:(v.signIns||0)+(signIn?1:0)});},
+          async removeAccount(){data=window.AvalonAccountModel.empty();user=null;onUser(null);}
+        };
+      })();
+    </script>
+    <script src="assets/js/account.js?v=110"></script>
+    <script src="assets/js/app.js?v=110" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded',async function(){
+        const q=new URL(window.__uiPreviewURL).searchParams, state=q.get('state')||'propose', n=Math.max(1,Math.min(10,+q.get('n')||5));
         const iAmHost=q.get('host')!=='0', long=q.get('long')==='1';
         if(q.get('lang')){ LANG=q.get('lang'); }
         while(!ME.pub) await new Promise(r=>setTimeout(r,30));
-        if(state==='home'){ render(); return; }
+        await new Promise(resolve=>setTimeout(resolve,0));
+        if(state==='home'){ render(); if(['open','records'].includes(q.get('account'))&&q.get('view')!=='home')window.AvalonAccounts?.open(); return; }
         const names=long?['亚瑟王的忠诚骑士','Lorraine','超级长的名字测试一下','Gawain the Bold','小明','Percy','阿杰','Morgan','Tristan','伊莎贝拉']:['Lorraine','小明','Wei Jie','阿杰','Sara','Percy','Mei','Tom','伊莎','Kai'];
         const ids=['me','p2','p3','p4','p5','p6','p7','p8','p9','p10'].slice(0,n);
         // Put "me" in the third seat so the self marker is not trivially at the top.
@@ -132,9 +192,12 @@
         // A spectator is a visitor whose id is not at the table: the seats stay as built above.
         const watching=q.get('spectator')==='1'; if(watching) ME.pid='watcher';
         enterRoom(code,watching);
+        // Keep reloads on the simulated preview instead of resolving the room hash against <base>.
+        const previewURL=new URL(window.__uiPreviewURL);previewURL.hash=code;
+        history.replaceState(history.state,'',previewURL.pathname+previewURL.search+previewURL.hash);
         S.autoSeat=false;
         S.joinedAt=Date.now();
-      })();
+      },{once:true});
     </script>
   </body>
 </html>

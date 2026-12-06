@@ -2,6 +2,7 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import {localizeHome} from './home-content.mjs';
 function setMetadata(html,attribute,name,value){
   const tag='<meta '+attribute+'="'+name+'" content="'+value+'" />';
   const existing=new RegExp('<meta\\b[^>]*\\b'+attribute+'="'+name+'"[^>]*>');
@@ -14,7 +15,13 @@ export function writeContentPages(root,out){
   vm.runInContext(readFileSync(path.join(root,'site/assets/js/project.js'),'utf8'),context);
   vm.runInContext(readFileSync(path.join(root,'site/assets/js/guide.js'),'utf8'),context);
   vm.runInContext(readFileSync(path.join(root,'site/assets/js/site-shell.js'),'utf8'),context);
+  // Recommended setups come from the game's own rules block, so the guide matches the lobby.
+  vm.runInContext(readFileSync(path.join(root,'site/language/game-base.js'),'utf8')+';globalThis.__base={I18N,ROLE_TXT};',context);
+  const appSource=readFileSync(path.join(root,'site/assets/js/app.js'),'utf8'), rulesBlock=appSource.slice(appSource.indexOf('// rules:start'),appSource.indexOf('// rules:end'));
+  if(!rulesBlock.includes('const PRESETS'))throw Error('Rules block with PRESETS not found in app.js');
+  vm.runInContext('(function(){const t=k=>k;'+rulesBlock+';globalThis.__rules={PRESETS,presetSettings,buildRoles,ROLE_META:typeof ROLE_META==="undefined"?null:ROLE_META};})();',context);
   const searchCopy=JSON.parse(readFileSync(path.join(root,'site/language/seo-copy.json'),'utf8'));
+  const homeCopy=JSON.parse(readFileSync(path.join(root,'site/language/home-copy.json'),'utf8'));
   const escape=value=>value.replaceAll('&','&amp;').replaceAll('\"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   const {AvalonShell:shell,AvalonLocales:registry,AvalonPolicies:policies,AvalonProject:project}=context.window;
   const origin='https://playavalonnow.com/';
@@ -35,14 +42,33 @@ export function writeContentPages(root,out){
       if(kind==='guide'){
         const guide=context.window.AvalonGuide, extra=registry.packs[id].extra;
         html=html.replace('<!-- guide:quick-start -->','<p class="lead guide-quick-start">'+escape(extra.quickStart)+'</p>');
-        html=html.replace('<!-- guide:optional-title -->',escape(extra.optionalGuide));
+        html=html.replace('<!-- guide:optional-title -->','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/></svg>'+escape(extra.optionalGuide));
         html=html.replace('<!-- guide:roles-intro -->',escape(extra.guideRoleIntro));
         html=html.replace('<!-- guide:modules -->',guide.modules(id));
         html=html.replace('<!-- guide:players -->',guide.players(id));
         html=html.replace('<!-- guide:player-note -->',guide.copy(id).hint);
         const faq=copy.faqPlayers;if(!faq?.question?.trim()||!faq?.answer?.trim())throw Error('Missing player-count FAQ: '+id);
         html=html.replace('<!-- guide:faq-players -->','<details id="faq-players"><summary>'+escape(faq.question)+'</summary><p>'+escape(faq.answer)+'</p></details>');
+        const accountFaq=copy.faqAccounts;if(!Array.isArray(accountFaq)||accountFaq.length<5||accountFaq.some(x=>!x?.question?.trim()||!x?.answer?.trim()))throw Error('Missing account FAQ: '+id);
+        html=html.replace('<!-- guide:faq-accounts -->',accountFaq.map((x,i)=>'<details'+(i?'':' id="faq-account"')+'><summary>'+escape(x.question)+'</summary><p>'+escape(x.answer)+'</p></details>').join('\n        '));
         // First-game tips render as cards, like the four rule steps above them.
+        {
+          const base=context.__base, rules=context.__rules, words=Object.assign({},base.I18N.en,base.I18N[id]||{},registry.packs[id]?.messages||{}), roles=Object.assign({},base.ROLE_TXT.en,base.ROLE_TXT[id]||{},registry.packs[id]?.roles||{});
+          const setups=searchCopy[id]?.guide?.setups; if(!setups?.title||!setups?.intro||!setups?.link)throw Error('Missing setup guide copy: '+id);
+          const side=r=>/^(assassin|morgana|mordred|oberon|minion|lancelotEvil|lunatic|brute|revealer|trickster)$/.test(r)?'evil':'good';
+          const art=r=>'../assets/roles/'+({lancelotGood:'lancelot-good',lancelotEvil:'lancelot-evil'}[r]||r)+'.webp';
+          const person=(r,count=1)=>'<li class="setup-person '+side(r)+'"><img src="'+art(r)+'" alt="'+escape(roles[r][0]+(count>1?' ×'+count:''))+'" loading="lazy" width="28" height="28" /><span aria-hidden="true">'+escape(roles[r][0])+'</span>'+(count>1?'<b aria-hidden="true">×'+count+'</b>':'')+'</li>';
+          const cards=rules.PRESETS.map(p=>{
+            const st=rules.presetSettings(p.id,10), built=rules.buildRoles(10,st); if(!built.roles)throw Error('Preset '+p.id+' is not valid at 10 players');
+            const special=[...new Set(built.roles)].sort((x,y)=>(x==='servant'||x==='minion')-(y==='servant'||y==='minion')), count=r=>built.roles.filter(x=>x===r).length;
+            const modules=['lancelotSwitch','lady','excalibur'].filter(k=>st[k]).map(k=>'<li class="setup-module">'+escape(words[k==='lady'?'optLady':k==='excalibur'?'optExcalibur':'optLancelotSwitch'])+'</li>').join('');
+            const group=(cls,label,items)=>items?'<div class="setup-group '+cls+'"><span class="setup-label">'+escape(label)+'</span><ul>'+items+'</ul></div>':'';
+            return '<article class="setup-row level-'+p.level+'"><div class="setup-id"><h3>'+escape(words[p.key])+'</h3><div class="setup-tags"><span class="setup-level" role="img" aria-label="'+escape(words.presetLevel.replace('{0}',p.level))+'">'+[1,2,3,4].map(i=>'<i'+(i<=p.level?' class="on"':'')+'></i>').join('')+'</span><span class="setup-players">'+escape(words.presetMin.replace('{0}',p.min))+'</span></div><p>'+escape(words[p.key+'Hint'])+'</p></div>'
+              +'<div class="setup-cast">'+group('good',words.goodCamp,special.filter(r=>side(r)==='good').map(r=>person(r,count(r))).join(''))+group('evil',words.evilCamp,special.filter(r=>side(r)==='evil').map(r=>person(r,count(r))).join(''))+group('modules',words.presetModules,modules)+'</div></article>';
+          }).join('');
+          html=html.replace('<!-- guide:setups-link -->','<a href="#setups">'+escape(setups.link)+'</a>');
+          html=html.replace('<!-- guide:setups -->','<section id="setups"><div class="kicker">'+escape(words.presets)+'</div><h2>'+escape(setups.title)+'</h2><p class="lead">'+escape(setups.intro)+'</p><div class="setup-list">'+cards+'</div></section>');
+        }
         html=html.replace('<!-- guide:tips -->','<section id="tips"><div class="kicker">'+escape(extra.tipsKicker)+'</div><h2>'+escape(extra.tipsTitle)+'</h2><div class="grid">'+extra.tips.map(([title,text])=>'<article class="card"><strong>'+escape(title)+'</strong><p>'+escape(text)+'</p></article>').join('')+'</div></section>');
         // Legacy guides remain readable without JS as well as redirect-compatible.
         writeFileSync(path.join(out,route,'index.html'),html);
@@ -89,7 +115,7 @@ export function writeContentPages(root,out){
     const extra=registry.packs[id].extra,description=searchCopy[id]?.home?.description;
     if(!extra.pageTitle?.trim()||!description?.trim())throw Error('Missing homepage search copy: '+id);
     const title=escape(extra.pageTitle+' | Play Avalon Now'),url=origin+'?lang='+id;
-    let html=home.replace(/<html lang="[^"]*"/,'<html lang="'+tag+'"');
+    let html=localizeHome(home,language,homeCopy).replace(/<html lang="[^"]*"/,'<html lang="'+tag+'"');
     html=html.replace(/<title>[\s\S]*?<\/title>/,'<title>'+title+'</title>');
     html=html.replace(/<link rel="canonical"[^>]*>/,'<link rel="canonical" href="'+url+'" />');
     html=html.replace(/\s*<meta property="og:locale:alternate"[^>]*>/g,'');

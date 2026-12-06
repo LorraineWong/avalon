@@ -96,6 +96,17 @@ The host re-encrypts the master role map to the successor's public key and commi
 
 All keys are prefixed `lwav.`: the identity key pair, nickname, language, theme, last room, and per-game private state such as notes. Notes never leave the browser.
 
+## Returning on a new device
+
+A player's seat is bound to the browser's anonymous identity. If they reopen a game
+in another browser, they appear as a visitor and can ask for an offline seat: their
+new `seats/<uid>` record carries `claim: <old uid>`. Only the host can approve. The
+host replaces the old id with the new one throughout the public game record and its
+encrypted master payload, re-encrypts that seat's role (and any Cleric or Lady of
+the Lake results, which the master payload keeps as `startChecks` and `views`) to
+the new key, and removes the old seat in one atomic update. Between games, a seated
+player can also take over as host after the host has been offline for 30 seconds.
+
 ## Room expiry
 
 Expiry is enforced by the host client, not the database: when the host reconnects to a room whose `expires` has passed, it deletes the room. Rooms whose host never returns are removed later by scheduled cleanup.
@@ -179,3 +190,47 @@ replaces the transport with an in-memory list (`window.__previewFeedback`).
 `tests/emulator/feedback.cjs` checks the rules against the database emulator.
 Publish the database rules before the client: without them, sending fails and
 the dashboard reports the panel as unavailable.
+
+
+## Optional player accounts
+
+`account-model.js` normalizes completed-game summaries and a profile with a nickname,
+language, optional self-selected country/region, gender, birthday and an
+allowlisted avatar. Birthdays use validated calendar dates and reject future
+dates. History uses eight records per page within the existing 50-record limit.
+`account.js` manages device storage and a separate
+`avalon-player-account` Firebase app for Google sign-in. Signing in or out does
+not replace the game's anonymous uid, seat or encryption key. Account copy is
+shared across nine locales in `account-copy.js`; `account.css` uses the shared
+theme tokens.
+
+The account center uses a full-page `?view=account` view with browser history
+navigation. It keeps the room connection and hash intact while hiding the game
+view; returning does not reload or replace the game identity. Guests see only
+sign-in information. Game History, Profile Settings and avatar selection
+appear after account authentication. Avatar selection uses bundled role artwork
+and does not change a player's game role. Private account views carry a temporary
+`noindex` directive; database permissions remain the access boundary.
+
+Older device records upload only after an explicit action: Game History lists
+how many guest games on this device are not yet in the account and offers to add
+them. The end-game save invitation signs in from the room without leaving it and
+records an explicit intent for that game only; after sign-in and cloud access
+are ready, it saves that one record. The home card asks for sign-in or guest play
+first (`AvalonAccounts.home()` returns `gate`, `guest` or `signed`); the guest
+choice is kept in `sessionStorage`. Normal sign-in does not import
+older device history. A failed save offers an explicit retry. Future completed
+games sync while signed in; history keeps the latest 50 records. Summaries
+contain the room code, times, public game nicknames of participants, the player's
+own role and public rounds, without other players' account identities, private
+notes or hidden roles. Nicknames are snapshots; later profile edits do not rewrite
+completed games. Profile nickname changes apply to the next room. Country is
+optional and manually selected; no geolocation or audience aggregation runs. Cloud access requires owner-scoped
+database permissions; unavailable access is shown as an error and never as a
+successful save. The offline preview substitutes an in-memory transport.
+
+`tests/account-model-test.mjs`, `tests/account-session-test.mjs` and `tests/account-home-test.mjs` run offline.
+`tests/browser/accounts.cjs` checks the simulated interface and game identity
+isolation. `tests/emulator/accounts.cjs` accepts an explicitly supplied rules
+fixture and uses only a local database emulator. These do not verify live
+Google sign-in or production permissions.

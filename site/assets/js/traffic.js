@@ -2,7 +2,7 @@
 window.AvalonTraffic = (() => {
   'use strict';
   const pages=['home','guide','about','privacy','terms'];
-  const clicks=['create_tab','join_tab','create_submit','join_submit','guide_open','about_open','privacy_open','terms_open','home_open','support_open','theme_change','language_change','tutorial_open'];
+  const clicks=['create_tab','join_tab','create_submit','join_submit','guide_open','about_open','privacy_open','terms_open','home_open','support_open','theme_change','language_change','tutorial_open','account_signin','account_guest','invite_signin','game_save','game_save_later','rating_skip'];
   const events=['room_created','room_joined','game_started','game_completed','rematch','invite_shared','tutorial_completed','tutorial_to_room'];
   const hosts=['playavalonnow.com','lorrainewong.github.io'];
   const version=(()=>{try{const v=new URL(document.currentScript.src).searchParams.get('v');return /^[0-9]{1,6}$/.test(v||'')?v:'0';}catch{return '0';}})();
@@ -98,7 +98,7 @@ window.AvalonTraffic = (() => {
     if(shared)return Promise.resolve(shared);
     return connecting||(connecting=(async()=>{
       if(!window.firebase?.apps?.length){
-        for(const file of ['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=102','assets/js/app-check.js?v=102'])await load(file);
+        for(const file of ['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=110','assets/js/app-check.js?v=110'])await load(file);
         firebase.initializeApp(window.AvalonFirebase);window.AvalonAppCheck.activate(firebase);
       }
       const auth=firebase.auth(),user=auth.currentUser||(await auth.signInAnonymously()).user;
@@ -118,6 +118,9 @@ window.AvalonTraffic = (() => {
       if(action){count('clicks',action);return;}
       if(el.matches('.tutorial-entry-button')){count('clicks','tutorial_open');if(el.tagName==='A')flush();return;}
       if(el.matches('[data-theme-toggle]')){count('clicks','theme_change');return;}
+      // Account and rating choices: counts only, never who chose or what they typed.
+      const choice=el.matches('.join-account-rail [data-account-home="login"]')?'invite_signin':el.matches('[data-account-home="login"],[data-account="login"]')?'account_signin':el.matches('[data-account-home="guest"],[data-account="guest"]')?'account_guest':el.matches('[data-account-save]')?'game_save':el.matches('[data-account-dismiss]')?'game_save_later':el.matches('[data-fb-skip],[data-fb-never]')?'rating_skip':'';
+      if(choice){count('clicks',choice);return;}
       if(el.tagName==='A')try{
         const url=new URL(el.href,location.href);
         if(url.origin===location.origin){if(url.pathname===location.pathname&&url.search===location.search)return;let name=pageKind(url.pathname.slice(base.pathname.length));
