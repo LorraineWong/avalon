@@ -65,7 +65,7 @@ window.AvalonAccounts = (() => {
     return connecting||(connecting=(async()=>{
       try{
         session=window.AvalonAccountTransport||firebaseSession(await options.backend());
-        session.onUser(value=>{user=value;authKnown=true;message='';if(value)try{localStorage.setItem(SEEN,'true');}catch{}listen();});
+        session.onUser(value=>{user=value;authKnown=true;message='';if(value)homeMessage='';if(value)try{localStorage.setItem(SEEN,'true');}catch{}listen();});
         changed();return session;
       }catch(error){connecting=null;authKnown=true;status='error';message=words().cloudUnavailable;changed();throw error;}
     })());
@@ -77,10 +77,26 @@ window.AvalonAccounts = (() => {
   function failure(error){
     const code=error?.code||'';
     if(code.startsWith('appCheck/')||code==='auth/firebase-app-check-token-is-invalid')return words().verificationFailed;
-    if(code==='auth/popup-closed-by-user'||code==='auth/cancelled-popup-request')return '';
+    if(code==='auth/cancelled-popup-request')return '';
+    if(code==='auth/popup-closed-by-user')return words().loginCancelled;
     if(code==='auth/popup-blocked')return words().popupBlocked;
     if(code==='auth/requires-recent-login')return words().deleteRecent;
     return words().error;
+  }
+  // Firebase notices a closed Google window only after several seconds. Once the page has
+  // focus again and sign-in has not finished shortly after, report it as cancelled; a late
+  // success still signs the player in through onUser.
+  function watchedLogin(current){
+    const login=current.login();login.catch(()=>{});
+    let stop=()=>{};
+    const cancelled=new Promise((_,reject)=>{
+      let timer=0;
+      const back=()=>{if(document.visibilityState==='hidden')return;clearTimeout(timer);timer=setTimeout(()=>reject(Object.assign(Error('cancelled'),{code:'auth/popup-closed-by-user'})),2500);};
+      // The popup takes focus first; listen for the page getting it back only after that.
+      const arm=setTimeout(()=>{window.addEventListener('focus',back);document.addEventListener('visibilitychange',back);},800);
+      stop=()=>{clearTimeout(arm);clearTimeout(timer);window.removeEventListener('focus',back);document.removeEventListener('visibilitychange',back);};
+    });
+    return Promise.race([login,cancelled]).finally(()=>stop());
   }
   async function run(work){
     if(busy)return;busy=true;message='';paint();
@@ -90,7 +106,7 @@ window.AvalonAccounts = (() => {
   // Sign-in started from the home card or the end-of-game prompt stays on the current screen.
   async function quickLogin(){
     if(homeBusy)return;homeBusy=true;homeMessage='';window.dispatchEvent(new CustomEvent('avalon-account'));
-    try{await (await connect()).login();}catch(error){homeMessage=failure(error);}
+    try{await watchedLogin(await connect());}catch(error){homeMessage=failure(error);}
     finally{homeBusy=false;changed();}
   }
   const GUEST='lwav.account.guest';
@@ -161,7 +177,7 @@ window.AvalonAccounts = (() => {
     const c=words();
     if(user)return '<section class="account-profile"><span class="account-avatar" aria-hidden="true">'+avatarHTML(cloud.avatar)+'</span><div><p class="account-user">'+esc(cloud.profile?.nickname||user.name||c.title)+'</p><p class="account-profile-provider">'+googleIcon+' Google</p></div>'+'</section>';
     const mark=document.documentElement.dataset.theme==='dark'?'light':'dark';
-    return '<section class="account-welcome"><div class="account-intro"><div class="account-wordmark"><img src="assets/brand-mark-'+mark+'.svg?v=113" width="36" height="36" data-brand-mark="assets/" alt=""/><span>AVALON</span></div><h3>'+esc(c.welcomeTitle)+'</h3><p>'+esc(c.welcomeBody)+'</p><ul class="account-benefits">'+['history','profile'].map(k=>'<li>'+icon(k)+'<span>'+esc(c[k])+'</span></li>').join('')+'</ul></div><div class="account-signin"><span class="account-signin-symbol" aria-hidden="true">'+icon('guest')+'</span><p class="account-signin-hint">'+esc(c.guestHint)+'</p><button type="button" class="btn account-google" data-account="login"'+(!session||busy?' disabled':'')+'>'+googleIcon+'<span>'+esc(session?.preview?c.previewLogin:c.login)+'</span></button><button type="button" class="btn account-guest" data-account="guest">'+esc(c.continueGuest)+icon('arrow')+'</button><p class="account-first-signin">'+esc(c.firstSignIn)+'</p><p class="account-private">'+icon('data')+esc(c.privateLabel)+'</p></div></section>';
+    return '<section class="account-welcome"><div class="account-intro"><div class="account-wordmark"><img src="assets/brand-mark-'+mark+'.svg?v=114" width="36" height="36" data-brand-mark="assets/" alt=""/><span>AVALON</span></div><h3>'+esc(c.welcomeTitle)+'</h3><p>'+esc(c.welcomeBody)+'</p><ul class="account-benefits">'+['history','profile'].map(k=>'<li>'+icon(k)+'<span>'+esc(c[k])+'</span></li>').join('')+'</ul></div><div class="account-signin"><span class="account-signin-symbol" aria-hidden="true">'+icon('guest')+'</span><p class="account-signin-hint">'+esc(c.guestHint)+'</p><button type="button" class="btn account-google" data-account="login"'+(!session||busy?' disabled':'')+'>'+googleIcon+'<span>'+esc(session?.preview?c.previewLogin:c.login)+'</span></button><button type="button" class="btn account-guest" data-account="guest">'+esc(c.continueGuest)+icon('arrow')+'</button><p class="account-first-signin">'+esc(c.firstSignIn)+'</p><p class="account-private">'+icon('data')+esc(c.privateLabel)+'</p></div></section>';
   }
   function avatarHTML(value){
     if(model.AVATARS.includes(value)){const file=value.replace('Good','-good').replace('Evil','-evil');return '<img src="assets/roles/'+file+'.webp" alt="" width="72" height="72" loading="lazy"/>';}
@@ -262,7 +278,7 @@ window.AvalonAccounts = (() => {
     if(value.startsWith('pick-')){avatarDraft=value==='pick-default'?null:value.slice(5);paint();page.querySelector('[data-account="'+value+'"]')?.focus({preventScroll:true});return;}
     if(value.startsWith('tab-')){tab=value.slice(4);avatarOpen=false;confirmation=null;message='';paint();return;}
     run(async()=>{
-      if(value==='login'){await (await connect()).login();return false;}
+      if(value==='login'){await watchedLogin(await connect());return false;}
       if(value==='logout'){await session.logout();return false;}
       if(value==='retry'){if(session)listen();else await connect();return false;}
       messageSpot=value==='avatar-save'?'avatar':'profile';
