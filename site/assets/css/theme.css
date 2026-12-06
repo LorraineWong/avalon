@@ -1182,7 +1182,7 @@ html.menu-open{overflow:hidden}
 :root[data-theme] .game .table .seatp .b-pick-order{background:var(--pick-fill);color:var(--pick-text);border-color:var(--pick-outline);filter:none}
 @media(max-width:720px){:root[data-theme] .game .roundtable-card{padding:4px}}
 /* Generated Arthurian tabletop: the artwork is independent of player and quest data. */
-:root[data-theme] .game .table .disc{width:70%;height:auto;aspect-ratio:1;background:transparent url('../table/dark.webp?v=115') center/100% 100% no-repeat;border:0;box-shadow:none;gap:2cqw}
+:root[data-theme] .game .table .disc{width:70%;height:auto;aspect-ratio:1;background:transparent url('../table/dark.webp?v=116') center/100% 100% no-repeat;border:0;box-shadow:none;gap:2cqw}
 :root[data-theme] .game .disc .ph{color:#f3ead5}
 :root[data-theme] .game .disc .phs{color:#c9d2cc}
 :root[data-theme] .game .disc .table-kicker{color:#e4c890}
@@ -1195,7 +1195,7 @@ html.menu-open{overflow:hidden}
 :root[data-theme] .game .disc .rejs span{color:#d2d8cf}
 @media(max-width:500px){:root[data-theme] .game .disc .ql-short{font-size:10px;letter-spacing:0}}
 /* Light mode is a matching material variant, with its own legible interface colors. */
-:root[data-theme="light"] .game .table .disc{background-image:url('../table/light.webp?v=115')}
+:root[data-theme="light"] .game .table .disc{background-image:url('../table/light.webp?v=116')}
 :root[data-theme="light"] .game .disc .ph{color:#293542}
 :root[data-theme="light"] .game .disc .phs{color:#4b565d}
 :root[data-theme="light"] .game .disc .table-kicker{color:#71501e}

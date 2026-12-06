@@ -98,7 +98,7 @@ window.AvalonTraffic = (() => {
     if(shared)return Promise.resolve(shared);
     return connecting||(connecting=(async()=>{
       if(!window.firebase?.apps?.length){
-        for(const file of ['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=115','assets/js/app-check.js?v=115'])await load(file);
+        for(const file of ['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=116','assets/js/app-check.js?v=116'])await load(file);
         firebase.initializeApp(window.AvalonFirebase);window.AvalonAppCheck.activate(firebase);
       }
       const auth=firebase.auth(),user=auth.currentUser||(await auth.signInAnonymously()).user;
