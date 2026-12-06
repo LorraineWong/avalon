@@ -21,6 +21,7 @@ Discuss around the same table or on your own voice call. Each player needs a pri
 - 17 character types, role presets, and optional modules including Lady of the Lake and Excalibur.
 - Phone and desktop layouts, light and dark themes.
 - Encrypted roles and actions, local deduction notes, reconnect support and explicit host handoff.
+- A two-minute practice game, optional Google sign-in to keep game history and a profile, and returning to your seat from another device.
 
 ## Local development
 

@@ -21,6 +21,7 @@ Conversem à mesma mesa ou na vossa própria chamada de voz. Cada jogador precis
 - 17 tipos de personagem, configurações de papéis e módulos opcionais, incluindo a Dama do Lago e Excalibur.
 - Layouts para telemóvel e computador, com temas claro e escuro.
 - Papéis e ações cifrados, notas locais, religação e passagem explícita do anfitrião.
+- Partida de treino de dois minutos, login opcional com Google para guardar o histórico e um perfil, e voltar ao seu lugar a partir de outro dispositivo.
 
 ## Desenvolvimento local
 

@@ -89,6 +89,10 @@ ownership and cleanup.
   changes to its anonymous identity/key/hash. Does not sign in to real Google
   accounts or verify production database permissions.
 
+- `account-details.cjs`: both themes, nine languages and 320/1440px for the
+  account page in the offline preview: profile fields, avatar crops and
+  Game History pagination (23 saved games). Blocks requests to other origins.
+
   Use `dev/ui-preview.html?state=home&lang=en&view=account` to inspect the
   sign-in page; `&account=records` supplies four clearly simulated records.
 

@@ -40,7 +40,8 @@ This file has no record of the following. They may have been tried informally, b
 - Eight- to ten-player games against live Firebase.
 - Intentional host handoff against live Firebase.
 - The five languages added after these passes (繁體中文, Русский, Español, Português, Tiếng Việt) in a live game.
-- Visual regression: there is no automated layout or screenshot check.
+- Optional Google accounts, seat recovery from another device and host takeover (added in v110–v111): covered by Auto tests; no live pass is recorded here.
+- Visual regression: there is no automated screenshot comparison. Browser checks in `tests/browser/` cover specific layouts such as the round table.
 
 ## Run log
 

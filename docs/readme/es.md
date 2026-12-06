@@ -21,6 +21,7 @@ Hablad en la misma mesa o en vuestra propia llamada de voz. Cada jugador necesit
 - 17 tipos de personaje, configuraciones de roles y módulos opcionales como la Dama del Lago y Excalibur.
 - Diseños para móvil y ordenador, con temas claro y oscuro.
 - Roles y acciones cifrados, notas locales, reconexión y traspaso explícito del anfitrión.
+- Partida de práctica de dos minutos, inicio de sesión opcional con Google para guardar el historial y un perfil, y volver a tu asiento desde otro dispositivo.
 
 ## Desarrollo local
 

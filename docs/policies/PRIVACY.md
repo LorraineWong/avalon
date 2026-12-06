@@ -1,8 +1,8 @@
 # Privacy Notice
 
-Last updated: 4 December 2026
+Last updated: 6 December 2026
 
-Avalon Online is a free, unofficial fan project. Playing does not require an email address or a registered player account.
+Avalon Online is a free, unofficial fan project. Playing does not require an email address or an account; signing in with Google is optional.
 
 ## Data used to run a game
 
@@ -18,6 +18,16 @@ The browser stores the player's role-decryption private key, nickname, language 
 A room nobody else has joined expires 6 hours after its host was last there; a lobby someone has joined, or one opened for a rematch, expires after 24 hours; a game in progress uses a 72-hour marker and a completed game a 24-hour marker. When the host reconnects to an expired room, the host client removes the room data. Old data may also be deleted during maintenance; expiry is not a guaranteed archival or deletion service.
 
 The site does not contain advertising trackers and does not sell player data. Firebase and the web-font provider may process necessary network information, such as IP addresses, under their own privacy policies.
+
+## Optional account and profile
+
+Guests can play without signing in. If you choose to sign in with Google, Firebase Authentication processes your Google account identifier, name and email. Your email is never shown to other players, and signing in does not change your game seat or secret-role key.
+
+- **What your account stores.** Profile: nickname, built-in avatar and language; country or region, gender and birthday only if you fill them in. Your location is never detected automatically, and these fields are not used for audience statistics. Game History: up to 50 completed games, with room code, date and duration, the nicknames used at the table, your own role and result, and each Quest's team and votes.
+- **What is never stored.** Private notes, secret messages, other players' roles that were hidden from you, and other players' account identities.
+- **Who can see it.** Your full profile and Game History: only you, while signed in. Other players see only the nickname you use in a room; your avatar does not reveal your role. The site operator can see a short member list to run the service: nickname, built-in avatar, language, country or region if set, when you joined and last signed in, how many times you signed in, and how many games you saved and won. It does not include your email, gender, birthday or the content of your games.
+- **How games are added.** While you are signed in, games you finish are added to your Game History. As a guest, up to 50 completed games stay in this browser and are added to an account only when you choose to, for example with "Sign in & save this game".
+- **Keeping and deleting.** Signing out does not delete saved records. Clearing this browser's site data removes guest records on this device. To access or delete your account data, use the contact details in this notice.
 
 ## Security and contact
 
@@ -37,9 +47,9 @@ This policy may be updated; the last-updated date reflects changes. For private 
 
 # 隐私说明
 
-最后更新：2026 年 11 月 30 日
+最后更新：2026 年 12 月 6 日
 
-Avalon Online 是免费的非官方粉丝作品，不要求邮箱或正式注册账号。
+Avalon Online 是免费的非官方粉丝作品，不要求邮箱或账号；Google 登录是可选的。
 
 网站使用 Firebase 匿名登录与 Realtime Database 来处理随机生成的匿名账号 ID、玩家昵称、房间成员与在线状态、公开游戏状态，以及多人游戏所需的加密身份和行动资料。
 
@@ -48,6 +58,16 @@ Avalon Online 是免费的非官方粉丝作品，不要求邮箱或正式注册
 只有房主一人、无人加入的房间在房主最后一次在场 6 小时后过期；有人加入过或再来一局的大厅为 24 小时；进行中的游戏使用 72 小时标记，已结束的游戏使用 24 小时标记。房主再次连接到过期房间时，房主客户端会删除房间资料。维护期间也可能删除旧资料；有效期不构成保证归档或准时删除的服务。
 
 网站不包含广告追踪器，也不会出售玩家资料。Firebase 与网页字体服务可能根据各自政策处理 IP 地址等必要网络资料。
+
+## 可选账号与个人资料
+
+游客无需登录即可游玩。如果你选择用 Google 登录，Firebase Authentication 会处理你的 Google 账号标识、姓名和邮箱。邮箱不会展示给其他玩家；登录也不会改变你的游戏座位或角色解密钥匙。
+
+- **账号会保存什么。** 个人资料：昵称、内置头像和语言；国家或地区、性别和生日只在你填写后才保存。我们不会自动定位，也不会把这些字段用于群体统计。对局历史：最多 50 局已结束的对局，包括房号、日期和时长、同桌玩家当时的昵称、你自己的角色和胜负，以及每一轮任务的队伍和投票。
+- **不会保存什么。** 私人笔记、秘密信息、对你隐藏的其他玩家身份，以及其他玩家的账号身份。
+- **谁能看到。** 完整的个人资料和对局历史只有登录后的你自己能看到。其他玩家只看到你在房间里用的昵称；头像不会透露你的身份。为了运营服务，网站运营者可以看到一份简短的会员列表：昵称、内置头像、语言、国家或地区（若填写）、注册和最近登录时间、登录次数，以及保存的对局数和胜场；不包含邮箱、性别、生日或对局内容。
+- **对局怎样加入账号。** 登录期间结束的对局会自动加入对局历史。以游客身份游玩时，最多 50 局已结束的对局保存在当前浏览器，只有你主动选择（例如点"登录并保存这局"）才会加入账号。
+- **保留与删除。** 退出登录不会删除已保存的记录。清除本浏览器的网站数据会删除这台设备上的游客记录。如需查看或删除账号资料，请使用本说明中的联系方式。
 
 身份和行动资料会在浏览器内加密，但房主浏览器仍是受信任的一方，负责推进游戏。请不要用本服务处理敏感资料。
 
