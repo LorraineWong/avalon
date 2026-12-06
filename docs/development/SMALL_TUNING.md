@@ -42,3 +42,11 @@ verify that canonical page HTML changes only in the title and search description
 The complete offline suite and a headless-browser check of all nine running
 homepage titles passed. No production requests, indexing submissions, push or
 deployment were performed for this item.
+
+## Batch release authorization — 2026-12-06
+
+The maintainer approved publishing the accumulated batch via a pull request,
+merge and deployment. Final English search descriptions clarify role dealing
+and receiving a secret role. Database rules must be published and verified before
+the web client is released. The normal hold on individual tuning releases applies
+again to future items unless the maintainer authorizes their release.

@@ -1,12 +1,12 @@
 {
   "en": {
     "home": {
-      "description": "Play Avalon with friends, in person or online. We handle secret roles, votes and quests for 5–10 players. Free in your browser, with support for 9 languages.",
+      "description": "Play Avalon with friends, in person or online. We deal secret roles and handle votes and quests for 5–10 players. Free in your browser, with support for 9 languages.",
       "title": "Play Avalon Online with Friends for Free"
     },
     "guide": {
       "title": "How to Play Avalon: Rules, Roles and Setups",
-      "description": "Learn how to play Avalon, from discovering your secret role to the final assassination. Explore the rules, role abilities and setups for 5–10 players.",
+      "description": "Learn how to play Avalon, from receiving your secret role to the final assassination. Explore the rules, role abilities and setups for 5–10 players.",
       "faqPlayers": {
         "question": "How many players do you need for Avalon?",
         "answer": "Avalon is played with 5 to 10 players, and the host counts as one of them. Five is the minimum and ten the maximum. The player setup table above shows the Good and Evil split and the Quest team sizes for every count."
