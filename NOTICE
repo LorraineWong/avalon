@@ -1,5 +1,5 @@
 PlayAvalonNow
-Copyright (c) 2026 Lorraine Wong
+Copyright (c) 2026 Zerovora Studio
 
 Scope of the licence
 
@@ -8,9 +8,8 @@ the terms of the GNU Affero General Public License as published by the Free
 Software Foundation, either version 3 of the License, or (at your option) any
 later version. See the LICENSE file. It is distributed WITHOUT ANY WARRANTY.
 
-The licence covers the source code and documentation in this repository. Parts
-of this project were created with AI assistance; the licence applies to the
-extent the maintainer holds rights in the work.
+The licence covers the source code and documentation in this repository, to
+the extent the maintainer holds rights in the work.
 
 If you run a modified version as a network service, the AGPL requires you to
 offer its users the complete corresponding source code of your version.

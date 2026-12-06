@@ -1,17 +1,17 @@
-const CACHE = 'avalon-shell-v119';
+const CACHE = 'avalon-shell-v120';
 const SHELL = [
-  './assets/table/dark.webp?v=119', './assets/table/light.webp?v=119',
-  './assets/css/account.css?v=119', './assets/js/account-copy.js?v=119', './assets/js/account-model.js?v=119', './assets/js/account.js?v=119',
-  './assets/brand-mark-light.svg?v=119', './assets/brand-mark-dark.svg?v=119',
+  './assets/table/dark.webp?v=120', './assets/table/light.webp?v=120',
+  './assets/css/account.css?v=120', './assets/js/account-copy.js?v=120', './assets/js/account-model.js?v=120', './assets/js/account.js?v=120',
+  './assets/brand-mark-light.svg?v=120', './assets/brand-mark-dark.svg?v=120',
   './assets/favicon-96.png', './favicon.ico', './assets/favicon-48.png', './assets/apple-touch-icon.png',
   './assets/pwa-192.png', './assets/pwa-512.png', './assets/pwa-maskable-512.png',
   './about/ja/', './about/ko/',
-  './assets/js/country-codes.js?v=119', './config/region.js?v=119', './assets/js/region.js?v=119', './assets/js/traffic.js?v=119', './assets/js/feedback-copy.js?v=119', './assets/js/feedback.js?v=119', './config/firebase.js?v=119', './assets/js/monitor.js?v=119', './assets/js/guide.js?v=119',
-  './config/app-check.js?v=119', './assets/js/app-check.js?v=119', './vendor/firebase-app-check-compat.js',
-  './assets/js/policy-copy.js?v=119', './assets/js/policy-pages.js?v=119', './assets/js/locales.js?v=119', './assets/js/game-base.js?v=119', './assets/js/project-copy.js?v=119', './assets/js/project.js?v=119',
+  './assets/js/country-codes.js?v=120', './config/region.js?v=120', './assets/js/region.js?v=120', './assets/js/traffic.js?v=120', './assets/js/feedback-copy.js?v=120', './assets/js/feedback.js?v=120', './config/firebase.js?v=120', './assets/js/monitor.js?v=120', './assets/js/guide.js?v=120',
+  './config/app-check.js?v=120', './assets/js/app-check.js?v=120', './vendor/firebase-app-check-compat.js',
+  './assets/js/policy-copy.js?v=120', './assets/js/policy-pages.js?v=120', './assets/js/locales.js?v=120', './assets/js/game-base.js?v=120', './assets/js/project-copy.js?v=120', './assets/js/project.js?v=120',
   './about/en/', './about/zh-cn/', './about/zh-tw/', './about/ru/', './about/es/', './about/pt/', './about/vi/',
-  './support/', './support/index.html', './assets/js/public-ui.js?v=119', './assets/css/landing.css?v=119', './assets/css/public-pages.css?v=119',
-  './assets/brand-mark.svg', './assets/css/theme.css?v=119', './assets/js/site-shell.js?v=119', './assets/css/site-shell.css?v=119', './assets/css/style.css?v=119', './assets/js/app.js?v=119',
+  './support/', './support/index.html', './assets/js/public-ui.js?v=120', './assets/css/landing.css?v=120', './assets/css/public-pages.css?v=120',
+  './assets/brand-mark.svg', './assets/css/theme.css?v=120', './assets/js/site-shell.js?v=120', './assets/css/site-shell.css?v=120', './assets/css/style.css?v=120', './assets/js/app.js?v=120',
   './', './index.html', './assets/css/style.css', './assets/js/app.js', './manifest.webmanifest', './assets/app-icon.svg', './assets/player-avatars.webp',
   './vendor/firebase-app-compat.js', './vendor/firebase-auth-compat.js', './vendor/firebase-database-compat.js', './vendor/qrcode.min.js',
   './assets/roles/merlin.webp', './assets/roles/morgana.webp'
