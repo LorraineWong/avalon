@@ -72,9 +72,8 @@
         keys.forEach(function(k,i){var el=document.querySelector('[data-copy="'+k+'"]');if(el)el.textContent=c[i];});
         document.title=c[0]+' | Play Avalon Now';
         document.querySelector('[data-guide]').href='../how-to-play/'+c[6]+'/';
-        // Return to where the visitor was going, or the homepage.
-        var back=new URLSearchParams(location.search).get('from');var target=back&&back.charAt(0)==='/'&&back.charAt(1)!=='/'?back:'../';
-        var retry=function(){location.href=target;};
+        // On the game URL, reload without losing the room hash or language.
+        var retry=function(){if(location.pathname==='/'||location.pathname==='/index.html')location.reload();else location.href='../';};
         document.querySelector('[data-retry]').addEventListener('click',retry);
         setTimeout(retry,60000);
       })();
