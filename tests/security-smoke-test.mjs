@@ -29,7 +29,7 @@ async function createAnonymousUser() {
       body: JSON.stringify({ returnSecureToken: true })
     }
   );
-  if (!response.ok) throw new Error(`Anonymous sign-in failed (${response.status}).`+(response.status === 401 && !process.env.AVALON_APPCHECK_TOKEN ? ' App Check is enforced; run node tests/live-security-smoke.mjs, which exchanges the maintainer's debug token.' : ''));
+  if (!response.ok) throw new Error(`Anonymous sign-in failed (${response.status}).`+(response.status === 401 && !process.env.AVALON_APPCHECK_TOKEN ? ' App Check is enforced; run node tests/live-security-smoke.mjs, which exchanges a maintainer debug token.' : ''));
   const user = await response.json();
   users.push(user);
   return user;
