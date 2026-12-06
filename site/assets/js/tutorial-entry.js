@@ -1,4 +1,4 @@
-import {copy} from './tutorial-copy.js?v=118';
+import {copy} from './tutorial-copy.js?v=119';
 
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // The existing game Play icon marks the practice wherever it is offered.
@@ -8,7 +8,7 @@ export function loadTutorialEntryStyles(){
   if(stylesheet) return stylesheet;
   stylesheet=new Promise((resolve,reject)=>{
     const link=document.createElement('link');link.rel='stylesheet';
-    link.href=new URL('../css/tutorial-entry.css?v=118',import.meta.url).href;
+    link.href=new URL('../css/tutorial-entry.css?v=119',import.meta.url).href;
     link.onload=resolve;link.onerror=()=>reject(new Error('Tutorial entry styles unavailable'));
     document.head.append(link);
   });
