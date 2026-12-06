@@ -49,6 +49,7 @@ const {ref,set,get,query,orderByChild,limitToLast,runTransaction}=require(deps+'
   const g={host:'successor',status:'play',phase:'vote',gid:'LIVE1234',created:now-5000,lobbyStarted:now-2000,started:now-1000,n:7,step:'LIVE1234:vote:0:1',expires:now+100000,settings:{merlin:true,lady:true},q:0,att:1};
   box.window.AvalonMonitor.observe(successor,'ABCDE',{game:{host:'successor',j:JSON.stringify(g)}},'successor');
   box.window.AvalonMonitor.health(successor,'ABCDE',g,'successor','write');
+  box.window.AvalonMonitor.health(successor,'ABCDE',g,'successor','reconnect',{state:'foreground',seconds:12,returnedVisible:true});
   let count=0;while(callbacks.length){if(++count>10)throw Error('Reporter retry loop: rule rejection');await callbacks.shift()();}
   const lobby=await assertSucceeds(get(ref(successor,'monitor/lobbies/ABCDE_'+g.lobbyStarted)));
   assert.equal(lobby.val().started,g.started);assert.ok(lobby.val().readyAt>0);
@@ -57,6 +58,16 @@ const {ref,set,get,query,orderByChild,limitToLast,runTransaction}=require(deps+'
   await assertFails(get(ref(guest,timeline)));await assertFails(set(ref(successor,timeline),{phase:'end',at:Date.now(),quest:0,attempt:1}));
   await assertFails(set(ref(successor,'monitor/health/ABCDE'),{code:'ABCDE',version:'46',updatedAt:Date.now(),read:0,write:1,reconnect:0,nickname:'SECRET'}));
   assert.equal((await assertSucceeds(get(ref(admin,'monitor/health/ABCDE')))).val().write,1);
+  const health=(await assertSucceeds(get(ref(admin,'monitor/health/ABCDE')))).val();
+  assert.equal(health.diagnostics.foregroundLong,1);assert.equal(health.diagnostics.totalSeconds,12);
+  for(const diagnostics of [{...health.diagnostics,nickname:'SECRET'},{...health.diagnostics,totalSeconds:-1},
+    {...health.diagnostics,foreground:1.5},{...health.diagnostics,maxSeconds:1000000001}]){
+    await assertFails(set(ref(successor,'monitor/health/ABCDE'),{...health,updatedAt:Date.now(),diagnostics}));
+  }
+  await assertFails(set(ref(guest,'monitor/health/ABCDE'),{...health,updatedAt:Date.now()}));
+  const legacyHealth={...health,updatedAt:Date.now()};delete legacyHealth.diagnostics;
+  await assertSucceeds(set(ref(successor,'monitor/health/ABCDE'),legacyHealth));
+
   await assertFails(get(ref(otherAdmin,'monitor/health/ABCDE')));
   await assertSucceeds(get(query(ref(admin,'monitor/lobbies'),orderByChild('created'),limitToLast(500))));
   await assertFails(get(query(ref(otherAdmin,'monitor/lobbies'),orderByChild('created'),limitToLast(500))));

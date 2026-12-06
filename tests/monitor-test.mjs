@@ -77,3 +77,18 @@ assert.equal(JSON.parse(saved.get('lwav.monitor.outbox')).length,0,'acknowledged
 const oldOwner=reporter();deny=true;oldOwner.api.observe(db,'GIVEN',room({...recoveryGame,gid:'GIVE1234'}),'host');await oldOwner.drain();
 const successor=reporter();deny=false;successor.api.observe(db,'GIVEN',{...room(recoveryGame),game:{host:'newhost',j:JSON.stringify(recoveryGame)}},'host');await successor.drain();
 assert.equal(data.has('monitor/games/GIVEN_GIVE1234'),false,'reload never replays after host transfer');
+
+// New diagnostics cover measured pairs only, preserve old totals, and never store raw detail fields.
+health(db,'ABCDE',game,'host','reconnect');await drain();
+assert.equal(data.get('monitor/health/ABCDE').diagnostics,undefined,'legacy reconnections have no invented diagnostic zeros');
+for(const detail of [{state:'foreground',seconds:12,returnedVisible:true,secret:'SECRET'},
+ {state:'background',seconds:60,returnedVisible:true},{state:'unknown',seconds:3,returnedVisible:false},
+ {state:'foreground',seconds:2,returnedVisible:true}])health(db,'ABCDE',game,'host','reconnect',detail);
+health(db,'ABCDE',game,'guest','reconnect',{state:'foreground',seconds:999});await drain();
+assert.deepEqual(data.get('monitor/health/ABCDE').diagnostics,{foreground:2,background:1,unknown:1,returnedVisible:3,foregroundLong:1,totalSeconds:77,maxSeconds:60});
+assert.equal(data.get('monitor/health/ABCDE').reconnect,5);
+health(db,'ABCDE',game,'host','write');await drain();
+assert.equal(data.get('monitor/health/ABCDE').diagnostics.totalSeconds,77,'unrelated health writes preserve diagnostics');
+health(db,'ABCDE',game,'host','reconnect',{state:'foreground',seconds:Infinity});await drain();
+assert.equal(data.get('monitor/health/ABCDE').diagnostics.foreground,2,'invalid durations are excluded from the measured sample');
+assert.doesNotMatch(JSON.stringify(data.get('monitor/health/ABCDE')),/SECRET|secret/);

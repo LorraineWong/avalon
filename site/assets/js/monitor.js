@@ -1,6 +1,6 @@
 /* Bounded host telemetry. Published summaries omit names, player IDs, private actions and keys. */
 window.AvalonMonitor = (() => {
-  const VERSION='58', phases=['lobby','loyalty','propose','vote','quest','excalibur','lady','recruit','assassin','end'];
+  const VERSION='117', phases=['lobby','loyalty','propose','vote','quest','excalibur','lady','recruit','assassin','end'];
   const modules=['merlin','percival','morgana','mordred','oberon','lancelot','lancelotSwitch','lunatic','brute','revealer','cleric','trickster','troublemaker','untrustworthy','lady','excalibur'];
   let pending=null,timer=null,busy=false,retryAt=0;
   const milestones=[],sent=new Map(),healthPending=new Map(),playersSent=new Map(),ownership=new Map(),outbox=new Map();
@@ -49,11 +49,18 @@ window.AvalonMonitor = (() => {
       modules:modules.filter(k=>g.settings?.[k]).join(','),version:VERSION,quest:Math.max(0,Math.min(4,Number(g.q)||0)),attempt:Math.max(0,Math.min(5,Number(g.att)||0)),...questResults(g),...(internalHost()?{internal:true}:{})};
   }
   function schedule(){if((pending||milestones.length||healthPending.size)&&!timer&&!busy)timer=setTimeout(flush,Math.max(1000,retryAt-Date.now()));}
+  const diagnosticKeys=['foreground','background','unknown','returnedVisible','foregroundLong','totalSeconds','maxSeconds'];
+  const bounded=(n,max=1000000)=>Math.max(0,Math.min(max,Math.trunc(Number(n))||0));
+  function mergeDiagnostics(old,item){
+    return Object.fromEntries(diagnosticKeys.map(k=>[k,k==='maxSeconds'?Math.max(bounded(old?.[k],1000000000),item[k]||0):
+      bounded(bounded(old?.[k],k==='totalSeconds'?1000000000:1000000)+(item[k]||0),k==='totalSeconds'?1000000000:1000000)]));
+  }
   async function writeHealth(){
     for(const [code,item] of [...healthPending]){
       healthPending.delete(code);
       try{await item.db.ref('monitor/health/'+code).transaction(old=>({code,version:VERSION,updatedAt:firebase.database.ServerValue.TIMESTAMP,
-        read:Math.min(1000000,(old?.read||0)+item.read),write:Math.min(1000000,(old?.write||0)+item.write),reconnect:Math.min(1000000,(old?.reconnect||0)+item.reconnect)}));}catch{}
+        read:Math.min(1000000,(old?.read||0)+item.read),write:Math.min(1000000,(old?.write||0)+item.write),reconnect:Math.min(1000000,(old?.reconnect||0)+item.reconnect),
+        ...((old?.diagnostics||item.diagnostics)?{diagnostics:mergeDiagnostics(old?.diagnostics,item.diagnostics||{})}:{})}));}catch{}
     }
   }
   async function flush(){
@@ -127,9 +134,16 @@ window.AvalonMonitor = (() => {
     }
     pending=work;schedule();
   }
-  function health(db,code,g,pid,kind){
+  function health(db,code,g,pid,kind,detail){
     if(!db||!valid(code)||!g||g.host!==pid||!['read','write','reconnect'].includes(kind))return;
-    const batch=healthPending.get(code)||{db,read:0,write:0,reconnect:0};batch[kind]++;healthPending.set(code,batch);schedule();
+    const batch=healthPending.get(code)||{db,read:0,write:0,reconnect:0};batch[kind]++;
+    if(kind==='reconnect' && detail && ['foreground','background','unknown'].includes(detail.state) && Number.isFinite(detail.seconds)){
+      const d=batch.diagnostics||(batch.diagnostics=Object.fromEntries(diagnosticKeys.map(k=>[k,0]))),seconds=bounded(detail.seconds,1000000000);
+      d[detail.state]++;if(detail.returnedVisible===true)d.returnedVisible++;
+      if(detail.state==='foreground' && seconds>=10)d.foregroundLong++;
+      d.totalSeconds=Math.min(1000000000,d.totalSeconds+seconds);d.maxSeconds=Math.max(d.maxSeconds,seconds);
+    }
+    healthPending.set(code,batch);schedule();
   }
   if(window.addEventListener){
     window.addEventListener('online',()=>{

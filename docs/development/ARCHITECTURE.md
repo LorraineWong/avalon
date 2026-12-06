@@ -234,3 +234,29 @@ successful save. The offline preview substitutes an in-memory transport.
 isolation. `tests/emulator/accounts.cjs` accepts an explicitly supplied rules
 fixture and uses only a local database emulator. These do not verify live
 Google sign-in or production permissions.
+
+### Reconnection diagnostics
+
+`monitor/health/<code>` is cumulative per room and independent of dashboard date
+filters. Its reconnect total counts observed Firebase disconnected-to-connected
+transitions after the first connection, reported only by the current host. Do
+not divide this lifetime total by play time selected from a date range.
+
+The optional `diagnostics` object covers complete disconnect/recovery pairs
+observed by upgraded clients in the same room and browser identity. It contains
+counts for `foreground` (visible throughout the observed interruption),
+`background` (hidden at any observed point), `unknown` (visibility unavailable),
+`returnedVisible` (visible at recovery), and `foregroundLong` (foreground for at
+least 10 seconds), plus `totalSeconds` and `maxSeconds`. It contains no individual
+event timestamps, identities, error text or browser fingerprints. All counters
+remain bounded and room-cumulative; missing diagnostics mean unavailable, not
+zero. Background involvement is an observation, not an established cause.
+The dashboard flags long foreground interruptions using this measured count,
+without estimating a per-hour rate. Incomplete or legacy events still contribute
+to the reconnect total but are excluded from duration/visibility diagnostics.
+
+Deploy the updated database rules before the upgraded client; old records and
+older clients remain valid. Like the existing health counters, diagnostic writes
+are best effort, and an older cached reporter can replace a room's record without
+the optional diagnostics. The data cannot establish population-wide availability
+or diagnose the underlying network cause.
