@@ -17,10 +17,13 @@ window.AvalonFeedback = (() => {
   const current=()=>memory||stored();
   function notify(){window.dispatchEvent(new CustomEvent('avalon-feedback'));}
 
-  // ask: show the stars; thanks: this game was rated; hidden: opted out or rated recently.
+  // Skipping hides the stars for this game only; "don't ask again" is the lasting opt-out.
+  const skipped=new Set();
+  // ask: show the stars; thanks: this game was rated; hidden: opted out, skipped or rated recently.
   function promptState(gid){
     const s=current();
     if(gid&&s.gid===gid&&s.sent)return 'thanks';
+    if(gid&&skipped.has(gid))return 'hidden';
     if(s.never)return 'hidden';
     if(s.sent&&Date.now()-(s.at||0)<QUIET)return 'hidden';
     return 'ask';
@@ -36,7 +39,7 @@ window.AvalonFeedback = (() => {
     const n=Number(players)>=5&&Number(players)<=10?Number(players):0;
     return '<div class="fb-prompt"><p class="fb-title">'+esc(c.promptTitle)+'</p>'
       +'<div class="fb-stars" role="group" aria-label="'+esc(c.promptTitle)+'">'+stars(0,i=>'data-fb-star="'+i+'" data-fb-gid="'+esc(gid)+'" data-fb-players="'+n+'"')+'</div>'
-      +'<p class="fb-hint">'+esc(c.promptHint)+'</p><button type="button" class="fb-never" data-fb-never>'+esc(c.never)+'</button></div>';
+      +'<p class="fb-hint">'+esc(c.promptHint)+'</p><div class="fb-prompt-actions"><button type="button" class="btn ghost fb-skip" data-fb-skip="'+esc(gid)+'">'+esc(c.skip)+'</button><button type="button" class="btn ghost fb-never" data-fb-never>'+esc(c.never)+'</button></div></div>';
   }
 
   // The player picks phone, tablet or computer; the form only suggests one. No browser string is read for storage.
@@ -136,6 +139,8 @@ window.AvalonFeedback = (() => {
   document.addEventListener('click',event=>{
     const star=event.target.closest('[data-fb-star]');
     if(star){open({source:'game',rating:Number(star.dataset.fbStar)||0,gid:star.dataset.fbGid||'',players:Number(star.dataset.fbPlayers)||0});return;}
+    const skip=event.target.closest('[data-fb-skip]');
+    if(skip){skipped.add(skip.dataset.fbSkip);notify();return;}
     if(event.target.closest('[data-fb-never]')){save({never:true});notify();return;}
     if(event.target.closest('[data-fb-open]'))open({source:'about'});
   });

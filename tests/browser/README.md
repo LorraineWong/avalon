@@ -34,6 +34,12 @@ coverage, not proof of production multiplayer or browser/device coverage.
 These tests do not emulate a real iOS/Android software keyboard or the operating
 system share sheet. Use physical devices for final native keyboard/share review.
 
+- `home-static.cjs`: nine readable homepage languages, both themes and 320/1440px;
+  JavaScript-disabled FAQ keyboard interactions and localized guide navigation,
+  shared reading typography, plus create/join controls in the fake-backend preview.
+  It emulates the Worker's language selection from local packaged files and blocks
+  external requests. `AVALON_PREVIEW_URL` can override the local preview origin.
+
 - `admin.cjs`: 36 language/theme/phone/desktop cases for the synthetic monitoring
   preview, room tables with table detail, phase rows and paging, recent-window auto-refresh, four navigation panes, mobile room cards, filtering, details/Escape,
   Firebase isolation, mocked administrator claims, 501-record pagination with
@@ -72,3 +78,16 @@ ownership and cleanup.
 - `entry-copy.cjs`: nine languages, both themes, 320/390/1440px, and homepage/guide
   entry cards (108 cases). Checks text/art/play separation, full text visibility,
   preserved type sizes, keyboard launch, and localized practice links.
+
+
+- `accounts.cjs`: nine languages, both themes and 320/844/1440px full-page
+  account views using the preview's in-memory transport. Checks guest play and
+  authenticated feature gating, explicit device-history upload, profile-avatar
+  changes, saved setups/preferences, end-game single-record save/dismissal,
+  unavailable cloud access and recovery, browser back and
+  forward, direct account entry and returning to a room without a reload or
+  changes to its anonymous identity/key/hash. Does not sign in to real Google
+  accounts or verify production database permissions.
+
+  Use `dev/ui-preview.html?state=home&lang=en&view=account` to inspect the
+  sign-in page; `&account=records` supplies four clearly simulated records.

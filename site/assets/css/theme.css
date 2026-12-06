@@ -378,6 +378,29 @@
 :root[data-theme] .preset-row{display:flex;gap:8px;margin-top:10px}
 :root[data-theme] .preset-btn{min-height:36px;flex:1;background:var(--surface);border-color:var(--border)}
 :root[data-theme] .preset-btn.active{background:var(--surface-raised);border-color:var(--accent);color:var(--accent)}
+:root[data-theme] .preset-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px) and (min-width:861px),(max-width:520px){:root[data-theme] .preset-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root[data-theme] .preset-btn{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;min-height:58px;padding:8px 10px;line-height:1.25;white-space:normal;text-align:left}
+:root[data-theme] .preset-name{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600}
+:root[data-theme] .preset-name .ic{width:14px;height:14px;flex:none}
+:root[data-theme] .preset-meta{display:flex;align-items:center;justify-content:space-between;gap:6px}
+:root[data-theme] .preset-level{display:inline-flex;gap:3px}
+:root[data-theme] .preset-level i{width:6px;height:6px;border-radius:50%;background:var(--border)}
+:root[data-theme] .preset-level i.on{background:var(--accent)}
+:root[data-theme] .preset-btn small{font-size:11px;font-weight:500;color:var(--ink-muted)}
+:root[data-theme] .preset-btn:disabled{opacity:.55}
+:root[data-theme] .preset-note{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:var(--surface-inset);font-size:13px;line-height:1.5;color:var(--ink-muted)}
+:root[data-theme] .preset-note b{color:var(--accent);font-weight:600;margin-right:6px}
+:root[data-theme] .lineup-character .lineup-count{margin-left:auto;padding:1px 7px;border-radius:999px;background:var(--surface-inset);color:var(--ink-muted);font-size:11px;font-weight:600}
+:root[data-theme] .lineup-modules{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+:root[data-theme] .lineup-modules>span:first-child{font-size:12px;color:var(--ink-muted);margin-right:2px}
+:root[data-theme] .lineup-module{padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-raised);color:var(--ink);font-size:12px}
+@media(min-width:861px){
+  :root[data-theme] .lobby{align-items:stretch}
+  :root[data-theme] .lobby>.lobby-players{display:flex;flex-direction:column;margin-bottom:0}
+  :root[data-theme] .lobby>.lobby-roles{margin-bottom:0}
+  :root[data-theme] .lobby>.lobby-players>.lobby-actions{margin-top:auto;padding-top:14px}
+}
 :root[data-theme] .lineup{gap:18px}
 :root[data-theme] .lineup-side{padding:0;background:none;border:0;overflow:visible}
 :root[data-theme] .lineup-side::before{display:none}
@@ -510,7 +533,7 @@
 :root[data-theme] .btn.quest-choice .ic{width:28px;height:28px}
 :root[data-theme] .btn.quest-choice.success{background:var(--quest-blue-bg);color:var(--quest-blue-ink);border-color:#83b9df}
 :root[data-theme] .btn.quest-choice.fail{background:var(--quest-red-bg);color:var(--quest-red-ink);border-color:#d8a095}
-:root[data-theme] .btn.quest-choice:hover:not(:disabled){border-color:currentColor;box-shadow:0 0 0 2px color-mix(in srgb,currentColor 18%,transparent)}
+:root[data-theme] .btn.quest-choice:hover:not(:disabled){border-color:currentColor;box-shadow:none}
 :root[data-theme] .btn.quest-choice:disabled{background:var(--surface-inset);color:var(--ink-dim);border-color:var(--border);border-style:dashed;box-shadow:none}
 :root[data-theme] .btn.quest-choice.sel{border-width:2px;box-shadow:inset 0 0 0 1px currentColor}
 :root[data-theme] .quest-confirm{padding:16px;border-radius:12px}
@@ -530,6 +553,8 @@
 :root[data-theme] .av-mark img{display:block;width:100%;height:100%}
 :root[data-theme] .card-seal,:root[data-theme] .rolecard .card-seal.large,:root[data-theme] .privacy-cover-crest{clip-path:none;background:none;border-radius:0;box-shadow:none}
 :root[data-theme] .card-seal img{display:block;width:100%;height:100%}
+/* The hidden role card shows the plain logo, without the role-art frame. */
+:root[data-theme] .me-role .rb-ic.rb-seal{background:none;border:0;border-radius:0}
 :root[data-theme] .rolecard .card-seal.large{width:66px;height:66px}
 :root[data-theme] .privacy-cover-crest img{display:block;width:100%;height:100%}
 @media(max-width:720px){:root[data-theme] .btn.quest-choice{min-height:82px;font-size:15px;gap:7px}:root[data-theme] .btn.quest-choice .ic{width:23px;height:23px}:root[data-theme] .tool-react.sheet{padding:16px 16px calc(20px + env(safe-area-inset-bottom))}}
@@ -568,7 +593,7 @@
 :root[data-theme] .av-status.is-online .status-dot{background:#37cd88;box-shadow:0 0 0 1px #22845d}
 :root[data-theme] .act .btn[data-vote="1"]:hover:not(:disabled){background:#cceafb;color:#185b7c;border-color:#237da9}
 :root[data-theme] .act .btn[data-vote="0"]:hover:not(:disabled){background:#f8d9d0;color:#923b32;border-color:#b65a4c}
-:root[data-theme] .act .btn[data-vote][aria-pressed="true"]:hover:not(:disabled){box-shadow:0 0 0 3px currentColor;border-width:2px}
+:root[data-theme] .act .btn[data-vote][aria-pressed="true"]:hover:not(:disabled){box-shadow:0 0 0 3px color-mix(in srgb,currentColor 15%,transparent);border-width:2px}
 :root[data-theme] .seatp .b-act{background:#c7f3df;color:#176641;border-color:var(--surface)}
 :root[data-theme] .seatp .b-wait{background:#e5edf5;color:#47617a;border-color:var(--surface)}
 /* Compact language control with a flag and language abbreviation. */
@@ -813,7 +838,7 @@ html.menu-open{overflow:hidden}
 
 /* Public reading scale: guides, policies and About share the same hierarchy.
  * Keep branding and compact game controls independent of document typography. */
-:root[data-theme] main.wrap{
+:root[data-theme] :is(main.wrap,.static-main){
   --content-title:clamp(28px,3.5vw,38px);
   --content-title-font:var(--av-heading);
   --content-heading:clamp(22px,2.4vw,26px);
@@ -855,7 +880,7 @@ html.menu-open{overflow:hidden}
 :root[data-theme] main.wrap .project-details summary{min-height:36px}
 
 /* Cyrillic and Vietnamese titles use the UI family rather than a display-font fallback. */
-:root:lang(ru) main.wrap,:root:lang(vi) main.wrap{--content-title-font:var(--av-font)}
+:root:lang(ru) :is(main.wrap,.static-main),:root:lang(vi) :is(main.wrap,.static-main){--content-title-font:var(--av-font)}
 /* Dialog titles and rule subsections share a UI hierarchy; QR keeps its compact title. */
 :root[data-theme]{--dialog-title:20px;--dialog-subtitle:16px}
 :root[data-theme] .rules-head h2,
@@ -940,7 +965,7 @@ html.menu-open{overflow:hidden}
 :root:lang(ja){--av-font:"Inter","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;--sans:var(--av-font)}
 :root:lang(ko){--av-font:"Inter","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--sans:var(--av-font)}
 
-:root:lang(ja) main.wrap,:root:lang(ko) main.wrap{--content-title-font:var(--av-font)}
+:root:lang(ja) :is(main.wrap,.static-main),:root:lang(ko) :is(main.wrap,.static-main){--content-title-font:var(--av-font)}
 
 /* Type, weight and radius scale. New rules must use these values; tests/design-scale-test.mjs enforces it.
  * Text sizes: 10 11 12 13 14 15 16 18 20 24 28px (larger display sizes are per-component).
@@ -1034,34 +1059,35 @@ html.menu-open{overflow:hidden}
 :root[data-theme="light"] .seatp.team:not(.picked) .pav{box-shadow:0 0 0 .9cqw #1592cf,0 0 3cqw rgba(21,146,207,.42)}
 :root[data-theme="light"] .seatp.team:not(.picked) .pn{border-color:#1592cf}
 
-/* ===== Button interaction system =====
-   One behaviour for every control, in both themes. Documented in docs/development/DESIGN.md.
-   - Primary (solid gold): hover lightens and casts a soft shadow.
-   - Secondary (outlined): hover fills with the hover wash and the border turns gold.
-   - Tabs and section links: hover fills with the hover wash; the selected state is unchanged.
-   - Semantic game buttons (vote, quest, good/evil, start, leave, danger) keep their colours.
-   - Every control: no lift on hover, a 1px press on click, the same gold focus ring. */
-:root[data-theme] :is(button,.btn,.button,.guide-jump a,.tutorial-entry-button,select){transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease,transform .1s ease}
-:root[data-theme] :is(.btn,.button,.theme-toggle,.mobile-menu-toggle,.mobile-menu-head button,.home-mode-tab,.guide-jump a,.tutorial-entry .tutorial-entry-button,.reaction-btn,.tool-tab):hover:not(:disabled){transform:none}
-:root[data-theme] :is(.btn,.button,.theme-toggle,.mobile-menu-toggle,.mobile-menu-head button,.home-mode-tab,.guide-jump a,.tutorial-entry .tutorial-entry-button,.reaction-btn,.tool-tab):active:not(:disabled){transform:translateY(1px)}
-:root[data-theme] :is(.btn,.button,.theme-toggle,.mobile-menu-toggle,.mobile-menu-head button,.home-mode-tab,.guide-jump a,.tutorial-entry .tutorial-entry-button,.reaction-btn,.tool-tab,.av-controls select,.language-picker select):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ===== Shared control states =====
+   Keep pointer feedback quiet and independent of keyboard focus or selection.
+   Never reset transforms on seat controls: their positioning uses transforms. */
+:root[data-theme]{--control-hover:color-mix(in srgb,var(--surface-raised) 50%,var(--surface));--control-hover-border:color-mix(in srgb,var(--border-strong) 70%,var(--accent-border));--primary-hover:#eacf8d}
+:root[data-theme] :is(button,.btn,.button,.guide-jump a,.tutorial-entry-button,select){transition:background-color .14s ease,border-color .14s ease,color .14s ease}
+:root[data-theme] :is(.btn,.button,.theme-toggle,.mobile-menu-toggle,.mobile-menu-head button,.home-mode-tab,.guide-jump a,.tutorial-entry .tutorial-entry-button,.reaction-btn,.tool-tab):is(:hover,:active):not(:disabled){transform:none}
+:root[data-theme] :is(.btn,.button,.theme-toggle,.mobile-menu-toggle,.mobile-menu-head button,.home-mode-tab,.guide-jump a,.tutorial-entry .tutorial-entry-button,.reaction-btn,.tool-tab,.av-controls select,.language-picker select):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-/* Primary */
-:root[data-theme] :is(.btn.pri,.button:not(.alt),.guide-jump .guide-play,.btn.start-action.ready):hover:not(:disabled){background:#efd397;border-color:#96702c;color:#271d0d;filter:none;box-shadow:0 4px 12px #5c421026}
+/* Solid primary actions keep the same border and a gentle gold fill. */
+:root[data-theme] :is(.btn.pri,.button:not(.alt),.guide-jump .guide-play,.btn.start-action.ready):not(:disabled){box-shadow:none}
+:root[data-theme] :is(.btn.pri,.button:not(.alt),.guide-jump .guide-play,.btn.start-action.ready):hover:not(:disabled){background:var(--primary-hover);border-color:#ac8136;color:#271d0d;filter:none;box-shadow:none}
 
-/* Secondary */
-:root[data-theme] :is(.btn:not(.pri,.good,.evil,.danger,.start-action,.leave-action,.quest-choice,.link,[data-vote]),.button.alt,.theme-toggle,.mobile-menu-toggle,.mobile-menu-head button,.chip.btn):hover:not(:disabled),
-:root[data-theme] :is(.hero-copy,.guide-jump) .tutorial-entry .tutorial-entry-button:hover{background:var(--hover);border-color:var(--accent);color:var(--ink);box-shadow:none}
-:root[data-theme] :is(.av-controls select,.language-picker select):hover{border-color:var(--accent)}
+/* Outlined controls share a neutral wash. Selected and semantic states are separate. */
+:root[data-theme] :is(.btn:not(.pri,.good,.evil,.danger,.start-action,.leave-action,.quest-choice,.link,.ghost,.sel,.active,.account-google,[data-vote],[aria-current],[aria-pressed="true"]),.button.alt,.theme-toggle,.mobile-menu-toggle,.mobile-menu-head button,.seat-edit,.selected-person):hover:not(:disabled),
+:root[data-theme] :is(.hero-copy,.guide-jump) .tutorial-entry .tutorial-entry-button:hover{background:var(--control-hover);border-color:var(--control-hover-border);color:var(--ink);box-shadow:none}
+:root[data-theme] :is(.btn.ghost,.btn.link):hover:not(:disabled){background:var(--accent-wash);border-color:transparent;color:var(--accent);box-shadow:none}
+:root[data-theme] :is(.av-controls select,.language-picker select):hover{border-color:var(--control-hover-border)}
 
-/* Tabs and section links (the selected one keeps its own look) */
-:root[data-theme] :is(.home-mode-tab:not([aria-selected="true"]),.guide-jump .guide-sections a:not([aria-current]),.rules-tabs .btn:not(.active),.tool-tab):hover:not(:disabled){background:var(--hover);color:var(--ink);border-color:transparent;box-shadow:none}
+/* Tabs retain their selected state; hovering another tab does not select it. */
+:root[data-theme] :is(.home-mode-tab:not([aria-selected="true"]),.guide-jump .guide-sections a:not([aria-current]),.tool-tab:not(.on)):hover:not(:disabled){background:var(--control-hover);color:var(--ink);border-color:transparent;border-radius:8px;box-shadow:none}
+/* Underline tabs are text navigation: hover changes the text and previews the underline, never a filled box. */
+:root[data-theme] .rules-tabs .btn:not(.active):hover:not(:disabled){background:transparent;color:var(--accent);border-color:transparent;box-shadow:inset 0 -2px var(--border-strong)}
+:root[data-theme] .btn.sel:not(.quest-choice):hover:not(:disabled){background:var(--hover);border-color:var(--accent);color:var(--accent);box-shadow:none}
 
-/* Keep exceptions that are deliberately different */
+/* Preserve the meaning of game and destructive actions without adding a glow. */
+:root[data-theme] .btn:is(.good,.evil,.danger,.start-action,.leave-action):hover:not(:disabled){box-shadow:none;filter:none}
 :root[data-theme] .quest-confirm .btn.ghost:hover:not(:disabled){background:transparent;color:inherit;border-color:color-mix(in srgb,currentColor 35%,transparent)}
-:root[data-theme] .reaction-btn:hover:not(:disabled){color:var(--accent)}
-
-@media(prefers-reduced-motion:reduce){:root[data-theme] :is(button,.btn,.button,.guide-jump a,.tutorial-entry-button,select){transition:none}:root[data-theme] :is(.btn,.button,.theme-toggle,.mobile-menu-toggle,.mobile-menu-head button,.home-mode-tab,.guide-jump a,.tutorial-entry .tutorial-entry-button,.reaction-btn,.tool-tab):active:not(:disabled){transform:none}}
+:root[data-theme] .reaction-btn:hover:not(:disabled){background:var(--control-hover);border-color:var(--control-hover-border);color:var(--accent);box-shadow:none}
+@media(prefers-reduced-motion:reduce){:root[data-theme] :is(button,.btn,.button,.guide-jump a,.tutorial-entry-button,select){transition:none}}
 
 /* Hero brand: the display face sets small capitals, which hides the word breaks in
    "Play Avalon Now". A gap between the three words keeps them readable. */
@@ -1084,6 +1110,62 @@ html.menu-open{overflow:hidden}
   :root[data-theme] .av-footer{margin-top:32px;padding:24px 0 32px}
   :root[data-theme] .av-footer-main{flex-direction:column;gap:16px}
   :root[data-theme] .av-footer nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:start;gap:0 16px;max-width:none;width:100%;padding:0}
-  :root[data-theme] .av-footer nav a{min-height:40px}
+  :root[data-theme] .av-footer nav a{min-height:40px;min-width:0;white-space:normal;overflow-wrap:anywhere}
   :root[data-theme] .av-footer .av-credits{margin-top:16px}
+}
+
+/* Text navigation never inherits the outlined-button treatment. */
+:root[data-theme] .text-navigation{appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink-muted);box-shadow:none;font:500 13px/1.5 var(--av-font);text-decoration:none;cursor:pointer;transition:color .14s ease}
+:root[data-theme] .text-navigation:is(:hover,:active){background:transparent;border:0;border-radius:0;color:var(--accent);box-shadow:none;transform:none}
+:root[data-theme] .text-navigation:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+/* The homepage wordmark alone keeps its established display face. */
+:root[data-theme] .hero h1.hero-brand{font-family:"Cinzel","Noto Serif SC",Georgia,serif}
+
+/* Guide: recommended setups, built from the game's own preset definitions.
+   One row per setup: identity on the left, who is at the table on the right. */
+:root #setups{scroll-margin-top:var(--guide-nav-offset,100px)}
+:root .setup-list{display:grid;gap:12px;margin-top:20px}
+:root .setup-row{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);gap:16px 24px;padding:18px 20px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+:root .setup-id h3{margin:0;font-size:18px;font-weight:600;color:var(--ink)}
+:root .setup-tags{display:flex;align-items:center;gap:10px;margin:6px 0 8px}
+:root .setup-level{display:inline-flex;gap:3px}
+:root .setup-level i{width:7px;height:7px;border-radius:50%;background:var(--border)}
+:root .setup-level i.on{background:var(--accent)}
+:root .setup-players{font-size:12px;font-weight:600;color:var(--accent)}
+:root .setup-id p{margin:0;font-size:13px;line-height:1.6;color:var(--ink-muted)}
+:root .setup-cast{display:grid;gap:10px;align-content:center}
+:root .setup-group{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:start;gap:10px}
+:root .setup-label{padding-top:5px;font-size:12px;font-weight:600;color:var(--ink-muted)}
+:root .setup-group.good .setup-label{color:var(--good-ink)}
+:root .setup-group.evil .setup-label{color:var(--evil-ink)}
+:root .setup-group ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+:root .setup-person{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 2px;border-radius:999px;font-size:12px}
+:root .setup-person img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 0}
+:root .setup-person b{font-weight:700;opacity:.8}
+:root .setup-person.good{color:var(--good-ink);background:var(--good-wash)}
+:root .setup-person.evil{color:var(--evil-ink);background:var(--evil-wash)}
+:root .setup-module{padding:5px 10px;border-radius:999px;font-size:12px;color:var(--ink);background:var(--surface-raised);border:1px solid var(--border)}
+@media(max-width:720px){:root .setup-row{grid-template-columns:minmax(0,1fr);padding:16px}:root .setup-group{grid-template-columns:minmax(0,1fr);gap:6px}:root .setup-label{padding-top:0}}
+/* Room notices: host away, take over, return to a seat from a new device */
+:root[data-theme] .room-notice{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:12px 14px;margin:0 0 14px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink)}
+:root[data-theme] .room-notice-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent-wash);color:var(--accent)}
+:root[data-theme] .room-notice.warn .room-notice-ic{background:var(--evil-wash);color:var(--evil-ink)}
+:root[data-theme] .room-notice-ic svg{width:18px;height:18px}
+:root[data-theme] .room-notice-text b{display:block;font:600 15px/1.4 var(--av-font)}
+:root[data-theme] .room-notice-text p{margin:2px 0 0;font:400 13px/1.55 var(--av-font);color:var(--ink-muted)}
+:root[data-theme] .room-notice-actions{display:flex;gap:8px;justify-content:flex-end;align-self:center}
+:root[data-theme] .room-notice-actions .btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;white-space:nowrap}
+:root[data-theme] .room-notice-actions .btn svg{width:15px;height:15px}
+:root[data-theme] .seat-claim-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+:root[data-theme] .seat-claim-seat{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px 4px 4px;border:1px solid var(--border);border-radius:999px;background:var(--surface-raised);color:var(--ink);font:600 14px var(--av-font);cursor:pointer}
+:root[data-theme] .seat-claim-seat .av{width:30px;height:30px;border-radius:50%;flex:none}
+:root[data-theme] .seat-claim-seat svg{width:14px;height:14px;color:var(--ink-muted)}
+:root[data-theme] .seat-claim-seat:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+:root[data-theme] .seat-claim-seat:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:root[data-theme] .seat-claim-seat:disabled{opacity:.55;cursor:not-allowed}
+@media (max-width:640px){
+  :root[data-theme] .room-notice{grid-template-columns:auto minmax(0,1fr)}
+  :root[data-theme] .room-notice-actions{grid-column:1/-1}
+  :root[data-theme] .room-notice-actions .btn{flex:1;justify-content:center}
 }

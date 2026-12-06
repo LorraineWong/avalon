@@ -4,7 +4,6 @@
 
 - [Project README](../README.md) — concise overview, play links and developer quick start in nine languages; choose a language at the top.
 - [Contributing](../CONTRIBUTING.md) — setup, formatting and pull requests.
-- [Shared AI instructions](../AGENTS.md) — maintenance rules used by Codex and Claude Code.
 
 ## Development and design
 

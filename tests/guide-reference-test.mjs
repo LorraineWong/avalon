@@ -24,9 +24,10 @@ for(const {route,id} of registry.window.AvalonLocales.languages){
   assert.equal(elements(html,'div').filter(x=>x.class==='guide-player-summary').length,1,page+' player-count explanation');
   assert.equal(elements(guide.modules(id,{settings:{lady:true},n:6}),'article').length,0,'Lady inactive below seven');
   assert.equal(elements(guide.modules(id,{settings:{lady:true,excalibur:true,lancelot:true},n:7}),'article').length,3,'active modules appear in the room reference');
-  assert.equal(elements(html,'details').filter(x=>x.class==='guide-optional').length,1,'optional roles use one native disclosure');
+  assert.equal(elements(html,'section').filter(x=>x.class==='guide-optional').length,1,'advanced roles use a static section');
+  assert.equal(elements(html,'details').filter(x=>x.class==='guide-optional').length,0,'advanced roles cannot collapse');
   assert.ok(html.indexOf('id="rules"')<html.indexOf('id="players"'),'goals and game flow precede configuration tables');
-  const optional=html.slice(html.indexOf('<details class="guide-optional"'),html.indexOf('</details>',html.indexOf('<details class="guide-optional"')));
+  const optional=html.slice(html.indexOf('<section class="guide-optional"'),html.indexOf('</section>',html.indexOf('<section class="guide-optional"')));
   assert.ok(optional.includes('/cleric.webp')&&optional.includes('id="modules"'),'expansions and variants stay in readable HTML');
   assert.ok(!optional.includes('/merlin.webp')&&!optional.includes('/assassin.webp'),'classic essentials stay expanded');
   assert.ok(elements(html,'article').filter(x=>x.class?.split(' ').includes('module-reference')).every(x=>x.class.split(' ').includes('character-card')),'modules reuse public role cards');

@@ -15,7 +15,8 @@ window.AvalonGuide = (() => {
       if(room)return '<div class="role-guide neutral module-reference" id="'+id+'">'+art(i)+'<span><b>'+escape(c.names[i])+'</b><br><span class="module-meta">'+escape(c.meta[i])+'</span><br><span class="muted">'+escape(c.body[i])+'</span></span></div>';
       return '<article class="character-card neutral module-reference" id="'+id+'">'+art(i)+'<div class="character-copy"><span class="character-alignment module-meta">'+escape(c.meta[i])+'</span><h3>'+escape(c.names[i])+'</h3><p>'+escape(c.body[i])+'</p></div></article>';
     }).join('');
-    return '<section class="guide-modules'+(room?'':' guide-camp')+'" id="modules"><h3>'+escape(c.title)+'</h3>'+(settings?'':'<p class="guide-secondary">'+escape(c.intro)+'</p>')+'<div class="'+(room?'rgrid':'role-list')+'">'+cards+'</div>'+'</section>';
+    const mark=room?'':'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>';
+    return '<section class="guide-modules'+(room?'':' guide-camp')+'" id="modules"><h3>'+mark+escape(c.title)+'</h3>'+(settings?'':'<p class="guide-secondary">'+escape(c.intro)+'</p>')+'<div class="'+(room?'rgrid':'role-list')+'">'+cards+'</div>'+'</section>';
   }
   const players=lang=>{const c=copy(lang);return '<div class="guide-player-summary"><p>'+escape(c.players)+'</p></div>';};
   return {copy,modules,players};

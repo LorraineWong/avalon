@@ -9,20 +9,20 @@
   <title>Avalon · Operations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site-shell.css?v=102">
-  <link rel="stylesheet" href="../assets/css/theme.css?v=102">
-  <link rel="stylesheet" href="./_/style.css?v=102">
+  <link rel="stylesheet" href="../assets/css/site-shell.css?v=111">
+  <link rel="stylesheet" href="../assets/css/theme.css?v=111">
+  <link rel="stylesheet" href="./_/style.css?v=111">
   <script defer src="../vendor/firebase-app-compat.js"></script>
   <script defer src="../vendor/firebase-auth-compat.js"></script>
   <script defer src="../vendor/firebase-database-compat.js"></script>
   <script defer src="../vendor/firebase-app-check-compat.js"></script>
-  <script defer src="../config/app-check.js?v=102"></script>
-  <script defer src="../assets/js/app-check.js?v=102"></script>
-  <script defer src="./_/config.js?v=102"></script>
-  <script defer src="./_/copy.js?v=102"></script>
-  <script defer src="../assets/js/country-codes.js?v=102"></script>
-  <script defer src="./_/model.js?v=102"></script>
-  <script defer src="./_/console.js?v=102"></script>
+  <script defer src="../config/app-check.js?v=111"></script>
+  <script defer src="../assets/js/app-check.js?v=111"></script>
+  <script defer src="./_/config.js?v=111"></script>
+  <script defer src="./_/copy.js?v=111"></script>
+  <script defer src="../assets/js/country-codes.js?v=111"></script>
+  <script defer src="./_/model.js?v=111"></script>
+  <script defer src="./_/console.js?v=111"></script>
 </head>
 <body class="operator">
   <header class="operator-header"><a href="https://playavalonnow.com/" class="av-brand"><img src="../assets/brand-mark-dark.svg" id="mark" alt="" width="36" height="40"><span><b>AVALON</b><small data-copy="readOnly"></small></span></a><div class="tools"><button id="refresh" class="refresh-button" hidden><span data-icon="refresh"></span><span data-copy="refresh"></span></button><select id="language" aria-label="Language"></select><button id="theme" class="icon-button" aria-label="Theme"><span data-icon="sun"></span></button><button id="logout" class="icon-button" hidden><span data-icon="logout"></span></button></div></header>
@@ -36,6 +36,7 @@
       <button data-pane="rooms"><span data-icon="rooms"></span><span data-copy="rooms"></span></button>
       <button data-pane="analysis"><span data-icon="analysis"></span><span data-copy="analysis"></span></button>
       <button data-pane="health"><span data-icon="health"></span><span data-copy="health"></span></button>
+      <button data-pane="members"><span data-icon="users"></span><span data-copy="members"></span></button>
       <button data-pane="feedback"><span data-icon="message"></span><span data-copy="feedback"></span><span id="feedback-badge" class="nav-count" hidden></span></button>
     </nav>
     <main>
@@ -102,6 +103,10 @@
         <section data-panel="feedback" hidden>
           <div id="feedback-metrics" class="metrics"></div>
           <section class="panel"><div class="section-head"><h2 data-copy="feedback"></h2><div class="filters"><label><span data-copy="feedbackFilter"></span><select id="feedback-filter"><option value="new" data-copy="feedbackShowNew"></option><option value="all" data-copy="feedbackShowAll"></option></select></label></div></div><div id="feedback-list"></div><p class="note" data-copy="feedbackLimit"></p></section>
+        </section>
+        <section data-panel="members" hidden>
+          <div id="member-metrics" class="metrics"></div>
+          <section class="panel"><div class="section-head"><h2 data-copy="members"></h2><div class="filters"><label><span data-copy="memberSearch"></span><input id="member-search" type="search" maxlength="12" autocomplete="off"></label><label><span data-copy="memberFilter"></span><select id="member-filter"><option value="all" data-copy="memberAll"></option><option value="memberToday" data-copy="memberToday"></option><option value="memberWeek" data-copy="memberWeek"></option><option value="memberMonth" data-copy="memberMonth"></option><option value="memberDormant" data-copy="memberDormant"></option></select></label></div></div><div id="member-list"></div><p class="note" data-copy="membersNote"></p></section>
         </section>
         <footer><span data-icon="lock"></span><span data-copy="footerV2"></span></footer>
       </div>

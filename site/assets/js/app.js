@@ -56,6 +56,7 @@ const moduleArt = (name, label) => '<img class="tile-art module-tile-art" src="a
 const roleArt = (r, cls='role-art') => '<img class="'+cls+'" src="'+ROLE_META[r].art+'" alt="'+artAlt('roleArtAlt', rName(r))+'" loading="lazy">';
 
 /* ================= Rules ================= */
+// rules:start — the guide build reads this block for its recommended-setup cards.
 const EVIL_N = {5:2,6:2,7:3,8:3,9:3,10:4};
 const SIZES  = {5:[2,3,2,3,3],6:[2,3,4,3,4],7:[2,3,3,4,4],8:[3,4,4,5,5],9:[3,4,4,5,5],10:[3,4,4,5,5]};
 const DEFAULT_SETTINGS = {
@@ -71,8 +72,19 @@ function presetSettings(id,n){
     st.percival=true; st.morgana=true; st.excalibur=true;
     if(n>=7){ st.morgana=false; st.lancelot=true; st.lady=true; }
   }
+  if(id==='advanced'){ st.percival=true; st.morgana=true; st.mordred=true; st.lady=true; }
+  if(id==='lancelot'){ st.percival=true; st.morgana=true; st.lancelot=true; st.lancelotSwitch=true; st.lady=true; }
+  if(id==='mind'){ st.percival=true; st.morgana=true; st.cleric=true; st.trickster=true; st.troublemaker=true; st.lady=true; }
+  if(id==='master'){ st.percival=true; st.morgana=true; st.mordred=true; st.oberon=n>=10; st.lady=true; st.excalibur=true; }
   return st;
 }
+// Recommended setups, in order of difficulty. min is the smallest table each one fits.
+const PRESETS=[
+  {id:'new',key:'presetNew',min:5,level:1},{id:'classic',key:'presetClassic',min:5,level:2},{id:'big',key:'presetBig',min:5,level:2},
+  {id:'advanced',key:'presetAdvanced',min:7,level:3},{id:'lancelot',key:'presetLancelot',min:7,level:3},
+  {id:'mind',key:'presetMind',min:8,level:4},{id:'master',key:'presetMaster',min:9,level:4}
+];
+const presetInfo = id => PRESETS.find(x=>x.id===id);
 function buildRoles(n, st){
   if(n<5 || n>10) return {err:t('needPlayers', n)};
   const ev=EVIL_N[n], gd=n-ev, good=[], evil=[];
@@ -95,6 +107,7 @@ function buildRoles(n, st){
   while(good.length<gd) good.push('servant');
   return {roles:good.concat(evil), ev, gd};
 }
+// rules:end
 function roleSideFor(roles, pid, allegiances){ return (allegiances && allegiances[pid]) || side(roles[pid]); }
 function questChoices(role, questIndex, allegiance, settings){
   if(allegiance==='good') return ['S'];
@@ -251,7 +264,7 @@ const LOBBY_REFRESH_MS = 15 * 60 * 1000;
 // Firebase, App Check and the QR library are not needed to draw the homepage, so the
 // page renders first and these load in the background (in order, downloaded in parallel).
 // Pages that already provide window.firebase (the offline preview) skip the download.
-const BACKEND_SCRIPTS=['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=102','assets/js/app-check.js?v=102','vendor/qrcode.min.js'];
+const BACKEND_SCRIPTS=['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=111','assets/js/app-check.js?v=111','vendor/qrcode.min.js'];
 let backendScripts=null;
 function loadScript(src){
   return new Promise((resolve,reject)=>{
@@ -411,18 +424,22 @@ const S = {
 /* ================= Boot ================= */
 // Invite links (room hash) skip the practice entry so joining stays one step.
 const tutorialEnabled=()=>!location.hash;
-let tutorial=null, tutorialDone=false, practiceArtWarm=false;
-// Fetch the practice artwork only when a visitor shows intent, not on every homepage visit.
+let tutorial=null, tutorialDone=false, practiceArtWarm=false; const practiceArt=[];
+// Fetch the practice artwork on intent, or when the homepage is idle (see below).
 function warmPracticeArt(){
   if(practiceArtWarm) return; practiceArtWarm=true;
-  for(const role of new Set(buildRoles(5,presetSettings('classic',5)).roles)){ const image=new Image(); image.src=ROLE_META[role].art; }
+  // Keep the images referenced so the decoded copies stay in memory for the practice.
+  for(const role of new Set(buildRoles(5,presetSettings('classic',5)).roles)){ const image=new Image(); image.src=ROLE_META[role].art; practiceArt.push(image); }
 }
 for(const type of ['pointerover','focusin','touchstart']) document.addEventListener(type,e=>{
   if(e.target instanceof Element && e.target.closest('.tutorial-entry-button')) warmPracticeArt();
 },{passive:true});
+// The practice portraits are small; fetch them once the page is idle so a first practice
+// still shows its art after the connection drops. Data-saver visitors wait for intent.
+if(typeof Image==='function' && !globalThis.navigator?.connection?.saveData) (window.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>{ if(!location.hash) warmPracticeArt(); },{timeout:4000});
 async function loadTutorial(){
   if(!tutorialEnabled()) return;
-  const [{createTutorial},{loadTutorialEntryStyles}]=await Promise.all([import('./tutorial.js?v=102'),import('./tutorial-entry.js?v=102')]);
+  const [{createTutorial},{loadTutorialEntryStyles}]=await Promise.all([import('./tutorial.js?v=111'),import('./tutorial-entry.js?v=111')]);
   await loadTutorialEntryStyles();
   tutorial=createTutorial({
     context:gameViewContext, buildRoles, presetSettings, privateRoleData, sizes:SIZES,
@@ -444,6 +461,12 @@ async function boot(){
   LANG = validLanguage(new URL(location.search||'',location.origin||'https://playavalonnow.com').searchParams.get('lang') || LS.get('lang'));
   document.documentElement.lang = languageTag(LANG);
   if(!window.crypto || !crypto.subtle){ $('#app').innerHTML='<div class="glass card">This browser does not support Web Crypto. Please use a recent Chrome / Safari / Edge (https).</div>'; return; }
+  if(window.AvalonAccounts)window.AvalonAccounts.bind({
+    config:FIREBASE_CONFIG,backend:async()=>{await loadBackend();return window.firebase;},
+    state:()=>({language:LANG,game:S.game,playerId:ME.pid}),roleName:r=>rName(r),nickname:()=>S.ui.nick||LS.get('nick')||'',
+    applyProfile:p=>{if(p.nickname){LS.set('nick',p.nickname);if(!S.code)S.ui.nick=p.nickname;}LANG=validLanguage(p.language);LS.set('lang',LANG);const url=new URL(location.href);url.searchParams.set('lang',LANG);history.replaceState(history.state,'',url.pathname+url.search+url.hash);render();},
+    applySettings:async settings=>{if(!isHost()||S.game?.status!=='lobby')throw Error('host');await Net.pub('game',Object.assign({},S.game,{settings}));}
+  });
   render();
   loadTutorial().catch(e=>console.warn('tutorial unavailable',e));
   const uid = await Net.init();
@@ -569,7 +592,7 @@ function enterRoom(code, watch=false){
   S.game=null; S.seats={}; S.secrets={}; S.mine=null; S.master=null; S.ladyMine=[]; S.checksMine=[]; S.ov=[];
   Net.join(code);
   setTimeout(sync, 1600);
-  try{ history.replaceState(null,'','#'+code); }catch(e){ location.hash=code; }
+  try{ history.replaceState(history.state,'',location.pathname+location.search+'#'+code); }catch(e){ location.hash=code; }
   LS.set('last', code);
   render();
 }
@@ -697,8 +720,10 @@ function toggleSetting(k){
 }
 async function applyPreset(id){
   if(!isHost() || S.game.status!=='lobby' || S.ui.busy) return;
-  const n=Math.min(10,Math.max(5,lobbyOrder().length)), st=presetSettings(id,n);
-  if(await updateLobbySettings(st)) toast(t('presetApplied',t(id==='new'?'presetNew':id==='classic'?'presetClassic':'presetBig')));
+  const info=presetInfo(id), n=Math.min(10,Math.max(5,lobbyOrder().length));
+  if(!info || n<info.min) return;
+  const st=presetSettings(id,n);
+  if(await updateLobbySettings(st)) toast(t('presetApplied',t(info.key)));
 }
 function offlineSeated(){ return lobbyOrder().filter(pid=>!Net.isOnline(pid)); }
 function offlineStartMessage(ids){
@@ -734,7 +759,8 @@ async function startGame(force=false){
       const checks=(id===cleric && !needsTricksterChoice) ? [{source:'cleric', target:leaderId, side:shownLoyalty(roles[leaderId],allegiances[leaderId])}] : [];
       updates['sec/'+id]={j:JSON.stringify({gid,box:await enc(pubs[id],privateRoleData(id,roles,st,allegiances,checks))})};
     }
-    const master=Object.assign({roles,allegiances},lancelotDeck?{lancelotDeck,lancelotOffset:1}:{});
+    const startChecks=(cleric && !needsTricksterChoice) ? {[cleric]:[{source:'cleric', target:leaderId, side:shownLoyalty(roles[leaderId],allegiances[leaderId])}]} : null;
+    const master=Object.assign({roles,allegiances},lancelotDeck?{lancelotDeck,lancelotOffset:1}:{},startChecks?{startChecks}:{});
     updates['sec/master']={j:JSON.stringify({gid,box:await enc(ME.pub,master)})};
     const holder=(st.lady && n>=7) ? ids[(leader-1+n)%n] : null;
     const next={
@@ -765,6 +791,97 @@ async function playAgain(){
     recordEvent('rematch',{player_count:g.n},g.gid); S.ov=[];
   }catch(e){ toast(t('writeFail')); }
   finally{ S.ui.busy=false; render(); }
+}
+// Between games the host holds no secrets, so a seated player may take over once
+// the host has been away for a while. The database rules apply the same limits.
+const HOST_AWAY_MS = 30000;
+function hostAway(g=S.game){
+  const away = !!g && ['lobby','end'].includes(g.status) && !isHost() && !S.watch && !!S.seats[ME.pid]
+    && Net.connected() && Date.now()-S.joinedAt>25000 && !Net.isOnline(g.host);
+  if(!away){ S.ui.hostAwayAt=0; return false; }
+  if(!S.ui.hostAwayAt) S.ui.hostAwayAt=Date.now();
+  return Date.now()-S.ui.hostAwayAt>=HOST_AWAY_MS;
+}
+// One layout for every room notice: icon, title, one line of help, actions.
+function roomNotice({tone='info', icon='sparkle', title, body='', actions='', extra=''}){
+  return '<section class="room-notice '+tone+'" role="status"><span class="room-notice-ic" aria-hidden="true">'+ic(icon)+'</span><div class="room-notice-text"><b>'+title+'</b>'+(body?'<p>'+body+'</p>':'')+extra+'</div>'+(actions?'<div class="room-notice-actions">'+actions+'</div>':'')+'</section>';
+}
+function hostAwayBanner(g){
+  if(!hostAway(g)) return '';
+  return roomNotice({icon:'crown', title:t('hostAwayTitle'), body:t('hostAwayTakeover', esc(nickOf(g.host))), actions:'<button class="btn sm pri" data-a="takeHost" '+(S.ui.busy?'disabled':'')+'>'+ic('crown')+t('takeHost')+'</button>'});
+}
+async function takeHost(){
+  const g=S.game; if(!hostAway(g) || S.ui.busy || !ME.pub) return;
+  S.ui.busy=true; render();
+  try{
+    if(await Net.pub('game', Object.assign({}, g, {host:ME.pid, hostPub:ME.pub}))) toast(t('hostTakenOver'));
+  }finally{ S.ui.busy=false; S.ui.hostAwayAt=0; render(); }
+}
+// A player whose browser lost its identity (another browser, private mode, cleared data)
+// asks for their old seat from the new device. Only the host, who already holds every
+// role, can approve; it re-sends that seat's private information to the new device.
+function claimableSeats(g=S.game){
+  if(!g || g.status!=='play' || S.watch || !Array.isArray(g.order) || g.order.includes(ME.pid) || !Net.loaded || !Net.connected()) return [];
+  const claimed=new Set(Object.values(S.seats).map(seat=>seat && seat.claim).filter(Boolean));
+  return g.order.filter(pid=>pid!==g.host && !Net.isOnline(pid) && !claimed.has(pid));
+}
+function seatClaimCard(g){
+  if(!g || g.status!=='play' || S.watch || g.order.includes(ME.pid)) return '';
+  const mine=S.seats[ME.pid];
+  if(mine && mine.claim && g.order.includes(mine.claim))
+    return roomNotice({icon:'clock', title:t('seatClaimWaitingTitle'), body:t('seatClaimWaiting', esc(g.nicks?.[mine.claim]||'?')), actions:'<button class="btn sm ghost" data-a="cancelSeatClaim" '+(S.ui.busy?'disabled':'')+'>'+t('cancel')+'</button>'});
+  const open=claimableSeats(g); if(!open.length) return '';
+  return roomNotice({icon:'device', title:t('seatClaimTitle'), body:t('seatClaimBody'),
+    extra:'<div class="seat-claim-list">'+open.map(pid=>'<button class="seat-claim-seat" data-claim="'+esc(pid)+'" '+(S.ui.busy?'disabled':'')+'>'+avatar(pid,'av')+'<span>'+esc(g.nicks?.[pid]||'?')+'</span>'+ic('swap')+'</button>').join('')+'</div>'});
+}
+async function claimSeat(old){
+  const g=S.game; if(S.ui.busy || !claimableSeats(g).includes(old) || !ME.pub) return;
+  S.ui.busy=true; render();
+  try{ await Net.pub('seat/'+ME.pid,{pid:ME.pid,nick:String(g.nicks?.[old]||'?').slice(0,12),pub:ME.pub,joined:Date.now(),act:null,claim:old,capabilities:{privateLancelotDeck:1}}); }
+  finally{ S.ui.busy=false; render(); }
+}
+async function cancelSeatClaim(){
+  if(S.ui.busy || !S.seats[ME.pid]?.claim || S.game?.order?.includes(ME.pid)) return;
+  S.ui.busy=true; render();
+  try{ await Net.pub('seat/'+ME.pid,null); }finally{ S.ui.busy=false; render(); }
+}
+function seatClaimRequests(g=S.game){
+  if(!g || g.status!=='play' || !isHost() || !S.master) return [];
+  return Object.entries(S.seats).filter(([pid,seat])=>seat && seat.claim && seat.pub && !g.order.includes(pid) && g.order.includes(seat.claim) && seat.claim!==g.host);
+}
+function seatClaimBanner(g){
+  return seatClaimRequests(g).map(([pid,seat])=>{
+    const back=Net.isOnline(seat.claim);
+    return roomNotice({icon:'device', title:t('seatClaimAskTitle', esc(g.nicks?.[seat.claim]||'?')), body:t(back?'seatClaimBack':'seatClaimAsk', esc(g.nicks?.[seat.claim]||'?')),
+      actions:(back?'':'<button class="btn sm pri" data-a="approveSeat" data-pid="'+esc(pid)+'" '+(S.ui.busy?'disabled':'')+'>'+ic('check')+t('seatClaimApprove')+'</button>')
+        +'<button class="btn sm ghost" data-a="rejectSeat" data-pid="'+esc(pid)+'" '+(S.ui.busy?'disabled':'')+'>'+t('seatClaimReject')+'</button>'});
+  }).join('');
+}
+// Every reference to the old player id becomes the new one; ids are random and never part of player text.
+function moveSeatData(value, from, to){ return JSON.parse(JSON.stringify(value).split(JSON.stringify(from)).join(JSON.stringify(to))); }
+async function approveSeat(pid){
+  const g=S.game, seat=S.seats[pid], old=seat && seat.claim;
+  if(!isHost() || !g || g.status!=='play' || !S.master || S.ui.busy) return;
+  if(!old || !g.order.includes(old) || g.order.includes(pid) || old===g.host || !seat.pub || Net.isOnline(old)) return toast(t('seatClaimGone'));
+  S.ui.busy=true; render();
+  try{
+    const next=moveSeatData(g,old,pid), master=moveSeatData(S.master,old,pid);
+    next.pubs[pid]=seat.pub; next.events=(next.events||[]).concat([{type:'seatMoved',player:pid}]);
+    const updates={['seats/'+old]:null,['sec/'+old]:null};
+    updates['seats/'+pid]={j:JSON.stringify(Object.assign({},seat,{claim:null,act:null}))};
+    updates['sec/'+pid]={j:JSON.stringify({gid:g.gid,box:await enc(seat.pub,privateRoleData(pid,master.roles,g.settings,master.allegiances,(master.startChecks&&master.startChecks[pid])||[]))})};
+    for(const view of master.views||[]) if(view.to===pid) updates['sec/'+view.key]={j:JSON.stringify({gid:g.gid,to:pid,box:await enc(seat.pub,view.payload)})};
+    updates['sec/master']={j:JSON.stringify({gid:g.gid,box:await enc(ME.pub,master)})};
+    updates.game={host:ME.pid,j:JSON.stringify(next)};
+    await Net.ref.update(updates).catch(e=>{Net.monitor?.('write');throw e;});
+    S.master=master; toast(t('seatClaimDone', nickOf(pid)));
+  }catch(e){ console.error(e); toast(t('writeFail')); }
+  finally{ S.ui.busy=false; render(); }
+}
+async function rejectSeat(pid){
+  const seat=S.seats[pid]; if(!isHost() || !seat || !seat.claim || S.game?.order?.includes(pid) || S.ui.busy) return;
+  S.ui.busy=true; render();
+  try{ await Net.pub('seat/'+pid,null); }finally{ S.ui.busy=false; render(); }
 }
 async function transferHost(){
   const g=S.game, target=S.ui.hostSuccessor;
@@ -866,6 +983,9 @@ async function withLoyalty(patch, g, source, viewer, target, shown){
   const key=source==='lady' ? 'lady-'+g.q : 'check-'+source+'-'+g.q;
   const change=patch[PRIVATE_UPDATES]||{updates:{},master:S.master};
   change.updates['sec/'+key]={j:JSON.stringify({gid:g.gid,to:viewer,box:await enc(g.pubs[viewer],payload)})};
+  // The host keeps its own encrypted copy so the result can be re-sent if this player changes device.
+  change.master=Object.assign({},change.master,{views:(change.master.views||[]).filter(x=>x.key!==key).concat([{key,to:viewer,payload}])});
+  change.updates['sec/master']={j:JSON.stringify({gid:g.gid,box:await enc(ME.pub,change.master)})};
   patch[PRIVATE_UPDATES]=change;
   return patch;
 }
@@ -1083,12 +1203,14 @@ function render(){
   const gameActive=!!(S.code && S.game && S.game.status!=='lobby');
   document.body.classList.toggle('game-active', gameActive);
   document.body.classList.toggle('game-ended', gameActive && S.game.status==='end');
+  if(window.AvalonAccounts)window.AvalonAccounts.observe(S.game,ME.pid);
+  if(window.AvalonAccounts?.pageActive?.()){window.AvalonAccounts.refresh();return;}
   const a=document.activeElement, fid=a && a.id, fsel=a && a.selectionStart, fend=a && a.selectionEnd, fdir=a && a.selectionDirection;
   let html=topBar();
   if(!S.code) html+=viewHome();
   else if(!S.game) html+='<div class="glass card" style="text-align:center;max-width:480px;margin:40px auto">'+t('entering', esc(S.code))+'<div class="muted small" style="margin-top:6px">'+(Net.connected()?'':t('connecting'))+'</div></div>';
-  else if(S.game.status==='lobby') html+=viewLobby();
-  else html+=viewGame();
+  else if(S.game.status==='lobby') html+=hostAwayBanner(S.game)+viewLobby();
+  else html+=hostAwayBanner(S.game)+viewGame();
   html+=siteFooter()+privacyCoverHtml();
   updateView(app,html);
   try{
@@ -1105,11 +1227,12 @@ function render(){
 function topBar(){
   const conn=Net.connected();
   const st = !Net.everConnected ? t('connecting') : (conn ? t('online') : t('offline'));
-  if(!S.code && typeof AvalonShell!=='undefined') return AvalonShell.header(LANG,'./','home','<span class="av-status '+(conn?'is-online':Net.everConnected?'is-offline':'is-connecting')+'" role="status" aria-label="'+esc(st)+'" title="'+esc(st)+'"><span class="status-dot" aria-hidden="true"></span>'+st+'</span>')+((Net.authFailed || (!Net.everConnected && S.bootAt && Date.now()-S.bootAt>15000))?'<div class="banner-off">'+t('noNet')+'</div>':'');
-  return '<div class="top"><button class="brand av-brand" data-a="home" aria-label="'+t('home')+'"><span class="av-mark"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=102" data-brand-mark="assets/" alt="'+brandAlt()+'" width="40" height="40"></span><span><b>AVALON</b><small>'+t('sub')+'</small></span></button>'
+  const account=window.AvalonAccounts?window.AvalonAccounts.entryHTML(LANG):'';
+  if(!S.code && typeof AvalonShell!=='undefined') return AvalonShell.header(LANG,'./','home',account)+((Net.authFailed || (!Net.everConnected && S.bootAt && Date.now()-S.bootAt>15000))?'<div class="banner-off">'+t('noNet')+'</div>':'');
+  return '<div class="top"><button class="brand av-brand" data-a="home" aria-label="'+t('home')+'"><span class="av-mark"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=111" data-brand-mark="assets/" alt="'+brandAlt()+'" width="40" height="40"></span><span><b>AVALON</b><small>'+t('sub')+'</small></span></button>'
     +(!S.code?'<nav class="site-navigation" aria-label="Main navigation"><button data-a="home" aria-current="page">'+t('home')+'</button><a href="'+guideRoute()+'">'+t('guide')+'</a><a href="privacy/">'+t('privacy')+'</a><a href="unofficial-notice/">'+t('legal')+'</a></nav>':'')
     +'<div class="top-r">'+(S.code&&S.game?((S.game.status!=='lobby'?'<button class="chip btn privacy-cover-btn" data-a="privacyCover" aria-label="'+t('privacyCover')+'">'+ic('eyeoff')+'<span>'+t('privacyCover')+'</span></button>':'')+(S.game.status==='lobby'?'<button class="chip btn rules-access" data-a="rules" aria-label="'+t('rulesAnytime')+'">'+ic('book')+'<span>'+t('rulesAnytime')+'</span></button>':'')+'<span class="chip room-chip"><span class="dot '+(conn?'on':'')+'"></span><b style="letter-spacing:2px">'+esc(S.code)+'</b></span>'):'<span class="chip"><span class="dot '+(conn?'on':'')+'"></span>'+st+'</span>')
-    +(typeof AvalonShell!=='undefined'?AvalonShell.themeControl(LANG)+AvalonShell.languageControl(LANG,'siteLanguage')+AvalonShell.menuControl(LANG,'./','',Boolean(S.code)):'')+'</div></div>'
+    +(typeof AvalonShell!=='undefined'?AvalonShell.languageControl(LANG,'siteLanguage')+AvalonShell.themeControl(LANG):'')+account+(typeof AvalonShell!=='undefined'?AvalonShell.menuControl(LANG,'./','',Boolean(S.code)):'')+'</div></div>'
     +(Net.everConnected && !conn ? '<div class="banner-off">'+t('offline')+'</div>' : '')
     +((Net.authFailed || (!Net.everConnected && S.bootAt && Date.now()-S.bootAt>15000)) ? '<div class="banner-off">'+t('noNet')+'</div>' : '');
 }
@@ -1267,7 +1390,7 @@ function renderConfirmModal(){
 }
 function privacyCoverHtml(){
   if(!S.ui.privacyCover) return '';
-  return '<div class="privacy-cover" role="dialog" aria-modal="true"><div class="privacy-cover-crest"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=102" data-brand-mark="assets/" alt="'+brandAlt()+'" width="78" height="78"></div><h2>'+t('coveredTitle')+'</h2><p>'+t('coveredHint')+'</p><button class="btn pri big" data-a="privacyCover">'+t('revealScreen')+'</button></div>';
+  return '<div class="privacy-cover" role="dialog" aria-modal="true"><div class="privacy-cover-crest"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=111" data-brand-mark="assets/" alt="'+brandAlt()+'" width="78" height="78"></div><h2>'+t('coveredTitle')+'</h2><p>'+t('coveredHint')+'</p><button class="btn pri big" data-a="privacyCover">'+t('revealScreen')+'</button></div>';
 }
 function setHomeMode(mode){
   if(S.code || S.ui.busy || !['create','join'].includes(mode)) return;
@@ -1276,25 +1399,45 @@ function setHomeMode(mode){
 function viewHome(){
   const last=LS.get('last'), disabled=S.ui.busy||!ME.pid||!Net.connected(), joining=S.ui.homeMode==='join';
   const access=extra('homeAccess').split(' · ').map(part=>'<em>'+esc(part)+'</em>').join(' ');
+  const account=window.AvalonAccounts?.home?window.AvalonAccounts.home(LANG):{mode:'guest',html:''};
+  // Signed-in players start with their profile nickname unless they chose to type another one.
+  if(account.mode==='signed'&&account.nickname&&!S.ui.nickEdit)S.ui.nick=account.nickname;
+  if(account.mode!=='signed')S.ui.nickEdit=false;
   return '<main class="home-page'+(last?' has-resume':'')+'"><div class="hero"><div class="hero-art hero-art-good"><img src="'+ROLE_META.merlin.art+'" alt="'+artAlt('roleArtAlt', rName('merlin'))+'" width="768" height="1024" fetchpriority="high"></div><div class="hero-art hero-art-evil"><img src="'+ROLE_META.morgana.art+'" alt="'+artAlt('roleArtAlt', rName('morgana'))+'" width="768" height="1024"></div>'
     +'<div class="hero-copy"><div class="eyebrow">'+extra('projectLabel')+'</div><div class="crest"><span>V</span></div><h1 class="hero-brand"><span>Play</span><span>Avalon</span><span>Now</span></h1><div class="sub">'+t('tagline')+'</div><p class="hero-lead">'+extra('projectLead')+'</p><p class="hero-oath">'+extra('oath')+'</p>'
-    +'<div class="feature"><span>'+ic('users')+'<b>'+t('feat1')+'</b></span><span>'+ic('lock')+'<b>'+t('feat2')+'</b></span><span>'+ic('device')+'<b>'+t('feat3')+'</b></span><span class="home-access-fact">'+ic('globe')+'<b>'+access+'</b></span></div>'+(tutorialEnabled() && tutorial ? tutorial.entry() : '')+'</div></div>'
+    +'<div class="feature"><span>'+ic('users')+'<b>'+t('feat1')+'</b></span><span>'+ic('sparkle')+'<b>'+t('feat2')+'</b></span><span>'+ic('device')+'<b>'+t('feat3')+'</b></span><span class="home-access-fact">'+ic('globe')+'<b>'+access+'</b></span></div>'+(tutorialEnabled() && tutorial ? tutorial.entry() : '')+'</div></div>'
     +(last ? '<div class="glass resume"><span>'+t('resume','<b style="letter-spacing:2px">'+esc(last)+'</b>')+'</span><button class="btn pri" data-a="resume">'+t('resumeBtn')+'</button></div>' : '')
-    +'<section class="glass home-entry" aria-busy="'+S.ui.busy+'">'
-      +'<div class="home-mode" role="tablist" aria-label="'+t('create')+' / '+t('join')+'">'
+    +'<section class="glass home-entry home-entry-'+account.mode+'" aria-busy="'+S.ui.busy+'">'
+      +account.html
+      +(account.mode==='gate'?'':homeRoomForm(joining,disabled,account))
+    +'</section></main>';
+}
+function homeRoomForm(joining,disabled,account){
+  const signed=account.mode==='signed'&&!S.ui.nickEdit&&!!S.ui.nick;
+  const editLabel=window.AvalonAccountCopy?.[LANG]?.editNick||t('editName');
+  return '<div class="home-mode" role="tablist" aria-label="'+t('create')+' / '+t('join')+'">'
         +'<button class="home-mode-tab" id="homeTab-create" role="tab" aria-controls="homeRoomForm" aria-selected="'+!joining+'" tabindex="'+(joining?'-1':'0')+'" data-a="homeCreate" '+(S.ui.busy?'disabled':'')+'>'+t('create')+'</button>'
         +'<button class="home-mode-tab" id="homeTab-join" role="tab" aria-controls="homeRoomForm" aria-selected="'+joining+'" tabindex="'+(joining?'0':'-1')+'" data-a="homeJoin" '+(S.ui.busy?'disabled':'')+'>'+t('join')+'</button>'
       +'</div>'
       +'<div id="homeRoomForm" role="tabpanel" aria-labelledby="homeTab-'+(joining?'join':'create')+'">'
-        +'<div class="home-field"><label for="nick">'+t('nick')+'</label><input class="input" id="nick" aria-label="'+t('nick')+'" enterkeyhint="'+(joining?'next':'go')+'" maxlength="12" placeholder="'+t('nickPh')+'" value="'+esc(S.ui.nick)+'"></div>'
+        +(signed?'<div class="home-field home-nick-fixed"><span>'+t('nick')+'</span><b>'+esc(S.ui.nick)+'</b><button type="button" class="text-navigation home-nick-edit" data-a="editHomeNick">'+ic('pencil')+esc(editLabel)+'</button></div>':'<div class="home-field"><label for="nick">'+t('nick')+'</label><input class="input" id="nick" aria-label="'+t('nick')+'" enterkeyhint="'+(joining?'next':'go')+'" maxlength="12" placeholder="'+t('nickPh')+'" value="'+esc(S.ui.nick)+'"></div>')
         +(joining?'<div class="home-field"><label for="joinCode">'+t('roomCode')+'</label><input class="input code" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" id="joinCode" maxlength="8" placeholder="'+t('codePh')+'" value="'+esc(S.ui.joinCode)+'"></div>':'')
         +'<button class="btn pri home-submit" data-a="'+(joining?'join':'create')+'" aria-describedby="homeEntryHint" '+(disabled?'disabled':'')+'>'+(joining?ic('link'):ic('plus'))+(S.ui.busy?t('connecting'):t(joining?'join':'create'))+'</button>'
         +'<p id="homeEntryHint">'+(joining?t('joinHint'):extra('homeStartHint'))+'</p>'
-      +'</div>'
-    +'</section></main>';
+      +'</div>';
+}
+// After a game: rate it (or skip) first, then the optional offer to keep the game record.
+function endPrompts(g){
+  if(g.status!=='end'||!g.order.includes(ME.pid)) return '';
+  const feedback=window.AvalonFeedback, rating=feedback?feedback.promptHTML({gid:g.gid,players:g.order.length}):'';
+  const asking=!!rating&&feedback.promptState(g.gid)==='ask';
+  return rating+(!asking&&window.AvalonAccounts?window.AvalonAccounts.promptHTML(LANG):'');
 }
 function viewLobby(){
   const g=S.game, ids=lobbyOrder(), n=ids.length, host=isHost(), seated=!!S.seats[ME.pid];
+  // Invite-link and QR visitors land here without the home sign-in choice.
+  const joinAccount=seated?null:window.AvalonAccounts?.join?.(LANG);
+  if(joinAccount?.mode==='signed' && joinAccount.nickname && !S.ui.nick) S.ui.nick=joinAccount.nickname;
   const st=Object.assign({}, DEFAULT_SETTINGS, g.settings);
   const br=buildRoles(n, st), pv=buildRoles(Math.min(10,Math.max(5,n)), st);
   let seats=ids.map(p=>{
@@ -1306,9 +1449,10 @@ function viewLobby(){
   }).join('');
   for(let i=n;i<Math.max(5,Math.min(10,n+1));i++) seats+='<div class="seatcard empty tiny">'+t('emptySeat')+'</div>';
   const tile=(k,role,name,desc,cls)=>'<button class="rt '+cls+(st[k]?' on':'')+'" title="'+String(desc).replace(/"/g,'&quot;')+'" '+(host?'data-set="'+k+'" '+(S.ui.busy?'disabled':''):'disabled')+'>'+roleArt(role,'tile-art')+'<span><b>'+name+'</b><span>'+desc+'</span></span></button>';
-  const lineupSide=(s,label,count)=>'<section class="lineup-side '+s+'"><h3><span>'+(s==='good'?ic('shield'):ic('sword'))+' '+label+'</span><b>'+count+'</b></h3><div class="lineup-roles">'+pv.roles.filter(r=>side(r)===s).map(r=>'<span class="lineup-character">'+roleArt(r,'lineup-art')+'<span>'+rName(r)+'</span></span>').join('')+'</div></section>';
+  const lineupSide=(s,label,count)=>'<section class="lineup-side '+s+'"><h3><span>'+(s==='good'?ic('shield'):ic('sword'))+' '+label+'</span><b>'+count+'</b></h3><div class="lineup-roles">'+[...new Set(pv.roles.filter(r=>side(r)===s))].map(r=>{ const k=pv.roles.filter(x=>x===r).length; return '<span class="lineup-character">'+roleArt(r,'lineup-art')+'<span>'+rName(r)+'</span>'+(k>1?'<b class="lineup-count">×'+k+'</b>':'')+'</span>'; }).join('')+'</div></section>';
+  const lineupModules=['lancelotSwitch','lady','excalibur'].filter(k=>st[k]).map(k=>'<span class="lineup-module">'+t(k==='lady'?'optLady':k==='excalibur'?'optExcalibur':'optLancelotSwitch')+'</span>').join('');
   const compHtml = pv.err ? '<p class="warn small">'+esc(pv.err)+'</p>' :
-    '<div class="lineup-title">'+(n<5?t('lineupPreviewTitle',5):t('currentLineup')+' · '+n)+'</div><div class="lineup">'+lineupSide('good',t('goodCamp'),pv.gd)+lineupSide('evil',t('evilCamp'),pv.ev)+'</div>'
+    '<div class="lineup-title">'+(n<5?t('lineupPreviewTitle',5):t('currentLineup')+' · '+n)+'</div><div class="lineup">'+lineupSide('good',t('goodCamp'),pv.gd)+lineupSide('evil',t('evilCamp'),pv.ev)+'</div>'+(lineupModules?'<div class="lineup-modules"><span>'+t('presetModules')+'</span>'+lineupModules+'</div>':'')
     +'<p class="muted small" style="margin:7px 0 0">'+(n<5?t('lineupWaiting'):'')+'</p>';
   const goodSettings=tile('percival','percival',rName('percival'),rDesc('percival').split(/[。.]/)[0],'good')
     +tile('cleric','cleric',rName('cleric'),rDesc('cleric').split(/[。.]/)[0],'good')
@@ -1329,10 +1473,15 @@ function viewLobby(){
   const need=Math.max(0,5-n), away=need?[]:offlineSeated();
   const awayNote=away.length?'<span class="lobby-offline">'+(away.length===1?extra('lobbyOfflineOne'):extra('lobbyOfflineMany').replace('{0}',away.length))+'</span>':'';
   const status='<div class="lobby-status'+(need?'':away.length?' ready has-offline':' ready')+'"><b>'+(need?(need===1?t('lobbyNeedOne'):t('lobbyNeed',need)):t(host?'lobbyReadyHost':'lobbyReady'))+'</b>'+awayNote+'<span>'+t('lobbySteps')+'</span></div>';
-  const presets='<div class="preset-wrap"><span class="muted tiny">'+t('presets')+'</span><div class="preset-row">'+['new','classic','big'].map(id=>{
-    const expected=presetSettings(id,Math.min(10,Math.max(5,n))), active=Object.keys(expected).every(k=>!!st[k]===!!expected[k]);
-    return '<button class="btn sm preset-btn'+(active?' active':'')+'" data-preset="'+id+'" aria-pressed="'+active+'" '+(S.ui.busy?'disabled':'')+'>'+(active?ic('check'):'')+t(id==='new'?'presetNew':id==='classic'?'presetClassic':'presetBig')+'</button>';
-  }).join('')+'</div></div>';
+  const tableN=Math.min(10,Math.max(5,n));
+  let activePreset=null;
+  const presetButtons=PRESETS.map(p=>{
+    const expected=presetSettings(p.id,tableN), active=!activePreset&&Object.keys(expected).every(k=>!!st[k]===!!expected[k]), short=n<p.min;
+    if(active) activePreset=p;
+    return '<button class="btn sm preset-btn'+(active?' active':'')+'" data-preset="'+p.id+'" aria-pressed="'+active+'" '+(S.ui.busy||short?'disabled':'')+' title="'+esc(t(p.key+'Hint'))+'"><span class="preset-name">'+(active?ic('check'):'')+t(p.key)+'</span><span class="preset-meta"><span class="preset-level" role="img" aria-label="'+esc(t('presetLevel',p.level))+'">'+[1,2,3,4].map(i=>'<i'+(i<=p.level?' class="on"':'')+'></i>').join('')+'</span><small>'+(short?t('presetNeed',p.min):t('presetMin',p.min))+'</small></span></button>';
+  }).join('')+'<button class="btn sm preset-btn preset-custom'+(activePreset?'':' active')+'" data-preset="custom" aria-pressed="'+!activePreset+'" '+(S.ui.busy?'disabled':'')+'><span class="preset-name">'+(activePreset?ic('settings'):ic('check'))+t('presetCustomName')+'</span><span class="preset-meta"><small>'+t('presetCustomMeta')+'</small></span></button>';
+  const presetNote='<p class="preset-note">'+(activePreset?'<b>'+t(activePreset.key)+'</b>'+t(activePreset.key+'Hint'):t('presetCustom'))+'</p>';
+  const presets='<div class="preset-wrap"><span class="muted tiny">'+t('presets')+'</span><div class="preset-row">'+presetButtons+'</div>'+presetNote+'</div>';
   const advanced='<details class="settings-advanced" '+(S.ui.settingsOpen?'open':'')+'><summary><span><b>'+ic('settings')+' '+t('advancedRoles')+'</b><small>'+t('advancedRolesHint')+'</small></span><i>⌄</i></summary><div class="settings-advanced-body"><div class="settings-camps">'
     +'<section class="setting-camp good"><h3>'+ic('shield')+' '+t('goodCamp')+'</h3><div class="roletiles">'+goodSettings+'</div></section>'
     +'<section class="setting-camp evil"><h3>'+ic('sword')+' '+t('evilCamp')+'</h3><div class="roletiles">'+evilSettings+'</div></section></div>'
@@ -1343,7 +1492,7 @@ function viewLobby(){
     +'<div class="roomcode-side">'+roomInviteButton()+'<div class="muted small roomcode-hint">'+t('inviteHint')+'</div></div></div>'
     +'<p class="lobby-talk">'+ic('users')+'<span>'+extra('lobbyTalk')+'</span></p>'
     +'<div class="lobby"><div class="glass card lobby-players">'+status+'<h2>'+t('players')+' · '+n+'/10</h2><div class="seats">'+seats+'</div>'
-    +(seated?'':'<div class="row seat-join"><input class="input" id="nick" maxlength="12" placeholder="'+t('nickPh')+'" value="'+esc(S.ui.nick)+'" style="flex:1;min-width:120px"><button class="btn pri" data-a="seat">'+t('seat')+'</button></div>')
+    +(seated?'':(joinAccount?.html||'')+'<div class="row seat-join"><input class="input" id="nick" maxlength="12" placeholder="'+t('nickPh')+'" value="'+esc(S.ui.nick)+'" style="flex:1;min-width:120px"><button class="btn pri" data-a="seat">'+t('seat')+'</button></div>')
     +'<div class="row lobby-actions">'
     +(host?'<button class="btn start-action big'+(br.err||need?'':' ready')+'" data-a="start" '+(br.err||S.ui.busy?'disabled':'')+'>'+(S.ui.busy?t('dealing'):ic('play')+t('start'))+'</button>':'<span class="muted lobby-wait">'+ic('clock')+' '+t('waitHost')+'</span>')
     +'<button class="btn '+(host?'leave-action big':'danger')+'" data-a="leave">'+ic('exit')+t('leave')+'</button></div>'
@@ -1377,9 +1526,9 @@ function needsAct(g,u, context=gameViewContext()){
 function viewGame(){
   const g=S.game;
   const offline = g.status==='play' && !isHost() && Net.connected() && Date.now()-S.joinedAt>25000 && !Net.isOnline(g.host);
-  return (offline?'<div class="banner-off">⚠️ '+t('hostOffline', esc(nickOf(g.host)))+'</div>':'')
+  return (offline?roomNotice({tone:'warn', icon:'clock', title:t('hostAwayTitle'), body:t('hostOffline', esc(nickOf(g.host)))}):'')+seatClaimBanner(g)+seatClaimCard(g)
     +'<div class="game"><div class="game-table">'+tableView(g)+'</div><div class="panel">'
-    +'<div class="dock '+(g.status==='end'?'dock-end':'')+'">'+actionBlock(g)+(g.status==='end'&&g.order.includes(ME.pid)&&window.AvalonFeedback?window.AvalonFeedback.promptHTML({gid:g.gid,players:g.order.length}):'')+'</div>'
+    +'<div class="dock '+(g.status==='end'?'dock-end':'')+'">'+actionBlock(g)+endPrompts(g)+'</div>'
     +roleBar()+toolPanel(g)+'</div></div>';
 }
 function notesStorageKey(g=S.game){ return g&&S.code ? 'notes.'+S.code+'.'+(g.gid||'lobby') : ''; }
@@ -1612,7 +1761,7 @@ function roleBar(){
   // Who am I at this table: portrait, seat number and name, with rename one tap away.
   const id='<button class="me-id" data-a="editName" aria-label="'+t('editName')+'"><i class="player-avatar" style="'+avStyle(me)+'"></i><span class="me-text"><small>'+t('youAre')+' · '+t('seatNo', g.order.indexOf(me)+1)+'</small><b><span>'+esc(nickOf(me))+'</span><em>'+ic('pencil')+'</em></b></span></button>';
   const role=!S.mine ? '<span class="me-role muted small">'+t('loadingRole')+'</span>'
-    : '<button class="me-role '+(S.peek?s:'')+'" data-a="peek" aria-expanded="'+!!S.peek+'"><span class="rb-ic">'+(S.peek?roleArt(S.mine.role,'rolebar-art'):'<span class="card-seal"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=102" data-brand-mark="assets/" alt="'+brandAlt()+'" width="32" height="32"></span>')+'</span><span class="me-text"><small>'+t('myRole')+'</small><b>'+(S.peek?rName(S.mine.role):t('tapReveal'))+'</b></span></button>';
+    : '<button class="me-role '+(S.peek?s:'')+'" data-a="peek" aria-expanded="'+!!S.peek+'"><span class="rb-ic'+(S.peek?'':' rb-seal')+'">'+(S.peek?roleArt(S.mine.role,'rolebar-art'):'<span class="card-seal"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=111" data-brand-mark="assets/" alt="'+brandAlt()+'" width="32" height="32"></span>')+'</span><span class="me-text"><small>'+t('myRole')+'</small><b>'+(S.peek?rName(S.mine.role):t('tapReveal'))+'</b></span></button>';
   return '<div class="glass card mebar">'+id+role+'</div>'
     +(S.peek&&S.mine?'<button class="sheet-backdrop" data-a="peek" aria-label="'+t('hideRole')+'"></button><div class="glass card know-card sheet"><div class="sheet-head"><b class="'+(s==='good'?'res-s':'res-f')+'">'+roleIcon(S.mine.role)+' '+rName(S.mine.role)+' · '+t(s)+'</b><button class="btn ghost sm sheet-close" data-a="peek">'+ic('eyeoff')+t('hideRole')+'</button></div><div class="identity-detail"><div class="identity-portrait '+s+'">'+roleArt(S.mine.role,'identity-art')+'<span>'+t(s)+'</span></div><div class="identity-knowledge">'+knowBlock()+'</div></div></div>':'');
 }
@@ -1683,7 +1832,7 @@ function gameOverlayContent(o,g,context=gameViewContext()){
     const m=S.mine; if(!m) return '';
     const s=m.allegiance||side(m.role);
     h='<h2>'+ic('moon')+' '+t('nightTitle')+'</h2><p class="lead">'+t('nightLead')+'</p>'
-      +'<button type="button" class="rolecard '+(o.flipped?'flip':'')+'" data-a="flipcard" aria-label="'+(o.flipped?rName(m.role):t('flip'))+'"><span class="in"><span class="face back"><span class="card-orbit" aria-hidden="true"></span><span class="card-seal large"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=102" data-brand-mark="assets/" alt="'+brandAlt()+'" width="72" height="72"></span><span class="card-wordmark">AVALON</span><span class="card-secret">'+ic('lock')+extra('secretIdentity')+'</span></span>'
+      +'<button type="button" class="rolecard '+(o.flipped?'flip':'')+'" data-a="flipcard" aria-label="'+(o.flipped?rName(m.role):t('flip'))+'"><span class="in"><span class="face back"><span class="card-orbit" aria-hidden="true"></span><span class="card-seal large"><img src="assets/brand-mark-'+(document.documentElement.dataset?.theme==='dark'?'light':'dark')+'.svg?v=111" data-brand-mark="assets/" alt="'+brandAlt()+'" width="72" height="72"></span><span class="card-wordmark">AVALON</span><span class="card-secret">'+ic('lock')+extra('secretIdentity')+'</span></span>'
       +'<span class="face front '+s+'">'+roleArt(m.role,'rolecard-art')+'<span class="rolecard-caption"><span class="rs">'+ic(s==='good'?'shield':'sword')+t(s)+'</span><span class="rn">'+rName(m.role)+'</span></span></span></span></button>'
       +(o.flipped?knowBlock(context)+'<button class="btn pri big" style="width:100%" data-a="ovnext">'+t('gotIt')+'</button>':'<button class="btn pri big" style="width:100%" data-a="flipcard">'+t('flip')+'</button>');
   } else if(o.type==='vote'){
@@ -1723,8 +1872,8 @@ document.addEventListener('input', e=>{
   if(e.target.matches&&e.target.matches('.note-text[data-note-player]')) savePrivateNote(e.target.dataset.notePlayer,'text',e.target.value);
 });
 document.addEventListener('change', e=>{
-  if(e.target.matches('[data-site-language]')){ LANG=validLanguage(e.target.value); LS.set('lang',LANG); const url=new URL(location.pathname+location.search,location.origin);url.searchParams.set('lang',LANG);history.replaceState(null,'',url.pathname+url.search+location.hash); document.documentElement.lang=languageTag(LANG); return render(); }
-  if(e.target.id==='siteLanguage'){ LANG=validLanguage(e.target.value); LS.set('lang',LANG); const url=new URL(location.pathname+location.search,location.origin);url.searchParams.set('lang',LANG);history.replaceState(null,'',url.pathname+url.search+location.hash); document.documentElement.lang=languageTag(LANG); return render(); }
+  if(e.target.matches('[data-site-language]')){ LANG=validLanguage(e.target.value); LS.set('lang',LANG); const url=new URL(location.pathname+location.search,location.origin);url.searchParams.set('lang',LANG);history.replaceState(history.state,'',url.pathname+url.search+location.hash); document.documentElement.lang=languageTag(LANG); return render(); }
+  if(e.target.id==='siteLanguage'){ LANG=validLanguage(e.target.value); LS.set('lang',LANG); const url=new URL(location.pathname+location.search,location.origin);url.searchParams.set('lang',LANG);history.replaceState(history.state,'',url.pathname+url.search+location.hash); document.documentElement.lang=languageTag(LANG); return render(); }
   if(e.target.matches&&e.target.matches('.note-select[data-note-player]')){ savePrivateNote(e.target.dataset.notePlayer,'mark',e.target.value); render(); }
   if(e.target.id==='hostSuccessor'){ S.ui.hostSuccessor=e.target.value; S.ui.confirmHostTransfer=false; render(); }
 });
@@ -1755,11 +1904,13 @@ document.addEventListener('toggle', e=>{
   if(e.target.matches && e.target.matches('details.settings-advanced')) S.ui.settingsOpen=e.target.open;
 }, true);
 document.addEventListener('click', e=>{
-  const b=e.target.closest('[data-a],[data-pick],[data-vote],[data-quest],[data-kick],[data-set],[data-preset],[data-excalibur],[data-loyalty],[data-reaction],[data-tool]'); if(!b) return;
+  const b=e.target.closest('[data-a],[data-pick],[data-vote],[data-quest],[data-kick],[data-set],[data-preset],[data-excalibur],[data-loyalty],[data-reaction],[data-tool],[data-claim]'); if(!b) return;
+  if(b.dataset.claim) return claimSeat(b.dataset.claim);
   if(b.dataset.tool){ S.ui.tool = S.ui.tool===b.dataset.tool ? null : b.dataset.tool; S.ui.notesOpen = S.ui.tool==='notes'; return render(); }
   if(b.dataset.reaction) return sendReaction(b.dataset.reaction);
   if(b.dataset.kick) return askConfirm(t('confirmKick',nickOf(b.dataset.kick)),'kick',b.dataset.kick,[b.dataset.kick]);
   if(b.dataset.set) return toggleSetting(b.dataset.set);
+  if(b.dataset.preset==='custom'){ const d=document.querySelector('details.settings-advanced'); if(d){ d.open=true; S.ui.settingsOpen=true; d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); d.querySelector('summary')?.focus({preventScroll:true}); } return; }
   if(b.dataset.preset) return applyPreset(b.dataset.preset);
   if(b.dataset.excalibur){ S.ui.excalibur=b.dataset.excalibur; return render(); }
   if(b.dataset.loyalty) return submit(b.dataset.loyalty);
@@ -1795,11 +1946,16 @@ document.addEventListener('click', e=>{
     case 'prepareHostTransfer': if(!S.ui.hostSuccessor) return toast(t('chooseHost')); S.ui.confirmHostTransfer=true; return render();
     case 'cancelHostTransfer': S.ui.confirmHostTransfer=false; return render();
     case 'transferHost': return transferHost();
+    case 'takeHost': return takeHost();
+    case 'cancelSeatClaim': return cancelSeatClaim();
+    case 'approveSeat': return approveSeat(b.dataset.pid);
+    case 'rejectSeat': return rejectSeat(b.dataset.pid);
     case 'toggleNotes': S.ui.notesOpen=!S.ui.notesOpen; S.ui.tool=S.ui.notesOpen?'notes':null; return render();
     case 'editName': return openRename();
     case 'renameCancel': return closeRename();
     case 'renameSave': return saveRename();
     case 'clearNotes': { const key=notesStorageKey(); if(key) LS.del(key); render(); return toast(t('notesCleared')); }
+    case 'editHomeNick': S.ui.nickEdit=true; render(); requestAnimationFrame(()=>{const field=$('#nick');field?.focus();field?.select();}); return;
     case 'focusCreate': { const field=$('#nick'); if(field){ field.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>field.focus({preventScroll:true}),350); } return; }
     case 'homeCreate': return setHomeMode('create');
     case 'homeJoin': return setHomeMode('join');
@@ -1847,5 +2003,7 @@ document.addEventListener('click',e=>{
   if(!tutorial || S.code) return;
   if(tutorial.handle(e)) { e.preventDefault(); e.stopImmediatePropagation(); }
 },true);
+
+window.addEventListener('avalon-account',()=>render());
 
 boot();

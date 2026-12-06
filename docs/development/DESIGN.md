@@ -125,3 +125,111 @@ Guides put setup before promotional facts. On phones the section rail scrolls
 within its own container, followed by a full-width play action; both use 44px
 minimum targets. Avoid stacking the section links into two extra rows. Product
 facts follow the numeric setup reference, so readers reach the table sooner.
+
+
+## Shared control states
+
+The final interaction section in `theme.css` defines pointer and keyboard states
+for shared controls. Primary actions use a slight gold fill change and a stable
+border; secondary actions use `--control-hover` and `--control-hover-border`.
+Text actions use the accent wash. Hover and press do not move the control,
+change its dimensions, or add a glow. Keyboard focus has a two-pixel accent
+outline, independent of hover. Selected tabs and semantic Good/Evil, vote, Quest
+and destructive actions retain their state colors. Disabled controls do not
+react to pointer hover. Seat positioning transforms are excluded.
+
+The account center is a full-page view selected by `?view=account`. Returning
+to the game preserves the room hash and anonymous game identity. Guests see
+sign-in information; Game History and Profile Settings panels require account
+sign-in. Profile avatars use an allowlist of bundled portraits and are separate
+from the player's secret role.
+
+The home entry card starts with a choice: provider sign-in or "Continue as
+guest". The guest choice lasts for the browser tab only. Guests then see the
+nickname and room form with a compact sign-in rail; signed-in players see their
+profile identity and play under the profile nickname, with "Change nickname" to
+type another one for the next room. Invite links open the room directly and skip
+this choice. The avatar picker is a modal dialog (a bottom sheet below 640px)
+with explicit Cancel and Save avatar actions. Save status appears beside the
+control that was used. After a game, the rating card comes first with Skip; the
+optional save-game offer appears only after the rating is answered or skipped.
+
+
+## Control variants and review requirements
+
+Choose a control's purpose before styling it. Hover must not change the
+control's purpose or introduce a container that is absent at rest.
+
+| Purpose | Component | Pointer hover | Keyboard focus |
+| --- | --- | --- | --- |
+| Main action | `.btn.pri`, primary `.button` | Slight gold fill, stable border | Accent outline |
+| Secondary action | `.btn`, `.button.alt` | Neutral wash, subtle border tint | Accent outline |
+| Text navigation, including Back to game | `.text-navigation` without `.btn` | Text color only; transparent fill, no border, radius or shadow | Accent outline |
+| Destructive action | `.btn.danger`, `.btn.leave-action` | Retain red semantics | Accent outline |
+| Game choice | Vote and Quest variants | Retain Good/Evil colors and selection | Accent outline |
+| Provider sign-in | `.account-google` | Retain provider colors and readable dark text | Accent outline |
+
+Do not apply an unqualified `button:hover` treatment. Text-navigation controls
+must not carry `.btn`; setting their resting border transparent is insufficient
+because a generic button hover can bring it back. Never change padding, border
+width, radius, position, transform or font weight on hover. A focus ring belongs
+to `:focus-visible`, not pointer hover. Keep disabled controls inert and selected
+controls visually distinct from an unselected control under the pointer.
+
+Before accepting a shared interaction change, compare default, pointer hover,
+keyboard focus, selected and disabled states in both themes. Include Back to
+game, primary/secondary actions, provider sign-in, tabs and semantic game
+choices. Check text contrast and unchanged bounding boxes, then inspect actual
+screenshots; a passing selector or layout test alone is insufficient.
+
+
+## Practice round consistency
+
+Practice round reuses the room table, role artwork, vote and Quest controls.
+Review shared room changes in practice as well as a multiplayer view, including
+both themes and phone/desktop. Keep practice-only instructional cues separate
+from shared presentation; do not maintain a second visual version of the table
+or its controls. Practice must not create personal game-history records.
+
+The homepage Banner wordmark `Play Avalon Now` keeps its established Cinzel display face. Limit this display-font exception to that wordmark; it must not change interface headings, form controls or body copy.
+
+Profile Settings groups nickname, built-in avatar, saved language and optional
+self-selected country/region. Keep Sign out separate from the two navigation
+items. Match cards show room code, time, personal result and role, quest results
+and public participant nicknames; expand for round details. Preserve open details
+and unfinished form edits during asynchronous account updates.
+
+Profile pictures fill their circular frame using a positioned image; align role
+artwork to the top so small crops retain faces. History shows eight games per
+page with numbered navigation and distinct current/disabled states. Gender and
+birthday are optional private profile fields. Advanced guide roles are a static
+section with a heading, matching the faction sections; do not add a disclosure.
+
+## Room setup and equal-height panels (v110)
+
+Recommended setups are cards in one grid: name, a four-dot difficulty scale and
+the supported player range. Setups that need more players stay visible but
+disabled with the required count; a final Custom card opens Advanced role setup.
+Below the grid one note explains the selected setup; the current line-up merges
+repeated roles (for example Loyal Servant ×3) and lists active modules once.
+
+On desktop the lobby's player and role cards, and the room's table and action
+column, share one height. Lobby actions sit at the bottom of the player card;
+in the room the action card absorbs the spare height so the role bar and tools
+align with the table. Practice round uses the same rules.
+
+Visitors who arrive by invite link or QR code skip the home sign-in choice, so
+the seat form offers a compact sign-in rail; signed-in visitors sit under their
+profile nickname. Cloud failures in My space show one notice card with a
+Reconnect action rather than a loose retry button. Round details group team
+votes under each Quest with coloured result badges and approve/reject chips.
+
+`/maintenance/` is a standalone, noindex holding page in nine languages and
+both themes. It is not linked from the site and is inactive by default.
+
+Underline tabs (the rules dialog) change only the text colour on hover and
+preview a thin underline; they never show a filled box. Pill and toolbar tabs
+keep a rounded neutral fill. Game History lists one game per row: a coloured
+left edge for the result, one header line (result, role, room, time, players,
+duration) and Quest dots on the right. The guide's Recommended setups section is
+built from the game's own preset rules, so it always matches the lobby.

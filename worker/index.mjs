@@ -22,12 +22,38 @@ export default {
     if(/^\/ops-/.test(url.pathname))return new Response('Not found',{status:404,headers:{'content-type':'text/plain; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex'}});
     // Per-language homepages are build outputs addressed only as /?lang=<id>, never by their own path.
     if(url.pathname==='/_home'||url.pathname.startsWith('/_home/'))return new Response('Not found',{status:404,headers:{'content-type':'text/plain; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex'}});
-    if((url.pathname==='/'||url.pathname==='/index.html')&&['GET','HEAD'].includes(request.method)){
-      const route=homeRoutes[url.searchParams.get('lang')];
-      if(route){
-        const asset=await env.ASSETS.fetch(new Request(new URL('/_home/'+route+'/',url),request));
-        if(asset.ok||asset.status===304)return asset;
+    const maintenance=url.hostname==='playavalonnow.com'&&env.AVALON_MAINTENANCE==='1';
+    if(maintenance&&url.pathname==='/'&&request.method==='POST'){
+      const headers={'cache-control':'no-store','referrer-policy':'no-referrer'};
+      const key=env.AVALON_MAINTENANCE_KEY;
+      const length=Number(request.headers.get('content-length'));
+      if(!/^[a-f0-9]{64}$/.test(key||'')||!(length>0&&length<=128)
+        ||!request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')){
+        return new Response(null,{status:403,headers});
       }
+      const body=new URLSearchParams(await request.text());
+      if(body.get('maintenance')!==key)return new Response(null,{status:403,headers});
+      return new Response(null,{status:303,headers:{...headers,location:'/',
+        'set-cookie':'avalon_maintenance='+key+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=1800'}});
+    }
+    if((url.pathname==='/'||url.pathname==='/index.html')&&['GET','HEAD'].includes(request.method)){
+      if(maintenance){
+        const key=env.AVALON_MAINTENANCE_KEY;
+        const cookies=(request.headers.get('cookie')||'').split(';').map(cookie=>cookie.trim());
+        if(!/^[a-f0-9]{64}$/.test(key||'')||!cookies.includes('avalon_maintenance='+key)){
+          const asset=await env.ASSETS.fetch(new Request(new URL('/maintenance/',url),{method:request.method}));
+          return new Response(asset.ok?asset.body:request.method==='HEAD'?null:'We’re updating the table. Please try again shortly.',{
+            status:503,headers:{'content-type':asset.ok?'text/html; charset=utf-8':'text/plain; charset=utf-8','cache-control':'no-store','retry-after':'60'}
+          });
+        }
+      }
+      const route=homeRoutes[url.searchParams.get('lang')];
+      let asset=route?await env.ASSETS.fetch(new Request(new URL('/_home/'+route+'/',url),request)):null;
+      if(!asset||(!asset.ok&&asset.status!==304))asset=await env.ASSETS.fetch(request);
+      if(!maintenance)return asset;
+      const response=new Response(asset.body,asset);
+      response.headers.set('cache-control','no-store');
+      return response;
     }
     if(url.pathname!=='/api/region')return env.ASSETS.fetch(request);
     const headers={'content-type':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'};

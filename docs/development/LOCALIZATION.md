@@ -83,3 +83,14 @@ metadata. `public-ui.js` preserves that title after rendering. Changing language
 navigates to that content page in the new language; entering the game carries
 its exact locale ID through `?lang=`. Canonicals and the 37 sitemap URLs are
 unchanged. These metadata edits do not change policy disclosures or game rules.
+
+### Readable homepage content
+
+The English homepage copy lives in `site/index.html`. Its `data-home-copy` fields
+are translated at publication time using the eight language entries in
+`site/language/home-copy.json`. `scripts/home-content.mjs` escapes text, expands
+only the four allowlisted guide links and rejects missing fields. This file is
+not a browser translation payload. Keep the three steps, player count, discussion
+expectation and fan-project credits aligned across all nine languages.
+The static reading view shares the public document typography and theme tokens;
+the JavaScript game retains its existing home controls and layout.

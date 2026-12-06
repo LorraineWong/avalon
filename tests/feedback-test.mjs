@@ -96,6 +96,14 @@ function client({lang='zh',storage={},width=390,ua='Mozilla/5.0 (iPhone; CPU iPh
   listeners.click({target:{closest:s=>s==='[data-fb-never]'?{}:null}});
   assert.deepEqual(events,['avalon-feedback']);assert.equal(api.promptHTML({gid:'G3'}),'','opting out hides the prompt');
 }
+{
+  const {api,listeners,events}=client({lang:'en'});
+  assert.match(api.promptHTML({gid:'G4'}),/data-fb-skip="G4"/,'each game offers skip');
+  listeners.click({target:{closest:s=>s==='[data-fb-skip]'?{dataset:{fbSkip:'G4'}}:null}});
+  assert.deepEqual(events,['avalon-feedback']);
+  assert.equal(api.promptState('G4'),'hidden','skipping hides this game only');
+  assert.equal(api.promptState('G5'),'ask','the next game still asks');
+}
 // Every language has the same keys; the device value fits the rule.
 const copy={};vm.runInNewContext(read('site/language/feedback-copy.js'),{window:copy});
 const keys=JSON.stringify(Object.keys(copy.AvalonFeedbackCopy.en).sort());
@@ -128,5 +136,9 @@ const required=JSON.parse(rules.feedback.$id['.validate'].match(/hasChildren\((\
 const sent=source.match(/link\.send\(id,\{([^}]*)\},picture\)/)[1].split(',').map(p=>p.split(':')[0].trim()).concat(['at']);
 assert.deepEqual([...new Set(sent)].sort(),[...required].sort(),'form sends every required field and nothing else');
 // The game shows the prompt only to seated players after the game ends.
-assert.match(read('site/assets/js/app.js'),/g\.status==='end'&&g\.order\.includes\(ME\.pid\)&&window\.AvalonFeedback\?window\.AvalonFeedback\.promptHTML/);
+const endPrompts=read('site/assets/js/app.js').match(/function endPrompts\(g\)\{[\s\S]*?\n\}/)?.[0]||'';
+// Only seated players are asked, and the save-game offer waits until the rating is answered or skipped.
+assert.match(endPrompts,/if\(g\.status!=='end'\|\|!g\.order\.includes\(ME\.pid\)\) return '';/);
+assert.match(endPrompts,/feedback\.promptHTML\(\{gid:g\.gid,players:g\.order\.length\}\)/);
+assert.match(endPrompts,/!asking&&window\.AvalonAccounts/);
 console.log('Feedback checks passed.');

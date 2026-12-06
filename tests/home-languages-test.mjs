@@ -8,11 +8,13 @@ import vm from 'node:vm';
 import {prepareSite} from '../scripts/prepare-site.mjs';
 import worker from '../worker/index.mjs';
 import {elements} from './helpers/html.mjs';
+import {localizeHome} from '../scripts/home-content.mjs';
 
 const origin='https://playavalonnow.com/';
 const context={window:{}};vm.createContext(context);
 vm.runInContext(readFileSync(new URL('../site/language/locales.js',import.meta.url),'utf8'),context);
 const registry=context.window.AvalonLocales,copy=JSON.parse(readFileSync(new URL('../site/language/seo-copy.json',import.meta.url),'utf8'));
+const bodyCopy=JSON.parse(readFileSync(new URL('../site/language/home-copy.json',import.meta.url),'utf8'));
 const out=mkdtempSync(path.join(os.tmpdir(),'avalon-site-'));
 try{
   prepareSite(out);
@@ -32,6 +34,17 @@ try{
     assert.match(html,/<header class="av-header">/,id+' static header');
     assert.ok(!html.includes('<!-- home:'),id+' markers replaced');
     if(id!=='en')assert.ok(html.includes('href="./?lang='+id+'"'),id+' static navigation keeps the language');
+    const main=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
+    assert.ok(main,id+' readable main');
+    assert.equal((main.match(/<li>/g)||[]).length,3,id+' three steps');
+    assert.equal((main.match(/<details>/g)||[]).length,3,id+' three FAQ disclosures');
+    assert.doesNotMatch(main,/\{\{|\}\}/,id+' all links expanded');
+    for(const anchor of ['players','role-merlin','role-percival','role-assassin'])assert.ok(main.includes('href="how-to-play/'+route+'/#'+anchor+'"'),id+' localized guide link '+anchor);
+    if(id!=='en'){
+      const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+      for(const [key,text] of Object.entries(bodyCopy[id]))if(key!=='playersText')assert.ok(main.includes(escape(text)),id+' localized body '+key);
+      assert.doesNotMatch(main,/play Avalon with friends|How it works|Player counts|Do I need an app/,id+' no English body fallback');
+    }
   }
   assert.ok(read('index.html').includes('href="./"'),'English home link has no ?lang=en duplicate');
   // Guides: stable role and player-count anchors and the player-count question in every language.
@@ -43,6 +56,17 @@ try{
   const sitemap=read('sitemap.xml');
   for(const {id} of registry.languages)assert.ok(sitemap.includes('<loc>'+urlFor(id)+'</loc>'),id+' homepage in sitemap');
 }finally{rmSync(out,{recursive:true,force:true});}
+
+// Incomplete translations must fail publication instead of leaking an English fallback.
+const template=readFileSync(new URL('../site/index.html',import.meta.url),'utf8');
+const language=registry.languages.find(item=>item.id==='zh');
+assert.throws(()=>localizeHome(template,language,{}),/Missing homepage content/);
+const incomplete=structuredClone(bodyCopy);delete incomplete.zh.lead;
+assert.throws(()=>localizeHome(template,language,incomplete),/Missing homepage content: zh\/lead/);
+const unsafe=structuredClone(bodyCopy);unsafe.zh.lead='<img src=x onerror=alert(1)>';
+assert.ok(localizeHome(template,language,unsafe).includes('&lt;img src=x onerror=alert(1)&gt;'),'copy is text, never executable markup');
+unsafe.zh.playersText='{{players|配置表}}';
+assert.throws(()=>localizeHome(template,language,unsafe),/Missing homepage guide links/);
 
 // Worker: /?lang=<id> serves that language's document; unknown or English stays on the base page;
 // the build path itself is never public.
