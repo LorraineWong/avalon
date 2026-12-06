@@ -27,130 +27,82 @@
   outline:2px solid var(--accent);outline-offset:4px;border-radius:4px;
 }
 
-/* About: a narrative column and a compact practical sidebar. */
-:root[data-theme] main.wrap.document-page .about-grid{
-  display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start;padding-top:32px;
-}
-:root[data-theme] main.wrap.document-page :is(.about-main,.about-sidebar){min-width:0}
-:root[data-theme] main.wrap.document-page .project-status{
-  margin:0 0 32px;padding:0 0 0 16px;border:0;border-left:2px solid var(--accent);border-radius:0;background:none;
-}
-:root[data-theme] main.wrap.document-page .project-status p{margin:0;font:400 14px/1.75 var(--av-font);color:var(--ink-muted)}
-:root[data-theme] main.wrap.document-page .project-overview{padding:0;margin:0 0 32px;border:0}
-:root[data-theme] main.wrap.document-page .project-highlights{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0;padding:0;list-style:none;
-}
-:root[data-theme] main.wrap.document-page .project-highlights li{
-  display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;margin:0;padding:16px 0;
-  border-top:1px solid var(--border);font:400 14px/1.7 var(--av-font);color:var(--ink);
-}
-:root[data-theme] main.wrap.document-page .project-highlights li::before{content:none}
-:root[data-theme] main.wrap.document-page .feature-number{font:500 11px/1.9 var(--av-font);color:var(--accent)}
-:root[data-theme] main.wrap.document-page #project-credits{margin-top:32px;padding-top:28px;border-top:1px solid var(--border)}
-:root[data-theme] main.wrap.document-page .project-details{margin:0;border-bottom:1px solid var(--border)}
-:root[data-theme] main.wrap.document-page .project-details summary{
-  width:auto;min-height:48px;box-sizing:border-box;padding:12px 0;cursor:pointer;
-  font:500 14px/1.7 var(--av-font);color:var(--ink);
-}
-:root[data-theme] main.wrap.document-page .project-details>p{font:400 14px/1.75 var(--av-font);color:var(--ink-muted);margin:0 0 16px}
-:root[data-theme] main.wrap.document-page .about-sidebar{
-  padding:24px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-sizing:border-box;
-}
-:root[data-theme] main.wrap.document-page .project-contact-section{margin:0;padding:0 0 24px;border:0;border-bottom:1px solid var(--border)}
-:root[data-theme] main.wrap.document-page .project-feedback-section{margin:0;padding:0 0 24px;border-bottom:1px solid var(--border)}
-:root[data-theme] main.wrap.document-page .project-feedback-section>p{font-size:14px;line-height:1.75;margin:0}
-:root[data-theme] main.wrap.document-page .project-feedback-section>p.support-action{margin:16px 0 12px}
-:root[data-theme] main.wrap.document-page .project-feedback-section>p.project-alt{font-size:13px;line-height:1.7;color:var(--ink-muted)}
-:root[data-theme] main.wrap.document-page .project-alt a{color:var(--accent);font-weight:600;text-decoration:none}
-:root[data-theme] main.wrap.document-page .project-alt a:hover{text-decoration:underline;text-underline-offset:3px}
-:root[data-theme] main.wrap.document-page .project-feedback-section+.project-contact-section{padding-top:24px}
-:root[data-theme] main.wrap.document-page .about-sidebar h2{font-size:18px;margin-bottom:12px}
-:root[data-theme] main.wrap.document-page .project-contact{
-  display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin:0;
-}
-:root[data-theme] main.wrap.document-page .project-contact a{min-height:44px;font-size:13px;line-height:1.5}
-:root[data-theme] main.wrap.document-page .project-email{grid-column:1/-1;font-weight:600}
-:root[data-theme] main.wrap.document-page .project-feedback{display:grid;gap:4px;padding:12px 0 0;margin:0}
-:root[data-theme] main.wrap.document-page .project-feedback a{min-height:36px;font-size:13px;line-height:1.5}
-:root[data-theme] main.wrap.document-page .project-support-simple{padding:24px 0 0;margin:0;border:0;background:none;box-shadow:none}
-:root[data-theme] main.wrap.document-page .project-support-simple p{font-size:14px;line-height:1.75}
-:root[data-theme] main.wrap.document-page .project-support-simple .project-small{font-size:13px;line-height:1.7}
-:root[data-theme] main.wrap.document-page .support-action{margin:16px 0}
-:root[data-theme] main.wrap.document-page .support-action :is(a,button){display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:44px;box-sizing:border-box;font-size:14px}
-
-/* Policy documents: a narrow navigation rail and an uninterrupted reading column. */
+/* Policies share a stable contents rail and one continuous reading column. */
 :root[data-theme] main.wrap.document-page .policy-layout{
-  display:grid;grid-template-columns:224px minmax(0,1fr);gap:56px;align-items:start;margin-top:32px;
+  display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start;margin-top:32px;
 }
 :root[data-theme] main.wrap.document-page .policy-toc{
   position:sticky;top:24px;display:block;margin:0;padding:0 20px 0 0;
   border:0;border-right:1px solid var(--border);border-radius:0;background:none;box-sizing:border-box;
   max-height:calc(100dvh - 48px);overflow:auto;scrollbar-width:thin;
 }
-:root[data-theme] main.wrap.document-page .policy-toc summary{
-  min-height:36px;margin:0 0 8px;padding:0;font:600 13px/1.6 var(--av-font);color:var(--ink);cursor:pointer;
-}
-:root[data-theme] main.wrap.document-page .policy-toc nav{display:grid;gap:4px}
+:root[data-theme] main.wrap.document-page .policy-toc-title{margin:0 0 12px;font:600 13px/1.6 var(--av-font);color:var(--ink)}
+:root[data-theme] main.wrap.document-page :is(.policy-mobile-nav,.policy-reading-progress){display:none}
+:root[data-theme] main.wrap.document-page .policy-toc nav{display:grid;gap:2px}
 :root[data-theme] main.wrap.document-page .policy-toc a{
-  display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;
-  min-height:36px;padding:8px 8px;border-radius:6px;font:400 13px/1.55 var(--av-font);
-  color:var(--ink-muted);text-decoration:none;box-sizing:border-box;
+  display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:baseline;
+  min-height:44px;padding:10px 10px;border:0;border-left:2px solid transparent;border-radius:0;
+  font:400 13px/1.6 var(--av-font);color:var(--ink-muted);text-decoration:none;box-sizing:border-box;
 }
-:root[data-theme] main.wrap.document-page .toc-number{font-size:11px;color:var(--ink-dim);padding-top:2px}
-:root[data-theme] main.wrap.document-page .policy-toc a:hover,
-:root[data-theme] main.wrap.document-page .policy-toc a[aria-current]{
-  background:var(--surface-raised);color:var(--accent);
-}
-:root[data-theme] main.wrap.document-page .policy-body{min-width:0;max-width:76ch;margin:0;padding:0}
+:root[data-theme] main.wrap.document-page .toc-number{font:400 11px/1.6 var(--av-font);color:var(--ink-muted)}
+:root[data-theme] main.wrap.document-page .policy-toc a:hover{background:var(--surface-raised);color:var(--accent)}
+:root[data-theme] main.wrap.document-page .policy-toc a[aria-current]{border-left-color:var(--accent);background:var(--surface-raised);color:var(--accent);font-weight:500}
+:root[data-theme] main.wrap.document-page .policy-body{min-width:0;width:100%;max-width:840px;margin:0;padding:0}
 :root[data-theme] main.wrap.document-page .policy-glance{
-  max-width:none;margin:0 0 32px;padding:24px;border:1px solid var(--border);border-radius:12px;background:var(--surface);
+  margin:0 0 32px;padding:20px 24px;border:0;border-left:2px solid var(--accent);border-radius:0;background:var(--surface);
 }
-:root[data-theme] main.wrap.document-page .policy-glance h2{font-size:16px!important;margin:0 0 16px!important;border:0}
-:root[data-theme] main.wrap.document-page .policy-glance ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
-:root[data-theme] main.wrap.document-page .policy-glance li{
-  position:relative;margin:0;padding-left:18px;font:400 14px/1.7 var(--av-font);color:var(--ink-muted);
-}
-:root[data-theme] main.wrap.document-page .policy-glance li::before{
-  content:'';position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--accent);
-}
+:root[data-theme] main.wrap.document-page .policy-glance h2{font:600 16px/1.6 var(--av-font)!important;margin:0 0 12px!important;border:0}
+:root[data-theme] main.wrap.document-page .policy-glance ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+:root[data-theme] main.wrap.document-page .policy-glance li{position:relative;margin:0;padding-left:16px;font:400 14px/1.8 var(--av-font);color:var(--ink-muted)}
+:root[data-theme] main.wrap.document-page .policy-glance li::before{content:'';position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:50%;background:var(--accent)}
 :root[data-theme] main.wrap.document-page .policy-section{margin:0;padding:28px 0;border-top:1px solid var(--border)}
 :root[data-theme] main.wrap.document-page .policy-section:first-child{padding-top:0;border-top:0}
-:root[data-theme] main.wrap.document-page .policy-section h2{scroll-margin-top:24px}
-:root[data-theme] main.wrap.document-page .policy-section p:last-child{margin-bottom:0}
+:root[data-theme] main.wrap.document-page .policy-section h2{margin:0 0 14px;font:600 20px/1.5 var(--av-font);scroll-margin-top:24px}
+:root[data-theme] main.wrap.document-page .policy-section h3{margin:20px 0 8px;font:600 15px/1.6 var(--av-font);color:var(--ink)}
+:root[data-theme] main.wrap.document-page .policy-section p{margin:0 0 14px;font:400 15px/1.85 var(--av-font);color:var(--ink-muted)}
+:root[data-theme] main.wrap.document-page .policy-section ul{margin:8px 0 16px;padding-left:20px}
+:root[data-theme] main.wrap.document-page .policy-section li{margin:0 0 8px;font:400 15px/1.85 var(--av-font);color:var(--ink-muted)}
+:root[data-theme] main.wrap.document-page .policy-section :is(p,ul):last-child{margin-bottom:0}
+:root[data-theme] main.wrap.document-page .policy-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+:root[data-theme] main.wrap.document-page .policy-body strong{font-weight:600;color:var(--ink)}
 
 @media(max-width:999px){
   :root[data-theme] main.wrap.document-page{width:calc(100% - 40px);padding-top:32px}
-  :root[data-theme] main.wrap.document-page .about-grid{grid-template-columns:minmax(0,1fr) 280px;gap:32px}
   :root[data-theme] main.wrap.document-page .policy-layout{display:flex;flex-direction:column;gap:24px}
   :root[data-theme] main.wrap.document-page .policy-toc{
-    position:static;width:100%;max-height:none;padding:12px 16px;border:1px solid var(--border);border-radius:8px;background:var(--surface);
+    position:static;width:100%;max-height:none;padding:0 0 16px;border:0;border-bottom:1px solid var(--border);border-radius:0;background:var(--bg);
   }
-  :root[data-theme] main.wrap.document-page .policy-toc summary{min-height:44px;margin:0;display:list-item}
   :root[data-theme] main.wrap.document-page .policy-toc nav{padding-top:8px}
+  :root[data-theme] main.wrap.document-page .policy-nav-ready{position:sticky;top:0;z-index:3;padding:0;border-bottom:0}
+  :root[data-theme] main.wrap.document-page .policy-nav-ready :is(.policy-toc-title,nav){display:none}
+  :root[data-theme] main.wrap.document-page .policy-nav-ready .policy-mobile-nav{
+    appearance:none;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:60px;
+    margin:0;padding:10px 0;border:0;border-radius:0;box-shadow:none;background:var(--bg);color:var(--ink);text-align:left;cursor:pointer;
+  }
+  :root[data-theme] main.wrap.document-page .policy-mobile-current{display:grid;gap:2px;min-width:0}
+  :root[data-theme] main.wrap.document-page .policy-chapter-count{font:400 11px/1.4 var(--av-font);color:var(--ink-muted)}
+  :root[data-theme] main.wrap.document-page .policy-chapter-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13px/1.5 var(--av-font)}
+  :root[data-theme] main.wrap.document-page .policy-mobile-open{display:inline-flex;align-items:center;gap:6px;flex:none;font:600 13px/1.5 var(--av-font);color:var(--accent)}
+  :root[data-theme] main.wrap.document-page .policy-mobile-open svg{width:16px;height:16px}
+  :root[data-theme] main.wrap.document-page .policy-nav-ready .policy-reading-progress{display:block;height:2px;background:var(--border)}
+  :root[data-theme] main.wrap.document-page .policy-reading-progress span{display:block;height:100%;background:var(--accent)}
+  :root[data-theme] main.wrap.document-page .policy-mobile-nav:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   :root[data-theme] main.wrap.document-page .policy-toc a{min-height:44px;font-size:14px}
   :root[data-theme] main.wrap.document-page .policy-body{width:100%}
-  :root[data-theme] main.wrap.document-page .project-feedback a{min-height:44px}
+  :root[data-theme] main.wrap.document-page .policy-section h2{scroll-margin-top:84px}
 }
 @media(max-width:720px){
   :root[data-theme] main.wrap.document-page{width:calc(100% - 32px);padding:28px 0 40px}
   :root[data-theme] main.wrap.document-page .document-header{padding-bottom:24px}
-  :root[data-theme] main.wrap.document-page .about-grid{grid-template-columns:1fr;gap:28px;padding-top:24px}
-  :root[data-theme] main.wrap.document-page .project-highlights{gap:0 20px}
-  :root[data-theme] main.wrap.document-page .about-sidebar{padding:20px}
   :root[data-theme] main.wrap.document-page .policy-layout{margin-top:24px}
   :root[data-theme] main.wrap.document-page .policy-glance{padding:20px;margin-bottom:28px}
-}
-@media(max-width:400px){
-  :root[data-theme] main.wrap.document-page .project-highlights{grid-template-columns:1fr}
 }
 
 /* Contact icons retain the address as the accessible link name. */
 :root[data-theme] .mail-icon{margin-inline-end:.4em}
-:root[data-theme] main.wrap.document-page .project-original{color:var(--ink-muted);font-size:14px;line-height:1.75;margin:20px 0 28px}
-:root[data-theme] main.wrap.document-page .project-original a{display:inline-flex;align-items:center;gap:6px}
 
 /* Reading pages share the How to play frame: page width, page padding, title, lead and
-   section-heading scale. Their own layouts (contents rail, About sidebar) sit inside it. */
+   section-heading scale. Their own reading layouts sit inside it. */
 :root[data-theme] main.wrap.document-page{width:min(1208px,calc(100% - 32px));max-width:1208px!important;padding:32px 0 48px}
 :root[data-theme] main.wrap.document-page .document-header{padding:0;border-bottom:0}
 :root[data-theme] main.wrap.document-page h1{margin:8px 0 20px;max-width:900px;font:700 var(--content-title)/1.3 var(--content-title-font)!important}
@@ -158,16 +110,68 @@
 :root[data-theme] main.wrap.document-page .document-header>:is(.document-meta,.document-byline){margin:0 0 16px;font:400 13px/1.6 var(--av-font)!important}
 :root[data-theme] main.wrap.document-page h2{margin:0 0 12px;font:600 var(--content-heading)/1.4 var(--av-font)}
 :root[data-theme] main.wrap.document-page .policy-layout{margin-top:24px}
-:root[data-theme] main.wrap.document-page .about-grid{padding-top:24px}
 @media(max-width:999px){:root[data-theme] main.wrap.document-page{width:min(1208px,calc(100% - 32px));padding-top:32px}}
 @media(max-width:600px){:root[data-theme] main.wrap.document-page{padding:20px 0 32px}}
-@media(max-width:999px){:root[data-theme] main.wrap.document-page .policy-toc summary{display:flex;align-items:center;gap:8px;list-style:none}:root[data-theme] main.wrap.document-page .policy-toc summary::-webkit-details-marker{display:none}:root[data-theme] main.wrap.document-page .policy-toc summary::before{content:'▸';color:var(--ink-dim);transition:transform .15s}:root[data-theme] main.wrap.document-page .policy-toc[open] summary::before{transform:rotate(90deg)}}
-@media(prefers-reduced-motion:reduce){:root[data-theme] main.wrap.document-page .policy-toc summary::before{transition:none}}
 
-/* About type scale: lead 16px, main column 15px, sidebar 14px, fine print 13px. */
-:root[data-theme] main.wrap.document-page .project-intro>p.document-lead{max-width:72ch;font:400 16px/1.8 var(--av-font);color:var(--ink-muted)}
-:root[data-theme] main.wrap.document-page .about-main :is(p,li){font:400 15px/1.8 var(--av-font)}
-:root[data-theme] main.wrap.document-page .about-main p.project-original{margin:0 0 16px;color:var(--ink-muted)}
-:root[data-theme] main.wrap.document-page .about-main p.project-notice{margin:0;padding:0;border:0;border-radius:0;background:none;font-size:var(--content-small,13px);line-height:1.7;color:var(--ink-dim)}
-:root[data-theme] main.wrap.document-page .about-sidebar p{font:400 14px/1.75 var(--av-font)}
-:root[data-theme] main.wrap.document-page .about-sidebar :is(.project-small,.project-details>p){font-size:var(--content-small,13px);line-height:1.7}
+/* About uses one reading grid throughout: section label, then content. */
+:root[data-theme] main.wrap.project-page.document-page .project-intro{display:block;margin:0;padding:8px 0 32px;border:0}
+:root[data-theme] main.wrap.project-page.document-page .project-intro h1{margin:0 0 20px!important}
+:root[data-theme] main.wrap.project-page.document-page .project-intro>.document-lead{max-width:none;margin:0;font:400 16px/1.85 var(--av-font);color:var(--ink-muted)}
+:root[data-theme] main.wrap.project-page.document-page :is(.project-overview,.project-contact-section,.project-feedback-section,.project-support-simple,#project-credits){
+  display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;margin:0;padding:28px 0;border:0;border-top:1px solid var(--border);border-radius:0;background:none;box-shadow:none;scroll-margin-top:24px;
+}
+:root[data-theme] main.wrap.project-page.document-page h2{margin:0;font:600 18px/1.6 var(--av-font);color:var(--ink)}
+:root[data-theme] main.wrap.project-page.document-page :is(.project-section-body,.project-credit-body){min-width:0;max-width:none}
+:root[data-theme] main.wrap.project-page.document-page p{margin:0 0 12px;font:400 14px/1.8 var(--av-font);color:var(--ink-muted)}
+:root[data-theme] main.wrap.project-page.document-page .project-highlights{display:grid;max-width:none;grid-template-columns:1fr;gap:20px;margin:0;padding:0;list-style:none}
+:root[data-theme] main.wrap.project-page.document-page .project-highlights li{position:static;margin:0;padding:0;min-width:0}
+:root[data-theme] main.wrap.project-page.document-page .project-highlights li::before{content:none}
+:root[data-theme] main.wrap.project-page.document-page .project-highlights h3{margin:0 0 4px;font:600 14px/1.8 var(--av-font);color:var(--ink)}
+:root[data-theme] main.wrap.project-page.document-page .project-highlights p{margin:0}
+:root[data-theme] main.wrap.project-page.document-page .project-actions{display:block;margin:0}
+:root[data-theme] main.wrap.project-page.document-page .project-section-body>p:first-child{margin-bottom:0}
+:root[data-theme] main.wrap.project-page.document-page :is(.project-contact-action,.support-action){display:flex;align-items:center;margin:12px 0 0}
+:root[data-theme] main.wrap.project-page.document-page .project-action{
+  appearance:none;display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;
+  width:280px;max-width:100%;min-height:44px;box-sizing:border-box;padding:10px 16px;
+  border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink);
+  font:500 14px/1.6 var(--av-font);text-decoration:none;text-align:left;cursor:pointer;
+  box-shadow:none;overflow-wrap:anywhere;transition:color .15s,border-color .15s,background-color .15s;
+}
+:root[data-theme] main.wrap.project-page.document-page .project-action:hover{border-color:var(--accent);color:var(--accent);background:var(--surface-raised);text-decoration:none}
+:root[data-theme] main.wrap.project-page.document-page .project-action:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+:root[data-theme] main.wrap.project-page.document-page .project-action>.social-icon{width:18px;height:18px;flex:none}
+:root[data-theme] main.wrap.project-page.document-page .project-email-copy{min-width:0}
+:root[data-theme] main.wrap.project-page.document-page .project-email-address{font:inherit;overflow-wrap:anywhere}
+:root[data-theme] main.wrap.project-page.document-page :is(.project-contact-note,.project-support-note){margin:12px 0 0;font-size:13px}
+@media(prefers-reduced-motion:reduce){:root[data-theme] main.wrap.project-page.document-page .project-action{transition:none}}
+:root[data-theme] main.wrap.project-page.document-page .project-credit-body p{font-size:13px}
+:root[data-theme] main.wrap.project-page.document-page .project-original-credit{margin:0 0 20px}
+:root[data-theme] main.wrap.project-page.document-page .project-original{margin:0 0 4px}
+:root[data-theme] main.wrap.project-page.document-page .project-original-link{display:inline;color:var(--accent);font:500 13px/1.8 var(--av-font);text-decoration:underline;text-underline-offset:3px}
+:root[data-theme] main.wrap.project-page.document-page .project-original-link .social-icon{width:13px;height:13px;vertical-align:-2px;margin-inline-end:4px}
+:root[data-theme] main.wrap.project-page.document-page .project-notice{margin:0;padding:0;border:0;border-radius:0;background:none}
+@media(max-width:760px){
+  :root[data-theme] main.wrap.project-page.document-page :is(.project-overview,.project-contact-section,.project-feedback-section,.project-support-simple,#project-credits){grid-template-columns:1fr;gap:12px;padding:24px 0}
+  :root[data-theme] main.wrap.project-page.document-page .project-intro{padding:4px 0 28px}
+}
+
+/* Native modal supplies focus trapping and Escape; the list itself scrolls inside the sheet. */
+:root[data-theme] body.policy-sheet-open{position:fixed;top:var(--policy-scroll-top);inset-inline:0;width:100%;overflow:hidden}
+:root[data-theme] .policy-contents-sheet{
+  position:fixed;inset:auto 0 0;box-sizing:border-box;width:100%;max-width:640px;max-height:80dvh;
+  margin:auto auto 0;padding:0 20px max(20px,env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;
+  border:1px solid var(--border);border-bottom:0;border-radius:16px 16px 0 0;background:var(--surface);color:var(--ink);
+  box-shadow:0 -12px 48px #0002;
+}
+:root[data-theme] .policy-contents-sheet::backdrop{background:#0006}
+:root[data-theme] .policy-sheet-header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--border);background:var(--surface)}
+:root[data-theme] .policy-sheet-header h2{margin:0;font:600 18px/1.5 var(--av-font)}
+:root[data-theme] .policy-sheet-close{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:12px;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;box-shadow:none}
+:root[data-theme] .policy-sheet-close svg{width:20px;height:20px}
+:root[data-theme] .policy-contents-sheet nav{display:grid;padding-top:8px;gap:2px}
+:root[data-theme] .policy-contents-sheet nav a{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:baseline;gap:12px;min-height:48px;box-sizing:border-box;padding:12px;border-radius:8px;color:var(--ink-muted);font:400 14px/1.65 var(--av-font);text-decoration:none;overflow-wrap:anywhere}
+:root[data-theme] .policy-contents-sheet .toc-number{font-size:11px;color:var(--ink-muted)}
+:root[data-theme] .policy-contents-sheet nav a[aria-current]{background:var(--surface-raised);color:var(--accent);font-weight:600}
+:root[data-theme] .policy-contents-sheet :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+:root[data-theme] .policy-contents-sheet nav a:hover{background:var(--surface-raised);color:var(--accent)}

@@ -24,12 +24,13 @@ for(const {route,id} of registry.window.AvalonLocales.languages){
   assert.equal(elements(html,'div').filter(x=>x.class==='guide-player-summary').length,1,page+' player-count explanation');
   assert.equal(elements(guide.modules(id,{settings:{lady:true},n:6}),'article').length,0,'Lady inactive below seven');
   assert.equal(elements(guide.modules(id,{settings:{lady:true,excalibur:true,lancelot:true},n:7}),'article').length,3,'active modules appear in the room reference');
-  assert.equal(elements(html,'section').filter(x=>x.class==='guide-optional').length,1,'advanced roles use a static section');
-  assert.equal(elements(html,'details').filter(x=>x.class==='guide-optional').length,0,'advanced roles cannot collapse');
+  assert.equal(elements(html,'section').filter(x=>x.class==='guide-optional').length,0,'advanced roles live in faction groups');
+  const camps=[...html.matchAll(/<section class="guide-camp">([\s\S]*?)<\/section>/g)].map(m=>m[1]);
+  assert.equal(camps.length,2,page+' two faction groups');
+  assert.deepEqual(camps.map(c=>elements(c,'article').length),[7,10],page+' all roles are assigned to the correct faction');
+  for(const [i,camp] of camps.entries())assert.ok(elements(camp,'article').every(c=>c.class.split(' ').includes(i===0?'good':'evil')),page+' no cross-faction cards');
+  assert.equal(elements(html,'span').filter(x=>x.class==='role-level').length,9,page+' all advanced roles are labelled');
   assert.ok(html.indexOf('id="rules"')<html.indexOf('id="players"'),'goals and game flow precede configuration tables');
-  const optional=html.slice(html.indexOf('<section class="guide-optional"'),html.indexOf('</section>',html.indexOf('<section class="guide-optional"')));
-  assert.ok(optional.includes('/cleric.webp')&&optional.includes('id="modules"'),'expansions and variants stay in readable HTML');
-  assert.ok(!optional.includes('/merlin.webp')&&!optional.includes('/assassin.webp'),'classic essentials stay expanded');
   assert.ok(elements(html,'article').filter(x=>x.class?.split(' ').includes('module-reference')).every(x=>x.class.split(' ').includes('character-card')),'modules reuse public role cards');
   for(const image of elements(html,'img').filter(x=>x.src?.includes('/modules/'))){
     assert.ok(fs.existsSync(new URL('../site/'+image.src.slice(3),import.meta.url)),page+' missing module illustration');

@@ -11,33 +11,97 @@
         "question": "How many players do you need for Avalon?",
         "answer": "Avalon is played with 5 to 10 players, and the host counts as one of them. Five is the minimum and ten the maximum. The player setup table above shows the Good and Evil split and the Quest team sizes for every count."
       },
-      "faqAccounts": [
-        {
-          "question": "Do we need an app or an account?",
-          "answer": "No download or account is required. Open the room link in a modern browser and play as a guest. Signing in with Google is optional and keeps your game history and profile."
-        },
-        {
-          "question": "What does signing in save?",
-          "answer": "Completed games you choose to keep (up to 50): room, date, your role and result, every Quest team and vote, and the nicknames used at the table. It also keeps your nickname, avatar and any optional profile details. Private notes, secret messages and other players’ accounts are never saved."
-        },
-        {
-          "question": "Can other players see my account?",
-          "answer": "No. Other players only see the nickname you play under. Your email, game history and profile are visible only to you, and your profile avatar never reveals your role."
-        },
-        {
-          "question": "Can I keep a game I played as a guest?",
-          "answer": "Yes. When the game ends, choose “Sign in & save this game”. Other guest games still on this device can be added later from Game History in My space."
-        },
-        {
-          "question": "How do I remove my account data?",
-          "answer": "Signing out keeps your saved records. To delete your account data, contact us using the details in the privacy policy. Clearing this browser’s site data removes guest records stored on this device."
-        }
-      ],
       "setups": {
         "link": "Setups",
         "title": "Not sure what to play? Start with a recommended setup",
         "intro": "The host applies any of these in the room with one tap. Setups that need more players stay greyed out until enough people join. Roles below show a 10-player table."
-      }
+      },
+      "startTitle": "Set up your first game",
+      "startSteps": [
+        "Choose a nickname, then create a room or join with an invite.",
+        "Share the room link. Everyone needs a private screen; use your own voice call if playing remotely.",
+        "The host chooses a recommended setup and starts when 5–10 players are seated. Read your role privately."
+      ],
+      "rulesSteps": [
+        {
+          "title": "1 · Propose a team",
+          "text": "The Leader chooses the required number of players, including themselves if they wish. Discuss the proposed team before voting."
+        },
+        {
+          "title": "2 · Vote on the team",
+          "text": "Everyone votes. Approval needs more than half the table; a tie rejects the team. The next Leader proposes again. Five rejections in a row give Evil the win."
+        },
+        {
+          "title": "3 · Resolve the Quest",
+          "text": "Only the chosen team submits cards. Good plays Success; Evil may play Success or Fail. One Fail usually defeats a Quest; Quest 4 at 7–10 players needs two."
+        },
+        {
+          "title": "4 · Reach the final outcome",
+          "text": "Three failed Quests mean Evil wins. After three successful Quests, the Assassin gets a final attempt to find Merlin. In the standard setup, Good wins if Merlin survives."
+        }
+      ],
+      "faqGroups": [
+        {
+          "title": "Before you start",
+          "questions": [
+            {
+              "question": "Do we need an app or an account?",
+              "answer": "No download or account is required. Open the room link in a modern browser and play as a guest. Signing in with Google is optional and keeps your game history and profile."
+            },
+            {
+              "question": "Do we have to be in the same place?",
+              "answer": "No. Talk around a real table, or keep a voice or video call open for remote play."
+            }
+          ]
+        },
+        {
+          "title": "During a game",
+          "questions": [
+            {
+              "question": "What if a team vote is tied?",
+              "answer": "A team needs more Approve than Reject votes. A tie rejects it and leadership moves on. Five rejected proposals in a row give Evil the win."
+            },
+            {
+              "question": "When does a Quest need two Fail cards?",
+              "answer": "Only Quest 4 with 7–10 players needs two Fail cards. All other Quests fail with one Fail card."
+            },
+            {
+              "question": "Why can Evil win after three successful Quests?",
+              "answer": "Three successes trigger the final assassination. In the standard setup, the Assassin can still win for Evil by identifying Merlin; otherwise Good wins."
+            },
+            {
+              "question": "What if someone disconnects?",
+              "answer": "Try reopening the same room in the same browser, keeping your site data intact. The host should transfer the room before leaving; without a handoff, the game may wait for the host to return."
+            }
+          ]
+        },
+        {
+          "title": "Accounts & the project",
+          "questions": [
+            {
+              "question": "What does signing in save?",
+              "answer": "Signing in keeps your profile and up to 50 completed games, including your role, result and public Quest records. Guest games stay in this browser and can be added to your account when you choose. Private notes are not uploaded."
+            },
+            {
+              "question": "Can another player read my role?",
+              "answer": "Roles and actions are encrypted in the browser. This protects against normal clients and casual database inspection, but not a compromised host browser or a deliberately modified client."
+            },
+            {
+              "question": "Is this an official product?",
+              "answer": "No. It is a free, unofficial fan project with no affiliation, sponsorship, or endorsement from the original game's designers, publishers, or rights holders."
+            }
+          ]
+        }
+      ],
+      "navigation": [
+        "Getting started",
+        "Rules",
+        "Player counts",
+        "Setups",
+        "Characters",
+        "FAQ"
+      ],
+      "advancedLabel": "Advanced"
     },
     "support": {
       "title": "About Play Avalon Now",
@@ -64,33 +128,97 @@
         "question": "阿瓦隆需要几个人玩？",
         "answer": "阿瓦隆需要 5 到 10 人，房主也算一个。最少 5 人，最多 10 人。上方的人数配置表列出了每种人数下好人与坏人的数量，以及每轮任务的队伍人数。"
       },
-      "faqAccounts": [
-        {
-          "question": "需要下载或注册账号吗？",
-          "answer": "无需下载，也不必登录。用现代浏览器打开房间链接，输入昵称即可作为游客游玩。Google 登录是可选的，用来保存你的对局历史和个人资料。"
-        },
-        {
-          "question": "登录后会保存什么？",
-          "answer": "你选择保留的已结束对局（最多 50 局）：房号、日期、你的角色和胜负、每一轮的队伍与投票，以及同桌玩家当时用的昵称。还会保存你的昵称、头像和选填的个人资料。私人笔记、秘密信息和其他玩家的账号都不会保存。"
-        },
-        {
-          "question": "其他玩家能看到我的账号吗？",
-          "answer": "不能。其他玩家只看到你游戏时用的昵称。你的邮箱、对局历史和个人资料只有你自己看得到；个人头像也不会透露你在对局中的身份。"
-        },
-        {
-          "question": "用游客身份玩过的对局还能保存吗？",
-          "answer": "可以。对局结束时选择“登录并保存这局”。这台设备上其他游客对局，之后也能在“我的空间 → 对局历史”里加入账号。"
-        },
-        {
-          "question": "怎样删除我的账号资料？",
-          "answer": "退出登录不会删除已保存的记录。如需删除账号资料，请按隐私政策里的联系方式与我们联系。清除本浏览器的网站数据会删除这台设备上的游客记录。"
-        }
-      ],
       "setups": {
         "link": "推荐配置",
         "title": "不知道选什么？从推荐配置开始",
         "intro": "房主在房间里一键套用；人数不够的配置会先灰掉，等人齐了再选。下面以 10 人局列出每套配置用到的身份和玩法模块。"
-      }
+      },
+      "startTitle": "第一次开局，这样准备",
+      "startSteps": [
+        "选一个昵称，创建房间，或通过邀请加入朋友的房间。",
+        "分享房间链接。每位玩家需要独立且私密的屏幕；远程游玩时使用自己的语音通话。",
+        "房主选择推荐配置，5–10 人就座后开始。每个人私下阅读自己的角色。"
+      ],
+      "rulesSteps": [
+        {
+          "title": "1 · 提名任务队伍",
+          "text": "队长按本轮要求选择玩家，也可以选自己。投票前，大家先讨论这支队伍是否可信。"
+        },
+        {
+          "title": "2 · 全员投票",
+          "text": "赞成票必须超过全场一半，平票也算否决。否决后由下一位队长重新提名；连续五次否决，坏人获胜。"
+        },
+        {
+          "title": "3 · 执行任务",
+          "text": "只有入队玩家秘密提交任务牌。好人只能出成功，坏人可出成功或失败。通常一张失败就让任务失败；7–10 人局的第四轮需要两张。"
+        },
+        {
+          "title": "4 · 决定最终胜负",
+          "text": "三次任务失败，坏人获胜。三次任务成功后进入刺杀；标准配置中，刺客认出梅林则坏人翻盘，梅林存活则好人获胜。"
+        }
+      ],
+      "faqGroups": [
+        {
+          "title": "开始之前",
+          "questions": [
+            {
+              "question": "需要下载或注册账号吗？",
+              "answer": "无需下载，也不必登录。用现代浏览器打开房间链接，输入昵称即可作为游客游玩。Google 登录是可选的，用来保存你的对局历史和个人资料。"
+            },
+            {
+              "question": "大家必须坐在一起吗？",
+              "answer": "不必。面对面聚会可以直接讨论；远程游戏可配合语音或视频通话。"
+            }
+          ]
+        },
+        {
+          "title": "游戏过程中",
+          "questions": [
+            {
+              "question": "组队投票平票会怎样？",
+              "answer": "赞成票必须多于反对票，平票会否决队伍，并由下一位队长重新提名。连续五次提名被否决，坏人直接获胜。"
+            },
+            {
+              "question": "哪一轮需要两张失败牌？",
+              "answer": "只有 7–10 人局的第四轮任务需要两张失败牌，其余任务一张失败牌就会失败。"
+            },
+            {
+              "question": "为什么三次任务成功后，坏人还能赢？",
+              "answer": "三次成功后进入最终刺杀。标准配置中，刺客认出梅林，坏人仍然获胜；刺杀失败才是好人获胜。"
+            },
+            {
+              "question": "有人掉线了怎么办？",
+              "answer": "尽量用同一个浏览器重新打开原房间，并保留网站数据。房主离开前应先转移房间；若未转移就掉线，游戏可能需要等待房主回来。"
+            }
+          ]
+        },
+        {
+          "title": "账号与项目",
+          "questions": [
+            {
+              "question": "登录后会保存什么？",
+              "answer": "登录后会保存个人资料及最多 50 局已结束的对局，包括自己的角色、胜负和公开任务记录。游客对局保存在当前浏览器，可由你选择加入账号。私人笔记不会上传。"
+            },
+            {
+              "question": "身份会不会被其他玩家偷看？",
+              "answer": "身份和行动资料会在浏览器中加密传送。其他玩家即使直接查看数据库，也读不到你的身份；但这无法防御被入侵的房主浏览器或自行修改的客户端。"
+            },
+            {
+              "question": "游戏是官方产品吗？",
+              "answer": "不是。这是免费、非官方的粉丝项目，与原作设计者、出版商和权利人没有隶属或认可关系。"
+            }
+          ]
+        }
+      ],
+      "navigation": [
+        "开局准备",
+        "游戏流程",
+        "人数配置",
+        "推荐配置",
+        "角色图鉴",
+        "常见问题"
+      ],
+      "advancedLabel": "进阶角色"
     },
     "support": {
       "title": "关于 Play Avalon Now",
@@ -117,33 +245,97 @@
         "question": "阿瓦隆需要幾個人玩？",
         "answer": "阿瓦隆需要 5 到 10 人，房主也算一個。最少 5 人，最多 10 人。上方的人數配置表列出了每種人數下好人與壞人的數量，以及每輪任務的隊伍人數。"
       },
-      "faqAccounts": [
-        {
-          "question": "需要下載或註冊帳號嗎？",
-          "answer": "無需下載，也不必登入。用現代瀏覽器開啟房間連結，輸入暱稱即可作為訪客遊玩。Google 登入是可選的，用來保存你的對局歷史和個人資料。"
-        },
-        {
-          "question": "登入後會保存什麼？",
-          "answer": "你選擇保留的已結束對局（最多 50 局）：房號、日期、你的角色和勝負、每一輪的隊伍與投票，以及同桌玩家當時用的暱稱。也會保存你的暱稱、頭像和選填的個人資料。私人筆記、秘密訊息和其他玩家的帳號都不會保存。"
-        },
-        {
-          "question": "其他玩家能看到我的帳號嗎？",
-          "answer": "不能。其他玩家只看到你遊戲時用的暱稱。你的電子郵件、對局歷史和個人資料只有你自己看得到；個人頭像也不會透露你在對局中的身分。"
-        },
-        {
-          "question": "用訪客身分玩過的對局還能保存嗎？",
-          "answer": "可以。對局結束時選擇「登入並保存這局」。這台裝置上其他訪客對局，之後也能在「我的空間 → 對局歷史」裡加入帳號。"
-        },
-        {
-          "question": "怎樣刪除我的帳號資料？",
-          "answer": "登出不會刪除已保存的紀錄。如需刪除帳號資料，請依隱私權政策中的聯絡方式與我們聯繫。清除本瀏覽器的網站資料會刪除這台裝置上的訪客紀錄。"
-        }
-      ],
       "setups": {
         "link": "推薦配置",
         "title": "不知道選什麼？從推薦配置開始",
         "intro": "房主在房間裡一鍵套用；人數不夠的配置會先變灰，等人齊了再選。下面以 10 人局列出每套配置用到的身分和玩法模組。"
-      }
+      },
+      "startTitle": "第一次開局，這樣準備",
+      "startSteps": [
+        "選一個暱稱，建立房間，或透過邀請加入朋友的房間。",
+        "分享房間連結。每位玩家需要獨立且私密的螢幕；遠端遊玩時使用自己的語音通話。",
+        "房主選擇推薦配置，5–10 人就座後開始。每個人私下閱讀自己的角色。"
+      ],
+      "rulesSteps": [
+        {
+          "title": "1 · 提名任務隊伍",
+          "text": "隊長依本輪要求選擇玩家，也可以選自己。投票前，大家先討論這支隊伍是否可信。"
+        },
+        {
+          "title": "2 · 全員投票",
+          "text": "贊成票必須超過全場一半，平票也算否決。否決後由下一位隊長重新提名；連續五次否決，壞人獲勝。"
+        },
+        {
+          "title": "3 · 執行任務",
+          "text": "只有入隊玩家秘密提交任務牌。好人只能出成功，壞人可出成功或失敗。通常一張失敗就讓任務失敗；7–10 人局的第四輪需要兩張。"
+        },
+        {
+          "title": "4 · 決定最終勝負",
+          "text": "三次任務失敗，壞人獲勝。三次任務成功後進入刺殺；標準配置中，刺客認出梅林則壞人翻盤，梅林存活則好人獲勝。"
+        }
+      ],
+      "faqGroups": [
+        {
+          "title": "開始之前",
+          "questions": [
+            {
+              "question": "需要下載或註冊帳號嗎？",
+              "answer": "無需下載，也不必登入。用現代瀏覽器開啟房間連結，輸入暱稱即可作為訪客遊玩。Google 登入是可選的，用來保存你的對局歷史和個人資料。"
+            },
+            {
+              "question": "大家必須坐在一起嗎？",
+              "answer": "不必。面對面聚會可以直接討論；遠程遊戲可配合語音或視頻通話。"
+            }
+          ]
+        },
+        {
+          "title": "遊戲過程中",
+          "questions": [
+            {
+              "question": "組隊投票平票會怎樣？",
+              "answer": "贊成票必須多於反對票，平票會否決隊伍，並由下一位隊長重新提名。連續五次提名被否決，壞人直接獲勝。"
+            },
+            {
+              "question": "哪一輪需要兩張失敗牌？",
+              "answer": "只有 7–10 人局的第四輪任務需要兩張失敗牌，其餘任務一張失敗牌就會失敗。"
+            },
+            {
+              "question": "為什麼三次任務成功後，壞人還能贏？",
+              "answer": "三次成功後進入最終刺殺。標準配置中，刺客認出梅林，壞人仍然獲勝；刺殺失敗才是好人獲勝。"
+            },
+            {
+              "question": "有人斷線了怎麼辦？",
+              "answer": "盡量用同一個瀏覽器重新打開原房間，並保留網站資料。房主離開前應先轉移房間；若未轉移就斷線，遊戲可能需要等待房主回來。"
+            }
+          ]
+        },
+        {
+          "title": "帳號與專案",
+          "questions": [
+            {
+              "question": "登入後會保存什麼？",
+              "answer": "登入後會保存個人資料及最多 50 局已結束的對局，包括自己的角色、勝負和公開任務紀錄。訪客對局保存在目前瀏覽器，可由你選擇加入帳號。私人筆記不會上傳。"
+            },
+            {
+              "question": "身份會不會被其他玩家偷看？",
+              "answer": "身份和行動資料會在瀏覽器中加密傳送。其他玩家即使直接查看數據庫，也讀不到你的身份；但這無法防禦被入侵的房主瀏覽器或自行修改的客戶端。"
+            },
+            {
+              "question": "遊戲是官方產品嗎？",
+              "answer": "不是。這是免費、非官方的粉絲項目，與原作設計者、出版商和權利人沒有隸屬或認可關係。"
+            }
+          ]
+        }
+      ],
+      "navigation": [
+        "開局準備",
+        "遊戲流程",
+        "人數配置",
+        "推薦配置",
+        "角色圖鑑",
+        "常見問題"
+      ],
+      "advancedLabel": "進階角色"
     },
     "support": {
       "title": "關於 Play Avalon Now",
@@ -170,33 +362,97 @@
         "question": "Сколько игроков нужно для «Авалона»?",
         "answer": "В «Авалон» играют от 5 до 10 человек, включая хоста. Минимум — пять, максимум — десять. В таблице состава выше указано, сколько игроков на стороне добра и зла и сколько участников в команде каждого квеста."
       },
-      "faqAccounts": [
-        {
-          "question": "Нужны ли приложение или аккаунт?",
-          "answer": "Ничего скачивать и регистрировать не нужно. Откройте ссылку комнаты в современном браузере и играйте как гость. Вход через Google необязателен: он сохраняет историю партий и профиль."
-        },
-        {
-          "question": "Что сохраняется после входа?",
-          "answer": "Завершённые партии, которые вы решили сохранить (до 50): комната, дата, ваша роль и результат, состав и голосование каждого похода, а также имена игроков за столом. Также сохраняются ваше имя, аватар и необязательные данные профиля. Личные заметки, секретные сообщения и аккаунты других игроков не сохраняются."
-        },
-        {
-          "question": "Видят ли другие игроки мой аккаунт?",
-          "answer": "Нет. Другие видят только имя, под которым вы играете. Почта, история и профиль видны только вам, а аватар профиля не раскрывает вашу роль."
-        },
-        {
-          "question": "Можно ли сохранить партию, сыгранную как гость?",
-          "answer": "Да. В конце партии выберите «Войти и сохранить партию». Другие гостевые партии на этом устройстве можно позже добавить в разделе «История партий»."
-        },
-        {
-          "question": "Как удалить данные аккаунта?",
-          "answer": "Выход из аккаунта не удаляет сохранённые записи. Чтобы удалить данные аккаунта, свяжитесь с нами по контактам из политики конфиденциальности. Очистка данных сайта в браузере удаляет гостевые записи на этом устройстве."
-        }
-      ],
       "setups": {
         "link": "Наборы",
         "title": "Не знаете, что выбрать? Начните с рекомендуемого набора",
         "intro": "Хозяин комнаты применяет набор одним нажатием. Наборы, которым нужно больше игроков, недоступны, пока все не соберутся. Роли ниже указаны для стола на 10 человек."
-      }
+      },
+      "startTitle": "Подготовьте первую партию",
+      "startSteps": [
+        "Выберите никнейм и создайте комнату или присоединитесь по приглашению.",
+        "Поделитесь ссылкой. Каждому нужен свой приватный экран; для удалённой игры используйте свой голосовой звонок.",
+        "Ведущий выбирает готовый набор и начинает, когда собрались 5–10 игроков. Прочитайте свою роль втайне."
+      ],
+      "rulesSteps": [
+        {
+          "title": "1 · Предложите команду",
+          "text": "Лидер выбирает нужное число игроков и может включить себя. Обсудите команду перед голосованием."
+        },
+        {
+          "title": "2 · Проголосуйте",
+          "text": "За должно быть больше половины стола; ничья отклоняет команду. После отказа предлагает следующий лидер. Пять отказов подряд дают победу Злу."
+        },
+        {
+          "title": "3 · Выполните поход",
+          "text": "Только участники команды тайно подают карты. Добро играет Успех, Зло может выбрать Успех или Провал. Обычно хватает одного Провала; в походе 4 при 7–10 игроках нужны два."
+        },
+        {
+          "title": "4 · Определите победителя",
+          "text": "Три провала дают победу Злу. После трёх успехов Убийца пытается найти Мерлина. В стандартном наборе Добро побеждает, если Мерлин выживает."
+        }
+      ],
+      "faqGroups": [
+        {
+          "title": "Перед началом",
+          "questions": [
+            {
+              "question": "Нужны ли приложение или аккаунт?",
+              "answer": "Ничего скачивать и регистрировать не нужно. Откройте ссылку комнаты в современном браузере и играйте как гость. Вход через Google необязателен: он сохраняет историю партий и профиль."
+            },
+            {
+              "question": "Должны ли мы быть в одном месте?",
+              "answer": "Нет. Разговаривайте за реальным столом или оставляйте голосовой или видеозвонок открытым для удаленной игры."
+            }
+          ]
+        },
+        {
+          "title": "Во время игры",
+          "questions": [
+            {
+              "question": "Что происходит при равенстве голосов?",
+              "answer": "Для принятия нужно больше голосов за, чем против. Ничья отклоняет команду, и предлагает следующий лидер. Пять отказов подряд дают победу Злу."
+            },
+            {
+              "question": "Когда нужны две карты Провала?",
+              "answer": "Только в четвёртом походе при 7–10 игроках. Во всех остальных случаях хватает одной карты Провала."
+            },
+            {
+              "question": "Почему Зло может победить после трёх успехов?",
+              "answer": "После трёх успехов начинается убийство. В стандартном наборе Зло выигрывает, если Убийца находит Мерлина; иначе побеждает Добро."
+            },
+            {
+              "question": "Что делать при разрыве связи?",
+              "answer": "Попробуйте снова открыть ту же комнату в том же браузере, сохранив данные сайта. Ведущему стоит заранее передать комнату; без передачи игра может ждать его возвращения."
+            }
+          ]
+        },
+        {
+          "title": "Аккаунт и проект",
+          "questions": [
+            {
+              "question": "Что сохраняется после входа?",
+              "answer": "Вход сохраняет профиль и до 50 завершённых партий: вашу роль, результат и публичные записи походов. Гостевые партии остаются в этом браузере и добавляются в аккаунт по вашему выбору. Личные заметки не загружаются."
+            },
+            {
+              "question": "Может ли другой игрок прочитать мою роль?",
+              "answer": "Роли и действия зашифрованы в браузере. Это защищает от обычных клиентов и случайной проверки базы данных, но не от скомпрометированного хост-браузера или намеренно модифицированного клиента."
+            },
+            {
+              "question": "Это официальный продукт?",
+              "answer": "Нет. Это бесплатный неофициальный фанатский проект, не имеющий никакого отношения, спонсорства или одобрения со стороны дизайнеров, издателей или правообладателей оригинальной игры."
+            }
+          ]
+        }
+      ],
+      "navigation": [
+        "Начало игры",
+        "Правила",
+        "Число игроков",
+        "Наборы",
+        "Персонажи",
+        "Вопросы"
+      ],
+      "advancedLabel": "Продвинутая роль"
     },
     "support": {
       "title": "О Play Avalon Now",
@@ -223,33 +479,97 @@
         "question": "¿Cuántos jugadores hacen falta para jugar a Avalon?",
         "answer": "Avalon se juega con 5 a 10 personas, contando al anfitrión. El mínimo es cinco y el máximo diez. La tabla de configuración de arriba indica cuántos jugadores son del bien y del mal y cuántos van en cada misión."
       },
-      "faqAccounts": [
-        {
-          "question": "¿Necesitamos una app o una cuenta?",
-          "answer": "No hace falta descargar nada ni crear una cuenta. Abre el enlace de la sala en un navegador moderno y juega como invitado. Iniciar sesión con Google es opcional y guarda tu historial y tu perfil."
-        },
-        {
-          "question": "¿Qué se guarda al iniciar sesión?",
-          "answer": "Las partidas terminadas que decidas conservar (hasta 50): sala, fecha, tu rol y resultado, cada equipo y votación de misión, y los apodos usados en la mesa. También tu apodo, avatar y los datos opcionales del perfil. Nunca se guardan notas privadas, mensajes secretos ni cuentas de otros jugadores."
-        },
-        {
-          "question": "¿Otros jugadores pueden ver mi cuenta?",
-          "answer": "No. Los demás solo ven el apodo con el que juegas. Tu correo, historial y perfil solo los ves tú, y tu avatar nunca revela tu rol."
-        },
-        {
-          "question": "¿Puedo guardar una partida que jugué como invitado?",
-          "answer": "Sí. Al terminar, elige «Inicia sesión y guarda esta partida». Otras partidas de invitado de este dispositivo se pueden añadir después desde el historial en Mi espacio."
-        },
-        {
-          "question": "¿Cómo elimino los datos de mi cuenta?",
-          "answer": "Cerrar sesión no borra tus registros. Para eliminar los datos de tu cuenta, contáctanos con los datos de la política de privacidad. Borrar los datos del sitio en el navegador elimina los registros de invitado de este dispositivo."
-        }
-      ],
       "setups": {
         "link": "Configuraciones",
         "title": "¿No sabes qué jugar? Empieza con una configuración recomendada",
         "intro": "El anfitrión la aplica en la sala con un toque. Las que necesitan más jugadores aparecen en gris hasta que se une suficiente gente. Los roles corresponden a una mesa de 10."
-      }
+      },
+      "startTitle": "Prepara tu primera partida",
+      "startSteps": [
+        "Elige un apodo y crea una sala o únete mediante una invitación.",
+        "Comparte el enlace. Cada persona necesita su propia pantalla privada; para jugar a distancia, usad vuestra llamada de voz.",
+        "El anfitrión elige una configuración recomendada y empieza con 5–10 personas. Lee tu rol en privado."
+      ],
+      "rulesSteps": [
+        {
+          "title": "1 · Propón un equipo",
+          "text": "El Líder elige el número de personas requerido y puede incluirse. Debatid el equipo antes de votar."
+        },
+        {
+          "title": "2 · Votad el equipo",
+          "text": "Debe aprobarlo más de la mitad de la mesa; un empate lo rechaza. Tras un rechazo propone el siguiente Líder. Cinco rechazos seguidos dan la victoria al Mal."
+        },
+        {
+          "title": "3 · Resolved la misión",
+          "text": "Solo el equipo envía cartas en secreto. El Bien juega Éxito; el Mal puede elegir Éxito o Fracaso. Un Fracaso suele bastar; la misión 4 con 7–10 personas necesita dos."
+        },
+        {
+          "title": "4 · Decidid la victoria",
+          "text": "Tres misiones fallidas dan la victoria al Mal. Tras tres éxitos, el Asesino intenta encontrar a Merlín. En la configuración estándar, el Bien gana si Merlín sobrevive."
+        }
+      ],
+      "faqGroups": [
+        {
+          "title": "Antes de empezar",
+          "questions": [
+            {
+              "question": "¿Necesitamos una app o una cuenta?",
+              "answer": "No hace falta descargar nada ni crear una cuenta. Abre el enlace de la sala en un navegador moderno y juega como invitado. Iniciar sesión con Google es opcional y guarda tu historial y tu perfil."
+            },
+            {
+              "question": "¿Tenemos que estar en el mismo lugar?",
+              "answer": "No. Habla alrededor de una mesa real o mantén abierta una llamada de voz o video para jugar de forma remota."
+            }
+          ]
+        },
+        {
+          "title": "Durante la partida",
+          "questions": [
+            {
+              "question": "¿Qué pasa si la votación empata?",
+              "answer": "El equipo necesita más votos a favor que en contra. Un empate lo rechaza y propone el siguiente Líder. Cinco rechazos seguidos dan la victoria al Mal."
+            },
+            {
+              "question": "¿Cuándo hacen falta dos cartas de Fracaso?",
+              "answer": "Solo en la misión 4 con 7–10 personas. Las demás misiones fallan con una carta de Fracaso."
+            },
+            {
+              "question": "¿Por qué puede ganar el Mal tras tres éxitos?",
+              "answer": "Tres éxitos activan el asesinato final. En la configuración estándar, el Mal gana si el Asesino identifica a Merlín; si no, gana el Bien."
+            },
+            {
+              "question": "¿Y si alguien se desconecta?",
+              "answer": "Intenta abrir la misma sala en el mismo navegador y conserva los datos del sitio. El anfitrión debe transferir la sala antes de irse; sin transferencia, la partida puede esperar su regreso."
+            }
+          ]
+        },
+        {
+          "title": "Cuenta y proyecto",
+          "questions": [
+            {
+              "question": "¿Qué se guarda al iniciar sesión?",
+              "answer": "Al iniciar sesión se guardan tu perfil y hasta 50 partidas terminadas, con tu rol, resultado y registros públicos de las misiones. Las partidas de invitado se quedan en este navegador y se añaden a tu cuenta cuando lo eliges. Las notas privadas no se suben."
+            },
+            {
+              "question": "¿Puede otro jugador leer mi rol?",
+              "answer": "Los roles y acciones están cifrados en el navegador. Esto protege contra clientes normales y la inspección casual de bases de datos, pero no contra un navegador host comprometido o un cliente modificado deliberadamente."
+            },
+            {
+              "question": "¿Es este un producto oficial?",
+              "answer": "No. Es un proyecto gratuito y no oficial para fans, sin afiliación, patrocinio ni respaldo de los diseñadores, editores o titulares de derechos del juego original."
+            }
+          ]
+        }
+      ],
+      "navigation": [
+        "Primeros pasos",
+        "Reglas",
+        "Jugadores",
+        "Configuraciones",
+        "Personajes",
+        "Preguntas"
+      ],
+      "advancedLabel": "Rol avanzado"
     },
     "support": {
       "title": "Acerca de Play Avalon Now",
@@ -276,33 +596,97 @@
         "question": "Quantos jogadores são necessários para jogar Avalon?",
         "answer": "Avalon é jogado por 5 a 10 pessoas, contando com o anfitrião. O mínimo é cinco e o máximo é dez. A tabela de configuração acima mostra quantos jogadores ficam do lado do Bem e do Mal e quantos vão em cada missão."
       },
-      "faqAccounts": [
-        {
-          "question": "Precisamos de app ou conta?",
-          "answer": "Não é preciso baixar nada nem criar conta. Abra o link da sala em um navegador moderno e jogue como visitante. Entrar com o Google é opcional e guarda seu histórico e perfil."
-        },
-        {
-          "question": "O que fica salvo ao entrar?",
-          "answer": "As partidas concluídas que você escolher guardar (até 50): sala, data, seu papel e resultado, cada equipe e votação de missão e os apelidos usados na mesa. Também seu apelido, avatar e dados opcionais do perfil. Notas privadas, mensagens secretas e contas de outros jogadores nunca são salvas."
-        },
-        {
-          "question": "Outros jogadores veem minha conta?",
-          "answer": "Não. Os outros veem apenas o apelido com que você joga. Seu e-mail, histórico e perfil são visíveis só para você, e o avatar do perfil nunca revela seu papel."
-        },
-        {
-          "question": "Posso guardar uma partida que joguei como visitante?",
-          "answer": "Sim. No fim da partida, escolha “Entrar e salvar esta partida”. Outras partidas de visitante neste aparelho podem ser adicionadas depois pelo histórico em Meu espaço."
-        },
-        {
-          "question": "Como removo os dados da minha conta?",
-          "answer": "Sair da conta não apaga seus registros. Para excluir os dados da conta, fale conosco pelos contatos da política de privacidade. Limpar os dados do site no navegador remove os registros de visitante deste aparelho."
-        }
-      ],
       "setups": {
         "link": "Configurações",
         "title": "Não sabe o que jogar? Comece com uma configuração recomendada",
         "intro": "O anfitrião aplica na sala com um toque. As que exigem mais jogadores ficam em cinza até entrar gente suficiente. Os papéis abaixo são de uma mesa de 10."
-      }
+      },
+      "startTitle": "Prepare sua primeira partida",
+      "startSteps": [
+        "Escolha um apelido e crie uma sala ou entre por um convite.",
+        "Compartilhe o link. Cada pessoa precisa de uma tela privada; para jogar à distância, usem sua própria chamada de voz.",
+        "O anfitrião escolhe uma configuração recomendada e começa com 5–10 pessoas. Leia seu papel em privado."
+      ],
+      "rulesSteps": [
+        {
+          "title": "1 · Proponha uma equipe",
+          "text": "O Líder escolhe o número exigido de jogadores e pode incluir a si mesmo. Discutam a equipe antes de votar."
+        },
+        {
+          "title": "2 · Votem na equipe",
+          "text": "Mais da metade da mesa deve aprovar; um empate rejeita a equipe. Após uma rejeição, o próximo Líder propõe. Cinco rejeições seguidas dão a vitória ao Mal."
+        },
+        {
+          "title": "3 · Resolvam a missão",
+          "text": "Só a equipe envia cartas em segredo. O Bem joga Sucesso; o Mal pode escolher Sucesso ou Fracasso. Um Fracasso costuma bastar; a missão 4 com 7–10 pessoas exige dois."
+        },
+        {
+          "title": "4 · Decidam a vitória",
+          "text": "Três missões fracassadas dão a vitória ao Mal. Após três sucessos, o Assassino tenta encontrar Merlin. Na configuração padrão, o Bem vence se Merlin sobreviver."
+        }
+      ],
+      "faqGroups": [
+        {
+          "title": "Antes de começar",
+          "questions": [
+            {
+              "question": "Precisamos de app ou conta?",
+              "answer": "Não é preciso baixar nada nem criar conta. Abra o link da sala em um navegador moderno e jogue como visitante. Entrar com o Google é opcional e guarda seu histórico e perfil."
+            },
+            {
+              "question": "Temos que estar no mesmo lugar?",
+              "answer": "Não. Conversem em uma mesa de verdade ou mantenha uma chamada de voz ou vídeo aberta para jogo remoto."
+            }
+          ]
+        },
+        {
+          "title": "Durante a partida",
+          "questions": [
+            {
+              "question": "O que acontece se a votação empatar?",
+              "answer": "A equipe precisa de mais votos a favor do que contra. Um empate a rejeita e o próximo Líder propõe. Cinco rejeições seguidas dão a vitória ao Mal."
+            },
+            {
+              "question": "Quando são necessárias duas cartas de Fracasso?",
+              "answer": "Somente na missão 4 com 7–10 pessoas. Todas as outras missões falham com uma carta de Fracasso."
+            },
+            {
+              "question": "Por que o Mal pode vencer após três sucessos?",
+              "answer": "Três sucessos iniciam o assassinato final. Na configuração padrão, o Mal vence se o Assassino identificar Merlin; caso contrário, o Bem vence."
+            },
+            {
+              "question": "E se alguém perder a conexão?",
+              "answer": "Tente reabrir a mesma sala no mesmo navegador, preservando os dados do site. O anfitrião deve transferir a sala antes de sair; sem transferência, a partida pode esperar seu retorno."
+            }
+          ]
+        },
+        {
+          "title": "Conta e projeto",
+          "questions": [
+            {
+              "question": "O que fica salvo ao entrar?",
+              "answer": "Entrar salva seu perfil e até 50 partidas concluídas, incluindo seu papel, resultado e registros públicos das missões. Partidas como visitante ficam neste navegador e entram na conta quando você escolher. Notas privadas não são enviadas."
+            },
+            {
+              "question": "Outro jogador pode ver meu papel?",
+              "answer": "Papéis e ações são criptografados no navegador. Isso protege contra clientes normais e inspeção casual de banco de dados, mas não contra um navegador do anfitrião comprometido ou um cliente deliberadamente modificado."
+            },
+            {
+              "question": "Este é um produto oficial?",
+              "answer": "Não. É um projeto de fã gratuito e não oficial, sem afiliação, patrocínio ou endosso dos designers, editores ou detentores de direitos do jogo original."
+            }
+          ]
+        }
+      ],
+      "navigation": [
+        "Primeiros passos",
+        "Regras",
+        "Jogadores",
+        "Configurações",
+        "Personagens",
+        "Perguntas"
+      ],
+      "advancedLabel": "Papel avançado"
     },
     "support": {
       "title": "Sobre o Play Avalon Now",
@@ -329,33 +713,97 @@
         "question": "Avalon cần bao nhiêu người chơi?",
         "answer": "Avalon chơi với 5 đến 10 người, tính cả chủ phòng. Tối thiểu 5 người, tối đa 10 người. Bảng số người chơi ở trên cho biết số người phe Tốt, phe Ác và số thành viên của mỗi đội nhiệm vụ."
       },
-      "faqAccounts": [
-        {
-          "question": "Có cần ứng dụng hay tài khoản không?",
-          "answer": "Không cần tải gì hay tạo tài khoản. Mở liên kết phòng bằng trình duyệt hiện đại và chơi với tư cách khách. Đăng nhập Google là tùy chọn, dùng để lưu lịch sử ván chơi và hồ sơ."
-        },
-        {
-          "question": "Đăng nhập sẽ lưu những gì?",
-          "answer": "Các ván đã kết thúc bạn chọn giữ lại (tối đa 50): phòng, ngày, vai trò và kết quả của bạn, đội và phiếu của từng nhiệm vụ, cùng biệt danh của người chơi trong bàn. Ngoài ra còn lưu biệt danh, ảnh đại diện và thông tin hồ sơ tùy chọn. Ghi chú riêng, tin nhắn bí mật và tài khoản của người khác không bao giờ được lưu."
-        },
-        {
-          "question": "Người chơi khác có thấy tài khoản của tôi không?",
-          "answer": "Không. Người khác chỉ thấy biệt danh bạn dùng khi chơi. Email, lịch sử và hồ sơ chỉ mình bạn xem được, và ảnh đại diện không tiết lộ vai trò của bạn."
-        },
-        {
-          "question": "Ván chơi với tư cách khách có lưu được không?",
-          "answer": "Có. Khi ván kết thúc, chọn “Đăng nhập và lưu ván này”. Các ván khách khác trên thiết bị này có thể thêm sau trong Lịch sử ván chơi ở Không gian của tôi."
-        },
-        {
-          "question": "Làm sao xóa dữ liệu tài khoản?",
-          "answer": "Đăng xuất không xóa các bản ghi đã lưu. Để xóa dữ liệu tài khoản, hãy liên hệ theo thông tin trong chính sách quyền riêng tư. Xóa dữ liệu trang web trong trình duyệt sẽ xóa bản ghi khách trên thiết bị này."
-        }
-      ],
       "setups": {
         "link": "Thiết lập",
         "title": "Chưa biết chơi gì? Bắt đầu với thiết lập được đề xuất",
         "intro": "Chủ phòng áp dụng chỉ với một chạm. Thiết lập cần nhiều người hơn sẽ mờ đi cho đến khi đủ người. Các vai bên dưới tính cho bàn 10 người."
-      }
+      },
+      "startTitle": "Chuẩn bị ván đầu tiên",
+      "startSteps": [
+        "Chọn biệt danh rồi tạo phòng hoặc tham gia qua lời mời.",
+        "Chia sẻ liên kết phòng. Mỗi người cần màn hình riêng tư; dùng cuộc gọi thoại của riêng bạn khi chơi từ xa.",
+        "Chủ phòng chọn cấu hình gợi ý và bắt đầu khi có 5–10 người. Đọc vai trò của mình một cách riêng tư."
+      ],
+      "rulesSteps": [
+        {
+          "title": "1 · Đề xuất đội",
+          "text": "Đội trưởng chọn đủ số người yêu cầu và có thể chọn chính mình. Thảo luận về đội trước khi bỏ phiếu."
+        },
+        {
+          "title": "2 · Bỏ phiếu",
+          "text": "Cần hơn nửa bàn đồng ý; hòa phiếu nghĩa là từ chối. Sau khi bị từ chối, đội trưởng kế tiếp đề xuất. Năm lần từ chối liên tiếp giúp phe Ác thắng."
+        },
+        {
+          "title": "3 · Thực hiện nhiệm vụ",
+          "text": "Chỉ đội được chọn bí mật nộp thẻ. Phe Thiện chọn Thành công; phe Ác có thể chọn Thành công hoặc Thất bại. Thường một thẻ Thất bại là đủ; nhiệm vụ 4 với 7–10 người cần hai thẻ."
+        },
+        {
+          "title": "4 · Xác định bên thắng",
+          "text": "Ba nhiệm vụ thất bại giúp phe Ác thắng. Sau ba lần thành công, Sát thủ tìm Merlin. Trong cấu hình tiêu chuẩn, phe Thiện thắng nếu Merlin sống sót."
+        }
+      ],
+      "faqGroups": [
+        {
+          "title": "Trước khi bắt đầu",
+          "questions": [
+            {
+              "question": "Có cần ứng dụng hay tài khoản không?",
+              "answer": "Không cần tải gì hay tạo tài khoản. Mở liên kết phòng bằng trình duyệt hiện đại và chơi với tư cách khách. Đăng nhập Google là tùy chọn, dùng để lưu lịch sử ván chơi và hồ sơ."
+            },
+            {
+              "question": "Chúng ta có nhất thiết phải ở cùng một nơi không?",
+              "answer": "Không. Nói chuyện xung quanh một bàn thực hoặc duy trì cuộc gọi thoại hoặc cuộc gọi video để chơi từ xa."
+            }
+          ]
+        },
+        {
+          "title": "Trong ván chơi",
+          "questions": [
+            {
+              "question": "Nếu bỏ phiếu hòa thì sao?",
+              "answer": "Đội cần nhiều phiếu đồng ý hơn phản đối. Hòa phiếu sẽ từ chối đội và chuyển quyền đề xuất. Năm lần từ chối liên tiếp giúp phe Ác thắng."
+            },
+            {
+              "question": "Khi nào cần hai thẻ Thất bại?",
+              "answer": "Chỉ nhiệm vụ 4 với 7–10 người cần hai thẻ Thất bại. Các nhiệm vụ khác thất bại khi có một thẻ."
+            },
+            {
+              "question": "Vì sao phe Ác vẫn có thể thắng sau ba lần thành công?",
+              "answer": "Ba lần thành công dẫn đến ám sát cuối cùng. Trong cấu hình tiêu chuẩn, phe Ác thắng nếu Sát thủ nhận ra Merlin; ngược lại phe Thiện thắng."
+            },
+            {
+              "question": "Nếu có người mất kết nối thì sao?",
+              "answer": "Thử mở lại cùng phòng bằng cùng trình duyệt và giữ nguyên dữ liệu trang. Chủ phòng nên chuyển quyền trước khi rời đi; nếu chưa chuyển, ván chơi có thể phải chờ chủ phòng trở lại."
+            }
+          ]
+        },
+        {
+          "title": "Tài khoản và dự án",
+          "questions": [
+            {
+              "question": "Đăng nhập sẽ lưu những gì?",
+              "answer": "Đăng nhập lưu hồ sơ và tối đa 50 ván hoàn tất, gồm vai trò, kết quả và hồ sơ nhiệm vụ công khai. Ván chơi khách ở lại trình duyệt này và chỉ thêm vào tài khoản khi bạn chọn. Ghi chú riêng không được tải lên."
+            },
+            {
+              "question": "Người chơi khác có thể đọc được vai trò của tôi không?",
+              "answer": "Vai trò và hành động được mã hóa trong trình duyệt. Điều này bảo vệ chống lại các máy khách thông thường và hoạt động kiểm tra cơ sở dữ liệu ngẫu nhiên, nhưng không chống lại trình duyệt máy chủ bị xâm phạm hoặc máy khách được sửa đổi có chủ ý."
+            },
+            {
+              "question": "Đây có phải là sản phẩm chính thức không?",
+              "answer": "Không. Đây là một dự án dành cho người hâm mộ miễn phí, không chính thức và không có liên kết, tài trợ hoặc chứng thực từ các nhà thiết kế, nhà xuất bản hoặc chủ bản quyền của trò chơi gốc."
+            }
+          ]
+        }
+      ],
+      "navigation": [
+        "Bắt đầu",
+        "Luật chơi",
+        "Số người",
+        "Cấu hình",
+        "Vai trò",
+        "Hỏi đáp"
+      ],
+      "advancedLabel": "Vai trò nâng cao"
     },
     "support": {
       "title": "Về Play Avalon Now",
@@ -382,33 +830,97 @@
         "question": "アヴァロンは何人で遊べますか？",
         "answer": "5〜10人で遊べます。ホストも1人に数えます。最少5人、最大10人です。上の人数構成の表で、人数ごとの善と悪の人数と、各クエストの隊員数を確認できます。"
       },
-      "faqAccounts": [
-        {
-          "question": "アプリやアカウントは必要ですか？",
-          "answer": "ダウンロードもアカウント登録も不要です。新しいブラウザでルームのリンクを開き、ゲストとして遊べます。Google ログインは任意で、対戦履歴とプロフィールを保存できます。"
-        },
-        {
-          "question": "ログインすると何が保存されますか？",
-          "answer": "保存を選んだ終了済みの対戦（最大 50 件）：ルーム、日時、あなたの役職と勝敗、各クエストのチームと投票、同卓プレイヤーのニックネーム。あなたのニックネーム、アバター、任意のプロフィール情報も保存されます。個人メモ、秘密の情報、他のプレイヤーのアカウントは保存されません。"
-        },
-        {
-          "question": "他のプレイヤーに自分のアカウントは見えますか？",
-          "answer": "見えません。他の人に見えるのはプレイ中のニックネームだけです。メールアドレス、対戦履歴、プロフィールは本人だけが見られ、アバターが役職を明かすこともありません。"
-        },
-        {
-          "question": "ゲストで遊んだ対戦も保存できますか？",
-          "answer": "はい。対戦終了時に「ログインしてこの対戦を保存」を選んでください。この端末に残る他のゲスト対戦は、マイスペースの対戦履歴から後で追加できます。"
-        },
-        {
-          "question": "アカウントのデータを削除するには？",
-          "answer": "ログアウトしても保存済みの記録は消えません。アカウントデータの削除は、プライバシーポリシーの連絡先からご依頼ください。ブラウザのサイトデータを消去すると、この端末のゲスト記録が削除されます。"
-        }
-      ],
       "setups": {
         "link": "おすすめ構成",
         "title": "何を遊ぶか迷ったら、おすすめ構成から",
         "intro": "ホストはルームでワンタップで適用できます。人数が足りない構成は、そろうまでグレー表示です。下の役職は10人卓の例です。"
-      }
+      },
+      "startTitle": "最初のゲームの準備",
+      "startSteps": [
+        "ニックネームを選び、部屋を作るか招待から参加します。",
+        "部屋のリンクを共有します。各自に秘密を守れる画面が必要です。遠隔プレイは自分たちの音声通話を使います。",
+        "ホストが推奨セットアップを選び、5〜10人がそろったら開始します。役職は自分だけで確認しましょう。"
+      ],
+      "rulesSteps": [
+        {
+          "title": "1 · チームを提案",
+          "text": "リーダーが必要な人数を選びます。自分を含めても構いません。投票前にチームについて話し合います。"
+        },
+        {
+          "title": "2 · 全員で投票",
+          "text": "承認には過半数が必要で、同数は否決です。否決後は次のリーダーが提案します。5回連続で否決されると悪が勝ちます。"
+        },
+        {
+          "title": "3 · クエストを実行",
+          "text": "選ばれたチームだけが秘密にカードを出します。善は成功、悪は成功か失敗を選べます。通常は失敗1枚で失敗しますが、7〜10人の第4クエストは2枚必要です。"
+        },
+        {
+          "title": "4 · 勝敗を決定",
+          "text": "クエストが3回失敗すると悪の勝利です。3回成功すると暗殺者がマーリンを狙います。標準設定ではマーリンが生き残れば善の勝利です。"
+        }
+      ],
+      "faqGroups": [
+        {
+          "title": "始める前に",
+          "questions": [
+            {
+              "question": "アプリやアカウントは必要ですか？",
+              "answer": "ダウンロードもアカウント登録も不要です。新しいブラウザでルームのリンクを開き、ゲストとして遊べます。Google ログインは任意で、対戦履歴とプロフィールを保存できます。"
+            },
+            {
+              "question": "同じ場所に集まる必要はありますか？",
+              "answer": "必要ありません。対面で話すことも、音声・ビデオ通話で遠隔プレイすることもできます。"
+            }
+          ]
+        },
+        {
+          "title": "プレイ中",
+          "questions": [
+            {
+              "question": "投票が同数になったら？",
+              "answer": "賛成が反対を上回る必要があります。同数ならチームは否決され、次のリーダーが提案します。5回連続の否決で悪が勝ちます。"
+            },
+            {
+              "question": "失敗カードが2枚必要なのはいつ？",
+              "answer": "7〜10人の第4クエストだけです。それ以外は失敗1枚でクエストが失敗します。"
+            },
+            {
+              "question": "3回成功したのに悪が勝てるのはなぜ？",
+              "answer": "3回成功すると最後の暗殺に進みます。標準設定では暗殺者がマーリンを当てれば悪、外せば善の勝利です。"
+            },
+            {
+              "question": "誰かの接続が切れたら？",
+              "answer": "サイトのデータを消さず、同じブラウザで同じ部屋を開き直してください。ホストは退出前に部屋を引き継ぎましょう。引き継ぎがないと復帰を待つ場合があります。"
+            }
+          ]
+        },
+        {
+          "title": "アカウントとプロジェクト",
+          "questions": [
+            {
+              "question": "ログインすると何が保存されますか？",
+              "answer": "ログインするとプロフィールと最大50件の終了済みゲームを保存します。自分の役職・勝敗・公開クエスト記録が含まれます。ゲストのゲームはこのブラウザに残り、ご本人が選んだときにアカウントへ追加します。個人メモはアップロードしません。"
+            },
+            {
+              "question": "他の人に自分の役職を読まれますか？",
+              "answer": "役職と行動はブラウザで暗号化されます。通常のクライアントや単純なデータベース閲覧からは保護しますが、侵害されたホスト端末や意図的な改変クライアントには対応できません。"
+            },
+            {
+              "question": "公式製品ですか？",
+              "answer": "いいえ。原作の制作者、出版社、権利者から承認や支援を受けていない、無料の非公式ファン作品です。"
+            }
+          ]
+        }
+      ],
+      "navigation": [
+        "ゲームの準備",
+        "ルール",
+        "人数",
+        "セットアップ",
+        "役職",
+        "よくある質問"
+      ],
+      "advancedLabel": "上級役職"
     },
     "support": {
       "title": "Play Avalon Nowについて",
@@ -435,33 +947,97 @@
         "question": "아발론은 몇 명이 필요한가요?",
         "answer": "아발론은 방장을 포함해 5–10명이 플레이합니다. 최소 5명, 최대 10명입니다. 위의 인원 구성 표에서 인원별 선·악 인원과 퀘스트별 팀원 수를 확인할 수 있습니다."
       },
-      "faqAccounts": [
-        {
-          "question": "앱이나 계정이 필요한가요?",
-          "answer": "다운로드나 계정 등록이 필요 없습니다. 최신 브라우저에서 방 링크를 열고 게스트로 플레이하세요. Google 로그인은 선택 사항이며 게임 기록과 프로필을 저장해 줍니다."
-        },
-        {
-          "question": "로그인하면 무엇이 저장되나요?",
-          "answer": "보관하기로 선택한 종료된 게임(최대 50개): 방, 날짜, 내 역할과 결과, 원정마다의 팀과 투표, 함께한 플레이어의 닉네임. 내 닉네임, 아바타, 선택 프로필 정보도 저장됩니다. 개인 메모, 비밀 정보, 다른 플레이어의 계정은 저장되지 않습니다."
-        },
-        {
-          "question": "다른 플레이어가 내 계정을 볼 수 있나요?",
-          "answer": "아니요. 다른 사람은 플레이할 때 쓰는 닉네임만 봅니다. 이메일, 게임 기록, 프로필은 본인만 볼 수 있으며 아바타가 역할을 드러내지도 않습니다."
-        },
-        {
-          "question": "게스트로 플레이한 게임도 저장할 수 있나요?",
-          "answer": "네. 게임이 끝나면 “로그인하고 이 게임 저장”을 선택하세요. 이 기기에 남은 다른 게스트 게임은 내 공간의 게임 기록에서 나중에 추가할 수 있습니다."
-        },
-        {
-          "question": "계정 데이터를 삭제하려면?",
-          "answer": "로그아웃해도 저장된 기록은 지워지지 않습니다. 계정 데이터를 삭제하려면 개인정보 처리방침의 연락처로 문의해 주세요. 브라우저의 사이트 데이터를 지우면 이 기기의 게스트 기록이 삭제됩니다."
-        }
-      ],
       "setups": {
         "link": "추천 구성",
         "title": "무엇을 할지 모르겠다면 추천 구성부터",
         "intro": "방장이 방에서 한 번에 적용합니다. 인원이 부족한 구성은 사람이 모일 때까지 회색으로 표시됩니다. 아래 역할은 10인 기준입니다."
-      }
+      },
+      "startTitle": "첫 게임 준비하기",
+      "startSteps": [
+        "닉네임을 정하고 방을 만들거나 초대로 참가하세요.",
+        "방 링크를 공유하세요. 각자 비밀을 지킬 수 있는 화면이 필요하며 원격 플레이에는 별도의 음성 통화를 사용하세요.",
+        "호스트가 추천 구성을 고르고 5–10명이 모이면 시작합니다. 자기 역할은 혼자 확인하세요."
+      ],
+      "rulesSteps": [
+        {
+          "title": "1 · 팀 제안하기",
+          "text": "리더가 필요한 인원을 고르며 자신을 포함해도 됩니다. 투표 전에 팀에 관해 토론하세요."
+        },
+        {
+          "title": "2 · 모두 투표하기",
+          "text": "과반수가 찬성해야 하며 동률이면 거절됩니다. 거절되면 다음 리더가 제안합니다. 다섯 번 연속 거절되면 악의 승리입니다."
+        },
+        {
+          "title": "3 · 퀘스트 진행하기",
+          "text": "선택된 팀만 비밀리에 카드를 냅니다. 선은 성공, 악은 성공이나 실패를 선택합니다. 보통 실패 한 장으로 실패하지만 7–10명 게임의 네 번째 퀘스트는 두 장이 필요합니다."
+        },
+        {
+          "title": "4 · 최종 승패 정하기",
+          "text": "퀘스트 세 번 실패 시 악이 승리합니다. 세 번 성공하면 암살자가 멀린을 찾습니다. 표준 구성에서는 멀린이 살아남으면 선이 승리합니다."
+        }
+      ],
+      "faqGroups": [
+        {
+          "title": "시작하기 전에",
+          "questions": [
+            {
+              "question": "앱이나 계정이 필요한가요?",
+              "answer": "다운로드나 계정 등록이 필요 없습니다. 최신 브라우저에서 방 링크를 열고 게스트로 플레이하세요. Google 로그인은 선택 사항이며 게임 기록과 프로필을 저장해 줍니다."
+            },
+            {
+              "question": "같은 장소에 있어야 하나요?",
+              "answer": "아니요. 같은 테이블에서 대화하거나 원격으로 음성·영상 통화를 연결해 즐길 수 있습니다."
+            }
+          ]
+        },
+        {
+          "title": "게임 중에",
+          "questions": [
+            {
+              "question": "팀 투표가 동률이면 어떻게 되나요?",
+              "answer": "찬성이 반대보다 많아야 합니다. 동률은 거절되며 다음 리더가 제안합니다. 다섯 번 연속 거절되면 악이 승리합니다."
+            },
+            {
+              "question": "실패 카드 두 장이 필요한 때는 언제인가요?",
+              "answer": "7–10명 게임의 네 번째 퀘스트만 두 장이 필요합니다. 나머지 퀘스트는 실패 한 장으로 실패합니다."
+            },
+            {
+              "question": "세 번 성공한 뒤에도 악이 이길 수 있나요?",
+              "answer": "세 번 성공하면 최종 암살이 시작됩니다. 표준 구성에서는 암살자가 멀린을 맞히면 악, 틀리면 선이 승리합니다."
+            },
+            {
+              "question": "누군가 연결이 끊기면 어떻게 하나요?",
+              "answer": "사이트 데이터를 지우지 말고 같은 브라우저에서 같은 방을 다시 열어 보세요. 호스트는 떠나기 전에 방을 넘겨야 합니다. 넘기지 않았다면 호스트의 복귀를 기다려야 할 수 있습니다."
+            }
+          ]
+        },
+        {
+          "title": "계정과 프로젝트",
+          "questions": [
+            {
+              "question": "로그인하면 무엇이 저장되나요?",
+              "answer": "로그인하면 프로필과 최대 50개의 완료된 게임을 저장합니다. 자기 역할, 결과와 공개 퀘스트 기록이 포함됩니다. 게스트 게임은 현재 브라우저에 남으며 직접 선택할 때 계정에 추가됩니다. 개인 메모는 업로드하지 않습니다."
+            },
+            {
+              "question": "다른 사람이 내 역할을 볼 수 있나요?",
+              "answer": "역할과 행동은 브라우저에서 암호화됩니다. 일반 클라이언트나 단순 데이터베이스 열람으로부터 보호하지만 침해된 방장 브라우저나 변조 클라이언트까지 보호하지는 못합니다."
+            },
+            {
+              "question": "공식 제품인가요?",
+              "answer": "아니요. 원작 제작자, 출판사, 권리자와 관련이 없고 후원이나 승인을 받지 않은 무료 비공식 팬 프로젝트입니다."
+            }
+          ]
+        }
+      ],
+      "navigation": [
+        "게임 준비",
+        "규칙",
+        "인원",
+        "추천 구성",
+        "역할",
+        "자주 묻는 질문"
+      ],
+      "advancedLabel": "고급 역할"
     },
     "support": {
       "title": "Play Avalon Now 소개",

@@ -15,16 +15,17 @@
     <meta property="og:description" content="Aprende las reglas de Avalon: formar equipos, votar, realizar misiones y asesinar a Merlín. Consulta roles y partidas para 5–10 jugadores y crea una sala gratis, sin registrarte." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://playavalonnow.com/how-to-play/es/" />
-    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=117" />
-    <link rel="stylesheet" href="../assets/css/landing.css?v=117" />
-    <link rel="stylesheet" href="../assets/css/site-shell.css?v=117" />
-    <link rel="stylesheet" href="../assets/css/theme.css?v=117" />
-    <script src="../assets/js/locales.js?v=117"></script>
-    <script src="../assets/js/project-copy.js?v=117"></script>
-    <script src="../assets/js/policy-copy.js?v=117"></script>
-    <script src="../assets/js/policy-pages.js?v=117"></script>
-    <script src="../assets/js/project.js?v=117"></script>
-    <script src="../assets/js/site-shell.js?v=117"></script>
+    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=118" />
+    <link rel="stylesheet" href="../assets/css/landing.css?v=118" />
+    <link rel="stylesheet" href="../assets/css/site-shell.css?v=118" />
+    <link rel="stylesheet" href="../assets/css/theme.css?v=118" />
+    <link rel="stylesheet" href="../assets/css/guide-page.css?v=118" />
+    <script src="../assets/js/locales.js?v=118"></script>
+    <script src="../assets/js/project-copy.js?v=118"></script>
+    <script src="../assets/js/policy-copy.js?v=118"></script>
+    <script src="../assets/js/policy-pages.js?v=118"></script>
+    <script src="../assets/js/project.js?v=118"></script>
+    <script src="../assets/js/site-shell.js?v=118"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,7 +39,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:image"
-      content="https://playavalonnow.com/assets/social-preview.png?v=117"
+      content="https://playavalonnow.com/assets/social-preview.png?v=118"
     />
     <link rel="alternate" hreflang="en" href="https://playavalonnow.com/how-to-play/en/" />
     <link rel="alternate" hreflang="zh-CN" href="https://playavalonnow.com/how-to-play/zh-cn/" />
@@ -68,18 +69,21 @@
         ><a href="../zh-cn/">中文</a><a class="button" href="../">crear sala</a>
       </div>
     </nav>
-    <main class="wrap">
+    <main class="wrap guide-page">
+      <header class="guide-intro">
       <h1
         style="font-size:32px;line-height:1.3;margin:8px 0 24px;color:var(--text);background:none"
       >
         Cómo jugar a Ávalon
       </h1>
       <!-- guide:quick-start -->
+      <!-- guide:facts -->
+      </header>
       <nav class="guide-jump" aria-label="Cómo jugar">
-        <div class="guide-sections"><a href="#rules">Reglas</a><a href="#players">El jugador cuenta</a><a href="#roles">Personajes</a
-          ><!-- guide:setups-link --><a href="#faq">Preguntas frecuentes</a></div>
+        <!-- guide:navigation -->
         <a class="guide-play" href="../">Jugar a Ávalon</a>
       </nav>
+      <!-- guide:start -->
       <section id="rules">
         <div class="kicker">CÓMO JUGAR</div>
         <h2>Las cuatro partes de cada juego.</h2>
@@ -87,37 +91,7 @@
           Good necesita tres misiones exitosas y luego debe sobrevivir al Asesino. El mal gana con
           tres misiones fallidas o cinco propuestas rechazadas seguidas.
         </p>
-        <div class="grid">
-          <article class="card">
-            <strong>1 · Construir un equipo</strong>
-            <p>
-              El Líder elige el número requerido de jugadores y puede incluirse a sí mismo. El
-              liderazgo rota.
-            </p>
-          </article>
-          <article class="card">
-            <strong>2 · Votar juntos</strong>
-            <p>
-              El equipo necesita más de la mitad de la mesa para aprobarlo. Cada voto se revela en
-              conjunto.
-            </p>
-          </article>
-          <article class="card">
-            <strong>3 · Realiza la búsqueda</strong>
-            <p>
-              El bien sólo puede jugar con el éxito. El mal puede jugar al fracaso. Sólo se revela
-              el número total de cartas de Fallo.
-            </p>
-          </article>
-          <article class="card">
-            <strong>4 · Decide el ganador</strong>
-            <p>
-              Después de tres éxitos, el Asesino aún puede identificar a Merlín y robarle el juego
-              al Mal.
-            </p>
-          </article>
-
-        </div>
+        <!-- guide:rules -->
       </section>
       <section id="players">
         <div class="kicker">NÚMERO DE JUGADORES</div>
@@ -217,7 +191,7 @@
         <p class="setup-footnote"><!-- guide:player-note --></p>
         </div>
       </section>
-      <!-- guide:facts -->
+      <!-- guide:setups -->
       <section id="roles">
         <div class="kicker">GUÍA DE ROLES</div>
         <h2>Conoce tu rol</h2>
@@ -239,12 +213,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
                     <path d="m8.5 11 2.5 3 4.5-5" /></svg
                   >Bien</span
-                >
+                ></div>
                 <h3>Merlín</h3>
                 <p>
                   Conoces a los jugadores del Mal, excepto a Mordred. Mantente oculto: si el Asesino
@@ -261,12 +235,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
                     <path d="m8.5 11 2.5 3 4.5-5" /></svg
                   >Bien</span
-                >
+                ></div>
                 <h3>Percival</h3>
                 <p>
                   Ves a Merlín y a Morgana, pero no sabes quién es quién. Protege al verdadero
@@ -283,12 +257,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
                     <path d="m8.5 11 2.5 3 4.5-5" /></svg
                   >Bien</span
-                >
+                ></div>
                 <h3>Sirviente leal</h3>
                 <p>
                   No tienes información especial. Usa la discusión y los votos para descubrir a los
@@ -297,7 +271,88 @@
               </div>
             </article>
 
-          </div>
+          <article class="character-card good" id="role-lancelot-good">
+              <img
+                src="../assets/roles/lancelot-good.webp"
+                alt="Ilustración del personaje Lancelot del Bien"
+                loading="lazy"
+                width="240"
+                height="320"
+              />
+              <div class="character-copy">
+                <div class="character-meta"><span class="character-alignment"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
+                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
+                  >Bien</span
+                >
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Lancelot del Bien</h3>
+                <p>
+                  Perteneces al Bien. En las reglas básicas de Lancelot, tú y Lancelot del Mal os
+                  conocéis.
+                </p>
+              </div>
+            </article><article class="character-card good" id="role-cleric">
+              <img
+                src="../assets/roles/cleric.webp"
+                alt="Ilustración del personaje Clérigo"
+                loading="lazy"
+                width="240"
+                height="320"
+              />
+              <div class="character-copy">
+                <div class="character-meta"><span class="character-alignment"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
+                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
+                  >Bien</span
+                >
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Clérigo</h3>
+                <p>
+                  Al comienzo de la partida, descubres si el primer Líder pertenece al Bien o al
+                  Mal.
+                </p>
+              </div>
+            </article><article class="character-card good" id="role-troublemaker">
+              <img
+                src="../assets/roles/troublemaker.webp"
+                alt="Ilustración del personaje Alborotador"
+                loading="lazy"
+                width="240"
+                height="320"
+              />
+              <div class="character-copy">
+                <div class="character-meta"><span class="character-alignment"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
+                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
+                  >Bien</span
+                >
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Alborotador</h3>
+                <p>Perteneces al Bien, pero debes mostrar lealtad al Mal cuando te inspeccionen.</p>
+              </div>
+            </article><article class="character-card good" id="role-untrustworthy">
+              <img
+                src="../assets/roles/untrustworthy.webp"
+                alt="Ilustración del personaje Siervo no confiable"
+                loading="lazy"
+                width="240"
+                height="320"
+              />
+              <div class="character-copy">
+                <div class="character-meta"><span class="character-alignment"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
+                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
+                  >Bien</span
+                >
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Siervo no confiable</h3>
+                <p>
+                  Perteneces al Bien y conoces al Asesino, pero Merlín te ve como miembro del Mal.
+                  Tras tres misiones exitosas, el Asesino intenta reclutarte primero.
+                </p>
+              </div>
+            </article></div>
         </section>
         <section class="guide-camp">
           <h3>
@@ -316,12 +371,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Mal</span
-                >
+                ></div>
                 <h3>Asesino</h3>
                 <p>
                   Si el Bien completa tres misiones, eliges a un jugador para asesinar. Si es
@@ -338,12 +393,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Mal</span
-                >
+                ></div>
                 <h3>Morgana</h3>
                 <p>Ante Percival, apareces como Merlín.</p>
               </div>
@@ -357,12 +412,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Mal</span
-                >
+                ></div>
                 <h3>Mordred</h3>
                 <p>Merlín no ve que perteneces al Mal.</p>
               </div>
@@ -376,12 +431,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Mal</span
-                >
+                ></div>
                 <h3>Oberón</h3>
                 <p>
                   No conoces a los demás jugadores del Mal y ellos no te conocen. Merlín sí te ve.
@@ -397,101 +452,18 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Mal</span
-                >
+                ></div>
                 <h3>Esbirro de Mordred</h3>
                 <p>Conoces a tus aliados del Mal, excepto a Oberón. Sabotea las misiones.</p>
               </div>
             </article>
 
-          </div>
-        </section>
-        <section class="guide-optional"><h3><!-- guide:optional-title --></h3><div class="role-list"><article class="character-card good" id="role-lancelot-good">
-              <img
-                src="../assets/roles/lancelot-good.webp"
-                alt="Ilustración del personaje Lancelot del Bien"
-                loading="lazy"
-                width="240"
-                height="320"
-              />
-              <div class="character-copy">
-                <span class="character-alignment"
-                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
-                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
-                  >Bien</span
-                >
-                <h3>Lancelot del Bien</h3>
-                <p>
-                  Perteneces al Bien. En las reglas básicas de Lancelot, tú y Lancelot del Mal os
-                  conocéis.
-                </p>
-              </div>
-            </article><article class="character-card good" id="role-cleric">
-              <img
-                src="../assets/roles/cleric.webp"
-                alt="Ilustración del personaje Clérigo"
-                loading="lazy"
-                width="240"
-                height="320"
-              />
-              <div class="character-copy">
-                <span class="character-alignment"
-                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
-                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
-                  >Bien</span
-                >
-                <h3>Clérigo</h3>
-                <p>
-                  Al comienzo de la partida, descubres si el primer Líder pertenece al Bien o al
-                  Mal.
-                </p>
-              </div>
-            </article><article class="character-card good" id="role-troublemaker">
-              <img
-                src="../assets/roles/troublemaker.webp"
-                alt="Ilustración del personaje Alborotador"
-                loading="lazy"
-                width="240"
-                height="320"
-              />
-              <div class="character-copy">
-                <span class="character-alignment"
-                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
-                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
-                  >Bien</span
-                >
-                <h3>Alborotador</h3>
-                <p>Perteneces al Bien, pero debes mostrar lealtad al Mal cuando te inspeccionen.</p>
-              </div>
-            </article><article class="character-card good" id="role-untrustworthy">
-              <img
-                src="../assets/roles/untrustworthy.webp"
-                alt="Ilustración del personaje Siervo no confiable"
-                loading="lazy"
-                width="240"
-                height="320"
-              />
-              <div class="character-copy">
-                <span class="character-alignment"
-                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
-                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
-                  >Bien</span
-                >
-                <h3>Siervo no confiable</h3>
-                <p>
-                  Perteneces al Bien y conoces al Asesino, pero Merlín te ve como miembro del Mal.
-                  Tras tres misiones exitosas, el Asesino intenta reclutarte primero.
-                </p>
-              </div>
-            </article><article class="character-card evil" id="role-lancelot-evil">
+          <article class="character-card evil" id="role-lancelot-evil">
               <img
                 src="../assets/roles/lancelot-evil.webp"
                 alt="Ilustración del personaje Lancelot del Mal"
@@ -500,13 +472,13 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Mal</span
                 >
-                <h3>Lancelot del Mal</h3>
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Lancelot del Mal</h3>
                 <p>
                   Perteneces al Mal. En las reglas básicas de Lancelot, tú y Lancelot del Bien os
                   conocéis.
@@ -521,13 +493,13 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Mal</span
                 >
-                <h3>Lunático</h3>
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Lunático</h3>
                 <p>Perteneces al Mal y debes elegir Fracaso en cada misión en la que participes.</p>
               </div>
             </article><article class="character-card evil" id="role-brute">
@@ -539,13 +511,13 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Mal</span
                 >
-                <h3>Bruto</h3>
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Bruto</h3>
                 <p>
                   Perteneces al Mal, pero solo puedes elegir Fracaso en las tres primeras misiones.
                 </p>
@@ -559,13 +531,13 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Mal</span
                 >
-                <h3>Revelador</h3>
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Revelador</h3>
                 <p>
                   Perteneces al Mal y debes revelar tu identidad después de la segunda misión
                   fallida.
@@ -580,49 +552,27 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >Mal</span
                 >
-                <h3>Embaucador</h3>
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>Embaucador</h3>
                 <p>
                   Perteneces al Mal y puedes mostrar cualquiera de las dos lealtades cuando te
                   inspeccionen.
                 </p>
               </div>
-            </article></div><!-- guide:modules --></section>
+            </article></div>
+        </section>
+        <!-- guide:modules -->
       </section>
-      <!-- guide:setups -->
       <!-- guide:tips -->
       <section id="faq" class="faq">
         <div class="kicker">Preguntas frecuentes</div>
         <h2>Preguntas comunes</h2>
-        <!-- guide:faq-players -->
-        <!-- guide:faq-accounts -->
-        <details>
-          <summary>¿Tenemos que estar en el mismo lugar?</summary>
-          <p>
-            No. Habla alrededor de una mesa real o mantén abierta una llamada de voz o video para
-            jugar de forma remota.
-          </p>
-        </details>
-        <details>
-          <summary>¿Puede otro jugador leer mi rol?</summary>
-          <p>
-            Los roles y acciones están cifrados en el navegador. Esto protege contra clientes
-            normales y la inspección casual de bases de datos, pero no contra un navegador host
-            comprometido o un cliente modificado deliberadamente.
-          </p>
-        </details>
-        <details>
-          <summary>¿Es este un producto oficial?</summary>
-          <p>
-            No. Es un proyecto gratuito y no oficial para fans, sin afiliación, patrocinio ni
-            respaldo de los diseñadores, editores o titulares de derechos del juego original.
-          </p>
-        </details>
+        <!-- guide:faq -->
       </section>
     </main>
     <footer>
@@ -634,11 +584,11 @@
         </div>
       </div>
     </footer>
-    <script src="../assets/js/country-codes.js?v=117"></script>
-    <script src="../config/region.js?v=117"></script>
-    <script src="../assets/js/region.js?v=117"></script>
-    <script src="../config/firebase.js?v=117"></script>
-    <script src="../assets/js/traffic.js?v=117"></script>
-    <script src="../assets/js/public-ui.js?v=117"></script>
+    <script src="../assets/js/country-codes.js?v=118"></script>
+    <script src="../config/region.js?v=118"></script>
+    <script src="../assets/js/region.js?v=118"></script>
+    <script src="../config/firebase.js?v=118"></script>
+    <script src="../assets/js/traffic.js?v=118"></script>
+    <script src="../assets/js/public-ui.js?v=118"></script>
   </body>
 </html>

@@ -15,16 +15,17 @@
     <meta property="og:description" content="了解阿瓦隆的组队、投票、任务与刺杀规则，查看角色能力和 5–10 人阵容配置。读完即可在 Play Avalon Now 免费创建好友房，无需注册或下载。" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://playavalonnow.com/how-to-play/zh-cn/" />
-    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=117" />
-    <link rel="stylesheet" href="../assets/css/landing.css?v=117" />
-    <link rel="stylesheet" href="../assets/css/site-shell.css?v=117" />
-    <link rel="stylesheet" href="../assets/css/theme.css?v=117" />
-    <script src="../assets/js/locales.js?v=117"></script>
-    <script src="../assets/js/project-copy.js?v=117"></script>
-    <script src="../assets/js/policy-copy.js?v=117"></script>
-    <script src="../assets/js/policy-pages.js?v=117"></script>
-    <script src="../assets/js/project.js?v=117"></script>
-    <script src="../assets/js/site-shell.js?v=117"></script>
+    <meta property="og:image" content="https://playavalonnow.com/assets/social-preview.png?v=118" />
+    <link rel="stylesheet" href="../assets/css/landing.css?v=118" />
+    <link rel="stylesheet" href="../assets/css/site-shell.css?v=118" />
+    <link rel="stylesheet" href="../assets/css/theme.css?v=118" />
+    <link rel="stylesheet" href="../assets/css/guide-page.css?v=118" />
+    <script src="../assets/js/locales.js?v=118"></script>
+    <script src="../assets/js/project-copy.js?v=118"></script>
+    <script src="../assets/js/policy-copy.js?v=118"></script>
+    <script src="../assets/js/policy-pages.js?v=118"></script>
+    <script src="../assets/js/project.js?v=118"></script>
+    <script src="../assets/js/site-shell.js?v=118"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,7 +39,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:image"
-      content="https://playavalonnow.com/assets/social-preview.png?v=117"
+      content="https://playavalonnow.com/assets/social-preview.png?v=118"
     />
     <link rel="alternate" hreflang="en" href="https://playavalonnow.com/how-to-play/en/" />
     <link rel="alternate" hreflang="zh-CN" href="https://playavalonnow.com/how-to-play/zh-cn/" />
@@ -68,43 +69,28 @@
         ><a href="../en/">EN</a><a class="button" href="../">创建房间</a>
       </div>
     </nav>
-    <main class="wrap">
+    <main class="wrap guide-page">
+      <header class="guide-intro">
       <h1
         style="font-size:32px;line-height:1.3;margin:8px 0 24px;color:var(--text);background:none"
       >
         阿瓦隆玩法指南
       </h1>
       <!-- guide:quick-start -->
+      <!-- guide:facts -->
+      </header>
       <nav class="guide-jump" aria-label="指南章节">
-        <div class="guide-sections"><a href="#players">人数配置</a
-          ><a href="#rules">游戏流程</a><a href="#roles">角色图鉴</a><!-- guide:setups-link --><a href="#faq">常见问题</a></div>
+        <!-- guide:navigation -->
         <a class="guide-play" href="../">开始游戏</a>
       </nav>
+      <!-- guide:start -->
       <section id="rules">
         <div class="kicker">游戏流程</div>
         <h2>一局游戏的四个阶段</h2>
         <p class="lead">
           好人完成三个任务后仍需躲过刺客；坏人则可以让三个任务失败，或令同一任务连续五次组队被否决。
         </p>
-        <div class="grid">
-          <article class="card">
-            <strong>1 · 队长组队</strong>
-            <p>队长按当前任务人数挑选队员，也可以选择自己。队长依次轮换。</p>
-          </article>
-          <article class="card">
-            <strong>2 · 全员投票</strong>
-            <p>超过半数赞成，队伍才能出发。所有人的投票会同时公开。</p>
-          </article>
-          <article class="card">
-            <strong>3 · 秘密任务</strong>
-            <p>好人只能提交成功，坏人可以提交失败。结果只公开失败牌数量。</p>
-          </article>
-          <article class="card">
-            <strong>4 · 决定胜负</strong>
-            <p>好人完成三个任务后，刺客仍可刺杀梅林并为坏人翻盘。</p>
-          </article>
-
-        </div>
+        <!-- guide:rules -->
       </section>
       <section id="players">
         <div class="kicker">玩家人数</div>
@@ -204,7 +190,7 @@
         <p class="setup-footnote"><!-- guide:player-note --></p>
         </div>
       </section>
-      <!-- guide:facts -->
+      <!-- guide:setups -->
       <section id="roles">
         <div class="kicker">角色指南</div>
         <h2>认识你的角色</h2>
@@ -226,12 +212,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
                     <path d="m8.5 11 2.5 3 4.5-5" /></svg
                   >好人阵营</span
-                >
+                ></div>
                 <h3>梅林</h3>
                 <p>你知道谁是坏人（莫德雷德除外）。别暴露自己，否则好人赢了也会被刺客翻盘。</p>
               </div>
@@ -245,12 +231,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
                     <path d="m8.5 11 2.5 3 4.5-5" /></svg
                   >好人阵营</span
-                >
+                ></div>
                 <h3>派西维尔</h3>
                 <p>你能看到梅林和莫甘娜，但分不清谁是谁。保护真正的梅林。</p>
               </div>
@@ -264,18 +250,92 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
                     <path d="m8.5 11 2.5 3 4.5-5" /></svg
                   >好人阵营</span
-                >
+                ></div>
                 <h3>亚瑟的忠臣</h3>
                 <p>你没有额外信息，靠发言和投票找出坏人。</p>
               </div>
             </article>
 
-          </div>
+          <article class="character-card good" id="role-lancelot-good">
+              <img
+                src="../assets/roles/lancelot-good.webp"
+                alt="善良兰斯洛特角色插画"
+                loading="lazy"
+                width="240"
+                height="320"
+              />
+              <div class="character-copy">
+                <div class="character-meta"><span class="character-alignment"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
+                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
+                  >好人阵营</span
+                >
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>善良兰斯洛特</h3>
+                <p>你属于好人阵营。基础玩法中你与邪恶兰斯洛特互相认识。</p>
+              </div>
+            </article><article class="character-card good" id="role-cleric">
+              <img
+                src="../assets/roles/cleric.webp"
+                alt="牧师角色插画"
+                loading="lazy"
+                width="240"
+                height="320"
+              />
+              <div class="character-copy">
+                <div class="character-meta"><span class="character-alignment"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
+                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
+                  >好人阵营</span
+                >
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>牧师</h3>
+                <p>开局时你会得知初始队长属于好人还是坏人。</p>
+              </div>
+            </article><article class="character-card good" id="role-troublemaker">
+              <img
+                src="../assets/roles/troublemaker.webp"
+                alt="捣乱者角色插画"
+                loading="lazy"
+                width="240"
+                height="320"
+              />
+              <div class="character-copy">
+                <div class="character-meta"><span class="character-alignment"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
+                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
+                  >好人阵营</span
+                >
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>捣乱者</h3>
+                <p>你属于好人；阵营被查验时必须显示为坏人。</p>
+              </div>
+            </article><article class="character-card good" id="role-untrustworthy">
+              <img
+                src="../assets/roles/untrustworthy.webp"
+                alt="不可信的仆人角色插画"
+                loading="lazy"
+                width="240"
+                height="320"
+              />
+              <div class="character-copy">
+                <div class="character-meta"><span class="character-alignment"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
+                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
+                  >好人阵营</span
+                >
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>不可信的仆人</h3>
+                <p>
+                  你属于好人并认识刺客，但梅林把你看成坏人。三次任务成功后，刺客会先尝试招募你。
+                </p>
+              </div>
+            </article></div>
         </section>
         <section class="guide-camp">
           <h3>
@@ -294,12 +354,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >坏人阵营</span
-                >
+                ></div>
                 <h3>刺客</h3>
                 <p>好人完成 3 个任务后，由你刺杀一名玩家：刺中梅林，坏人翻盘。</p>
               </div>
@@ -313,12 +373,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >坏人阵营</span
-                >
+                ></div>
                 <h3>莫甘娜</h3>
                 <p>在派西维尔眼中，你看起来和梅林一样。</p>
               </div>
@@ -332,12 +392,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >坏人阵营</span
-                >
+                ></div>
                 <h3>莫德雷德</h3>
                 <p>梅林看不到你是坏人。</p>
               </div>
@@ -351,12 +411,12 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >坏人阵营</span
-                >
+                ></div>
                 <h3>奥伯伦</h3>
                 <p>你不认识其他坏人，他们也不认识你（但梅林能看到你）。</p>
               </div>
@@ -370,94 +430,18 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >坏人阵营</span
-                >
+                ></div>
                 <h3>莫德雷德的爪牙</h3>
                 <p>你认识其他坏人（奥伯伦除外），想办法让任务失败。</p>
               </div>
             </article>
 
-          </div>
-        </section>
-        <section class="guide-optional"><h3><!-- guide:optional-title --></h3><div class="role-list"><article class="character-card good" id="role-lancelot-good">
-              <img
-                src="../assets/roles/lancelot-good.webp"
-                alt="善良兰斯洛特角色插画"
-                loading="lazy"
-                width="240"
-                height="320"
-              />
-              <div class="character-copy">
-                <span class="character-alignment"
-                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
-                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
-                  >好人阵营</span
-                >
-                <h3>善良兰斯洛特</h3>
-                <p>你属于好人阵营。基础玩法中你与邪恶兰斯洛特互相认识。</p>
-              </div>
-            </article><article class="character-card good" id="role-cleric">
-              <img
-                src="../assets/roles/cleric.webp"
-                alt="牧师角色插画"
-                loading="lazy"
-                width="240"
-                height="320"
-              />
-              <div class="character-copy">
-                <span class="character-alignment"
-                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
-                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
-                  >好人阵营</span
-                >
-                <h3>牧师</h3>
-                <p>开局时你会得知初始队长属于好人还是坏人。</p>
-              </div>
-            </article><article class="character-card good" id="role-troublemaker">
-              <img
-                src="../assets/roles/troublemaker.webp"
-                alt="捣乱者角色插画"
-                loading="lazy"
-                width="240"
-                height="320"
-              />
-              <div class="character-copy">
-                <span class="character-alignment"
-                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
-                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
-                  >好人阵营</span
-                >
-                <h3>捣乱者</h3>
-                <p>你属于好人；阵营被查验时必须显示为坏人。</p>
-              </div>
-            </article><article class="character-card good" id="role-untrustworthy">
-              <img
-                src="../assets/roles/untrustworthy.webp"
-                alt="不可信的仆人角色插画"
-                loading="lazy"
-                width="240"
-                height="320"
-              />
-              <div class="character-copy">
-                <span class="character-alignment"
-                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 3 20 6v6c0 4.5-4 7.5-8 9-4-1.5-8-4.5-8-9V6Z" />
-                    <path d="m8.5 11 2.5 3 4.5-5" /></svg
-                  >好人阵营</span
-                >
-                <h3>不可信的仆人</h3>
-                <p>
-                  你属于好人并认识刺客，但梅林把你看成坏人。三次任务成功后，刺客会先尝试招募你。
-                </p>
-              </div>
-            </article><article class="character-card evil" id="role-lancelot-evil">
+          <article class="character-card evil" id="role-lancelot-evil">
               <img
                 src="../assets/roles/lancelot-evil.webp"
                 alt="邪恶兰斯洛特角色插画"
@@ -466,13 +450,13 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >坏人阵营</span
                 >
-                <h3>邪恶兰斯洛特</h3>
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>邪恶兰斯洛特</h3>
                 <p>你属于坏人阵营。基础玩法中你与善良兰斯洛特互相认识。</p>
               </div>
             </article><article class="character-card evil" id="role-lunatic">
@@ -484,13 +468,13 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >坏人阵营</span
                 >
-                <h3>疯子</h3>
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>疯子</h3>
                 <p>你属于坏人；只要参加任务就必须出“失败”。</p>
               </div>
             </article><article class="character-card evil" id="role-brute">
@@ -502,13 +486,13 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >坏人阵营</span
                 >
-                <h3>蛮兵</h3>
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>蛮兵</h3>
                 <p>你属于坏人；只有前三个任务可以出“失败”。</p>
               </div>
             </article><article class="character-card evil" id="role-revealer">
@@ -520,13 +504,13 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >坏人阵营</span
                 >
-                <h3>揭示者</h3>
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>揭示者</h3>
                 <p>你属于坏人；第二个失败任务结算后必须公开身份。</p>
               </div>
             </article><article class="character-card evil" id="role-trickster">
@@ -538,38 +522,24 @@
                 height="320"
               />
               <div class="character-copy">
-                <span class="character-alignment"
+                <div class="character-meta"><span class="character-alignment"
                   ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m14 4 6-1-1 6-9.5 9.5-4-4Z" />
                     <path d="m4 13 7 7M3 21l4-4M12 10l3 3" /></svg
                   >坏人阵营</span
                 >
-                <h3>骗术师</h3>
+                <span class="role-level"><!-- guide:advanced-label --></span></div><h3>骗术师</h3>
                 <p>你属于坏人；阵营被查验时可以展示好人或坏人。</p>
               </div>
-            </article></div><!-- guide:modules --></section>
+            </article></div>
+        </section>
+        <!-- guide:modules -->
       </section>
-      <!-- guide:setups -->
       <!-- guide:tips -->
       <section id="faq" class="faq">
         <div class="kicker">问与答</div>
         <h2>常见问题</h2>
-        <!-- guide:faq-players -->
-        <!-- guide:faq-accounts -->
-        <details>
-          <summary>大家必须坐在一起吗？</summary>
-          <p>不必。面对面聚会可以直接讨论；远程游戏可配合语音或视频通话。</p>
-        </details>
-        <details>
-          <summary>身份会不会被其他玩家偷看？</summary>
-          <p>
-            身份和行动资料会在浏览器中加密传送。其他玩家即使直接查看数据库，也读不到你的身份；但这无法防御被入侵的房主浏览器或自行修改的客户端。
-          </p>
-        </details>
-        <details>
-          <summary>游戏是官方产品吗？</summary>
-          <p>不是。这是免费、非官方的粉丝项目，与原作设计者、出版商和权利人没有隶属或认可关系。</p>
-        </details>
+        <!-- guide:faq -->
       </section>
     </main>
     <footer>
@@ -580,11 +550,11 @@
         </div>
       </div>
     </footer>
-    <script src="../assets/js/country-codes.js?v=117"></script>
-    <script src="../config/region.js?v=117"></script>
-    <script src="../assets/js/region.js?v=117"></script>
-    <script src="../config/firebase.js?v=117"></script>
-    <script src="../assets/js/traffic.js?v=117"></script>
-    <script src="../assets/js/public-ui.js?v=117"></script>
+    <script src="../assets/js/country-codes.js?v=118"></script>
+    <script src="../config/region.js?v=118"></script>
+    <script src="../assets/js/region.js?v=118"></script>
+    <script src="../config/firebase.js?v=118"></script>
+    <script src="../assets/js/traffic.js?v=118"></script>
+    <script src="../assets/js/public-ui.js?v=118"></script>
   </body>
 </html>

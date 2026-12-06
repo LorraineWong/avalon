@@ -32,32 +32,66 @@
       main.innerHTML=window.AvalonPolicyLayout(main.innerHTML,lang);
       main.classList.add('policy-page','document-page');
       const toc=main.querySelector('.policy-toc');
+      const mobileNav=toc.querySelector('.policy-mobile-nav');
       const desktop=matchMedia('(min-width: 1000px)');
-      const sync=()=>{toc.open=desktop.matches;};
-      sync();desktop.addEventListener('change',sync);
       const reveal=target=>requestAnimationFrame(()=>{
         target.scrollIntoView({behavior:'instant',block:'start'});
         target.tabIndex=-1;target.focus({preventScroll:true});
       });
-      toc.addEventListener('click',event=>{
-        const link=event.target.closest('a[href^="#"]');
-        if(!link)return;
-        const target=document.getElementById(link.hash.slice(1));
-        if(!target)return;
-        if(!desktop.matches)toc.open=false;
-        reveal(target);
+      const sheet=document.createElement('dialog');
+      sheet.id='policy-contents-sheet';sheet.className='policy-contents-sheet';
+      sheet.setAttribute('aria-labelledby','policy-sheet-title');
+      sheet.innerHTML='<div class="policy-sheet-header"><h2 id="policy-sheet-title"></h2><button type="button" class="policy-sheet-close" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>';
+      sheet.querySelector('h2').textContent=toc.querySelector('.policy-toc-title').textContent;
+      const close=sheet.querySelector('button');
+      close.setAttribute('aria-label',mobileNav.dataset.closeLabel);
+      sheet.append(toc.querySelector('nav').cloneNode(true));document.body.append(sheet);
+      let sheetScroll=0,scrollLocked=false;
+      const unlockScroll=()=>{
+        if(!scrollLocked)return;
+        scrollLocked=false;document.body.classList.remove('policy-sheet-open');
+        document.body.style.removeProperty('--policy-scroll-top');
+        window.scrollTo({top:sheetScroll,behavior:'instant'});
+      };
+      const closeSheet=()=>{if(sheet.open)sheet.close();unlockScroll();};
+      close.addEventListener('click',closeSheet);
+      sheet.addEventListener('click',event=>{if(event.target===sheet){const r=sheet.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeSheet();}});
+      sheet.addEventListener('close',()=>{unlockScroll();mobileNav.setAttribute('aria-expanded','false');});
+      mobileNav.addEventListener('click',()=>{
+        if(sheet.open)return;
+        sheetScroll=scrollY;scrollLocked=true;
+        document.body.style.setProperty('--policy-scroll-top',-sheetScroll+'px');
+        document.body.classList.add('policy-sheet-open');sheet.showModal();mobileNav.setAttribute('aria-expanded','true');
+        const active=sheet.querySelector('a[aria-current]');
+        if(active)sheet.scrollTop=Math.max(0,active.offsetTop-sheet.clientHeight/2);
       });
+      desktop.addEventListener('change',()=>{if(desktop.matches)closeSheet();});
+      const navigate=event=>{
+        const link=event.target.closest('a[href^="#"]');if(!link)return;
+        const target=document.getElementById(link.hash.slice(1));if(!target)return;
+        event.preventDefault();if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+        closeSheet();reveal(target);
+      };
+      toc.addEventListener('click',navigate);sheet.addEventListener('click',navigate);
+      toc.classList.add('policy-nav-ready');
       if(location.hash){
         const target=document.getElementById(location.hash.slice(1));
         if(target)reveal(target);
       }
       const links=[...toc.querySelectorAll('a')];
       const sections=links.map(link=>document.getElementById(link.hash.slice(1)));
+      const sheetLinks=[...sheet.querySelectorAll('a')];
+      const currentName=mobileNav.querySelector('.policy-chapter-name'),currentCount=mobileNav.querySelector('.policy-chapter-count');
+      const progress=toc.querySelector('.policy-reading-progress span');
       let queued=false;
       const updateCurrent=()=>{
-        queued=false;let index=0;
+        queued=false;if(sheet.open)return;let index=0;
         sections.forEach((section,i)=>{if(section.getBoundingClientRect().top<=140)index=i;});
         links.forEach((link,i)=>{if(i===index)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
+        sheetLinks.forEach((link,i)=>{if(i===index)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
+        if(links[index])currentName.textContent=links[index].lastElementChild.textContent;
+        currentCount.textContent=(index+1)+' / '+links.length;
+        progress.style.width=((index+1)/links.length*100)+'%';
       };
       addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(updateCurrent);}},{passive:true});
       updateCurrent();
@@ -68,7 +102,7 @@
   render();
   if(kind==='guide'){
     (async()=>{
-      const {renderTutorialEntry,loadTutorialEntryStyles}=await import(new URL('assets/js/tutorial-entry.js?v=117',base).href);
+      const {renderTutorialEntry,loadTutorialEntryStyles}=await import(new URL('assets/js/tutorial-entry.js?v=118',base).href);
       await loadTutorialEntryStyles();
       const target=new URL('./',base);target.searchParams.set('practice','1');target.searchParams.set('lang',lang);
       // The practice sits beside "Play" in the sticky section bar: practise first, or start.
