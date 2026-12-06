@@ -1,5 +1,5 @@
-import {copy} from './tutorial-copy.js?v=112';
-import {renderTutorialEntry} from './tutorial-entry.js?v=112';
+import {copy} from './tutorial-copy.js?v=113';
+import {renderTutorialEntry} from './tutorial-entry.js?v=113';
 
 // This controller has no backend, storage or live-room action dependency.
 // It only reports completion through the optional count-only ui.completed callback.

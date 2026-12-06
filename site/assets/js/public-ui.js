@@ -16,7 +16,7 @@
     // A shared guide URL also establishes the language for linked public pages.
     try {localStorage.setItem('lwav.lang',JSON.stringify(lang));} catch {}
     const oldNav=document.querySelector('body>nav, body>.av-header');
-    oldNav.outerHTML=AvalonShell.header(lang,base.href,kind);
+    oldNav.outerHTML=AvalonShell.header(lang,base.href,kind,AvalonShell.accountLink(lang,base.href));
     document.querySelector('[data-site-language]').onchange=e=>{const next=e.target.value;try{localStorage.setItem('lwav.lang',JSON.stringify(next));}catch{}location.href=localizedUrl(kind,next);};
     if(kind==='support'){
       document.querySelector('main').innerHTML=window.AvalonProject.render(lang);
@@ -68,7 +68,7 @@
   render();
   if(kind==='guide'){
     (async()=>{
-      const {renderTutorialEntry,loadTutorialEntryStyles}=await import(new URL('assets/js/tutorial-entry.js?v=112',base).href);
+      const {renderTutorialEntry,loadTutorialEntryStyles}=await import(new URL('assets/js/tutorial-entry.js?v=113',base).href);
       await loadTutorialEntryStyles();
       const target=new URL('./',base);target.searchParams.set('practice','1');target.searchParams.set('lang',lang);
       // The practice sits beside "Play" in the sticky section bar: practise first, or start.

@@ -3,6 +3,8 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import {localizeHome} from './home-content.mjs';
+// Date of the last content change, so search engines know when to recrawl. Update it with each release that changes page content.
+export const SITEMAP_LASTMOD='2026-12-06';
 function setMetadata(html,attribute,name,value){
   const tag='<meta '+attribute+'="'+name+'" content="'+value+'" />';
   const existing=new RegExp('<meta\\b[^>]*\\b'+attribute+'="'+name+'"[^>]*>');
@@ -61,7 +63,9 @@ export function writeContentPages(root,out){
           const cards=rules.PRESETS.map(p=>{
             const st=rules.presetSettings(p.id,10), built=rules.buildRoles(10,st); if(!built.roles)throw Error('Preset '+p.id+' is not valid at 10 players');
             const special=[...new Set(built.roles)].sort((x,y)=>(x==='servant'||x==='minion')-(y==='servant'||y==='minion')), count=r=>built.roles.filter(x=>x===r).length;
-            const modules=['lancelotSwitch','lady','excalibur'].filter(k=>st[k]).map(k=>'<li class="setup-module">'+escape(words[k==='lady'?'optLady':k==='excalibur'?'optExcalibur':'optLancelotSwitch'])+'</li>').join('');
+            const moduleName=k=>escape(words[k==='lady'?'optLady':k==='excalibur'?'optExcalibur':'optLancelotSwitch']);
+            const moduleArt=k=>k==='lancelotSwitch'?'<span class="setup-module-pair"><img src="'+art('lancelotGood')+'" alt="'+escape(roles.lancelotGood[0])+'" loading="lazy" width="28" height="28" /><img src="'+art('lancelotEvil')+'" alt="'+escape(roles.lancelotEvil[0])+'" loading="lazy" width="28" height="28" /></span>':'<img src="../assets/modules/'+(k==='lady'?'lady-of-the-lake':'excalibur')+'.webp" alt="'+moduleName(k)+'" loading="lazy" width="28" height="28" />';
+            const modules=['lancelotSwitch','lady','excalibur'].filter(k=>st[k]).map(k=>'<li class="setup-module">'+moduleArt(k)+'<span'+(k==='lancelotSwitch'?'':' aria-hidden="true"')+'>'+moduleName(k)+'</span></li>').join('');
             const group=(cls,label,items)=>items?'<div class="setup-group '+cls+'"><span class="setup-label">'+escape(label)+'</span><ul>'+items+'</ul></div>':'';
             return '<article class="setup-row level-'+p.level+'"><div class="setup-id"><h3>'+escape(words[p.key])+'</h3><div class="setup-tags"><span class="setup-level" role="img" aria-label="'+escape(words.presetLevel.replace('{0}',p.level))+'">'+[1,2,3,4].map(i=>'<i'+(i<=p.level?' class="on"':'')+'></i>').join('')+'</span><span class="setup-players">'+escape(words.presetMin.replace('{0}',p.min))+'</span></div><p>'+escape(words[p.key+'Hint'])+'</p></div>'
               +'<div class="setup-cast">'+group('good',words.goodCamp,special.filter(r=>side(r)==='good').map(r=>person(r,count(r))).join(''))+group('evil',words.evilCamp,special.filter(r=>side(r)==='evil').map(r=>person(r,count(r))).join(''))+group('modules',words.presetModules,modules)+'</div></article>';
@@ -145,7 +149,7 @@ export function writeContentPages(root,out){
   }
   writeFileSync(path.join(out,'_redirects'),redirects.join('\n')+'\n');
   const homes=registry.languages.filter(l=>l.id!=='en').map(l=>'?lang='+l.id);
-  const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['',...homes,...items].map(dest=>'  <url><loc>'+origin+dest+'</loc></url>').join('\n')+'\n</urlset>\n';
+  const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['',...homes,...items].map(dest=>'  <url><loc>'+origin+dest+'</loc><lastmod>'+SITEMAP_LASTMOD+'</lastmod></url>').join('\n')+'\n</urlset>\n';
   writeFileSync(path.join(out,'sitemap.xml'),xml);
   return items.length+Object.keys(names).length+1;
 }
