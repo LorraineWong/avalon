@@ -34,8 +34,9 @@
 :root[data-theme] main.wrap.document-page .policy-toc{
   position:sticky;top:24px;display:block;margin:0;padding:0 20px 0 0;
   border:0;border-right:1px solid var(--border);border-radius:0;background:none;box-sizing:border-box;
-  max-height:calc(100dvh - 48px);overflow:auto;scrollbar-width:thin;
+  max-height:calc(100dvh - 48px);overflow:auto;scrollbar-width:none;
 }
+:root[data-theme] main.wrap.document-page .policy-toc::-webkit-scrollbar{display:none}
 :root[data-theme] main.wrap.document-page .policy-toc-title{margin:0 0 12px;font:600 13px/1.6 var(--av-font);color:var(--ink)}
 :root[data-theme] main.wrap.document-page :is(.policy-mobile-nav,.policy-reading-progress){display:none}
 :root[data-theme] main.wrap.document-page .policy-toc nav{display:grid;gap:2px}
