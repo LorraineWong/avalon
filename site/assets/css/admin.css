@@ -282,3 +282,4 @@ html.is-scrolling:has(>body.operator),.operator .is-scrolling,.operator *:hover{
 .operator .member-detail dt{font-size:12px;color:var(--ink-muted)}
 .operator .member-detail dd{margin:2px 0 0;font-size:14px;color:var(--ink)}
 @media(max-width:640px){.operator .member-item summary{grid-template-columns:auto minmax(0,1fr) auto}.operator .member-games{display:none}.operator .member-detail{padding:4px 16px 16px}}
+.operator .error-detail{display:block;max-width:240px;white-space:normal;overflow-wrap:anywhere;color:var(--ink-muted);font-size:12px;line-height:1.5;margin-top:6px}

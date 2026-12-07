@@ -57,15 +57,41 @@ window.AvalonTraffic = (() => {
     item[kind][name]=Math.min(10000,(item[kind][name]||0)+1);
     schedule();
   }
-  // Unhandled page errors: counts only (version, kind, screen size), never message text, stack or URL.
-  function fault(kind){
+  const errorFiles=['app','game-base','public-ui','site-shell','traffic','region','country-codes','app-check','account','account-model','feedback','guide','project','tutorial','tutorial-copy','tutorial-entry','locales','project-copy','policy-copy','policy-pages','feedback-copy','account-copy'];
+  const errorNames=['Error','TypeError','RangeError','ReferenceError','SyntaxError','URIError','EvalError','AggregateError','DOMException'];
+  // Reduce a source location to fixed labels and bounded coordinates. Raw URLs,
+  // messages and stacks are never included in the database record.
+  function errorSite(filename,line,column){
+    try{
+      const url=new URL(filename),relative=url.pathname.slice(base.pathname.length);
+      if(url.origin!==location.origin||!url.pathname.startsWith(base.pathname))return null;
+      const file=errorFiles.find(name=>relative==='assets/js/'+name+'.js')||(url.pathname===location.pathname?'inline':null);
+      if(file)return {file,line:Number.isInteger(line)&&line>0&&line<=1000000?line:0,column:Number.isInteger(column)&&column>0&&column<=1000000?column:0};
+    }catch{}
+    return null;
+  }
+  function diagnostic(kind,event){
+    let site=null,name='other';
+    try{
+      const error=kind==='script'?event.error:event.reason;
+      if(errorNames.includes(error?.name))name=error.name;
+      if(kind==='script')site=errorSite(event.filename,event.lineno,event.colno);
+      if(!site&&typeof error?.stack==='string'){
+        for(const frame of error.stack.slice(0,12000).matchAll(/(https?:\/\/[^\s()]+):(\d+):(\d+)/g)){
+          site=errorSite(frame[1],Number(frame[2]),Number(frame[3]));if(site)break;
+        }
+      }
+    }catch{} // Host objects or custom rejection values must not break reporting.
+    return [page,site?.file||'unknown',site?.line||0,site?.column||0,name].join(':');
+  }
+  function fault(kind,event){
     if(!enabled||dead||faultBudget<=0)return;faultBudget--;
-    const key=day()+'_'+version+'_'+kind+'_'+screen(),item=faults[key]||(faults[key]={day:day(),kind,screen:screen(),count:0,failures:0});item.count++;schedule();
+    const detail=diagnostic(kind,event),key=day()+'_'+version+'_'+kind+'_'+screen()+'_'+detail,item=faults[key]||(faults[key]={day:day(),kind,screen:screen(),diagnostic:detail,count:0,failures:0});item.count++;schedule();
   }
   async function flushFaults(){
     const entries=Object.entries(faults);faults={};
     for(const [key,item] of entries){
-      try{await db.ref('monitor/errors/'+uid+'_'+key).transaction(old=>({uid,day:item.day,version,kind:item.kind,screen:item.screen,count:Math.min(1000,(old?.count||0)+item.count),updatedAt:firebase.database.ServerValue.TIMESTAMP}));}
+      try{await db.ref('monitor/errors/'+uid+'_'+key).transaction(old=>({uid,day:item.day,version,kind:item.kind,screen:item.screen,diagnostic:item.diagnostic,count:Math.min(1000,(old?.count||0)+item.count),updatedAt:firebase.database.ServerValue.TIMESTAMP}));}
       catch{if(++item.failures<3){const next=faults[key];if(next)next.count+=item.count;else faults[key]=item;}}
     }
   }
@@ -98,7 +124,7 @@ window.AvalonTraffic = (() => {
     if(shared)return Promise.resolve(shared);
     return connecting||(connecting=(async()=>{
       if(!window.firebase?.apps?.length){
-        for(const file of ['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=122','assets/js/app-check.js?v=122'])await load(file);
+        for(const file of ['vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-database-compat.js','vendor/firebase-app-check-compat.js','config/app-check.js?v=123','assets/js/app-check.js?v=123'])await load(file);
         firebase.initializeApp(window.AvalonFirebase);window.AvalonAppCheck.activate(firebase);
       }
       const auth=firebase.auth(),user=auth.currentUser||(await auth.signInAnonymously()).user;
@@ -130,8 +156,12 @@ window.AvalonTraffic = (() => {
       }catch{}
     },true);
     document.addEventListener('change',event=>{if(event.target.matches('[data-site-language],#siteLanguage'))count('clicks','language_change');});
-    window.addEventListener('error',event=>{if(!event.filename||event.filename.startsWith(location.origin))fault('script');}); // Skip extension scripts.
-    window.addEventListener('unhandledrejection',()=>fault('promise'));
+    window.addEventListener('error',event=>{
+      // Compare parsed origins: a hostname sharing our prefix is still external.
+      if(event.filename){try{if(new URL(event.filename).origin!==location.origin)return;}catch{return;}}
+      fault('script',event);
+    });
+    window.addEventListener('unhandledrejection',event=>fault('promise',event));
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();});
     window.addEventListener('online',()=>{for(const [key,item]of Object.entries(deferred)){item.failures=0;merge(key,item);delete deferred[key];}retryAt=0;schedule();});
     window.addEventListener('pagehide',()=>{flush();dead=true;});

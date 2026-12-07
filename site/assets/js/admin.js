@@ -229,7 +229,13 @@
     const errors=Object.values(health),totals=kind=>errors.length?num(errors.reduce((sum,h)=>sum+(h[kind]||0),0)):'—';
     html('health-metrics',metric('readErrors',totals('read'))+metric('writeErrors',totals('write'))+metric('reconnects',totals('reconnect'))+metric('reportingRooms',num(errors.length)));
     const clientErrors=M.errors(history.errors.items,period);
-    html('client-errors',history.errors.unavailable?'<p class="empty">'+esc(t('errorsUnavailable'))+'</p>':clientErrors.total?'<p class="note">'+esc(t('clientErrors')+' · '+num(clientErrors.total))+'</p>'+table(['versionLabel','errorKind','screenLabel','number','lastSeen'],clientErrors.groups.map(g=>['<code>'+esc(g.version)+'</code>',esc(t('error_'+g.kind)),esc(t(g.screen)),num(g.count),esc(date(g.last))])):empty());
+    const errorDetail=g=>{
+      if(!g.diagnostic)return '<small class="error-detail">'+esc(t('errorLegacy'))+'</small>';
+      const [page,file,line,column,name]=g.diagnostic.split(':');
+      const source=file==='unknown'?t('errorLocationUnknown'):file==='inline'?t('errorInline'):file+'.js';
+      return '<small class="error-detail">'+esc(t(page))+' · '+esc(source)+(Number(line)>0?':'+esc(line)+(Number(column)>0?':'+esc(column):''):'')+(name!=='other'?' · '+esc(name):'')+'</small>';
+    };
+    html('client-errors',history.errors.unavailable?'<p class="empty">'+esc(t('errorsUnavailable'))+'</p>':clientErrors.total?'<p class="note">'+esc(t('clientErrors')+' · '+num(clientErrors.total))+'</p>'+table(['versionLabel','errorKind','screenLabel','number','lastSeen'],clientErrors.groups.map(g=>['<code>'+esc(g.version)+'</code>',esc(t('error_'+g.kind))+errorDetail(g),esc(t(g.screen)),num(g.count),esc(date(g.last))])):empty());
     html('health','<p class="note">'+esc(t('reconnectDiagnosticsNote'))+'</p>'+table(['room','readErrors','writeErrors','reconnects','foregroundReconnects','backgroundReconnects','unknownReconnects','foregroundLong','returnedVisible','disconnectTotal','disconnectMax','time'],errors.sort((a,b)=>b.updatedAt-a.updatedAt).map(h=>{
       const d=h.diagnostics, count=k=>d?num(d[k]):'—', duration=k=>d?num(d[k])+' '+t('secondsUnit'):'—';
       return ['<code>'+esc(h.code)+'</code>',num(h.read),num(h.write),num(h.reconnect),count('foreground'),count('background'),count('unknown'),count('foregroundLong'),count('returnedVisible'),duration('totalSeconds'),duration('maxSeconds'),esc(date(h.updatedAt))];
@@ -694,7 +700,7 @@
     }
     history.lobbies.items.waiting={code:'TEST',created:now-600000,updatedAt:now,readyAt:0,started:0,ended:0,peak:3};
     for(let i=0;i<14;i++){const at=period.start+(i%7)*86400000+3600000*(9+i);if(at<now-1800000)history.lobbies.items['empty'+i]={code:'IDLE',created:at,updatedAt:at+60000,readyAt:0,started:0,ended:0,peak:[1,1,1,2,2,3,4][i%7]};}
-    for(let i=0;i<9;i++){const day=M.day(period.start+(i%7)*86400000);history.errors.items['sample'+i]={uid:'synthetic'+i,day,version:i%3?'56':'55',kind:i%4?'script':'promise',screen:i%2?'small':'large',count:1+i%3,updatedAt:period.start+(i%7)*86400000+3600000};}
+    for(let i=0;i<9;i++){const day=M.day(period.start+(i%7)*86400000);history.errors.items['sample'+i]={uid:'synthetic'+i,day,version:i%3?'56':'55',kind:i%4?'script':'promise',screen:i%2?'small':'large',count:1+i%3,updatedAt:period.start+(i%7)*86400000+3600000,...(i===0?{diagnostic:'about:public-ui:25:84:URIError'}:i===1?{diagnostic:'home:unknown:0:0:other'}:{})};}
     // A table that broke up and a room nobody joined: folded out of the default live list.
     rooms.ZW2NE={code:'ZW2NE',gid:'',status:'lobby',phase:'lobby',players:5,created:now-7200000,lobbyStarted:now-5400000,previousGid:'DEMO0009',updatedAt:now-5400000,progressedAt:now-5400000,expires:now+66*3600000,version:'66'};
     rooms.ALONE={code:'ALONE',gid:'',status:'lobby',phase:'lobby',players:1,created:now-18000000,updatedAt:now-18000000,progressedAt:now-18000000,expires:now+67*3600000,version:'66'};
