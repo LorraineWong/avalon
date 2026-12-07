@@ -50,8 +50,15 @@ system share sheet. Use physical devices for final native keyboard/share review.
 - `traffic.cjs`: serves all production-origin page/assets from local files with
   mocked Firebase services (no production requests). Verifies content-page views,
   navigation clicks, anchor exclusion, App Check before auth and DNT opt-out.
+  Actual script errors and rejected promises verify source/line diagnostics
+  without uploading raw errors. Set `PLAYWRIGHT_BROWSER=webkit` for WebKit.
   The admin check also covers the visits pane, chart keyboard tooltips and
   diagnostics collapsed by default.
+
+- `public-fragments.cjs`: nine languages on a phone viewport, valid contact
+  anchors and malformed percent escapes on About pages, with navigation still
+  usable and no page errors. Uses local files and blocks external requests.
+  Set `PLAYWRIGHT_BROWSER=webkit` for WebKit; defaults to Chrome.
 
 The admin suite additionally verifies flag-prefixed languages, explicit
 party-size labels, country summaries with unknown coverage, manual date apply

@@ -1,11 +1,12 @@
 // All requests are fulfilled from the local site. No production service is called.
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const playwright=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 function local(route,url){let file=path.join(process.cwd(),'dist',url.pathname);if(url.pathname.endsWith('/'))file=path.join(file,'index.html');const contentType=({'.html':'text/html','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.ico':'image/x-icon'})[path.extname(file)]||'application/octet-stream';return route.fulfill({contentType,body:fs.readFileSync(file)});}
 (async()=>{
  const {default:regionWorker}=await import('../../worker/index.mjs');
- const browser=await chromium.launch({channel:'chrome',headless:true});
+ const engine=process.env.PLAYWRIGHT_BROWSER||'chromium';
+ const browser=await playwright[engine].launch({...(engine==='chromium'?{channel:'chrome'}:{}),headless:true});
  try{
   const context=await browser.newContext({serviceWorkers:'block'}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -35,6 +36,20 @@ function local(route,url){let file=path.join(process.cwd(),'dist',url.pathname);
   await optOut.route('**/*',async route=>{const url=new URL(route.request().url());if(url.hostname!=='playavalonnow.com')return route.abort();if(url.pathname.startsWith('/vendor/firebase-'))sdkRequests++;await local(route,url);});
   const off=await optOut.newPage();await off.goto('https://playavalonnow.com/about/en/');await off.waitForLoadState('networkidle');
   assert.equal(sdkRequests,0,'privacy signal prevents analytics SDK initialization');
-  console.log('PASS public traffic: local-only mocked services, public-page view, navigation click, anchor exclusion, App Check order, privacy allowlist and opt-out.');
+  // Trigger actual browser error/rejection events from a known local script.
+  await context.route('**/assets/js/project.js*',route=>{
+   const url=new URL(route.request().url());
+   if(url.searchParams.has('diagnostics'))return route.fulfill({contentType:'application/javascript',body:"setTimeout(()=>{throw new URIError('SECRET')},0);setTimeout(()=>Promise.reject(new TypeError('SECRET')),0);"});
+   return local(route,url);
+  });
+  const diagnosticPage=await context.newPage();
+  await diagnosticPage.goto('https://playavalonnow.com/about/en/');
+  await diagnosticPage.addScriptTag({url:'https://playavalonnow.com/assets/js/project.js?diagnostics=1'});
+  await diagnosticPage.waitForFunction(()=>Object.values(window.__trafficDocs||{}).filter(row=>row.diagnostic).length===2);
+  const diagnostics=await diagnosticPage.evaluate(()=>Object.values(window.__trafficDocs).filter(row=>row.diagnostic));
+  assert.ok(diagnostics.some(row=>row.kind==='script'&&/^about:project:1:[1-9][0-9]*:URIError$/.test(row.diagnostic)),'real script event includes a safe source location');
+  assert.ok(diagnostics.some(row=>row.kind==='promise'&&/^about:project:1:[1-9][0-9]*:TypeError$/.test(row.diagnostic)),'real rejection stack resolves its site source');
+  assert.doesNotMatch(JSON.stringify(diagnostics),/SECRET|https|stack|message/,'raw errors and URLs are not submitted');
+  console.log(`PASS public traffic (${engine}): local-only mocked services, public-page view, navigation click, anchor exclusion, App Check order, privacy opt-out and real script/rejection diagnostics.`);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

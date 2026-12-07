@@ -535,7 +535,7 @@
         ],
         "$id": {
           ".read": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || (auth != null && auth.token.admin === true && root.child('monitorAccess/owner').val() === auth.uid))",
-          ".write": "auth != null && newData.child('uid').val() === auth.uid && $id === auth.uid + '_' + newData.child('day').val() + '_' + newData.child('version').val() + '_' + newData.child('kind').val() + '_' + newData.child('screen').val() && (data.exists() ? data.child('uid').val() === auth.uid && newData.child('count').val() > data.child('count').val() && newData.child('count').val() <= data.child('count').val() + 5 : newData.child('count').val() <= 5)",
+          ".write": "auth != null && newData.child('uid').val() === auth.uid && $id === auth.uid + '_' + newData.child('day').val() + '_' + newData.child('version').val() + '_' + newData.child('kind').val() + '_' + newData.child('screen').val() + (newData.child('diagnostic').exists() ? '_' + newData.child('diagnostic').val() : '') && (data.exists() ? data.child('uid').val() === auth.uid && newData.child('count').val() > data.child('count').val() && newData.child('count').val() <= data.child('count').val() + 5 : newData.child('count').val() <= 5)",
           ".validate": "newData.hasChildren(['uid','day','version','kind','screen','count','updatedAt'])",
           "uid": {
             ".validate": "newData.isString() && newData.val() === auth.uid"
@@ -560,6 +560,9 @@
           },
           "$other": {
             ".validate": false
+          },
+          "diagnostic": {
+            ".validate": "newData.isString() && newData.val().matches(/^(home|guide|about|privacy|terms):(unknown|inline|app|game-base|public-ui|site-shell|traffic|region|country-codes|app-check|account|account-model|feedback|guide|project|tutorial|tutorial-copy|tutorial-entry|locales|project-copy|policy-copy|policy-pages|feedback-copy|account-copy):([0-9]{1,6}|1000000):([0-9]{1,6}|1000000):(other|Error|TypeError|RangeError|ReferenceError|SyntaxError|URIError|EvalError|AggregateError|DOMException)$/)"
           }
         }
       }

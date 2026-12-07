@@ -214,10 +214,10 @@ window.AvalonAdminModel = (() => {
       const missing=(Number(g.players)||0)-list.length;if(missing>0)(rows.ZZ||(rows.ZZ=Array(24).fill(0)))[hour]+=missing;}
     return rows;
   }
-  // Unhandled public-page errors, summed by version, kind and screen size.
+  // Keep source locations separate; older counters have no diagnostic information.
   function errors(records,period){
     const rows=Object.values(records||{}).filter(r=>r.day>=day(period.start)&&r.day<=day(period.end)),groups={};let total=0;
-    for(const r of rows){const key=r.version+'|'+r.kind+'|'+r.screen,n=Number(r.count)||0,g=groups[key]||(groups[key]={version:r.version,kind:r.kind,screen:r.screen,count:0,last:0});g.count+=n;g.last=Math.max(g.last,r.updatedAt||0);total+=n;}
+    for(const r of rows){const key=r.version+'|'+r.kind+'|'+r.screen+'|'+(r.diagnostic||''),n=Number(r.count)||0,g=groups[key]||(groups[key]={version:r.version,kind:r.kind,screen:r.screen,diagnostic:r.diagnostic||'',count:0,last:0});g.count+=n;g.last=Math.max(g.last,r.updatedAt||0);total+=n;}
     return {total,groups:Object.values(groups).sort((a,b)=>b.count-a.count)};
   }
   // Tables that share reported anonymous players: for each table, the other tables with at

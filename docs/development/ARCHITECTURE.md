@@ -192,6 +192,18 @@ Publish the database rules before the client: without them, sending fails and
 the dashboard reports the panel as unavailable.
 
 
+## Page error diagnostics
+
+Public-page error diagnostics in `monitor/errors` use only the page category,
+an allowlisted site-script label, bounded line/column numbers and a standard
+error-class label. A `diagnostic` label is part of the counter key so different
+locations never merge. Legacy counter keys remain accepted and are shown as
+having no recorded location; unavailable source information is shown as unknown.
+Messages, raw stacks, URLs, query strings and player input are not stored.
+The five-error limit per page load, privacy-signal opt-out and owner-only
+dashboard reads still apply. Publish the updated database rules before the
+client; existing historical counts cannot be retroactively located.
+
 ## Optional player accounts
 
 `account-model.js` normalizes completed-game summaries and a profile with a nickname,

@@ -73,7 +73,8 @@ const faults=[...records.entries()].filter(([k])=>k.startsWith('monitor/errors/g
 assert.equal(faults.length,1,'script errors share one daily record');
 assert.equal(faults[0].count,5,'at most five errors per page load; extension errors ignored; budget spent before the rejection');
 assert.equal(faults[0].version,'56');assert.equal(faults[0].kind,'script');assert.equal(faults[0].screen,'small');
-assert.deepEqual(Object.keys(faults[0]).sort(),['count','day','kind','screen','uid','updatedAt','version']);
+assert.equal(faults[0].diagnostic,'home:app:0:0:other');
+assert.deepEqual(Object.keys(faults[0]).sort(),['count','day','diagnostic','kind','screen','uid','updatedAt','version']);
 const direct=boot({referrer:'https://playavalonnow.com/how-to-play/en/',hash:'#WXYZ'});direct.ctx.window.AvalonTraffic.bind(db,'nav');await direct.drain();
 assert.equal([...records.entries()].find(([k])=>k.startsWith('monitor/traffic/nav_'))[1].source,'internal','same-site navigation stays internal');
 console.log('Reporter: invite arrivals, bounded same-origin error counts and no error text.');

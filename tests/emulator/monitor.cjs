@@ -131,6 +131,22 @@ const {ref,set,get,query,orderByChild,limitToLast,runTransaction}=require(deps+'
   const faults=await assertSucceeds(get(query(ref(admin,'monitor/errors'),orderByChild('day'),limitToLast(500))));
   assert.equal(faults.val()[errorId].count,7);
   await assertFails(get(query(ref(guest,'monitor/errors'),orderByChild('day'),limitToLast(500))));
+  // New diagnostic records retain the legacy read/write ownership and counter bounds.
+  const diagnostic='about:public-ui:25:84:URIError',locatedId=errorId+'_'+diagnostic;
+  const located={...fault,diagnostic,updatedAt:Date.now()};
+  await assertSucceeds(set(ref(guest,'monitor/errors/'+locatedId),located));
+  await assertFails(set(ref(guest,'monitor/errors/'+errorId),{...located,count:8,updatedAt:Date.now()}));
+  await assertFails(set(ref(host,'monitor/errors/'+locatedId),{...located,count:3,updatedAt:Date.now()}));
+  await assertFails(get(ref(host,'monitor/errors/'+locatedId)));
+  await assertFails(set(ref(guest,'monitor/errors/'+locatedId),{...located,count:8,updatedAt:Date.now()}));
+  for(const bad of ['about:SECRET:25:84:URIError','about:public-ui:-1:84:URIError','about:public-ui:1000001:84:URIError','about:public-ui:25:84:SECRET','SECRET:public-ui:25:84:URIError']){
+    await assertFails(set(ref(guest,'monitor/errors/'+errorId+'_'+bad),{...located,diagnostic:bad,updatedAt:Date.now()}));
+  }
+  await assertFails(set(ref(guest,'monitor/errors/'+locatedId),{...located,count:3,message:'SECRET',updatedAt:Date.now()}));
+  handlers.error({filename:'https://playavalonnow.com/assets/js/public-ui.js?secret=SECRET',lineno:25,colno:84,error:{name:'URIError',message:'SECRET'}});
+  while(visits.length)await visits.shift()();
+  const reported=(await assertSucceeds(get(query(ref(admin,'monitor/errors'),orderByChild('day'),limitToLast(500))))).val();
+  assert.ok(Object.values(reported).some(row=>row.version==='0'&&row.diagnostic==='home:public-ui:25:84:URIError'&&row.count===1),'shipped diagnostic reporter passes real database rules');
   console.log('PASS emulator: admin limits, unauthenticated/player denial, host transactions, validation, immutable results, host handoff, owner flag and page-error counts.');
  }finally{await env.cleanup();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
