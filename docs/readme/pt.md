@@ -1,19 +1,13 @@
 <p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="Play Avalon Now"></p>
 <h1 align="center">Play Avalon Now</h1>
+<p align="center"><sub>por <a href="https://github.com/zerovora-studio">Zerovora Studio</a></sub></p>
 <p align="center"><a href="../../README.md">English</a> · <a href="zh-CN.md">简体中文</a> · <a href="zh-TW.md">繁體中文</a> · <a href="ru.md">Русский</a> · <a href="es.md">Español</a> · <a href="pt.md"><strong>Português</strong></a> · <a href="vi.md">Tiếng Việt</a> · <a href="ja.md">日本語</a> · <a href="ko.md">한국어</a></p>
 <p align="center">Adaptação não oficial de <em>The Resistance: Avalon</em> para navegador e <strong>5–10 jogadores</strong>. Cria uma sala privada, convida amigos e joga com identidades ocultas e dedução social. Grátis, sem anúncios, registo de jogador ou downloads.</p>
+<p align="center"><a href="https://playavalonnow.com/"><img alt="Play online" src="https://img.shields.io/badge/play-playavalonnow.com-2563eb"></a> <img alt="Players: 5–10" src="https://img.shields.io/badge/players-5%E2%80%9310-0f766e"> <a href="../../LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-1e3a8a"></a></p>
 <p align="center"><a href="https://playavalonnow.com/?lang=pt">Jogar</a> · <a href="https://playavalonnow.com/how-to-play/pt/">Como jogar</a> · <a href="../README.md">Documentação</a> · <a href="https://playavalonnow.com/about/pt/">Sobre</a></p>
 <p align="center"><sub>Projeto independente de fãs, sem autorização ou apoio dos autores ou editores originais. Apoia o jogo de tabuleiro oficial.</sub></p>
 
 <p align="center"><a href="https://playavalonnow.com/?lang=pt"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Cartaz do Play Avalon Now: cinco jogadores com papéis ocultos e cartas de votação da equipa."></a></p>
-
-## Joga com amigos
-
-1. Introduz uma alcunha e cria uma sala.
-2. Partilha a ligação, o código da sala ou o código QR.
-3. Escolhe uma configuração de papéis e começa quando houver 5–10 jogadores.
-
-Conversem à mesma mesa ou na vossa própria chamada de voz. Cada jogador precisa de um ecrã privado do navegador.
 
 ## Funcionalidades
 
@@ -23,12 +17,20 @@ Conversem à mesma mesa ou na vossa própria chamada de voz. Cada jogador precis
 - Papéis e ações cifrados, notas locais, religação e passagem explícita do anfitrião.
 - Partida de treino de dois minutos, login opcional com Google para guardar o histórico e um perfil, e voltar ao seu lugar a partir de outro dispositivo.
 
+## Joga com amigos
+
+1. Introduz uma alcunha e cria uma sala.
+2. Partilha a ligação, o código da sala ou o código QR.
+3. Escolhe uma configuração de papéis e começa quando houver 5–10 jogadores.
+
+Conversem à mesma mesa ou na vossa própria chamada de voz. Cada jogador precisa de um ecrã privado do navegador.
+
 ## Desenvolvimento local
 
 Requer **Node.js 24** e **Python 3**. HTML, CSS e JavaScript sem framework nem instalação de pacotes para executar o site. O navegador anfitrião executa o jogo; o Firebase transmite o estado.
 
 ```sh
-git clone https://github.com/LorraineWong/avalon.git
+git clone https://github.com/zerovora-studio/avalon.git
 cd avalon
 node scripts/prepare-site.mjs
 python3 -m http.server 4173 --directory dist
@@ -56,6 +58,8 @@ O jogo de tabuleiro original The Resistance: Avalon foi criado por Don Eskridge 
 
 O navegador anfitrião continua a ser de confiança, apesar da cifra. Consulta a [política de segurança](../../.github/SECURITY.md) para o modelo de ameaças e relatos privados.
 
-Criado e mantido por Lorraine Wong para facilitar jogos entre amigos. O desenvolvimento usa sobretudo Claude Code e OpenAI Codex; as imagens foram geradas com GPT. Não são usadas ilustrações oficiais de cartas e o uso de IA não implica apoio dos seus fornecedores.
+Criado e mantido por Zerovora Studio para facilitar jogos entre amigos. O desenvolvimento usa sobretudo Claude Code e OpenAI Codex; as imagens foram geradas com GPT. Não são usadas ilustrações oficiais de cartas e o uso de IA não implica apoio dos seus fornecedores.
 
-[Contacto](mailto:hello@playavalonnow.com) · [Sobre e apoio](https://playavalonnow.com/about/pt/) · [Apoio voluntário](https://paypal.me/lorrainewongss) · O apoio não desbloqueia funcionalidades nem vantagens de jogo.
+[Contacto](mailto:hello@playavalonnow.com) · [Sobre e apoio](https://playavalonnow.com/about/pt/)
+
+© 2026 [Zerovora Studio](https://github.com/zerovora-studio)
