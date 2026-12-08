@@ -11,11 +11,11 @@ const origin='https://playavalonnow.com';
 const requests=[];
 function fixture(url,options){
   const parsed=new URL(url);requests.push(url);
-  assert.ok(['playavalonnow.com','www.playavalonnow.com','lorrainewong.github.io'].includes(parsed.hostname),'only known public hosts');
+  assert.ok(['playavalonnow.com','www.playavalonnow.com','zerovora-studio.github.io'].includes(parsed.hostname),'only known public hosts');
   assert.equal(options.credentials,'omit');assert.equal(options.redirect,'manual');assert.equal(options.method,'GET');
   assert.ok(!/rooms|firebase|identitytoolkit/.test(url),'no room/auth/database requests');
   if(parsed.origin!==origin){
-    const route=parsed.hostname==='lorrainewong.github.io'?parsed.pathname.replace(/^\/avalon/,''):parsed.pathname;
+    const route=parsed.hostname==='zerovora-studio.github.io'?parsed.pathname.replace(/^\/avalon/,''):parsed.pathname;
     return new Response(null,{status:parsed.hostname==='www.playavalonnow.com'?308:301,headers:{location:origin+route+parsed.search}});
   }
   // Production routing: the Worker serves /?lang=<id> from its language document.

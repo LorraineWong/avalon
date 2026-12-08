@@ -105,7 +105,7 @@ export async function checkPublicSite({fetcher=fetch,attempts=3,retryMs=5000,sle
     ['manifest.webmanifest','site/pwa/manifest.webmanifest','json']
   ];
   for(const [url,file,type] of assets)add(origin+url,async r=>{requireCheck((r.headers.get('content-type')||'').includes(type),'asset content type differs');requireCheck(digest(new Uint8Array(await r.arrayBuffer()))===digest(source(file)),'published asset differs from checked commit');});
-  for(const [old,prefix,status] of [['https://www.playavalonnow.com/','',308],['https://lorrainewong.github.io/','avalon/',301]])for(const route of ['', 'how-to-play/en/?utm_source=healthcheck'])add(old+prefix+route,async r=>requireCheck(r.headers.get('location')===origin+route,'redirect target/path/query differs'),status);
+  for(const [old,prefix,status] of [['https://www.playavalonnow.com/','',308],['https://zerovora-studio.github.io/','avalon/',301]])for(const route of ['', 'how-to-play/en/?utm_source=healthcheck'])add(old+prefix+route,async r=>requireCheck(r.headers.get('location')===origin+route,'redirect target/path/query differs'),status);
   add('http://playavalonnow.com/',async r=>requireCheck(r.headers.get('location')===origin,'HTTPS redirect differs'),301);
   add(origin+'__public-site-check-not-found__/',async()=>{},404);
   const results=[];let cursor=0;
