@@ -28,7 +28,7 @@ Discuss around the same table or on your own voice call. Each player needs a pri
 Requires **Node.js 24** and **Python 3**. Plain HTML, CSS and JavaScript; no framework or runtime package installation. The host browser runs the game, while Firebase relays state.
 
 ```sh
-git clone https://github.com/LorraineWong/avalon.git
+git clone https://github.com/zerovora-studio/avalon.git
 cd avalon
 node scripts/prepare-site.mjs
 python3 -m http.server 4173 --directory dist
