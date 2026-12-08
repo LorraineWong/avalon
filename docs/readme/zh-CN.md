@@ -1,19 +1,13 @@
 <p align="center"><img src="https://playavalonnow.com/assets/brand-mark-dark.png" width="64" height="64" alt="Play Avalon Now"></p>
 <h1 align="center">Play Avalon Now</h1>
+<p align="center"><sub>出品： <a href="https://github.com/zerovora-studio">Zerovora Studio</a></sub></p>
 <p align="center"><a href="../../README.md">English</a> · <a href="zh-CN.md"><strong>简体中文</strong></a> · <a href="zh-TW.md">繁體中文</a> · <a href="ru.md">Русский</a> · <a href="es.md">Español</a> · <a href="pt.md">Português</a> · <a href="vi.md">Tiếng Việt</a> · <a href="ja.md">日本語</a> · <a href="ko.md">한국어</a></p>
 <p align="center">面向 <strong>5–10 位玩家</strong>的《The Resistance: Avalon》非官方浏览器改编。创建私人房间，邀请朋友，一起进行隐藏身份与社交推理游戏。免费、无广告，无需注册玩家账号或下载。</p>
+<p align="center"><a href="https://playavalonnow.com/"><img alt="Play online" src="https://img.shields.io/badge/play-playavalonnow.com-2563eb"></a> <img alt="Players: 5–10" src="https://img.shields.io/badge/players-5%E2%80%9310-0f766e"> <a href="../../LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-1e3a8a"></a></p>
 <p align="center"><a href="https://playavalonnow.com/?lang=zh">开始游戏</a> · <a href="https://playavalonnow.com/how-to-play/zh-cn/">玩法指南</a> · <a href="../README.md">项目文档</a> · <a href="https://playavalonnow.com/about/zh-cn/">关于项目</a></p>
 <p align="center"><sub>独立维护的非官方粉丝项目，未获原作设计者或出版商授权或认可。请支持正版桌游。</sub></p>
 
 <p align="center"><a href="https://playavalonnow.com/?lang=zh"><img src="../screenshots/avalon-poster-five-players-editorial.png" width="960" alt="Play Avalon Now 宣传海报：五人围桌，隐藏身份并选择组队投票牌。"></a></p>
-
-## 和朋友一起玩
-
-1. 输入昵称并创建房间。
-2. 分享邀请链接、房间号或二维码。
-3. 选择角色预设，5–10 人加入后开始游戏。
-
-线下围桌讨论，远程配合自己的语音通话。每位玩家需要独立的浏览器画面。
 
 ## 核心功能
 
@@ -23,12 +17,20 @@
 - 身份与行动加密、本地推理笔记、断线重连及主动转移房主。
 - 两分钟练习局、可选的 Google 登录（保存对局历史和个人资料），以及换设备后回到自己的座位。
 
+## 和朋友一起玩
+
+1. 输入昵称并创建房间。
+2. 分享邀请链接、房间号或二维码。
+3. 选择角色预设，5–10 人加入后开始游戏。
+
+线下围桌讨论，远程配合自己的语音通话。每位玩家需要独立的浏览器画面。
+
 ## 本地开发
 
 需要 **Node.js 24** 和 **Python 3**。使用原生 HTML、CSS 和 JavaScript，无需框架或运行时依赖安装。房主浏览器运行游戏逻辑，Firebase 负责同步状态。
 
 ```sh
-git clone https://github.com/LorraineWong/avalon.git
+git clone https://github.com/zerovora-studio/avalon.git
 cd avalon
 node scripts/prepare-site.mjs
 python3 -m http.server 4173 --directory dist
@@ -56,6 +58,8 @@ python3 -m http.server 4173 --directory dist
 
 身份加密仍以房主浏览器可信为前提。威胁模型和私密漏洞报告方式见[安全政策](../../.github/SECURITY.md)。
 
-由 Lorraine Wong 创建和维护，旨在让朋友间的游戏聚会更易组织。开发主要使用 Claude Code 与 OpenAI Codex，本站图片由 GPT 生成，不使用官方卡牌图片；使用 AI 工具不代表相关公司认可或背书。
+由 Zerovora Studio 创建和维护，旨在让朋友间的游戏聚会更易组织。开发主要使用 Claude Code 与 OpenAI Codex，本站图片由 GPT 生成，不使用官方卡牌图片；使用 AI 工具不代表相关公司认可或背书。
 
-[联系](mailto:hello@playavalonnow.com) · [关于与支持](https://playavalonnow.com/about/zh-cn/) · [自愿支持](https://paypal.me/lorrainewongss) · 支持不会解锁功能或玩法优势。
+[联系](mailto:hello@playavalonnow.com) · [关于与支持](https://playavalonnow.com/about/zh-cn/)
+
+© 2026 [Zerovora Studio](https://github.com/zerovora-studio)
